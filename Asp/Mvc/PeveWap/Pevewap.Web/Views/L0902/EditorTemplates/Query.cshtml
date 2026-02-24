@@ -1,0 +1,161 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0902Model.L0902Query
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:10%" />
+        <col style="width:15%;" />
+        <col style="width:15%" />
+        <col style="width:15%;" />
+        <col style="width:10%" />
+        <col style="width:15%;" />
+        <col style="width:10%" />
+        <col style="width:10%;" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td colspan="2">予算単位</td>
+        <td colspan="3">
+            @Html.TextBoxFor(x => x.BUDGET_UM, new { @class = "theme-default", @style = "text-align:center; width:80px", @autocomplete = "off", @maxlength = "8" })
+            @Html.HiddenFor(x => x.SELECT_KB)
+            @Html.HiddenFor(x => x.O_BUDGET_UM)
+            @Html.HiddenFor(x => x.TotalCount)
+        </td>
+        <td colspan="3">
+            @Html.RadioButtonFor(x => x.BUDGET_UM_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "BUDGET_UM_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.BUDGET_UM_SRCH_METHOD, "前方一致", new { @for = "BUDGET_UM_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.BUDGET_UM_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "BUDGET_UM_PARTIAL_MATCH" }) @Html.LabelFor(x => x.BUDGET_UM_SRCH_METHOD, "部分一致", new { @for = "BUDGET_UM_PARTIAL_MATCH" })
+        </td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td colspan="2">予算単位名称</td>
+        <td colspan="3">
+            @Html.TextBoxFor(x => x.BUDGET_NAME, new { @class = "theme-default", @style = "width:300px", @autocomplete = "off", @maxlength = "50" })
+        </td>
+        <td colspan="3">
+            @Html.RadioButtonFor(x => x.BUDGET_NAME_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "BUDGET_NAME_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.BUDGET_NAME_SRCH_METHOD, "前方一致", new { @for = "BUDGET_NAME_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.BUDGET_NAME_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "BUDGET_NAME_PARTIAL_MATCH" }) @Html.LabelFor(x => x.BUDGET_NAME_SRCH_METHOD, "部分一致", new { @for = "BUDGET_NAME_PARTIAL_MATCH" })
+        </td>
+    </tr>
+    <tr>
+        <!--3行目-->
+        <td colspan="2">適用開始期間</td>
+        <td colspan="5">
+            @Html.TextBoxFor(x => x.APPLY_PERIOD_FROM, new { @class = "theme-default wap-bind-namebox", @style = "text-align:center;", size = 10, maxlength = 10 })
+            ～
+            @Html.TextBoxFor(x => x.APPLY_PERIOD_TO, new { @class = "theme-default wap-bind-namebox", @style = "text-align:center;", size = 10, maxlength = 10 })
+        </td>
+        <td colspan="1"></td>
+    </tr>
+    <tr>
+        <!--4行目-->
+        <td colspan="2">集約予算単位</td>
+        <td colspan="3">
+            @Html.TextBoxFor(x => x.TOP_BUDGET, new { @class = "theme-default", @style = "text-align:center; width:80px", @autocomplete = "off", @maxlength = "8" })
+        </td>
+        <td colspan="3">
+            @Html.RadioButtonFor(x => x.TOP_BUDGET_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "TOP_BUDGET_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.TOP_BUDGET_SRCH_METHOD, "前方一致", new { @for = "TOP_BUDGET_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.TOP_BUDGET_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "TOP_BUDGET_PARTIAL_MATCH" }) @Html.LabelFor(x => x.TOP_BUDGET_SRCH_METHOD, "部分一致", new { @for = "TOP_BUDGET_PARTIAL_MATCH" })
+        </td>
+    </tr>
+    <tr>
+        <!--5行目-->
+        <td colspan="2">集約予算単位名称</td>
+        <td colspan="3">
+            @Html.TextBoxFor(x => x.TOP_BUDGET_NAME, new { @class = "theme-default", @style = "width:300px", @autocomplete = "off", @maxlength = "50" })
+        </td>
+        <td colspan="3">
+            @Html.RadioButtonFor(x => x.TOP_BUDGET_NAME_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "TOP_BUDGET_NAME_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.TOP_BUDGET_NAME_SRCH_METHOD, "前方一致", new { @for = "TOP_BUDGET_NAME_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.TOP_BUDGET_NAME_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "TOP_BUDGET_NAME_PARTIAL_MATCH" }) @Html.LabelFor(x => x.TOP_BUDGET_NAME_SRCH_METHOD, "部分一致", new { @for = "TOP_BUDGET_NAME_PARTIAL_MATCH" })
+        </td>
+    </tr>
+    <tr>
+        <!--6行目-->
+        <td colspan="2">適用開始期間</td>
+        <td colspan="4">
+            @Html.TextBoxFor(x => x.TOP_BUDGET_APPLY_PERIOD_FROM, new { @class = "theme-default wap-bind-namebox", @style = "text-align:center;", size = 10, maxlength = 10 })
+            ～
+            @Html.TextBoxFor(x => x.TOP_BUDGET_APPLY_PERIOD_TO, new { @class = "theme-default wap-bind-namebox", @style = "text-align:center;", size = 10, maxlength = 10 })
+        </td>
+        <td colspan="2"></td>
+    </tr>
+    <tr>
+        <!--7行目-->
+        <td colspan="2">&nbsp;</td>
+        <td colspan="2"></td>
+        <td colspan="4"></td>
+    </tr>
+    <tr>
+        <!--8行目-->
+        <td colspan="8" style="color:red;">
+            @if (Model.SELECT_KB == SystemConst.BUDGET_SELECT_KB.MAST_CONTRACT)
+            {
+                WriteLiteral("※発注予算単位のみ検索されます。");
+            }
+        </td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <!--9行目-->
+        <td colspan="2">&nbsp;</td>
+        <td colspan="2"></td>
+        <td colspan="4"></td>
+    </tr>
+    <tr>
+        <!--10行目-->
+        <td colspan="2">&nbsp;</td>
+        <td colspan="2"></td>
+        <td colspan="4"></td>
+    </tr>
+</table>
+<div class="query-action-continer">
+    @Html.ButtonQuery("btn_search", "検索")
+    @Html.ButtonQuery("btn_clear", "クリア")
+</div>
+<script type="text/javascript">
+    $(function () {
+        //DatePicker
+        $("#Query_APPLY_PERIOD_FROM").datepicker({
+            dateFormat: "yy/mm/dd",
+            changeYear: true,
+            changeMonth: true,
+            buttonImage: wap.ui.getImageUrl("calendar-icon.png"),
+            buttonText: "",
+            buttonImageOnly: true,
+            showOn: "button"
+        });
+        //DatePicker
+        $("#Query_APPLY_PERIOD_TO").datepicker({
+            dateFormat: "yy/mm/dd",
+            changeYear: true,
+            changeMonth: true,
+            buttonImage: wap.ui.getImageUrl("calendar-icon.png"),
+            buttonText: "",
+            buttonImageOnly: true,
+            showOn: "button"
+        });
+        //DatePicker
+        $("#Query_TOP_BUDGET_APPLY_PERIOD_FROM").datepicker({
+            dateFormat: "yy/mm/dd",
+            changeYear: true,
+            changeMonth: true,
+            buttonImage: wap.ui.getImageUrl("calendar-icon.png"),
+            buttonText: "",
+            buttonImageOnly: true,
+            showOn: "button"
+        });
+        //DatePicker
+        $("#Query_TOP_BUDGET_APPLY_PERIOD_TO").datepicker({
+            dateFormat: "yy/mm/dd",
+            changeYear: true,
+            changeMonth: true,
+            buttonImage: wap.ui.getImageUrl("calendar-icon.png"),
+            buttonText: "",
+            buttonImageOnly: true,
+            showOn: "button"
+        });
+    });
+</script>

@@ -1,0 +1,261 @@
+#!/bin/bash
+##########################################################################
+#
+# タイプ  ：バッチジョブ
+# 機能    ：MRP処理
+# 概要    ：MRPを実行する。(PLSQLバッチの起動）
+# 名前    ：
+# 履歴    ：
+#   2014-06-19 FWEST)Agata      新規作成(MRP処理多重起動対応)
+#   2014-07-24 PEVE)Noda        予算単位追加(12P2M)に伴う修正
+#   2014-09-10 FWEST)Shige      予算単位の細分化に伴う変更(境宿,間材)
+#   2015-01-29 PEVE)Noda        予算単位追加(12P5T,12PXY)に伴う修正
+#   2015-02-18 PEVE)Noda        宮城第２工場予算単位追加に伴う修正
+#   2015-04-22 PEVE)Noda        LiB予算谷追加に伴う修正
+#	2015-07-29 PEVE)Noda        宮城第３工場予算単位追加に伴う変更
+#   2016-02-22 FWEST)Shige      予算単位追加(12PV5,12P2X)
+#   2016-02-26 FWEST)Shige      予算単位追加(12P6F,12P6I)
+#   2016-03-22 PEVE)Noda        予算単位追加(12PXW)
+#   2016-08-24 PEVE)Noda        予算単位追加(12L91)
+#   2017-05-15 FJ)Shige         修正 gloviaG2移行
+#   2017-11-06 CR)Keita.TATAMI  かんばん発注品CPOの削除を追加
+#   2017-11-29 CR)Kawai         S_S0401QDを呼び出し時の第２、第３引数の
+#                               渡し方をS_S0401QDの受取方法に合わせて変更
+#   2018-02-08 CR)Keita.TATAMI  CPO削除のシェル変更S_S0401QD.sh -> S_S0401QX
+#   2018-03-22 PEVE)Noda        予算単位追加(22P8L)
+#   2018-04-20 PEVE)Yoneyama    S_S0401QXのパラメタ修正
+#   2018-04-24 PEVE)Ohkubo      環境設定にNLS_LANGの設定追加
+#   2018-05-02 FJ)TATAMI Keita  修正 Oracleの接続先情報を変更
+#
+# 備考    ：S_B0501QXより処理グループ毎に並列で起動される。
+#
+# 第１引数  処理グループ：GRP1/GRP2/GRP3/GRP4
+#           ※ MPSの処理単位と関係なくMRPの実行単位を設定する
+##########################################################################
+# 環境設定
+export NLS_LANG=Japanese_Japan.AL32UTF8
+export SHELL_DIR=`dirname $0`
+source $SHELL_DIR/USERENV
+
+# 変数定義
+RT=0  # MRP実行結果
+i=1   # 配列添字
+flg=0 # 工場単位処理フラグ
+
+    # ** MRP処理のグループ設定 ** -> S_B0501QX の配列設定と合わせる
+    # 配列設定      MPS_CYCLE  GROUP       MRP_CYCLE  DESCRIPTION
+        vmrp=("")
+        vmrp+=("OM1" ""     ""     "大森第1工場")
+        vmrp+=(""    "GRP1" "1010" "大森製造１３１課C-Zone_MRP")
+        vmrp+=(""    "GRP2" "1030" "大森製造１３２課PD8_MRP")
+        vmrp+=(""    "GRP3" "6000" "大森第２製造１１課正極混練_MRP")
+        vmrp+=(""    "GRP4" "6010" "大森第２製造１１課正極塗工_MRP")
+        vmrp+=(""    "GRP1" "6020" "大森第２製造１１課正極プレススリット")
+        vmrp+=(""    "GRP2" "6030" "大森第２製造１１課負極混練_MRP")
+        vmrp+=(""    "GRP3" "6040" "大森第２製造１１課負極塗工_MRP")
+        vmrp+=(""    "GRP4" "6050" "大森第２製造１１課負極プレススリット_MRP")
+        vmrp+=(""    "GRP1" "6060" "大森第２製造１２課捲回_MRP")
+        vmrp+=(""    "GRP2" "6070" "大森第２製造１２課セル組立_MRP")
+        vmrp+=(""    "GRP3" "6080" "大森第２製造１２課フタ組立_MRP")
+        vmrp+=("OM2" ""     ""     "大森第2工場")
+        vmrp+=(""    "GRP4" "6090" "大森第２製造２１課活性化_MRP")
+        vmrp+=(""    "GRP1" "6100" "大森第２製造２１課スタック_MRP")
+        vmrp+=(""    "GRP2" "6110" "大森第２製造２１課パック_MRP")
+        vmrp+=("OM3" ""     ""     "大森第3工場")
+        vmrp+=(""    "GRP3" "1040" "大森製造３１課負極塗着")
+        vmrp+=(""    "GRP4" "1050" "大森製造３１課負極圧延")
+        vmrp+=(""    "GRP1" "1055" "大森第１製造３１課正極篩_MRP")
+        vmrp+=(""    "GRP2" "1060" "大森製造３１課練合")
+        vmrp+=(""    "GRP3" "1070" "大森製造３１課基板")
+        vmrp+=(""    "GRP4" "1080" "大森製造３１課充填")
+        vmrp+=(""    "GRP1" "1090" "大森製造３１課単板加工")
+        vmrp+=(""    "GRP2" "1100" "大森製造３１課セパ")
+        vmrp+=(""    "GRP3" "1110" "大森製造３１課負極単板加工")
+        vmrp+=(""    "GRP4" "1120" "大森製造３１課負極粉砕・練合")
+        vmrp+=(""    "GRP1" "1130" "大森製造３２課A-Zone")
+        vmrp+=(""    "GRP2" "1140" "大森製造３２課AA-Zone")
+        vmrp+=(""    "GRP3" "1150" "大森製造３２課B-Zone")
+        vmrp+=(""    "GRP4" "1160" "大森製造３２課電解液調合")
+        vmrp+=(""    "GRP1" "1170" "大森製造３２課AA-Zone４Ｆ")
+        vmrp+=(""    "GRP2" "1180" "大森製造３２課B-Zone４Ｆ")
+        vmrp+=(""    "GRP3" "1190" "大森製造３２課C-Zone４Ｆ")
+        vmrp+=(""    "GRP4" "1200" "大森製造３３課C-Zone")
+        vmrp+=(""    "GRP1" "1205" "大森製造３３課20%充電")
+        vmrp+=(""    "GRP2" "1208" "大森製造３３課中国向け梱包")
+        vmrp+=(""    "GRP3" "1210" "大森製造３４課PD1(D-Zoneﾌﾟﾘｳｽ)")
+        vmrp+=(""    "GRP4" "1220" "大森製造３４課PD2(D-Zoneｶﾑﾘ)")
+        vmrp+=("OM4" ""     ""     "大森第4工場")
+        vmrp+=(""    "GRP1" "1230" "大森製造４１課練合_MRP")
+        vmrp+=(""    "GRP2" "1240" "大森製造４１課基板_MRP")
+        vmrp+=(""    "GRP3" "1250" "大森製造４１課充填_MRP")
+        vmrp+=(""    "GRP4" "1260" "大森製造４１課単板加工_MRP")
+        vmrp+=(""    "GRP1" "1270" "大森製造４１課セパ_MRP")
+        vmrp+=(""    "GRP2" "1280" "大森製造４１課負極単板加工_MRP")
+        vmrp+=(""    "GRP3" "1290" "大森製造４１課A-Zone_MRP")
+        vmrp+=(""    "GRP4" "1300" "大森製造４１課AA-Zone_MRP")
+        vmrp+=(""    "GRP1" "1310" "大森製造４２課B-Zone_MRP")
+        vmrp+=(""    "GRP2" "1320" "大森製造４２課電解液調合_MRP")
+        vmrp+=(""    "GRP3" "1330" "大森製造４３課PD6(GSパック)_MRP")
+        vmrp+=(""    "GRP4" "1340" "大森製造４３課PD7(補給)_MRP")
+        vmrp+=(""    "GRP1" "1350" "大森製造４２課C-Zone_MRP")
+        vmrp+=(""    "GRP2" "1360" "大森製造４３課PD3(500Lパック)_MRP")
+        vmrp+=(""    "GRP3" "1370" "大森製造４３課PD5(SOパック)_MRP")
+        vmrp+=(""    "GRP4" "1380" "大森製造４３課PD4(RAパック)_MRP")
+        vmrp+=("SK1" ""     ""     "境宿1工場")
+        vmrp+=(""    "GRP1" "2010" "境宿製造１１課負極塗着_MRP")
+        vmrp+=(""    "GRP2" "2020" "境宿製造１１課負極圧延_MRP")
+        vmrp+=(""    "GRP3" "2030" "境宿製造１１課練合_MRP")
+        vmrp+=(""    "GRP4" "2040" "境宿製造１１課基板_MRP")
+        vmrp+=(""    "GRP1" "2050" "境宿製造１１課充填_MRP")
+        vmrp+=(""    "GRP2" "2060" "境宿製造１１課単板加工_MRP")
+        vmrp+=(""    "GRP3" "2070" "境宿製造１１課セパ_MRP")
+        vmrp+=(""    "GRP4" "2080" "境宿製造１１課負極単板加工_MRP")
+        vmrp+=(""    "GRP1" "2090" "境宿製造１１課負極粉砕・練合_MRP")
+        vmrp+=(""    "GRP2" "2100" "境宿製造１３課B-Zone(第１工場)_MRP")
+        vmrp+=(""    "GRP3" "2110" "境宿製造１３課C-Zone_MRP")
+        vmrp+=(""    "GRP4" "2130" "境宿製造１３課D-Zone(３F)_MRP")
+        vmrp+=(""    "GRP1" "2140" "境宿製造１３課S-Zone(第１工場)_MRP")
+        vmrp+=(""    "GRP2" "2150" "境宿製造１３課D-Zone(５F)_MRP")
+        vmrp+=(""    "GRP3" "2160" "境宿製造１２課A-Zone(２係)_MRP")
+        vmrp+=(""    "GRP4" "2170" "境宿製造１２課AA-Zone(２係)_MRP")
+        vmrp+=(""    "GRP1" "2173" "境宿製造１２課A-Zone(１係)_MRP")
+        vmrp+=(""    "GRP2" "2175" "境宿製造１２課AA-Zone(１係)_MRP")
+        vmrp+=(""    "GRP3" "2180" "境宿製造１２課B-Zone_MRP")
+        vmrp+=(""    "GRP4" "2185" "境宿製造１２課6個弁組付_MRP")
+        vmrp+=("SK2" ""     ""     "境宿2工場")
+        vmrp+=(""    "GRP1" "2190" "境宿製造２１課A-Zone(第２工場)_MRP")
+        vmrp+=(""    "GRP2" "2200" "境宿製造２１課B-Zone(第２工場)_MRP")
+        vmrp+=(""    "GRP3" "2210" "境宿製造２１課S-Zone(第２工場)_MRP")
+        vmrp+=("SK3" ""     ""     "境宿3工場")
+        vmrp+=(""    "GRP4" "2220" "境宿製造３１課練合_MRP")
+        vmrp+=(""    "GRP1" "2230" "境宿製造３１課基板_MRP")
+        vmrp+=(""    "GRP2" "2240" "境宿製造３１課充填_MRP")
+        vmrp+=(""    "GRP3" "2250" "境宿製造３１課単板加工_MRP")
+        vmrp+=(""    "GRP4" "2260" "境宿製造３１課セパ_MRP")
+        vmrp+=(""    "GRP1" "2270" "境宿製造３１課A-Zone_MRP")
+        vmrp+=(""    "GRP2" "2280" "境宿製造３１課負極単板加工_MRP")
+        vmrp+=(""    "GRP3" "2290" "境宿製造３１課AA-Zone_MRP")
+        vmrp+=(""    "GRP4" "2300" "境宿製造３１課B-Zone_MRP")
+        vmrp+=(""    "GRP1" "2310" "境宿製造３２課ECU製造_MRP")
+        vmrp+=(""    "GRP2" "2320" "境宿製造３２課電解液調合_MRP")
+        vmrp+=(""    "GRP3" "2330" "境宿製造３２課円筒_MRP")
+        vmrp+=(""    "GRP4" "2335" "境宿製造３２課AGV/ソーラー_MRP")
+        vmrp+=("SK4" ""     ""     "境宿4工場")
+        vmrp+=(""    "GRP1" "2340" "境宿製造４１課C-Zone_MRP")
+        vmrp+=(""    "GRP2" "2350" "境宿製造４１課D-Zone_MRP")
+        vmrp+=("MY1" ""     ""     "宮城工場")
+        vmrp+=(""    "GRP3" "3010" "宮城製造１課負極塗着_MRP")
+        vmrp+=(""    "GRP4" "3020" "宮城製造１課負極圧延_MRP")
+        vmrp+=(""    "GRP1" "3030" "宮城製造１課練合_MRP")
+        vmrp+=(""    "GRP2" "3040" "宮城製造１課基板_MRP")
+        vmrp+=(""    "GRP3" "3050" "宮城製造１課充填_MRP")
+        vmrp+=(""    "GRP4" "3060" "宮城製造１課単板加工_MRP")
+        vmrp+=(""    "GRP1" "3070" "宮城製造１課セパ_MRP")
+        vmrp+=(""    "GRP2" "3080" "宮城製造１課負極単板加工_MRP")
+        vmrp+=(""    "GRP3" "3090" "宮城製造１課負極粉砕・練合_MRP")
+        vmrp+=(""    "GRP4" "3100" "宮城製造２課A-Zone_MRP")
+        vmrp+=(""    "GRP1" "3110" "宮城製造２課AA-Zone_MRP")
+        vmrp+=(""    "GRP2" "3120" "宮城製造２課B-Zone_MRP")
+        vmrp+=(""    "GRP3" "3130" "宮城製造２課電解液調合_MRP")
+        vmrp+=(""    "GRP4" "3140" "宮城製造３課C-Zone_MRP")
+        vmrp+=(""    "GRP1" "3150" "宮城製造３課MD2(D-Zoneﾌﾟﾘｳｽ)_MRP")
+        vmrp+=(""    "GRP2" "3160" "宮城製造３課MD1(D-Zoneｶﾑﾘ)_MRP")
+        vmrp+=("MY2" ""     ""     "宮城工場")
+        vmrp+=(""    "GRP3" "3210" "宮城製造21課練合_MRP")
+        vmrp+=(""    "GRP4" "3220" "宮城製造21課基板_MRP")
+        vmrp+=(""    "GRP1" "3230" "宮城製造21課充填_MRP")
+        vmrp+=(""    "GRP2" "3240" "宮城製造21課単板加工_MRP")
+        vmrp+=(""    "GRP3" "3250" "宮城製造21課ｾﾊﾟ_MRP")
+        vmrp+=(""    "GRP4" "3260" "宮城製造21課負極粉砕･練合_MRP")
+        vmrp+=(""    "GRP1" "3270" "宮城製造21課負極塗着_MRP")
+        vmrp+=(""    "GRP2" "3280" "宮城製造21課負極圧延_MRP")
+        vmrp+=(""    "GRP3" "3290" "宮城製造21課負極単板加工_MRP")
+        vmrp+=(""    "GRP4" "3300" "宮城製造21課A-Zone_MRP")
+        vmrp+=(""    "GRP1" "3310" "宮城製造21課AA-Zone_MRP")
+        vmrp+=(""    "GRP2" "3320" "宮城製造21課B-Zone_MRP")
+        vmrp+=(""    "GRP3" "3330" "宮城製造21課電解液調合_MRP")
+        vmrp+=(""    "GRP4" "3340" "宮城製造21課C-Zone_MRP")
+        vmrp+=(""    "GRP1" "3350" "宮城製造21課MD3_MRP")
+        vmrp+=("MY3" ""     ""     "宮城工場")
+        vmrp+=(""    "GRP2" "3400" "宮城製造31課練合_MRP")
+        vmrp+=(""    "GRP3" "3410" "宮城製造31課基板_MRP")
+        vmrp+=(""    "GRP4" "3420" "宮城製造31課充填_MRP")
+        vmrp+=(""    "GRP1" "3430" "宮城製造31課単板加工_MRP")
+        vmrp+=(""    "GRP2" "3440" "宮城製造31課ｾﾊﾟ_MRP")
+        vmrp+=(""    "GRP3" "3450" "宮城製造31課負極単板加工_MRP")
+        vmrp+=(""    "GRP4" "3460" "宮城製造31課A-Zone_MRP")
+        vmrp+=(""    "GRP1" "3470" "宮城製造31課AA-Zone_MRP")
+        vmrp+=(""    "GRP2" "3480" "宮城製造31課B-Zone_MRP")
+        vmrp+=(""    "GRP3" "3490" "宮城製造31課6個弁組付_MRP")
+        vmrp+=(""    "GRP4" "3500" "宮城製造31課電解液調合_MRP")
+        vmrp+=(""    "GRP1" "3510" "宮城製造31課課C-Zone_MRP")
+        vmrp+=(""    "GRP2" "3520" "宮城製造31課課MD4_MRP")
+        vmrp+=("TH1" ""     ""     "貞宝工場")
+        vmrp+=(""    "GRP3" "4010" "NB製造１課_MRP")
+        vmrp+=(""    "GRP4" "4020" "NB製造２課_MRP")
+        vmrp+=("IR1" ""     ""     "生産管理補給外部梱包")
+        vmrp+=(""    "GRP1" "8010" "生産管理 補給 外部梱包_MRP")
+        vmrp+=("RC1" ""     ""     "日本リサイクルセンター（原町）")
+        vmrp+=(""    "GRP2" "8020" "生産管理　外部梱包（Ｒ）_MRP")
+
+    # 繰返処理
+    while [ $i -lt ${#vmrp[@]} ]
+    do
+        j=`expr $i + 2`
+        k=`expr $i + 3`
+        m=`expr $i + 1`
+
+        # MRP処理
+        if [ "${1}" = "${vmrp[m]}" ]
+        then
+            # SQL文の設定
+            SELECT_STR="select 'ret:'||count(*) FROM MRP_CYC WHERE CCN='PEVE' AND MPS_TYPE=' ' AND MRP_CYCLE_ID IN ('${vmrp[j]}') AND NVL(SUBSTR(CYC_USER_ALPHA2,2,1),' ')='Y';"
+            RET=0
+
+            # SQL文の実行
+            RET=`$ORACLE_HOME/bin/sqlplus $ORA_USER/$ORA_PASSWD@$ORA_CONN << EOFMRP | grep "ret:" | sed "s/^ret://"
+            $SELECT_STR
+            exit;
+EOFMRP`
+            # SQL文実行結果確認
+            if [ ${RET} -eq 0 ]
+            then
+                echo ${vmrp[k]}ＭＲＰ実行しません。
+            else
+                echo ${vmrp[k]}ＭＲＰ実行中・・・
+                # MRP実行
+                $SHELL_DIR/S_B0501QD PEVE "'${vmrp[j]}',' '"
+                RT=$?
+                if [ "${RT}" = "0" ]
+                then
+                    echo MRP実行（${vmrp[k]}）正常終了
+                else
+                    echo MRP実行（${vmrp[k]}）異常終了
+                    exit 1
+                fi
+                echo ${vmrp[k]}納期調整 実行中・・・
+                # 納期調整
+                $SHELL_DIR/S_C0205QD PEVE "'${vmrp[j]}',' '"
+                RT=$?
+                if [ "${RT}" = "0" ]
+                then
+                    echo 納期調整実行（${vmrp[k]}）正常終了
+                else
+                    echo 納期調整実行（${vmrp[k]}）異常終了
+                    exit 1
+                fi
+                echo ${vmrp[k]}かんばん発注品CPO削除 実行中・・・
+                # かんばん発注品CPO削除
+                $SHELL_DIR/S_S0401QX PEVE "${vmrp[j]}" " "
+                RT=$?
+                if [ "${RT}" = "0" ]
+                then
+                    echo かんばん発注品CPO削除（${vmrp[k]}）正常終了
+                else
+                    echo かんばん発注品CPO削除（${vmrp[k]}）異常終了
+                    exit 1
+                fi
+            fi
+        fi
+        i=`expr $i + 4`
+    done

@@ -1,0 +1,90 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Models;
+@model Pevewap.Web.Models.L0301Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+    // メッセージの定義
+    MessageModel NoSelectMsgmdl = Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1135];
+    string UnSelectedErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "予算単位");
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+@* 条件部 *@
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+    @Html.HiddenFor(x => x.Query.TimeStamp)
+</div>
+@* 一覧操作部 *@
+@Html.EditorFor(x => x.Query, "Pager")
+@* 一覧部 *@
+<div id="list-container" class="list-container" style="height: 280px;">
+    @Html.EditorFor(x => x.Result, "SimpleGrid")
+</div>
+<script type="text/javascript">
+    //入力項目活性化
+    enableInputItem = function (id) {
+        $('#' + id).removeClass('theme-readonly');
+        $('#' + id).removeClass('wap-bind-namebox');
+        $('#' + id).removeAttr('readOnly');
+        $('#' + id).addClass('theme-default');
+    }
+    //入力項目非活性化
+    disableInputItem = function (id) {
+        $('#' + id).removeClass('theme-default');
+        $('#' + id).addClass('theme-readonly');
+        $('#' + id).addClass('wap-bind-namebox');
+        $('#' + id).attr('readOnly', 'readOnly');
+    }
+    //初期化処理
+    wap.bind.initialize(function () {
+        //検索
+        $("#btn_search").click(function () {
+            wap.ui.search(1, true);
+        });
+        //条件部のクリア
+        $("#btn_clear").click(function () {
+            wap.ui.call("Clear");
+        });
+        //グリッド初期化
+        wap.bind.grid({ fixedCols: 2 }, null);
+        //ページングボタン初期化
+        wap.bind.pagerbtn();
+        var key;
+        //ＯＫアクション
+        $("#TopMenuButton_Commit").click(function () {
+            if (!$("#Query_VALUE").val()) {
+                wap.ui.alert("エラー", "@UnSelectedErrorMsg", "@(MsgType.E.ToString())");
+            } else {
+                wap.ui.call("Commit");
+            }
+        });
+        // 見積添付ファイルオープン
+        $(".RQT_FILE_OPEN").on("click", function (event) {
+            $("#Query_PDF_FILENAME").val($(this).data("value"));
+            wap.ui.call("PdfDownload");
+            //ファイルダウンロード完了の場合もインジケータを消す
+            function checkReadystate() {
+                if (document.readyState == "complete") {
+                    wap.ui.indicator(false);
+                } else {
+                    setTimeout(checkReadystate, 150);
+                }
+            }
+            checkReadystate();
+        });
+        //検収状況リンク
+        wap.bind.gridlink("ORDER_NUM_LINK_CHECKED_FLAG", function (key) {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0302)");
+            var param = "@(SystemConst.QUERYSTRING_KEY.ORDER_NUM)=" + key;
+            wap.ui.submit("@(SystemConst.SCREEN_ID.L0301)", 'Redirect', param);
+        });
+        //振分状況リンク
+        wap.bind.gridlink("ORDER_NUM_LINK_DIVIDED_STATUS", function (key) {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0401)");
+            var param = "@(SystemConst.QUERYSTRING_KEY.ORDER_NUM)=" + key;
+            //稟議決裁固定資産設定画面に遷移する。
+            wap.ui.submit("@(SystemConst.SCREEN_ID.L0301)", "Redirect", param);
+        });
+    });
+</script>

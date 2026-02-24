@@ -1,0 +1,36 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@model Pevewap.Web.Models.T0001Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+    @Html.ButtonQuery("RedirectTestButton", "画面遷移テスト")
+    @Html.ButtonQuery("CommonMethodTestButton", "共通メソッドのテスト")
+    @Html.ButtonQuery("LogTestButton", "ログ出力のテスト")
+    @Html.ButtonQuery("SessionTestButton", "セッションの確認")
+</div>
+<script type="text/javascript">
+    //初期化処理
+    wap.bind.initialize(function () {
+        //名前変換テキストボックス初期化
+        wap.bind.namebox();
+        $("#CommonMethodTestButton").click(function () {
+            wap.ui.call("CommonMethodTest");
+        });
+        $("#LogTestButton").click(function () {
+            wap.ui.call("LogTest");
+        });
+        $("#SessionTestButton").click(function () {
+            wap.ui.call("SessionTest");
+        });
+        $("#RedirectTestButton").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0905)");
+            $("#Query_REDIRECT_SRC").val("PLAN_BUMON_CODE");
+            wap.ui.call("RedirectTest");
+        });
+    });
+</script>

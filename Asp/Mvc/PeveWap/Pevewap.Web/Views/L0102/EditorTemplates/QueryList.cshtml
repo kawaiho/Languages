@@ -1,0 +1,211 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0102Model
+@{
+    System.Collections.Generic.IList<L0102Model.L0102TotalAmount> totalAmountList = Model.TotalAmountList;
+}
+<table class="list-Sub">
+    <thead>
+        <tr>
+            <th>
+                <div style="width:140px">
+                    @Html.DisplayNameFor(x => x.TotalAmountList[0].ROW_TITLE)
+                </div>
+            </th>
+            <th>
+                <div>
+                    @Html.DisplayNameFor(x => x.TotalAmountList[0].BUSINESS_PLAN_SUM)
+                </div>
+            </th>
+            <th>
+                <div>
+                    @Html.DisplayNameFor(x => x.TotalAmountList[0].INTERNAL_EXPENSES)
+                </div>
+            </th>
+            <th>
+                <div>
+                    @Html.DisplayNameFor(x => x.TotalAmountList[0].PAST_PLAN_SUM)
+                </div>
+            </th>
+            <th>
+                <div>
+                    @Html.DisplayNameFor(x => x.TotalAmountList[0].PREV_PLAN_SUM)
+                </div>
+            </th>
+            <th>
+                <div>
+                    @Html.DisplayNameFor(x => x.TotalAmountList[0].CURR_PLAN_SUM)
+                </div>
+            </th>
+            <th>
+                <div>
+                    @Html.DisplayNameFor(x => x.TotalAmountList[0].NEXT_PLAN_SUM)
+                </div>
+            </th>
+            <th>
+                <div>
+                    @Html.DisplayNameFor(x => x.TotalAmountList[0].NEX2_PLAN_SUM)
+                </div>
+            </th>
+            <th>
+                <div style="width:300px">
+                    @Html.DisplayNameFor(x => x.TotalAmountList[0].FILE_NAME)
+                </div>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in totalAmountList)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(x => item.ROW_TITLE)
+                    @Html.TextBox(string.Format("TotalAmountList[{0}].ROW_TITLE", totalAmountList.IndexOf(item)),
+                    item.ROW_TITLE,
+                    new
+                    {
+                        id = string.Format("TOTAL_LIST_[{0}]_ROW_TITLE", totalAmountList.IndexOf(item)),
+                        type = "hidden"
+                    })
+
+                    @Html.TextBox(string.Format("TotalAmountList[{0}].PLAN_YM", totalAmountList.IndexOf(item)),
+                    item.PLAN_YM,
+                    new
+                    {
+                        id = string.Format("TOTAL_LIST_[{0}]_PLAN_YM", totalAmountList.IndexOf(item)),
+                        type = "hidden"
+                    })
+                    @Html.TextBox(string.Format("TotalAmountList[{0}].ROWNUM", totalAmountList.IndexOf(item)),
+                    item.ROWNUM,
+                    new
+                    {
+                        id = string.Format("TOTAL_LIST_[{0}]_ROWNUM", totalAmountList.IndexOf(item)),
+                        type = "hidden"
+                    })
+                    @Html.TextBox(string.Format("TotalAmountList[{0}].REC_NO", totalAmountList.IndexOf(item)),
+                    item.REC_NO,
+                    new
+                    {
+                        id = string.Format("TOTAL_LIST_[{0}]_REC_NO", totalAmountList.IndexOf(item)),
+                        type = "hidden"
+                    })
+                </td>
+                <td>
+                    @Html.TextBox(string.Format("TotalAmountList[{0}].BUSINESS_PLAN_SUM", totalAmountList.IndexOf(item)),
+                    @ViewUtil.Formatter.ToCurrency(item.BUSINESS_PLAN_SUM),
+                    new
+                    {
+                        id = string.Format("TOTAL_LIST_[{0}]_BUSINESS_PLAN_SUM", totalAmountList.IndexOf(item)),
+                        @readonly = "readonly",
+                        type = "number",
+                        @style = "border: currentColor; border-image: none; background-color: transparent; width:70px; text-align:right; "
+                    })
+                </td>
+                <td>
+                    @Html.TextBox(string.Format("TotalAmountList[{0}].INTERNAL_EXPENSES", totalAmountList.IndexOf(item)),
+                    @ViewUtil.Formatter.ToCurrency(item.INTERNAL_EXPENSES),
+                     new
+                     {
+                         id = string.Format("TOTAL_LIST_[{0}]_INTERNAL_EXPENSES", totalAmountList.IndexOf(item)),
+                         @readonly = "readonly",
+                         type = "number",
+                         @style = "border: currentColor; border-image: none; background-color: transparent;width:70px; text-align:right; "
+                     })
+                </td>
+                <td>
+                    @Html.TextBox(string.Format("TotalAmountList[{0}].PAST_PLAN_SUM", totalAmountList.IndexOf(item)),
+                    @ViewUtil.Formatter.ToCurrency(item.PAST_PLAN_SUM),
+                    new
+                    {
+                        id = string.Format("TOTAL_LIST_[{0}]_PAST_PLAN_SUM", totalAmountList.IndexOf(item)),
+                        @readonly = "readonly",
+                        type = "number",
+                        @style = "border: currentColor; border-image: none; background-color: transparent;width:70px; text-align:right; "
+                    })
+                </td>
+                <td>
+                    @Html.TextBox(string.Format("TotalAmountList[{0}].PREV_PLAN_SUM", totalAmountList.IndexOf(item)),
+                    @ViewUtil.Formatter.ToCurrency(item.PREV_PLAN_SUM),
+                    new
+                    {
+                        id = string.Format("TOTAL_LIST_[{0}]_PREV_PLAN_SUM", totalAmountList.IndexOf(item)),
+                        @readonly = "readonly",
+                        type = "number",
+                        @style = "border: currentColor; border-image: none; background-color: transparent;width:70px; text-align:right; "
+                    })
+                </td>
+                <td>
+                    @Html.TextBox(string.Format("TotalAmountList[{0}].CURR_PLAN_SUM", totalAmountList.IndexOf(item)),
+                    @ViewUtil.Formatter.ToCurrency(item.CURR_PLAN_SUM),
+                    new
+                    {
+                        id = string.Format("TOTAL_LIST_[{0}]_CURR_PLAN_SUM", totalAmountList.IndexOf(item)),
+                        @readonly = "readonly",
+                        type = "number",
+                        @style = "border: currentColor; border-image: none; background-color: transparent;width:70px; text-align:right; "
+                    })
+                </td>
+                <td>
+                    @Html.TextBox(string.Format("TotalAmountList[{0}].NEXT_PLAN_SUM", totalAmountList.IndexOf(item)),
+                    @ViewUtil.Formatter.ToCurrency(item.NEXT_PLAN_SUM),
+                    new
+                    {
+                        id = string.Format("TOTAL_LIST_[{0}]_NEXT_PLAN_SUM", totalAmountList.IndexOf(item)),
+                        @readonly = "readonly",
+                        type = "number",
+                        @style = "border: currentColor; border-image: none; background-color: transparent;width:70px; text-align:right; "
+                    })
+                </td>
+                <td>
+                    @Html.TextBox(string.Format("TotalAmountList[{0}].NEX2_PLAN_SUM", totalAmountList.IndexOf(item)),
+                    @ViewUtil.Formatter.ToCurrency(item.NEX2_PLAN_SUM),
+                    new
+                    {
+                        id = string.Format("TOTAL_LIST_[{0}]_NEX2_PLAN_SUM", totalAmountList.IndexOf(item)),
+                        @readonly = "readonly",
+                        type = "number",
+                        @style = "border: currentColor; border-image: none; background-color: transparent;width:70px; text-align:right; "
+                    })
+                </td>
+                <td>
+                    @if (!string.IsNullOrWhiteSpace(item.FILE_NAME))
+                    {
+                        @Html.ActionLink(item.FILE_NAME, "FileDownload",
+                                       SystemConst.SCREEN_ID.L0102,
+                                            new { fileName = item.FILE_NAME, planYm = item.PLAN_YM, businessPlanNo = Model.Query.BUSINESS_PLAN_NO },
+                                       new { @style = "text-decoration:underline;" })
+                    }
+                    @Html.TextBox(string.Format("TotalAmountList[{0}].FILE_NAME", totalAmountList.IndexOf(item)),
+                            item.FILE_NAME,
+                            new
+                            {
+                                id = string.Format("TOTAL_LIST_[{0}]_FILE_NAME", totalAmountList.IndexOf(item)),
+                                type = "hidden"
+                            })
+                    @if (item.ROWNUM == "3")
+                    {
+                        @Html.TextBoxReadOnlyFor(x => x.Query.FILE_NAME, HtmlFormHelper.Width.DEFAULT)
+                        <input name="AttachedFileButton" id="AttachedFileButton" type="button" value="..." />
+                    }
+                    @Html.TextBox(string.Format("TotalAmountList[{0}].LOCK_DATE", totalAmountList.IndexOf(item)),
+                            item.LOCK_DATE,
+                            new
+                            {
+                                id = string.Format("TOTAL_LIST_[{0}]_LOCK_DATE", totalAmountList.IndexOf(item)),
+                                type = "hidden"
+                            })
+                    @Html.TextBox(string.Format("TotalAmountList[{0}].LOCK_TIME", totalAmountList.IndexOf(item)),
+                            item.LOCK_TIME,
+                            new
+                            {
+                                id = string.Format("TOTAL_LIST_[{0}]_LOCK_TIME", totalAmountList.IndexOf(item)),
+                                type = "hidden"
+                            })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<div><input name="file" id="AttachedFile" type="file" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet (.XLSX)" style="visibility:hidden" /></div>

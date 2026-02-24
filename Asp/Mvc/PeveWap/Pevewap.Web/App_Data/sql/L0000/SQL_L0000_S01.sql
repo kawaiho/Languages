@@ -1,0 +1,19 @@
+﻿SELECT      T2.MBR_UID      AS MBR_UID
+          , T2.MBR_CODE     AS MBR_CODE
+          , T2.MBR_NAME     AS MBR_NAME
+          , T3.DEP_UID      AS DEP_UID
+          , T3.DEP_CODE     AS DEP_CODE
+          , T3.DEP_NAME     AS DEP_NAME
+          , T4.POST_UID     AS POST_UID
+          , T4.POST_CODE    AS POST_CODE
+          , T4.POST_NAME    AS POST_NAME
+          , T4.AUTH_FLAG    AS AUTH_FLAG
+FROM        V_US_ATTACHED_M T1
+INNER JOIN  V_US_MEMBER_M_A T2
+  ON        T1.MBR_UID      = T2.MBR_UID
+INNER JOIN  V_US_DEPARTMENT_M_A T3
+  ON        T1.DEP_UID      = T3.DEP_UID
+LEFT JOIN   V_US_POST_M T4
+  ON        T1.POST_UID     = T4.POST_UID
+WHERE       T2.MBR_CODE     = :user_id
+        AND T1.DEP_CODE     = :dep_code

@@ -1,0 +1,686 @@
+#!/bin/bash
+##########################################################################
+##
+##  タイプ    :   バッチジョブ
+##  機能      :   TOPICS受入実績受信バッチ
+##  概要      :   TOPICS受入実績ファイルをデータベースに保存する
+##  引数      :   第１引数    会社コード
+##  戻り値    :   処理結果コード  (0 = 正常 / 1 = 警告 / 100 = 異常)
+##  備考      :   文字コード:  UTF-8
+##                改行コード:  LF
+##  履歴      :   2017-10-14  CR)Keita TATAMI   新規作成
+##                2017-10-30  CR)Keita TATAMI   プレフィックスの取得結果を出力するように変更
+##                2017-11-06  CR)Keita TATAMI   エラーフォルダの取得フィールドを長文字１から長文字２に変更
+##                2017-11-13  CR)Keita TATAMI   Lock_DateとLock_Timeに値を設定するように変更
+##                2018-02-28  CR)Keita TATAMI   ファイル件数が0件の場合にTOPICS送受信履歴に書き込まないように変更
+##                2018-04-03  FJ)YONEYAMA       バックアップフォルダ名を変更
+##                2018-04-11  FJ)Kawai          TOPICS送受信管理Noの取得(GetJobNo)を削除
+##                                              TOPICS送受信JOB実行履歴の登録(InsertJobHistory)を削除
+##                                              処理対象ファイルが存在しない場合、"0"（正常）を返却する
+##
+##########################################################################
+
+#region  環境設定
+
+    export SHELL_DIR=`dirname $0`
+    source $SHELL_DIR/USERENV
+
+#endregion
+
+#region 変数定義
+
+    ShowDebugLog=0                                          # デバッグログの出力有無
+
+    RT_Normal=0                                             # バッチの実行結果（正常）
+    RT_Warning=1                                            # バッチの実行結果（警告）
+    RT_Error=100                                            # バッチの実行結果（異常）
+
+    #HistoryResultCodeOk="0"                                 # TOPICS送受信JOB実行履歴 正常終了
+    #HistoryResultCodeNone="1"                               # TOPICS送受信JOB実行履歴 処理対象なし
+    #HistoryResultCodeWarning="2"                            # TOPICS送受信JOB実行履歴 警告終了
+    #HistoryResultCodeError="100"                            # TOPICS送受信JOB実行履歴 異常終了
+
+    RT=$RT_Normal                                           # バッチの実行結果
+    ExecuteS0601QResult=$RT_Normal                          # ExecuteS0601Qの戻り値
+    LoadTopicsFilesResult=$RT_Normal                        # LoadTopicsFilesの戻り値
+    #GetJobNoResult=$RT_Normal                               # GetJobNoの戻り値
+
+    EchoLog=1                                               # ログをecho出力するかどうか（1=する / 0=しない）
+    LogDirectoryPath=""                                     # ログディレクトリパス
+    SQLLogDirectoryPath=""                                  # PL/SQL用のログディレクトリパス
+    LogFilePath=""                                          # ログファイルパス
+    LogINFO="INFO"                                          # ログ種別（情報）
+    LogWARNING="WARNING"                                    # ログ種別（警告）
+    LogERROR="ERROR"                                        # ログ種別（異常）
+    LogDEBUG="DEBUG"                                        # ログ種別（デバッグ）
+    LogFileMethodNameLength=20                              # ログ内の空白埋め数（関数名）
+    LogFileCountLength=5                                    # ログ内の空白埋め数（ファイル数）
+    LogFileRowCountLength=4                                 # ログ内の空白埋め数（行数）
+    LogFileTypeLength=7                                     # ログ内の空白埋め数（ログ種別）
+
+    OkCount="0"                                             # 成功件数
+    NgCount="0"                                             # 失敗件数
+    TotalCount="0"                                          # 合計件数
+
+    Ccn=""                                                  # 会社コード
+    CcnDate=""                                              # 業務日時
+
+    #TopicsJobNo=""                                          # TOPICS送受信管理No
+    UserId="BATCH"                                          # ユーザ名
+    ProgramId="S0601QX"                                     # プログラム名
+    InputFolderPath=""                                      # 受信ファイルフォルダ
+    BackupFolderPath=""                                     # 受信バックアップフォルダ
+    ErrorFolderPath=""                                      # 受信エラーフォルダ
+    PrefixName=""                                           # 連携ファイル（受入実績）のプレフィックス
+
+    TopicsKey=""                                            # TOPICS環境識別番号
+    TopicsKeys=("B" "D" "C")                                # TOPICS環境識別番号 B/大森, D/境宿, C/宮城
+
+    FileCount=0                                             # ファイル数
+    ErrorFileCount=0                                        # エラーファイル数
+
+    CONNECT_DB="connect ${ORA_USER}/${ORA_PASSWD}@${ORA_CONN};"
+    RESULT_CD_ERR=255
+    QUERY_RESULT_NOTFOUND="レコードが選択されませんでした。"
+
+#endregion
+
+#region 関数
+
+### 現在日時を取得します
+### 戻り値:
+###  日時（YYYY/MM/DD HH:MM:SS）
+function GetDateTime() {
+    echo "`date +%F` `date +%T`"
+}
+
+### ログを出力します
+### 引数:
+###  $1 ログ種別
+###  $2 関数名
+###  $3 メッセージ
+### 備考:
+###  $EchoLog = 1の場合、echoが実行されます。
+function WriteShellLog() {
+    if [ "$1" = "$LogDEBUG" ] && [ $ShowDebugLog -eq 0 ]; then
+        return
+    else
+        local msg="`GetDateTime` [`printf "%-${LogFileTypeLength}s" ${1}`] `printf "%-${LogFileMethodNameLength}s" ${2}` ${3}"
+        echo "${msg}" >> $LogFilePath 2>&1
+        if [ $EchoLog -eq 1 ]; then
+            echo "${msg}"
+        fi
+    fi
+}
+
+### 業務日付を取得します
+### 戻り値:
+###  業務日付(YYYY/MM/DD)
+function GetWorkDay() {
+    local ret=`${ORACLE_HOME}/bin/sqlplus -s /nolog << _EOF_
+    whenever oserror exit ${RESULT_CD_ERR}
+    whenever sqlerror exit ${RESULT_CD_ERR}
+    SET SERVEROUTPUT ON;
+    ${CONNECT_DB}
+    declare
+        ret date;
+    begin
+        ret := C_X9101Q.fn_get_peve_date('${Ccn}');
+        dbms_output.put_line('value: ' || TO_CHAR(ret, 'YYYY/MM/DD'));
+    end;
+    /
+    exit;
+_EOF_
+`
+    local value=`echo "${ret}" | sed -n "s/^value: //p"`
+    echo $value
+}
+
+### TOPICS送受信管理Noを取得する
+#function GetJobNo() {
+#    local ret=`${ORACLE_HOME}/bin/sqlplus -s /nolog << _EOF_
+#    whenever oserror exit ${RESULT_CD_ERR}
+#    whenever sqlerror exit ${RESULT_CD_ERR}
+#    SET SERVEROUTPUT ON;
+#    ${CONNECT_DB}
+#    declare
+#        retcode number;
+#        jobno   varchar2(10);
+#    begin
+#        C_X9130Q.pr_get_topics_xfer_job_no('${Ccn}', '${UserId}', '${ProgramId}', retcode, jobno);
+#        dbms_output.put_line('retcode: ' || retcode);
+#        dbms_output.put_line('jobno: '   || jobno);
+#    end;
+#    /
+#    exit;
+#_EOF_
+#`
+#    local result=`echo "${ret}" | sed -n "s/^retcode: //p"`
+#    local jobno=`echo "${ret}" | sed -n "s/^jobno: //p"`
+#    TopicsJobNo=$jobno
+#    GetJobNoResult=$result
+#}
+
+### 初期化します
+### 引数:
+###  $1 会社コード
+function Initialize() {
+    ##
+    ## SqlPlus文字化け対応
+    ##
+    export NLS_LANG=Japanese_Japan.AL32UTF8
+    # 会社コード
+    Ccn="$1"
+    # 日付
+    CcnDate=`GetWorkDay`
+    ##
+    ## TOPICS送受信管理Noを取得する
+    ##
+    #GetJobNo
+}
+
+### ログ設定を初期化します
+### 引数:
+###  $1 会社コード
+function InitializeLogSetting() {
+    local pCcn="${1}"
+    #local logFileName="/`date +%Y%m%d%H%M%S`_S_${ProgramId}_$BASHPID.log"
+    local logFileName="/`date +%Y%m%d`_S_${ProgramId}.log"
+    local LogDirectoryPath="${LOG_DIR}"
+    if [ -n "${pCcn}" ]; then LogDirectoryPath="${LOG_DIR}/${pCcn}"; fi
+    LogFilePath="${LogDirectoryPath}${logFileName}"
+    SQLLogDirectoryPath=${PLSQL_LOG_DIR}
+}
+
+### 受信ファイルフォルダのパスを取得する
+function GetInputFolderPath() {
+    local query="SELECT CHARACTERS_LONG2 FROM C_X107D WHERE CCN = 'PEVE' AND MAS_LOC = 'ALL' AND CODE_KEY1 = 'TOPICS_LINK_DIR' AND CODE_KEY2 = '${TopicsKey}';"
+    local ret=`${ORACLE_HOME}/bin/sqlplus -s /nolog << _EOF_
+    whenever oserror exit ${RESULT_CD_ERR}
+    whenever sqlerror exit ${RESULT_CD_ERR}
+    set head off;
+    ${CONNECT_DB}
+    ${query}
+    exit;
+_EOF_
+`
+    ret=`echo $ret`
+    InputFolderPath=$ret
+}
+
+### 受信バックアップフォルダのパスを取得する
+function GetBackupFolderPath() {
+    local query="SELECT CHARACTERS_LONG4 FROM C_X107D WHERE CCN = 'PEVE' AND MAS_LOC = 'ALL' AND CODE_KEY1 = 'TOPICS_LINK_DIR' AND CODE_KEY2 = '${TopicsKey}';"
+    local ret=`${ORACLE_HOME}/bin/sqlplus -s /nolog << _EOF_
+    whenever oserror exit ${RESULT_CD_ERR}
+    whenever sqlerror exit ${RESULT_CD_ERR}
+    set head off;
+    ${CONNECT_DB}
+    ${query}
+    exit;
+_EOF_
+`
+    ret=`echo $ret`
+    BackupFolderPath=$ret
+}
+
+### 受信エラーフォルダのパスを取得する
+function GetErrorFolderPath() {
+    local query="SELECT CHARACTERS_LONG2 FROM C_X107D WHERE CCN = 'PEVE' AND MAS_LOC = 'ALL' AND CODE_KEY1 = 'TOPICS_LINK_ERROR_DIR' AND CODE_KEY2 = '${TopicsKey}';"
+    local ret=`${ORACLE_HOME}/bin/sqlplus -s /nolog << _EOF_
+    whenever oserror exit ${RESULT_CD_ERR}
+    whenever sqlerror exit ${RESULT_CD_ERR}
+    set head off;
+    ${CONNECT_DB}
+    ${query}
+    exit;
+_EOF_
+`
+    ret=`echo $ret`
+    ErrorFolderPath=$ret
+}
+
+### 連携ファイル（受入実績）のプレフィックスを取得する
+function GetPrefixName() {
+    local query="SELECT FREE_ALPHA1 FROM C_A120D WHERE CCN = 'PEVE' AND DIV_NO = 'S00020' AND DIV_DTL_NO = '1';"
+    local ret=`${ORACLE_HOME}/bin/sqlplus -s /nolog << _EOF_
+    whenever oserror exit ${RESULT_CD_ERR}
+    whenever sqlerror exit ${RESULT_CD_ERR}
+    set head off;
+    ${CONNECT_DB}
+    ${query}
+    exit;
+_EOF_
+`
+    ret=`echo $ret`
+    PrefixName=$ret
+}
+
+### TOPICS送受信JOB実行履歴に登録します
+### 引数:
+###  $1 ファイル名
+###  $2 処理結果
+###  $3 総件数
+###  $4 成功件数
+###  $5 失敗件数
+### 戻り値:
+###  登録件数 (1 = 正常 / 0 = 異常)
+#function InsertJobHistory() {
+#    local filename="$1"
+#    local resultCode="$2"
+#    local totalCount="$3"
+#    local successCount="$4"
+#    local errorCount="$5"
+#    if [ ! -n "$filename" ]; then
+#        filename="${TopicsKey}"
+#    fi
+#    if [ ! -n "${resultCode}" ]; then
+#        totalCount="${HistoryResultCodeError}"
+#    fi
+#    if [ ! -n "${totalCount}" ]; then
+#        totalCount="0"
+#    fi
+#    if [ ! -n "${successCount}" ]; then
+#        successCount="0"
+#    fi
+#    if [ ! -n "${errorCount}" ]; then
+#        errorCount="0"
+#    fi
+#    local ret=`${ORACLE_HOME}/bin/sqlplus -s /nolog << _EOF_
+#    whenever oserror exit ${RESULT_CD_ERR}
+#    whenever sqlerror exit ${RESULT_CD_ERR}
+#    set head off;
+#    ${CONNECT_DB}
+#    declare
+#        row_count number;
+#    begin
+#        C_S0601Q.pr_insert_job_history('${TopicsJobNo}', '${filename}', '${resultCode}', '${totalCount}', '${successCount}', '${errorCount}', '${UserId}', row_count);
+#        dbms_output.put_line('result: ' || row_count);
+#    end;
+#    /
+#    exit;
+#_EOF_
+#`
+#    local result=`echo "${ret}" | sed -n "s/^result: //p"`
+#    echo $result
+#}
+
+### ファイルをエラーフォルダに移動します
+function MoveErrorFolder() {
+    WriteShellLog $LogINFO "MoveErrorFolder" "ファイルをエラーフォルダに移動します。"
+    #local errorFolderFullPaht="${ErrorFolderPath}/${TopicsJobNo}"
+    local errorFolderFullPaht="${ErrorFolderPath}/`date +%Y%m%d`"
+    if [ ! -d ${errorFolderFullPaht} ]; then
+        echo `mkdir ${errorFolderFullPaht}`
+    fi
+    echo `mv "${InputFolderPath}/${1}" "${errorFolderFullPaht}/${1}"`
+}
+
+### ファイルをバックアップフォルダに移動します
+function MoveBackupFolder() {
+    WriteShellLog $LogINFO "MoveBackupFolder" "ファイルをバックアップフォルダに移動します。"
+    #local backupFolderFullPath="${BackupFolderPath}/${TopicsJobNo}"
+    local backupFolderFullPath="${BackupFolderPath}/`date +%Y%m%d`"
+    
+    if [ ! -d ${backupFolderFullPath} ]; then
+        echo `mkdir ${backupFolderFullPath}`
+    fi
+    echo `mv "${InputFolderPath}/${1}" "${backupFolderFullPath}/${1}"`
+}
+
+### TOPICS受入実績受信を実行します
+function ExecuteS0601Q() {
+    ExecuteS0601QResult=$RT_Normal
+    local dirPath=$InputFolderPath
+    local fileName=$1
+    local ret=`${ORACLE_HOME}/bin/sqlplus -s /nolog << _EOF_
+    whenever oserror exit ${RESULT_CD_ERR}
+    whenever sqlerror exit ${RESULT_CD_ERR}
+    SET SERVEROUTPUT ON;
+    ${CONNECT_DB}
+    declare
+        message_code    varchar2(5);
+        result          varchar2(3);
+        ok_row_count    number(10) := 0;
+        ng_row_count    number(10) := 0;
+        total_row_count number(10) := 0;
+    begin
+        C_S0601Q.pr_import_to_s501d_from_ukejis(
+                    '${ProgramId}'
+                ,   '${CcnDate}'
+                ,   '${SQLLogDirectoryPath}'
+                ,   '${UserId}'
+                ,   '${Ccn}'
+                ,   '${dirPath}'
+                ,   '${filename}'
+                ,   message_code
+                ,   result
+                ,   ok_row_count
+                ,   ng_row_count
+                ,   total_row_count
+            );
+        dbms_output.put_line('result: '             || result);
+        dbms_output.put_line('message_code: '       || message_code);
+        dbms_output.put_line('ok_row_count: '       || ok_row_count);
+        dbms_output.put_line('ng_row_count: '       || ng_row_count);
+        dbms_output.put_line('total_row_count: '    || total_row_count);
+    end;
+    /
+    exit;
+_EOF_
+`
+    echo "${ret}"
+    local result=`echo "${ret}" | sed -n "s/^result: //p"`
+    local message_code=`echo "${ret}" | sed -n "s/^message_code: //p"`
+    local okRowCount=`echo "${ret}" | sed -n "s/^ok_row_count: //p"`
+    local ngRowCount=`echo "${ret}" | sed -n "s/^ng_row_count: //p"`
+    local totalRowCount=`echo "${ret}" | sed -n "s/^total_row_count: //p"`
+    TotalCount=$totalRowCount
+    OkCount=$okRowCount
+    NgCount=$ngRowCount
+    WriteShellLog $LogINFO "ExecuteS0601Q" "実行結果: ${result} / メッセージCD: ${message_code}"
+    ExecuteS0601QResult=$result
+    return $ExecuteS0601QResult
+}
+
+### TOPICS環境識別ごとのファイルを読み込みます
+function LoadTopicsFiles() {
+    LoadTopicsFilesResult=$RT_Normal
+    WriteShellLog $LogINFO "LoadTopicsFiles" "TOPICS環境識別番号 : ${TopicsKey}"
+
+    ##
+    ## 汎用マスタと区分明細マスタから設定を取得する
+    ##
+    GetInputFolderPath
+    GetBackupFolderPath
+    GetErrorFolderPath
+    GetPrefixName
+
+    ##
+    ## 取得結果を確認する（レコード未登録）
+    ##
+    ### 受信ファイルフォルダ・受信バックアップフォルダ
+    if [ "$InputFolderPath" = $QUERY_RESULT_NOTFOUND ]; then
+        WriteShellLog $LogERROR "LoadTopicsFiles" "データベースのテーブルに、TOPICS環境識別番号「${TopicsKey}」の受信ファイルフォルダと受信バックアップフォルダのパスが設定されているレコードがありません。"
+        WriteShellLog $LogERROR "LoadTopicsFiles" "汎用マスタ(C_X107D)に、レコードを追加してください。"
+        LoadTopicsFilesResult=$RT_Error
+    elif [ "$BackupFolderPath" = $QUERY_RESULT_NOTFOUND ]; then
+        WriteShellLog $LogERROR "LoadTopicsFiles" "データベースのテーブルに、TOPICS環境識別番号「${TopicsKey}」の受信ファイルフォルダと受信バックアップフォルダのパスが設定されているレコードがありません。"
+        WriteShellLog $LogERROR "LoadTopicsFiles" "汎用マスタ(C_X107D)に、レコードを追加してください。"
+        LoadTopicsFilesResult=$RT_Error
+    fi
+    ### 受信エラーフォルダ
+    if [ "$ErrorFolderPath" = $QUERY_RESULT_NOTFOUND ]; then
+        WriteShellLog $LogERROR "LoadTopicsFiles" "データベースのテーブルに、TOPICS環境識別番号「${TopicsKey}」の受信エラーフォルダのパスが設定されているレコードがありません。"
+        WriteShellLog $LogERROR "LoadTopicsFiles" "汎用マスタ(C_X107D)に、レコードを追加してください。"
+        LoadTopicsFilesResult=$RT_Error
+    fi
+    ### 連携ファイル（受入実績）のプレフィックス
+    if [ "$PrefixName" = $QUERY_RESULT_NOTFOUND ]; then
+        WriteShellLog $LogERROR "LoadTopicsFiles" "データベースのテーブルに、TOPICS環境識別番号「${TopicsKey}」の連携ファイル（受入実績）のプレフィックスが設定されているレコードがありません。"
+        WriteShellLog $LogERROR "LoadTopicsFiles" "区分明細マスタ(C_A120D)に、レコードを追加してください。"
+        LoadTopicsFilesResult=$RT_Error
+    fi
+    ### 異常終了判定
+    if [ $LoadTopicsFilesResult -ne $RT_Normal ]; then
+        WriteShellLog $LogERROR "LoadTopicsFiles" "必要なレコードが不足しています。データベースのテーブルにレコードを追加してください。"
+        #local result=`InsertJobHistory "${TopicsKey}" "${HistoryResultCodeError}" "0" "0" "0"`
+        #if [ $result <> "1" ]; then
+        #    WriteShellLog $LogERROR "LoadTopicsFiles" "TOPICS送受信JOB実行履歴に新規行を登録することができませんでした。"
+        #    LoadTopicsFilesResult=$RT_Error
+        #fi
+        return $LoadTopicsFilesResult
+    fi
+
+    ##
+    ## 取得結果を確認する
+    ##
+    ### 受信ファイルフォルダ
+    if [ ! -n "${InputFolderPath}" ]; then
+        WriteShellLog $LogERROR "LoadTopicsFiles" "データベースのレコードに、TOPICS環境識別番号「${TopicsKey}」の受信ファイルフォルダのパスが設定されていません。"
+        WriteShellLog $LogERROR "LoadTopicsFiles" "汎用マスタ(C_X107D)に、受信ファイルフォルダのパスを設定してください。"
+        LoadTopicsFilesResult=$RT_Error
+    fi
+    ### 受信バックアップフォルダ
+    if [ ! -n "${BackupFolderPath}" ]; then
+        WriteShellLog $LogERROR "LoadTopicsFiles" "データベースのレコードに、TOPICS環境識別番号「${TopicsKey}」の受信バックアップフォルダのパスが設定されていません。"
+        WriteShellLog $LogERROR "LoadTopicsFiles" "汎用マスタ(C_X107D)に、受信バックアップフォルダのパスを設定してください。"
+        LoadTopicsFilesResult=$RT_Error
+    fi
+    ### 受信エラーフォルダ
+    if [ ! -n "${ErrorFolderPath}" ]; then
+        WriteShellLog $LogERROR "LoadTopicsFiles" "データベースのレコードに、TOPICS環境識別番号「${TopicsKey}」の受信エラーフォルダのパスが設定されていません。"
+        WriteShellLog $LogERROR "LoadTopicsFiles" "汎用マスタ(C_X107D)に、受信エラーフォルダのパスを設定してください。"
+        LoadTopicsFilesResult=$RT_Error
+    fi
+    ### 連携ファイル（受入実績）のプレフィックス
+    if [ ! -n "${PrefixName}" ]; then
+        WriteShellLog $LogERROR "LoadTopicsFiles" "データベースのレコードに、TOPICS環境識別番号「${TopicsKey}」の連携ファイル（受入実績）のプレフィックスが設定されていません。"
+        WriteShellLog $LogERROR "LoadTopicsFiles" "区分明細マスタ(C_A120D)に、連携ファイル（受入実績）のプレフィックスを設定してください。"
+        LoadTopicsFilesResult=$RT_Error
+    fi
+    ### 異常終了判定
+    if [ $LoadTopicsFilesResult -ne $RT_Normal ]; then
+        WriteShellLog $LogERROR "LoadTopicsFiles" "値が未設定のレコードがあります。レコードに値を設定してください。"
+        #local result=`InsertJobHistory "${TopicsKey}" "${HistoryResultCodeError}" "0" "0" "0"`
+        #if [ $result <> "1" ]; then
+        #    WriteShellLog $LogERROR "LoadTopicsFiles" "TOPICS送受信JOB実行履歴に新規行を登録することができませんでした。"
+        #    LoadTopicsFilesResult=$RT_Error
+        #fi
+        return $LoadTopicsFilesResult
+    fi
+
+    ##
+    ## 取得結果の出力
+    ##
+    WriteShellLog $LogINFO "LoadTopicsFiles" "受信ファイルフォルダ     : ${InputFolderPath}"
+    WriteShellLog $LogINFO "LoadTopicsFiles" "受信バックアップフォルダ : ${BackupFolderPath}"
+    WriteShellLog $LogINFO "LoadTopicsFiles" "受信エラーフォルダ       : ${ErrorFolderPath}"
+    WriteShellLog $LogINFO "LoadTopicsFiles" "プレフィックス           : ${PrefixName}"
+
+    ##
+    ## フォルダの存在を確認する
+    ##
+    ### 受信ファイルフォルダ
+    if [ ! -d $InputFolderPath ]; then
+        WriteShellLog $LogERROR "LoadTopicsFiles" "TOPICS環境識別番号「${TopicsKey}」の受信ファイルフォルダが存在しません。"
+        LoadTopicsFilesResult=$RT_Error
+    fi
+    ### 受信バックアップフォルダ
+    if [ ! -d $BackupFolderPath ]; then
+        WriteShellLog $LogERROR "LoadTopicsFiles" "TOPICS環境識別番号「${TopicsKey}」の受信バックアップフォルダが存在しません。"
+        LoadTopicsFilesResult=$RT_Error
+    fi
+    ### 受信エラーフォルダ
+    if [ ! -d $ErrorFolderPath ]; then
+        WriteShellLog $LogERROR "LoadTopicsFiles" "TOPICS環境識別番号「${TopicsKey}」の受信エラーフォルダが存在しません。"
+        LoadTopicsFilesResult=$RT_Error
+    fi
+    ### 異常終了判定
+    if [ $LoadTopicsFilesResult -ne $RT_Normal ]; then
+        WriteShellLog $LogERROR "LoadTopicsFiles" "存在しないフォルダがあります。フォルダを作成してください。"
+        #local result=`InsertJobHistory "${TopicsKey}" "${HistoryResultCodeError}" "0" "0" "0"`
+        #if [ $result <> "1" ]; then
+        #    WriteShellLog $LogERROR "LoadTopicsFiles" "TOPICS送受信JOB実行履歴に新規行を登録することができませんでした。"
+        #    LoadTopicsFilesResult=$RT_Error
+        #fi
+        return $LoadTopicsFilesResult
+    fi
+
+    ##
+    ## ファイル件数を確認する
+    ##
+    FileCount=`ls -F ${InputFolderPath} | grep -v / | grep "^${PrefixName}" | wc -l`
+    if [ $FileCount -eq 0 ]; then
+        WriteShellLog $LogWARNING "LoadTopicsFiles" "TOPICS環境識別番号「${TopicsKey}」の受信ファイルフォルダに、対象のファイルがありません。"
+        #LoadTopicsFilesResult=$RT_Warning
+        LoadTopicsFilesResult=$RT_Normal
+        return $LoadTopicsFilesResult
+    fi
+
+    ##
+    ## ファイルごとにチェック
+    ##
+    FileCount=0
+    OkFileCount=0
+    ErrorFileCount=0
+    local filename=""
+    for filename in `ls -F ${InputFolderPath} | grep -v / | grep "^${PrefixName}" | sed -e 's/*//g'`; do
+        FileCount=$((FileCount+1))
+        ExecuteS0601Q ${filename}
+        if [ "$ExecuteS0601QResult" = "$RT_Normal" ]; then
+            OkFileCount=$((OkFileCount+1))
+            WriteShellLog $LogINFO "LoadTopicsFiles" "[`printf "%${LogFileCountLength}d" ${FileCount}`件目] 対象ファイル: ${filename} / 処理結果: 正常 / 合計: `printf "%${LogFileRowCountLength}d" ${TotalCount}`行 / 成功: `printf "%${LogFileRowCountLength}d" ${OkCount}`行 / 失敗: `printf "%${LogFileRowCountLength}d" ${NgCount}`行"
+            MoveBackupFolder $filename
+        else
+            ErrorFileCount=$((ErrorFileCount+1))
+            WriteShellLog $LogWARNING "LoadTopicsFiles" "[`printf "%${LogFileCountLength}d" ${FileCount}`件目] 対象ファイル: ${filename} / 処理結果: 異常 / 合計: `printf "%${LogFileRowCountLength}d" ${TotalCount}`行 / 成功: `printf "%${LogFileRowCountLength}d" ${OkCount}`行 / 失敗: `printf "%${LogFileRowCountLength}d" ${NgCount}`行"
+            MoveErrorFolder $filename
+        fi
+    done
+
+    ##
+    ## 実行結果の出力
+    ##
+    WriteShellLog $LogINFO "LoadTopicsFiles" "処理対象のファイル数         : `printf "%${LogFileCountLength}d" ${FileCount}`件"
+    WriteShellLog $LogINFO "LoadTopicsFiles" "正常に処理されたファイル数   : `printf "%${LogFileCountLength}d" ${OkFileCount}`件"
+    WriteShellLog $LogINFO "LoadTopicsFiles" "エラーで処理されたファイル数 : `printf "%${LogFileCountLength}d" ${ErrorFileCount}`件"
+
+    ##
+    ## 実行結果を設定
+    ##
+    if [ $ErrorFileCount -ne 0 ]; then
+        LoadTopicsFilesResult=$RT_Error
+    fi
+
+    return $LoadTopicsFilesResult
+}
+
+### 終了ログを出力します
+function WriteExitLog() {
+    if [ $RT -eq $RT_Normal ]; then
+        WriteShellLog $LogINFO "WriteExitLog" "TOPICS受入実績受信処理は、正常終了しました。"
+    elif [ $RT -eq $RT_Warning ]; then
+        WriteShellLog $LogINFO "WriteExitLog" "TOPICS受入実績受信処理は、警告終了しました。"
+    else
+        WriteShellLog $LogINFO "WriteExitLog" "TOPICS受入実績受信処理は、異常終了しました。"
+    fi
+}
+
+### メインロジック
+### 引数:
+###  $1 会社コード
+function Main() {
+    ##
+    ## 初期化する
+    ##
+    Initialize $1
+
+    ##
+    ## 接続情報をログに出力する
+    ##
+    WriteShellLog $LogDEBUG "Main" "DBのインスタンス名 : ${CONNECT_STR}"
+    WriteShellLog $LogDEBUG "Main" "DBのユーザ名       : ${SQL_USERNAME}"
+    if [ -n  "${SQL_PASSWORD}" ]; then
+        WriteShellLog $LogDEBUG "Main" "DBのパスワード     : ****"
+    else
+        WriteShellLog $LogDEBUG "Main" "DBのパスワード     : (未設定)"
+    fi
+
+    ##
+    ## 初期化結果を確認する
+    ##
+    local valueCheckResult=0
+    if [ ! -n "${Ccn}" ]; then
+        WriteShellLog $LogERROR "Main" "パラメータに会社コードが指定されていません。"
+        valueCheckResult=1
+    fi
+    if [ ! -n "${CcnDate}" ]; then
+        WriteShellLog $LogERROR "Main" "業務日付の取得に失敗しました。"
+        valueCheckResult=1
+    fi
+    #if [ "$GetJobNoResult" != 0 ]; then
+    #    valueCheckResult=2
+    #elif [ ! -n "$GetJobNoResult" ]; then
+    #    valueCheckResult=2
+    #elif [ ! -n "${TopicsJobNo}" ]; then
+    #    valueCheckResult=2
+    #fi
+    #if [ $valueCheckResult -ne 0 ]; then
+    #    if [ $valueCheckResult -eq 2 ]; then
+    #        WriteShellLog $LogERROR "Main" "TOPICS送受信管理Noを取得できませんでした。実行結果は、「${GetJobNoResult}」です。"
+    #    fi
+    #    RT=$RT_Error
+    #    return $RT
+    #fi
+
+    ##
+    ## 会社コードをログに出力する
+    ##
+    WriteShellLog $LogINFO "Main" "会社コード         : ${Ccn}"
+
+    ##
+    ## 業務日付をログに出力する
+    ##
+    WriteShellLog $LogINFO "Main" "業務日付           : ${CcnDate}"
+
+    ##
+    ## TOPICS送受信管理Noをログに出力する
+    ##
+    #WriteShellLog $LogINFO "Main" "TOPICS送受信管理No : ${TopicsJobNo}"
+
+    ##
+    ## TOPICS環境識別をループ
+    ##
+    local result=$RT_Normal
+    local methodResult=$RT_Normal
+    local okCount=0
+    local worningCount=0
+    local errorCount=0
+    for TopicsKey in ${TopicsKeys[@]}; do
+        LoadTopicsFiles
+        methodResult=$LoadTopicsFilesResult
+        if [ $methodResult -eq $RT_Normal ]; then
+            okCount=$((okCount+1))
+        elif [ $methodResult -eq $RT_Warning ]; then
+            worningCount=$((worningCount+1))
+        else
+            errorCount=$((errorCount+1))
+        fi
+    done
+    if [ $errorCount -ne 0 ]; then
+        result=$RT_Error
+    elif [ $okCount -eq 0 ]; then
+        result=$RT_Warning
+    fi
+    RT=$result
+    return $RT
+}
+
+#endregion
+
+#Region 実行
+
+    ##
+    ## ログ設定を初期化する
+    ##
+    InitializeLogSetting $1
+
+    ##
+    ## 起動ログを出力する
+    ##
+    WriteShellLog $LogINFO "-" "処理を開始します。"
+
+    ## メインロジック実行
+    Main $1
+
+    ##
+    ## 終了ログを出力する
+    ##
+    WriteExitLog
+    WriteShellLog $LogINFO "-" "処理を終了します。"
+
+    ## 終了
+    exit $RT
+
+#EndRegion

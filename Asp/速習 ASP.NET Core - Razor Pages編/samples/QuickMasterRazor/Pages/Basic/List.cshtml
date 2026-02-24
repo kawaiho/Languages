@@ -1,0 +1,36 @@
+﻿
+@page
+@model QuickMasterRazor.Pages.Basic.ListModel
+@{
+    // Layout = "_MyLayout";
+    // Layout = null;
+    ViewData["Title"] = "モデルの基本";
+}
+
+<h2>List</h2>
+<!-- <partial name="_Time" /> -->
+<!-- <partial name="_TimeModel" model="DateTime.Now" /> -->
+@*@await Component.InvokeAsync("List", new { price = 3000 })*@
+
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>書名</th>
+      <th>価格</th>
+      <th>出版社</th>
+      <th>配布サンプル</th>
+    </tr>
+  </thead>
+  <tbody>
+  @foreach (var item in Model.Book)
+  {
+    <tr>
+    <td>@item.Title</td>
+    <td>@item.Price</td>
+    <td>@item.Publisher</td>
+    <td>@item.Sample</td>
+    </tr>
+  }
+  </tbody>
+</table>

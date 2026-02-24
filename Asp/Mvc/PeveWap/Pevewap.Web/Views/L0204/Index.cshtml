@@ -1,0 +1,47 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@model Pevewap.Web.Models.L0204Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+@* 条件部 *@
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+    @Html.HiddenFor(x => x.Query.TimeStamp)
+</div>
+@* 一覧操作部 *@
+@Html.EditorFor(x => x.Query, "Pager")
+@* 一覧部 *@
+<div id="list-container" class="list-container" style="height: 280px;">
+    @Html.EditorFor(x => x.Result, "SimpleGrid")
+</div>
+<script type="text/javascript">
+    //初期化処理
+    wap.bind.initialize(function () {
+        @Html.Import("sidL0204", SystemConst.SCREEN_ID.L0204)
+        //検索
+        $("#btn_search").click(function () {
+            wap.ui.search(1, true);
+            $("#Query_BUSINESS_PLAN_NO").change();
+        });
+        //条件部のクリア
+        $("#btn_clear").click(function () {
+            wap.ui.call("Clear");
+        });
+        //グリッド初期化
+        wap.bind.grid({ fixedCols: 2 }, null);
+        //ページングボタン初期化
+        wap.bind.pagerbtn();
+        //名前変換テキストボックス初期化
+        wap.bind.namebox();
+        //稟議決裁金額のリンク
+        wap.bind.gridlink("L206_ORDERED_AMT_LINK", function (key) {
+            // オーダ状況一覧画面へ遷移する。
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0301)");
+            $("#Query_LINK_VALUE").val(key);
+            wap.ui.call('Redirect');
+        });
+    });
+</script>

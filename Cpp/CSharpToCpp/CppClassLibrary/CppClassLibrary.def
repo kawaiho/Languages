@@ -1,0 +1,4 @@
+LIBRARY CppClassLibrary
+EXPORTS
+	Plus
+	CallBackTest

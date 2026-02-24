@@ -1,0 +1,42 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0102Model.L0102Query
+@{
+    var columns = Model.TotalAmountList.GetColumnList();
+    System.Data.DataTable totalAmountTable = Model.TOTAL_AMOUNT_DATATABLE;
+}
+
+<table id="list-table" class="list-table">
+    <thead>
+        <tr>
+            @foreach (var column in columns)
+            {
+                if (column.Visible)
+                {
+                    <th>
+                        @Html.Column(column)
+                    </th>
+                }
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (System.Data.DataRow row in totalAmountTable.Rows)
+        {
+            <tr>
+                @foreach (var column in columns)
+                {
+                    if (column.Visible)
+                    {
+                        <td>
+                            @Html.RowCell(column, row)
+                        </td>
+                    }
+                }
+            </tr>
+        }
+    </tbody>
+
+</table>

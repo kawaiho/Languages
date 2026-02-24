@@ -1,0 +1,71 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0203Model.L0203Query
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:100px;" />
+        <col style="width:850px;" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td>稟議決裁番号</td>
+        <td>
+            @Html.TextBoxReadOnlyFor(x => x.APPROVAL_NO, HtmlFormHelper.Width.SHORT, style: "text-align: center;")
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            事業計画番号
+            &nbsp;
+            @Html.TextBoxReadOnlyFor(x => x.BUSINESS_PLAN_NO, 100, style: "text-align: center;")
+        </td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td>稟議名称</td>
+        <td>
+            @Html.TextBoxReadOnlyFor(x => x.APPROVAL_NAME, 320)
+            &nbsp;
+            &nbsp;
+            期間
+            &nbsp;
+            @Html.TextBoxReadOnlyFor(x => x.PERIOD_BEG_DISPLAY, HtmlFormHelper.Width.SHORT, style: "text-align: center;")
+            ～
+            @Html.TextBoxReadOnlyFor(x => x.PERIOD_END_DISPLAY, HtmlFormHelper.Width.SHORT, style: "text-align: center;")
+        </td>
+    </tr>
+    <tr>
+        <!--3行目-->
+        <td>起案予算単位</td>
+        <td>
+            @Html.TextBoxReadOnlyFor(x => x.DRAFT_BUDGET, 40, style: "text-align: center;")
+            @Html.TextBoxReadOnlyFor(x => x.DRAFT_BUDGET_NAME, 320)
+            &nbsp;
+            &nbsp;
+            稟議種別
+            &nbsp;
+            @Html.TextBoxReadOnlyFor(x => x.APPROVAL_TYPE_NAME, HtmlFormHelper.Width.SHORT, style: "text-align: center;")
+        </td>
+    </tr>
+    <tr>
+        <!--4行目-->
+        <td>稟議決裁金額</td>
+        <td>
+            @Html.TextBoxReadOnlyFor(x => x.APPROVED_AMT, style: "text-align:right", format: "{0:#,0}")
+        </td>
+        <td>
+            @Html.HiddenFor(x => x.CautionUrl)
+        </td>
+        <td>
+            @Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+            @Html.HiddenFor(x => x.REDIRECT_PARAM)
+            @Html.HiddenFor(x => x.TARGET)
+            @Html.HiddenFor(x => x.TotalCount)
+            @Html.HiddenFor(x => x.CurrentPage)
+            @Html.HiddenFor(x => x.PerPage)
+        </td>
+    </tr>
+</table>
+<script type="text/javascript">
+    $(function () {
+    });
+</script>

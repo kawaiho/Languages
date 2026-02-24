@@ -1,0 +1,20 @@
+﻿SELECT      C_L302D.APPROVAL_NO
+          , C_L302D.APPROVAL_BNO
+          , C_L302D.SUBJECT_NAME
+          , C_L302D.CONTRACT_BUDGET
+          , C_L302D.ORDER_NUM
+          , C_L302D.ITEM_DESCRIPTION
+          , C_L302D.ORD_AMT
+          , C_L209D.DIVIDED_AMT
+          , TO_CHAR( C_L209D.DIVIDED_DATE, 'yyyy/MM/dd' ) AS DIVIDED_DATE
+          , C_L209D.REMARKS
+FROM        C_L302D
+INNER JOIN  C_L209D
+  ON        C_L302D.CCN       = C_L209D.CCN
+        AND C_L302D.ORDER_NUM = C_L209D.PO_NUM
+WHERE       C_L209D.CCN       = :ccn
+        AND C_L209D.ASSETS_NO = :assets_no
+        AND C_L209D.REVISION  = :revision
+ORDER BY    C_L302D.APPROVAL_NO
+          , C_L302D.APPROVAL_BNO
+          , C_L302D.ORDER_NUM

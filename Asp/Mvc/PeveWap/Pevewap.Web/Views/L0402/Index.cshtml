@@ -1,0 +1,322 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Models;
+@model Pevewap.Web.Models.L0402Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+    // 行未選択メッセージの定義
+    MessageModel NoSelectMsgmdl = Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1100];
+    string ReviseErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "改造登録");
+    string ApplyErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "償却申請");
+    string ApplyCancelErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "申請取消");
+    string DeleteErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "削除");
+    string ApproveErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "部門承認");
+    string KaijoErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "部門承認解除");
+    string KApproveErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "経理承認");
+    string KKaijoErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "経理承認解除");
+    MessageModel NoInputMsgmdl = Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1124];
+    string ReviseInputErrorMsg = string.Format(NoInputMsgmdl.GetDisplayMessage(), "稟議決裁番号（改造登録用）");
+    // 確認メッセージの定義
+    MessageModel ConfirmMsgmdl = Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0071];
+    string ReviseConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "改造登録");
+    string ApplyConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "償却申請");
+    string ApplyCancelConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "申請取消");
+    string DeleteConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "削除");
+    string ApproveConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "部門承認");
+    string KaijoConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "部門承認解除");
+    string KApproveConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "経理承認");
+    string KKaijoConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "経理承認解除");
+    //データチェック該当メッセージの定義
+    MessageModel MsgmdlQ0073 = Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0073];
+    MessageModel MsgmdlW1120 = Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1120];
+    MessageModel MsgmdlW1121 = Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1121];
+    MessageModel MsgmdlW1122 = Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1122];
+    MessageModel MsgmdlQ0074 = Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0074];
+    string ReviseDataErrMsg = MsgmdlQ0073.GetDisplayMessage();
+    string DeleteDataErrMsg1 = MsgmdlW1120.GetDisplayMessage();
+    string DeleteDataErrMsg2 = MsgmdlW1121.GetDisplayMessage();
+    string KKaijoDataErrMsg1 = MsgmdlW1122.GetDisplayMessage();
+    string KKaijoDataErrMsg2 = MsgmdlQ0074.GetDisplayMessage();
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+@* 条件部 *@
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+    @Html.HiddenFor(x => x.Query.TimeStamp)
+</div>
+@* 一覧操作部 *@
+@Html.EditorFor(x => x.Query, "Pager")
+@* 一覧部 *@
+<div id="list-container" class="list-container" style="height: 245px;">
+    @Html.EditorFor(x => x.Result, "CheckedGrid")
+</div>
+@* 処理判定用一覧部（非表示） *@
+<div id="list-container2" style="display:none;">
+    @Html.EditorFor(x => x, "QueryList")
+</div>
+<script type="text/javascript">
+    //明細の選択された行数を返す
+    selectedCount = function () {
+        return $("input[name=SelectedKeys]:checked").length;
+    }
+    //初期化処理
+    wap.bind.initialize(function () {
+        //検索
+        $("#btn_search").click(function () {
+            wap.ui.search(1, true);
+            $("#Query_BUSINESS_PLAN_NO").change();
+        });
+        //条件部のクリア
+        $("#btn_clear").click(function () {
+            wap.ui.call("Clear");
+        });
+        //グリッド初期化
+        wap.bind.grid();
+        //ページングボタン初期化
+        wap.bind.pagerbtn();
+        //名前変換テキストボックス初期化
+        wap.bind.namebox();
+        //
+        // ヘッダーボタンのイベントハンドラ
+        //
+        //改造登録
+        $("#TopMenuButton_Revise").click(function () {
+            var errMessage = "@ReviseErrorMsg";
+            if (selectedCount() == 0) {
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else if ($("#Query_RE_APPROVAL_NAME").val() == "") {
+                //稟議決裁番号（改造登録用）が不正
+                wap.ui.alert("エラー", "@ReviseInputErrorMsg", "@(MsgType.E.ToString())");
+            } else if (selectedDataCheckCount("L210_REVISION", "@(SystemConst.ASSETS_CODE.REV_MAX)") > 0) {
+                //対象ステータスが未選択
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                var action = $(this).data("action");
+                var message = "@ReviseConfirmMsg";
+                //版数が最大でないデータが選択されている場合
+                if (selectedDataCheckCount("M_REVISION", "0") > 0) {
+                    message = "@ReviseDataErrMsg";
+                }
+                wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call(action);
+                    }
+                });
+            }
+        });
+        //申請アクション
+        $("#TopMenuButton_Apply").click(function () {
+            var errMessage = "@ApplyErrorMsg";
+            if (selectedCount() == 0) {
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else if (selectedDataCheckCount("L201_STATUS", "@(SystemConst.ASSETS_STATUS.MODYFING)") == 0) {
+                //対象ステータスが未選択
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                var action = $(this).data("action");
+                var message = "@ApplyConfirmMsg";
+                wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call(action);
+                    }
+                });
+            }
+        });
+        //申請取消アクション
+        $("#TopMenuButton_ApplyCancel").click(function () {
+            var errMessage = "@ApplyCancelErrorMsg";
+            if (selectedCount() == 0) {
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else if (selectedDataCheckCount("L201_STATUS", "@(SystemConst.ASSETS_STATUS.REQUEST)") == 0) {
+                //対象ステータスが未選択
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                var action = $(this).data("action");
+                var message = "@ApplyCancelConfirmMsg";
+                console.log(action);
+                wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call(action);
+                    }
+                });
+            }
+        });
+        //削除
+        $("#TopMenuButton_Erasure").click(function () {
+            var errMessage = "@DeleteErrorMsg";
+            if (selectedCount() == 0) {
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else if (selectedDataCheckCount("L201_STATUS", "@(SystemConst.ASSETS_STATUS.MODYFING)") != selectedCount()) {
+                //対象外ステータス
+                errMessage = "@DeleteDataErrMsg1";
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                var action = $(this).data("action");
+                var message = "@DeleteConfirmMsg";
+                //金額が０でない
+                if (selectedDataCheckCount("Z_AMOUNT", "1") > 0) {
+                    message = "@DeleteDataErrMsg2";
+                }
+                wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call(action);
+                    }
+                });
+            }
+        });
+        //承認アクション
+        $("#TopMenuButton_Approve").click(function () {
+            var errMessage = "@ApproveErrorMsg"
+            if (selectedCount() == 0) {
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else if (selectedDataCheckCount("L201_STATUS", "@(SystemConst.ASSETS_STATUS.REQUEST)") == 0) {
+                //対象ステータスが未選択
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                var action = $(this).data("action");
+                var message = "@ApproveConfirmMsg";
+                wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call(action);
+                    }
+                });
+            }
+        });
+        //承認解除アクション
+        $("#TopMenuButton_Kaijo").click(function () {
+            var errMessage = "@KaijoErrorMsg";
+            if (selectedCount() == 0) {
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else if (selectedDataCheckCount("L201_STATUS", "@(SystemConst.ASSETS_STATUS.DEP_APPROVED)") == 0) {
+                //対象ステータスが未選択
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                var action = $(this).data("action");
+                var message = "@KaijoConfirmMsg";
+                wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call(action);
+                    }
+                });
+            }
+        });
+        //経理承認アクション
+        $("#TopKeiriButton_KApprove").click(function () {
+            var errMessage = "@KApproveErrorMsg"
+            if (selectedCount() == 0) {
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else if (selectedDataCheckCount("L201_STATUS", "@(SystemConst.ASSETS_STATUS.DEP_APPROVED)") == 0) {
+                //対象ステータスが未選択
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                var action = $(this).data("action");
+                var message = "@KApproveConfirmMsg";
+                wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call(action);
+                    }
+                });
+            }
+        });
+        //経理承認解除アクション
+        $("#TopKeiriButton_KKaijo").click(function () {
+            var errMessage = "@KKaijoErrorMsg"
+            if (selectedCount() == 0) {
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else if (selectedDataCheckRangeCount("L201_STATUS", "@(SystemConst.ASSETS_STATUS.ACC_APPROVED)", "@(SystemConst.ASSETS_STATUS.OUTPUT)") == 0) {
+                //対象ステータスが未選択
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else if (selectedDataCheckRangeCount("L201_STATUS", "@(SystemConst.ASSETS_STATUS.COOPERATED)", "@(SystemConst.ASSETS_STATUS.DISPOSAL)") > 0) {
+                //会計登録済み選択
+                errMessage = '@KKaijoDataErrMsg1'
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                var action = $(this).data("action");
+                var message = "@KKaijoConfirmMsg";
+                //出力済みデータが選択されている場合
+                if (selectedDataCheckCount("L201_STATUS", "@(SystemConst.ASSETS_STATUS.OUTPUT)") > 0) {
+                    message = "@KKaijoDataErrMsg2";
+                }
+                wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call(action);
+                    }
+                });
+            }
+        });
+        //明細選択行で条件に一致するデータ行数を返す
+        selectedDataCheckCount = function (chkColName, chkParm) {
+            var iCount = 0;
+            //選択行データ
+            $("input[name=SelectedKeys]:checked").each(function (i, elem) {
+                //対象列の判定引数と一致するデータのカウントを行う
+                if ($("input[name='msTable[" + elem.value + "]." + chkColName + "'").val() == chkParm) {
+                    iCount++;
+                }
+            });
+            return iCount;
+        }
+        //明細選択行で条件の範囲に一致するデータ行数を返す
+        selectedDataCheckRangeCount = function (chkColName, chkBeginParm, chkEndParm) {
+            var iCount = 0;
+            //選択行データ
+            $("input[name=SelectedKeys]:checked").each(function (i, elem) {
+                //対象列の判定引数と一致するデータのカウントを行う
+                if (($("input[name='msTable[" + elem.value + "]." + chkColName + "'").val() >= chkBeginParm) && ($("input[name='msTable[" + elem.value + "]." + chkColName + "'").val() <= chkEndParm)) {
+                    iCount++;
+                }
+            });
+            return iCount;
+        }
+        //出力（連携）アクション
+        $("#TopMenuButton_UpdateFileOut").click(function () {
+            var action = $(this).data("action");
+            wap.ui.call(action);
+        });
+        //
+        // グリッドのイベントハンドラ
+        //
+        //固定資産番号リンク
+        wap.bind.gridlink("ASSETS_NO_LINK1", function (key) {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0406)");
+            var iNoSize = Number("@(SystemConst.ASSETS_CODE.ASSETS_NO_SIZE)");
+            if (key.length > iNoSize) {
+                $("#Query_SetAssetsKey").val(key);
+            }
+            wap.ui.call('Redirect');
+        });
+        //金額リンク
+        wap.bind.gridlink("ASSETS_NO_LINK2", function (key) {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0403)");
+            var iNoSize = Number("@(SystemConst.ASSETS_CODE.ASSETS_NO_SIZE)");
+            if (key.length > iNoSize) {
+                $("#Query_SetAssetsKey").val(key);
+            }
+            wap.ui.call('Redirect');
+        });
+    });
+    // 画面ロード処理
+    $(document).ready(function () {
+        //ロード時サーバアクション呼出
+        var sActionName = '@ViewData[SystemConst.VIEWDATA_KEY.ONLOAD_SERVER_ACTION]'
+        //連携ファイル出力のみ許容
+        if (sActionName == 'AccountingFileDownload') {
+            @{
+                //フラグをリセット
+                ViewData[SystemConst.VIEWDATA_KEY.ONLOAD_SERVER_ACTION] = "";
+            }
+            //連携ファイル出力（ロード時のフラグ参照）
+            wap.ui.call(sActionName);
+            //ファイルダウンロード完了の場合もインジケータを消す
+            function checkReadystate() {
+                if (document.readyState == "complete") {
+                    wap.ui.indicator(false);
+                } else {
+                    setTimeout(checkReadystate, 150);
+                }
+            }
+            checkReadystate();
+        }
+    });
+</script>

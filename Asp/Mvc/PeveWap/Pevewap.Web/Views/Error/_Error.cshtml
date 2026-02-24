@@ -1,0 +1,18 @@
+﻿@model Pevewap.Web.Models.Error.ErrorModel
+
+<div class="bg-error">
+    <div style="padding-top:50px;"></div>
+    <div style="padding-left:104px;font-size:18px; font-weight:bold; color:Red;">
+        @Html.Label(Model.ErrorMessage)
+    </div>
+    <div style="width:91%;border-top:1px solid #CCC; margin:30px 0px 0px 28px"></div>
+    <div style="padding:16px 0px 0px 32px;font-size:14px;font-weight:bold;color:Red;width:91%">
+        @Html.Label(Model.ErrorDetail)
+    </div>
+    <div style="padding:6px 0px 0px 30px;">
+        @Html.TextArea("StackTrace", Model.StackTrace, new { @style = "width:710px;height:200px;font-size:11px;", @readonly = true })
+    </div>
+    <div style="margin:14px 0px 0px 330px">
+        <div id="logout" class="inline logout-button" onclick="routeSubmit('@ViewContext.RouteData.Values["Controller"]','Logout');"></div>
+    </div>
+</div>

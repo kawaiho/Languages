@@ -1,0 +1,17 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@model Pevewap.Core.Models.BaseModel
+@{
+    Layout = "~/Views/Shared/Layout/SimpleLayout.cshtml";
+}
+<input id="txt" type="text" value="A1234">
+<button id="btn" type="button">閉じる</button>
+<script type="text/javascript">
+    //初期化処理
+    wap.bind.initialize(function () {
+        $("#btn").click(function () {
+            wap.ui.closeModalDialog($("#txt").val());
+        });
+    });
+</script>

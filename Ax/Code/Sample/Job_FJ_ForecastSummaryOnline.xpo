@@ -1,0 +1,33 @@
+﻿Exportfile for AOT version 1.0 or later
+Formatversion: 1
+
+***Element: JOB
+
+; Microsoft Dynamics AX Job: FJ_ForecastSummaryOnline unloaded
+; --------------------------------------------------------------------------------
+  JOBVERSION 1
+  
+  SOURCE #FJ_ForecastSummaryOnline
+    #static void FJ_ForecastSummaryOnline(Args _args)
+    #{
+    #    BatchHeader batHeader;
+    #    BatchInfo batchInfo;
+    #    RunBaseBatch rbbTask;
+    #    str sParmCaption = "ForecastSummaryManual";
+    #    ;
+    #
+    #    rbbTask = new FJ_ForecastSummaryLinkJob();
+    #    batchInfo = rbbTask.batchInfo();
+    #    batchInfo.parmCaption(sParmCaption);
+    #    batchInfo.parmGroupId("");
+    #    batHeader = BatchHeader::construct();
+    #    batHeader.addTask(rbbTask);
+    #    batHeader.save();
+    #}
+  ENDSOURCE
+  PROPERTIES
+    Origin              #{CD7AC3CD-D6B3-4C58-B7EF-30CA50BC5A06}
+  ENDPROPERTIES
+  
+
+***Element: END

@@ -1,0 +1,191 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Models;
+@model Pevewap.Web.Models.L0203Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+    // 確認メッセージの定義
+    MessageModel ConfirmMsgmdl = Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0072];
+    string RegistConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "稟議決裁分割の登録");
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+@* 条件部 *@
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+    @Html.HiddenFor(x => x.Query.TimeStamp)
+</div>
+<div id="query-container" class="form-container" style="border:none; background-color:#ffffff;">
+    <table class="query-table-nallow">
+        <colgroup>
+            <col style="width: 425px" />
+            <col style="width: 105px" />
+            <col style="width: 300px" />
+        </colgroup>
+        <tr>
+            <td rowspan="2" valign="bottom">
+                <div class="page-title">稟議決裁(計画明細)</div>
+            </td>
+            <td style="text-align:right;">
+                明細合計&nbsp;
+            </td>
+            <td>
+                @Html.TextBoxReadOnlyFor(x => x.ApprovedAmtSum, width: 120, style: "text-align:right")
+                @Html.TextBoxReadOnlyFor(x => x.OrderedAmtSum, width: 150, style: "text-align:right")
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align:right;">
+                残金額&nbsp;
+            </td>
+            <td>
+                @Html.TextBoxReadOnlyFor(x => x.EmainingAmt, width: 120, style: "text-align:right")
+            </td>
+        </tr>
+    </table>
+</div>
+@* 一覧部 *@
+<div id="list-container" class="list-container" style="height: 300px;">
+    @Html.EditorFor(x => x.Result, "SimpleGrid")
+</div>
+<div class="query-action-continer">
+    @Html.ButtonQuery("btn_add", "追加")
+    <a id="CautionLink" href="javascript:popupCautionPage();" style="position:absolute;left:800px;bottom:20px;font-weight:bold;text-decoration:underline;">
+        稟議枠の超過限度について
+    </a>
+</div>
+<div>
+    &nbsp;
+</div>
+<script type="text/javascript">
+    //注意書きページをポップアップ表示
+    popupCautionPage = function () {
+        window.open("@Model.Query.CautionUrl", "注意書き", "width=@Model.Query.CautionWidth,height=@Model.Query.CautionHeight,resizable=yes,menubar=no,toolbar=no,location=no,status=no,scrollbars=yes");
+    }
+    //数値をカンマ編集した値を返す
+    addComma = function (num) {
+        var editNum = "" + num;
+        var intNum = parseInt(editNum, 10);
+        if (isNaN(intNum)) {
+            return "0";
+        }
+        else {
+            var retValue = "" + intNum;
+            while (retValue != (retValue = retValue.replace(/^(-?\d+)(\d{3})/, "$1,$2")));
+            return retValue;
+        }
+    }
+    //カンマ編集した値をカンマを削除した数値で返す
+    removeComma = function (commaNum) {
+        var num = parseInt(commaNum.replace(/,/g, ""), 10);
+        if (isNaN(num)) {
+            return 0;
+        }
+        else {
+            return num;
+        }
+    }
+    //グリッド列の幅を設定する
+    setColumnWidth = function (colIndex, size) {
+        $(".g_Cl" + colIndex).each(function () {
+            $(this).css('width', size);
+        });
+    }
+    //グリッドの行数を取得する
+    getRowCount = function () {
+        return $("[name$='].ROWKEY']").length;
+    }
+    //初期化処理
+    wap.bind.initialize(function () {
+        //グリッド初期化
+        wap.bind.grid();
+        //名前変換テキストボックス初期化
+        wap.bind.namebox();
+        //追加アクション
+        $("#btn_add").click(function () {
+            wap.ui.call("Add");
+        });
+        //発注予算単位検索ボタン
+        $(document).on("click", ".L206_CONTRACT_BUDGET_BUTTON", function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0902)");
+            $("#Query_REDIRECT_PARAM").val($(this).data("value"));
+            $("#Query_TARGET").val($(this).data("target"));
+            wap.ui.call('Redirect');
+        });
+        //登録アクション
+        $("#TopMenuButton_Register").click(function () {
+            var action = $(this).data("action");
+            var message = "@RegistConfirmMsg";
+            wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                if (res) {
+                    wap.ui.call(action);
+                }
+            });
+        });
+        //稟議決裁金額のチェンジイベント
+        $(document).on("change", "[name$='L206_APPROVED_AMT']", function () {
+            var sumValue = 0;
+            $("[name$='L206_APPROVED_AMT']").each(function () {
+                if ($(this).val().length > 0) {
+                    sumValue += removeComma($(this).val());
+                }
+            });
+            //カンマを付与して明細合計を表示する。
+            $("#ApprovedAmtSum").val(addComma(sumValue));
+            //残金額を表示する。
+            var appAmt = removeComma($("#Query_APPROVED_AMT").val());
+            var leftAmt = appAmt - sumValue;
+            $("#EmainingAmt").val(addComma(leftAmt));
+        });
+        //稼働予定日のチェンジイベント
+        $(document).on("change", "[name$='L206_RUNNING_PLAN_DATE']", function () {
+            var currentId = $(this).attr("id");
+            if (!isValidDate($(this).val())) {
+                return;
+            }
+            // yyyy/MM/ddに再生成
+            var ymdSepaSlash = reGenerateDateFormat($(this).val());
+            $(this).val(ymdSepaSlash);
+        });
+        // 以下、特殊文字を空文字に置換する処理
+        //案件名称のチェンジイベント
+        $(document).on("change", "[name$='L206_SUBJECT_NAME']", function () {
+            $(this).val(wap.ui.replaceInput($(this).val()));
+        });
+        //グリッド列のサイズ調整
+        setColumnWidth(0, 60);      //稟議枝番
+        setColumnWidth(1, 332);     //案件名称
+        setColumnWidth(2, 92);      //発注予算単位
+        setColumnWidth(3, 40);      //発注予算単位検索ボタン
+        setColumnWidth(4, 92);      //稼働予定日
+        setColumnWidth(5, 132);     //稟議決裁金額
+        setColumnWidth(6, 170);     //発注済金額(当年度)
+        setColumnWidth(7, 130);     //検収済金額
+        $("#TopMenuButton_Setting").prop("disabled", true);
+        $("#TopMenuButton_Setting").addClass("button-theme-disabled");
+    });
+    // 日付チェック
+    function isValidDate(s) {
+        var matches = /^(\d+)\/(\d+)\/(\d+)$/.exec(s);
+        if (!matches) {
+            return false;
+        }
+        var y = parseInt(matches[1]);
+        var m = parseInt(matches[2]);
+        var d = parseInt(matches[3]);
+        if (m < 1 || m > 12 || d < 1 || d > 31) {
+            return false;
+        }
+        var dt = new Date(y, m - 1, d, 0, 0, 0, 0);
+        if (dt.getFullYear() != y || dt.getMonth() != m - 1 || dt.getDate() != d) {
+            return false;
+        }
+        return true;
+    }
+    // 日付のフォーマットを再作成
+    function reGenerateDateFormat(s) {
+        var arrayOfString = s.split("/");
+        var yyyymmdd = arrayOfString[0] + "/" + ("0" + arrayOfString[1]).slice(-2) + "/" + ("0" + arrayOfString[2]).slice(-2);
+        return yyyymmdd;
+    }
+</script>

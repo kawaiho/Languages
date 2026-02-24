@@ -1,0 +1,226 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Models;
+@model Pevewap.Web.Models.L0101Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+    // 行未選択メッセージの定義
+    MessageModel NoSelectMsgmdl = Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1100];
+    string ApplyErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "申請");
+    string ApplyCancelErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "申請取消");
+    string ApproveErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "部門承認");
+    string KaijoErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "部門承認の解除");
+    string KKaijoErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "経理承認の解除");
+    string KApproveErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "経理承認");
+    // 確認メッセージの定義
+    MessageModel ConfirmMsgmdl = Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0071];
+    string ApplyConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "申請");
+    string ApplyCancelConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "申請取消");
+    string ApproveConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "部門承認");
+    string KaijoConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "部門承認の解除");
+    string KKaijoConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "経理承認の解除");
+    string KApproveConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "経理承認");
+    MessageModel ConfirmAllMsgmdl = Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0072];
+    string ApproveAllConfirmMsg = string.Format(ConfirmAllMsgmdl.GetDisplayMessage(), "部一括承認");
+    string KApproveAllConfirmMsg = string.Format(ConfirmAllMsgmdl.GetDisplayMessage(), "経理全社承認");
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+@* 条件部 *@
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+    @Html.HiddenFor(x => x.Query.TimeStamp)
+</div>
+@* 一覧操作部 *@
+@Html.EditorFor(x => x.Query, "Pager")
+@* 一覧部 *@
+<div id="list-container" class="list-container" style="height: 155px;">
+    @Html.EditorFor(x => x.Result, "CheckedGrid")
+</div>
+<script type="text/javascript">
+    //入力項目活性化
+    enableInputItem = function (id) {
+        $('#' + id).removeClass('theme-readonly');
+        $('#' + id).removeClass('wap-bind-namebox');
+        $('#' + id).removeAttr('readOnly');
+        $('#' + id).addClass('theme-default');
+    }
+    //入力項目非活性化
+    disableInputItem = function (id) {
+        $('#' + id).removeClass('theme-default');
+        $('#' + id).addClass('theme-readonly');
+        $('#' + id).addClass('wap-bind-namebox');
+        $('#' + id).attr('readOnly', 'readOnly');
+    }
+    //明細の選択された行数を返す
+    selectedCount = function () {
+        return $("input[name=SelectedKeys]:checked").length;
+    }
+    //初期化処理
+    wap.bind.initialize(function () {
+        //検索
+        $("#btn_search").click(function () {
+            if ($("#Query_DISPLAY_AMT").val() == "") {
+                $("#Query_DISPLAY_AMT").val("1");
+            }
+            wap.ui.search(1, true);
+            $("#Query_BUSINESS_PLAN_NO").change();
+        });
+        //条件部のクリア
+        $("#btn_clear").click(function () {
+            wap.ui.call("Clear");
+        });
+        //グリッド初期化
+        wap.bind.grid({ fixedCols: 2 }, null);
+        //ページングボタン初期化
+        wap.bind.pagerbtn();
+        //名前変換テキストボックス初期化
+        wap.bind.namebox();
+        //
+        // ヘッダーボタンのイベントハンドラ
+        //
+        //申請アクション
+        $("#TopMenuButton_Apply").click(function () {
+            if (selectedCount() == 0) {
+                var errMessage = "@ApplyErrorMsg"
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                var action = $(this).data("action");
+                var message = "@ApplyConfirmMsg";
+                wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call(action);
+                    }
+                });
+            }
+        });
+        //追加アクション
+        $("#TopMenuButton_Add").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0102)");
+            $("#Query_REDIRECT_PARAM").val("");
+            wap.ui.call('Redirect');
+        });
+        //申請取消アクション
+        $("#TopMenuButton_ApplyCancel").click(function () {
+            if (selectedCount() == 0) {
+                var errMessage = "@ApplyCancelErrorMsg"
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                var action = $(this).data("action");
+                var message = "@ApplyCancelConfirmMsg";
+                wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call(action);
+                    }
+                });
+            }
+        });
+        //部門承認(一括)アクション
+        $("#TopMenuButton_ApproveAll").click(function () {
+            var action = $(this).data("action");
+            var message = "@ApproveAllConfirmMsg";
+            wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                if (res) {
+                    wap.ui.call(action);
+                }
+            });
+        });
+        //部門承認アクション
+        $("#TopMenuButton_Approve").click(function () {
+            if (selectedCount() == 0) {
+                var errMessage = "@ApproveErrorMsg"
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                var action = $(this).data("action");
+                var message = "@ApproveConfirmMsg";
+                wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call(action);
+                    }
+                });
+            }
+        });
+        //部門承認解除アクション
+        $("#TopMenuButton_Kaijo").click(function () {
+            if (selectedCount() == 0) {
+                var errMessage = "@KaijoErrorMsg"
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                var action = $(this).data("action");
+                var message = "@KaijoConfirmMsg";
+                wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call(action);
+                    }
+                });
+            }
+        });
+        //経理承認(全社)アクション
+        $("#TopKeiriButton_KApproveAll").click(function () {
+            var action = $(this).data("action");
+            var message = "@KApproveAllConfirmMsg";
+            wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                if (res) {
+                    wap.ui.call(action);
+                }
+            });
+        });
+        //経理承認アクション
+        $("#TopKeiriButton_KApprove").click(function () {
+            if (selectedCount() == 0) {
+                var errMessage = "@KApproveErrorMsg"
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                var action = $(this).data("action");
+                var message = "@KApproveConfirmMsg";
+                wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call(action);
+                    }
+                });
+            }
+        });
+        //経理承認解除アクション
+        $("#TopKeiriButton_KKaijo").click(function () {
+            if (selectedCount() == 0) {
+                var errMessage = "@KKaijoErrorMsg"
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                var action = $(this).data("action");
+                var message = "@KKaijoConfirmMsg";
+                wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call(action);
+                    }
+                });
+            }
+        });
+        //事業計画番号リンク
+        wap.bind.gridlink("L201_BUSINESS_PLAN_NO", function (key) {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0102)");
+            $("#Query_REDIRECT_PARAM").val(key);
+            wap.ui.call('Redirect');
+        });
+        //予算単位リンク
+        wap.bind.gridlink("L201_BUDGET", function (key) {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0103)");
+            $("#Query_REDIRECT_PARAM").val(key);
+            wap.ui.call('Redirect');
+        });
+        //指定クリック
+        $("#PERIOD_SPECIFIED").change(function () {
+            enableInputItem('Query_PERIOD_FROM_DISPLAY');
+            enableInputItem('Query_PERIOD_TO_DISPLAY');
+        });
+        //現在クリック
+        $("#CURRENT_PERIOD").change(function () {
+            disableInputItem('Query_PERIOD_FROM_DISPLAY');
+            disableInputItem('Query_PERIOD_TO_DISPLAY');
+        });
+        var selectval = "@(Model.Query.PERIOD_SPECIFIED)";
+        if (selectval == "Y") {
+            enableInputItem('Query_PERIOD_FROM_DISPLAY');
+            enableInputItem('Query_PERIOD_TO_DISPLAY');
+        }
+    });
+</script>

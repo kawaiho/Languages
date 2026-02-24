@@ -1,0 +1,71 @@
+#!/bin/bash
+##########################################################################
+#
+# タイプ　：バッチジョブ
+# 機能　　：PLSQL起動用共通スクリプト
+# 概要　　：PLSQLで作成されたバッチ処理を起動する。
+# 名前    ：call_plsql.csh
+# 履歴　　：
+#   2010-01-15 FJCL)Kinoshita   新規作成
+#   2017-05-15 FJ)Shige         修正 gloviaG2移行
+#   2018-05-02 FJ)TATAMI Keita  修正 Oracleの接続先情報を変更
+#
+# 備考：（使用方法）
+#
+# 第１引数　PLSQL処理名　C_B9999Q.pr_B9999Q_Main
+# 第２引数　CCN　　　　　PEVE
+# 第３引数　PLSQLパラメータ　"'1'"
+# ※第３引数については、カンマ区切りで複数パラメターの指定が可能。
+#　 PLSQLに渡すパラメタがA B 1の場合は
+# 　"'A','B','1'"と指定する。
+##########################################################################
+#システム標準環境変数の設定
+export SHELL_DIR=`dirname $0`
+source $SHELL_DIR/USERENV
+#PID5桁で採取
+DM_PID=`echo $$|awk '{printf "%05s",$0}'`
+
+#日付をYYYYMMDDHHMISSで採取
+DM_DATESTR=`date '+%Y%m%d%H%M%S'`
+
+#PLSQL処理名
+DM_PLSQL_NAME=C_B0501Q.pr_B0501Q_OnlineMain
+
+#CCN
+DM_CCN=$1
+
+#PLSQL引数指定
+DM_PLSQL_PARAM="$2"
+
+#PLSQL起動用スクリプト作成
+DM_SQL_STR=`echo execute $DM_PLSQL_NAME"('"$DM_PID"'","'"$DM_DATESTR"'","'"$DETAIL_LOGDIR"'","'"$DM_CCN"'",$DM_PLSQL_PARAM")"`
+echo $DM_SQL_STR
+#PLSQL処理起動
+$ORACLE_HOME/bin/sqlplus $ORA_USER/$ORA_PASSWD@$ORA_CONN << EOF
+$DM_SQL_STR
+exit
+EOF
+
+#詳細ログファイルのファイル名
+## PLSQL処理名のうち前半部分を切り出す
+DM_PLSQL=`echo $DM_PLSQL_NAME | awk 'BEGIN{FS="."}{print $1}'`
+
+DM_DETAIL_LOGFILE=`echo $DM_DATESTR"_"$DM_PLSQL"_"$DM_PID".log"`
+
+#日次ログファイルに記録（エラーがあったときのみ記録される。）
+export LANG=ja_JP.PCK
+awk -f $SHELL_DIR/log_recode.awk $DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE >> $MANAGE_LOGDIR/$MANAGE_LOGFILE
+
+
+#詳細ログのエラーチェック(shellのエラーコードに結果を反映）
+RT=`awk -f $SHELL_DIR/log_check.awk $DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE`
+
+#日次ログファイル,エラーログファイルに詳細ログファイルを記載
+if [ $RT = 0 ]
+then
+   echo "-----> "$DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE >> $MANAGE_LOGDIR/$MANAGE_LOGFILE
+else
+   echo "-----> "$DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE >> $ERROR_LOGDIR/$ERROR_LOGFILE
+fi
+
+exit $RT

@@ -1,0 +1,485 @@
+﻿Exportfile for AOT version 1.0 or later
+Formatversion: 1
+
+***Element: DBT
+
+; Microsoft Dynamics AX Table : NTT_TmpForeCastIntegratinTable unloaded
+; --------------------------------------------------------------------------------
+  TABLEVERSION 1
+  
+  TABLE #NTT_TmpForeCastIntegratinTable
+    EnforceFKRelation 1
+    PROPERTIES
+      Name                #NTT_TmpForeCastIntegratinTable
+      Label               #@NTT60
+      TitleField1         #ItemId
+      TitleField2         #CustAccountId
+      CreateRecIdIndex    #Yes
+      PrimaryIndex        #SurrogateKey
+      ClusterIndex        #CustItemIdx
+      DeveloperDocumentation  #@NTT101
+      CountryRegionCodes  #TH
+      Origin              #{CFB4333C-2A39-4F74-AB14-627FDDE1945C}
+    ENDPROPERTIES
+    
+    FIELDS
+      FIELD #CustAccountId
+        STRING
+        PROPERTIES
+          Name                #CustAccountId
+          HelpText            #@SYS68462
+          Table               #NTT_TmpForeCastIntegratinTable
+          Origin              #{A14EF15D-A368-4741-9E73-0507FC0930E2}
+          ExtendedDataType    #CustAccount
+          StringSize          #20
+        ENDPROPERTIES
+        
+      FIELD #CustItemCode
+        STRING
+        PROPERTIES
+          Name                #CustItemCode
+          Label               #@NTT6
+          HelpText            #@NTT16
+          Table               #NTT_TmpForeCastIntegratinTable
+          Origin              #{919F4C64-D90A-4063-B79B-FAB5B0C2CBC4}
+          ExtendedDataType    #Name
+          StringSize          #60
+        ENDPROPERTIES
+        
+      FIELD #CustItemDescription
+        STRING
+        PROPERTIES
+          Name                #CustItemDescription
+          Label               #@NTT7
+          HelpText            #@NTT18
+          Table               #NTT_TmpForeCastIntegratinTable
+          Origin              #{0BAC3F49-73E0-4001-952A-0FB312D7983B}
+          ExtendedDataType    #Description
+          StringSize          #60
+        ENDPROPERTIES
+        
+      FIELD #EndDate
+        DATE
+        PROPERTIES
+          Name                #EndDate
+          Label               #@SYS35858
+          HelpText            #@SYS22882
+          Table               #NTT_TmpForeCastIntegratinTable
+          Origin              #{729D411D-33FB-43B7-B1F5-D6CEFC8A37B1}
+          ExtendedDataType    #TransDate
+        ENDPROPERTIES
+        
+      FIELD #FlagCheck
+        ENUM
+        PROPERTIES
+          Name                #FlagCheck
+          HelpText            #@SYS344428
+          AllowEditOnCreate   #No
+          AllowEdit           #No
+          Table               #NTT_TmpForeCastIntegratinTable
+          Origin              #{3F81661D-A267-4146-AFED-AAC12D477B74}
+          ExtendedDataType    #NoYesId
+          EnumType            #NoYes
+        ENDPROPERTIES
+        
+      FIELD #IsValidate
+        ENUM
+        PROPERTIES
+          Name                #IsValidate
+          Table               #NTT_TmpForeCastIntegratinTable
+          Origin              #{8A1963D4-0B86-4800-89F9-A19A17737F5A}
+          ExtendedDataType    #NoYesId
+          EnumType            #NoYes
+        ENDPROPERTIES
+        
+      FIELD #ItemId
+        STRING
+        PROPERTIES
+          Name                #ItemId
+          Label               #@SYS330532
+          Table               #NTT_TmpForeCastIntegratinTable
+          Origin              #{B4C7B2FC-2AF3-40CF-B697-F025E479C99F}
+          ExtendedDataType    #ItemId
+          StringSize          #20
+        ENDPROPERTIES
+        
+      FIELD #SalesQty
+        REAL
+        PROPERTIES
+          Name                #SalesQty
+          Table               #NTT_TmpForeCastIntegratinTable
+          Origin              #{0E81BD79-6AEE-4873-A2F2-B02348E714C6}
+          ExtendedDataType    #SalesOrderedQty
+        ENDPROPERTIES
+        
+      FIELD #SalesUnitId
+        STRING
+        PROPERTIES
+          Name                #SalesUnitId
+          Table               #NTT_TmpForeCastIntegratinTable
+          Origin              #{F500E7DB-9AB8-477A-8AC3-0A9905DBFACA}
+          ExtendedDataType    #SalesUnit
+        ENDPROPERTIES
+        
+      FIELD #StartDate
+        DATE
+        PROPERTIES
+          Name                #StartDate
+          Label               #@SYS35856
+          HelpText            #@SYS81006
+          Table               #NTT_TmpForeCastIntegratinTable
+          Origin              #{569AC593-102D-407B-B09E-1E182C6A7F4F}
+          ExtendedDataType    #TransDate
+        ENDPROPERTIES
+        
+      FIELD #UserId
+        STRING
+        PROPERTIES
+          Name                #UserId
+          Table               #NTT_TmpForeCastIntegratinTable
+          Origin              #{BCD61A1F-C095-47C4-AFA9-DEC9D5B4DDB8}
+          ExtendedDataType    #UserId
+          StringSize          #8
+        ENDPROPERTIES
+        
+      FIELD #UserSessionId
+        INT
+        PROPERTIES
+          Name                #UserSessionId
+          Table               #NTT_TmpForeCastIntegratinTable
+          Origin              #{06F705A3-A47B-483A-97F5-C7102FA26CB9}
+          ExtendedDataType    #SessionId
+        ENDPROPERTIES
+        
+    ENDFIELDS
+    GROUPS
+      GROUP #AutoReport
+        PROPERTIES
+          Name                #AutoReport
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #CustAccountId
+          #CustItemCode
+          #CustItemDescription
+          #EndDate
+          #FlagCheck
+          #ItemId
+          #SalesQty
+          #SalesUnitId
+          #StartDate
+          #UserId
+          #UserSessionId
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #Overview
+        PROPERTIES
+          Name                #Overview
+          Label               #@SYS50012
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #CustAccountId
+          #CustItemCode
+          #CustItemDescription
+          #EndDate
+          #FlagCheck
+          #ItemId
+          #SalesQty
+          #SalesUnitId
+          #StartDate
+          #UserId
+          #UserSessionId
+        ENDGROUPFIELDS
+      ENDGROUP
+    ENDGROUPS
+    
+    INDICES
+      #CustItemIdx
+      PROPERTIES
+        Name                #CustItemIdx
+        AllowDuplicates     #No
+        AlternateKey        #Yes
+        Origin              #{98B786BA-7F46-4588-96AB-0E58D11032FE}
+      ENDPROPERTIES
+      
+      INDEXFIELDS
+        #ItemId
+        #StartDate
+        #EndDate
+        #CustAccountId
+        #CustItemCode
+      ENDINDEXFIELDS
+      
+    ENDINDICES
+    FULLTEXTINDICES
+    ENDFULLTEXTINDICES
+    REFERENCES
+      REFERENCE #InventTable
+        PROPERTIES
+          Name                #InventTable
+          Table               #InventTable
+          RelatedTableCardinality   #ExactlyOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+          RelatedTableRole    #itemid
+          Role                #itemid
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #ItemId
+            RelatedField        #ItemId
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #NTT_CustInventOyakTable
+        PROPERTIES
+          Name                #NTT_CustInventOyakTable
+          Table               #NTT_CustInventOyakTable
+          RelatedTableCardinality   #ExactlyOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE NORMAL
+          PROPERTIES
+            Field               #CustAccountId
+            RelatedField        #CustAccount
+          ENDPROPERTIES
+          
+          REFERENCETYPE NORMAL
+          PROPERTIES
+            Field               #CustItemCode
+            RelatedField        #CustItemId
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #SalesUnit
+        PROPERTIES
+          Name                #SalesUnit
+          Table               #UnitOfMeasure
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE NORMAL
+          PROPERTIES
+            Field               #SalesUnitId
+            RelatedField        #Symbol
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+    ENDREFERENCES
+    
+    DELETEACTIONS
+    ENDDELETEACTIONS
+    
+    METHODS
+      SOURCE #insert
+        #public void insert()
+        #{
+        #    this.UserId = curUserId();
+        #    super();
+        #}
+      ENDSOURCE
+      SOURCE #validationOnRecords
+        #public void validationOnRecords()
+        #{
+        #    NTT_TmpForeCastIntegratinTable      NTT_TmpForeCastIntegratinTable, ForeCastIntegratinTableUpdate;
+        #    boolean             retCust = true, retItem = true, retCustItem = true, retCustName = true, retUOM = true;
+        #
+        #//20170713 v1.1 add start FJ緒方
+        #    LogText errorLog;
+        #
+        #    #define.OK("OK")
+        #    #define.NG("NG")
+        #//20170713 v1.1 add end   FJ緒方
+        #
+        #    while select * from NTT_TmpForeCastIntegratinTable
+        #        where NTT_TmpForeCastIntegratinTable.UserId == curUserId()
+        #            //&& NTT_TmpForeCastIntegratinTable.UserSessionId == sessionId()
+        #//20170711 v1.1 add start FJ緒方
+        #           && NTT_TmpForeCastIntegratinTable.CustAccountId != ''
+        #//20170711 v1.1 add end   FJ緒方
+        #    {
+        #        ttsBegin;
+        #        if(NTT_TmpForeCastIntegratinTable.StartDate > NTT_TmpForeCastIntegratinTable.EndDate)
+        #        {
+        #            //20170713 v1.1 add start FJ緒方
+        #            if(errorLog == "")
+        #            {
+        #                errorLog = strfmt("Start date is greater than end date");
+        #            }
+        #            //20170713 v1.1 add end   FJ緒方
+        #            throw error(strfmt("Start date is greater than end date"));
+        #        }
+        #        else
+        #        {
+        #            if(!CustTable::exist(NTT_TmpForeCastIntegratinTable.CustAccountId))
+        #            {
+        #                retCust = retCust & checkFailed(strFmt("@NTT57",NTT_TmpForeCastIntegratinTable.CustAccountId));
+        #                //20170713 v1.1 add start FJ緒方
+        #                if(errorLog == "")
+        #                {
+        #                    errorLog = strFmt("@NTT57",NTT_TmpForeCastIntegratinTable.CustAccountId);
+        #                }
+        #                //20170713 v1.1 add end   FJ緒方
+        #            }
+        #            /*
+        #            if(!InventTable::exist(NTT_TmpForeCastIntegratinTable.ItemId))
+        #            {
+        #                retItem = retItem & checkFailed(strFmt("@NTT58",NTT_TmpForeCastIntegratinTable.ItemId));
+        #            }*/
+        #            if(!NTT_CustInventOyakTable::existUOM(NTT_TmpForeCastIntegratinTable.CustAccountId,NTT_TmpForeCastIntegratinTable.CustItemCode, NTT_TmpForeCastIntegratinTable.StartDate, NTT_TmpForeCastIntegratinTable.EndDate, NTT_TmpForeCastIntegratinTable.SalesUnitId))
+        #            {
+        #                retUOM = retUOM & checkFailed(strFmt("@NTT1008",NTT_TmpForeCastIntegratinTable.SalesUnitId, NTT_TmpForeCastIntegratinTable.CustAccountId, NTT_TmpForeCastIntegratinTable.CustItemCode));
+        #                //20170713 v1.1 add start FJ緒方
+        #                if(errorLog == "")
+        #                {
+        #                    errorLog = strFmt("@NTT1008",NTT_TmpForeCastIntegratinTable.CustAccountId);
+        #                }
+        #                //20170713 v1.1 add end   FJ緒方
+        #            }
+        #            if(!NTT_CustInventOyakTable::exist(NTT_TmpForeCastIntegratinTable.CustAccountId,NTT_TmpForeCastIntegratinTable.CustItemCode, NTT_TmpForeCastIntegratinTable.StartDate, NTT_TmpForeCastIntegratinTable.EndDate))
+        #            {
+        #                retCustItem = retCustItem & checkFailed(strFmt("@NTT58",NTT_TmpForeCastIntegratinTable.CustItemCode, NTT_TmpForeCastIntegratinTable.CustAccountId));
+        #                //20170713 v1.1 add start FJ緒方
+        #                if(errorLog == "")
+        #                {
+        #                    errorLog = strFmt("@NTT58",NTT_TmpForeCastIntegratinTable.CustAccountId);
+        #                }
+        #                //20170713 v1.1 add end   FJ緒方
+        #            }
+        #            if(!NTT_CustInventOyakTable::exist(NTT_TmpForeCastIntegratinTable.CustAccountId,NTT_TmpForeCastIntegratinTable.CustItemCode, NTT_TmpForeCastIntegratinTable.StartDate, NTT_TmpForeCastIntegratinTable.EndDate))
+        #            {
+        #                retCustItem = retCustItem & checkFailed(strFmt("@NTT991",NTT_TmpForeCastIntegratinTable.CustAccountId, NTT_TmpForeCastIntegratinTable.CustItemCode));
+        #                //20170713 v1.1 add start FJ緒方
+        #                if(errorLog == "")
+        #                {
+        #                    errorLog = strFmt("@NTT991",NTT_TmpForeCastIntegratinTable.CustAccountId);
+        #                }
+        #                //20170713 v1.1 add end   FJ緒方
+        #            }
+        #            if(retCust && retItem && retCustItem && retUOM)
+        #            {
+        #                select forUpdate ForeCastIntegratinTableUpdate
+        #                where ForeCastIntegratinTableUpdate.RecId == NTT_TmpForeCastIntegratinTable.RecId;
+        #                //info(strFmt("@NTT751",NTT_TmpForeCastIntegratinTable.CustItemCode));
+        #                ForeCastIntegratinTableUpdate.FlagCheck = NoYes::No;
+        #                //20170713 v1.1 add start FJ緒方
+        #                //ForeCastIntegratinTableUpdate.Error = #OK;
+        #                //20170713 v1.1 add end   FJ緒方
+        #                ForeCastIntegratinTableUpdate.update();
+        #            }
+        #            else
+        #            {
+        #                select forUpdate ForeCastIntegratinTableUpdate
+        #                    where ForeCastIntegratinTableUpdate.RecId == NTT_TmpForeCastIntegratinTable.RecId;
+        #
+        #                ForeCastIntegratinTableUpdate.FlagCheck = NoYes::Yes;
+        #                //20170713 v1.1 add start FJ緒方
+        #                //ForeCastIntegratinTableUpdate.Error = #NG;
+        #                //ForeCastIntegratinTableUpdate.Log = errorLog;
+        #                //20170713 v1.1 add end   FJ緒方
+        #                ForeCastIntegratinTableUpdate.update();
+        #
+        #            }
+        #        }
+        #        select forUpdate ForeCastIntegratinTableUpdate
+        #            where ForeCastIntegratinTableUpdate.RecId == NTT_TmpForeCastIntegratinTable.RecId;
+        #        ForeCastIntegratinTableUpdate.IsValidate = NoYes::Yes;
+        #        ForeCastIntegratinTableUpdate.update();
+        #        ttsCommit;
+        #        retCust      = true;
+        #        retItem      = true;
+        #        retCustItem  = true;
+        #        retCustName  = true;
+        #        //20170713 v1.1 add start FJ緒方
+        #        errorLog     = "";
+        #        //20170713 v1.1 add end   FJ緒方
+        #    }
+        #//20170711 v1.1 add start FJ緒方
+        #    while select * from NTT_TmpForeCastIntegratinTable
+        #        where NTT_TmpForeCastIntegratinTable.UserId == curUserId()
+        #           && NTT_TmpForeCastIntegratinTable.CustAccountId == ''
+        #    {
+        #        ttsBegin;
+        #        if(NTT_TmpForeCastIntegratinTable.StartDate > NTT_TmpForeCastIntegratinTable.EndDate)
+        #        {
+        #            //20170713 v1.1 add start FJ緒方
+        #            if(errorLog == "")
+        #            {
+        #                errorLog = strfmt("Start date is greater than end date");
+        #            }
+        #            //20170713 v1.1 add end   FJ緒方
+        #            throw error(strfmt("Start date is greater than end date"));
+        #        }
+        #        else
+        #        {
+        #            if(!InventTable::exist(NTT_TmpForeCastIntegratinTable.ItemId))
+        #            {
+        #                retItem = retItem & checkFailed(strFmt("@NTT58",NTT_TmpForeCastIntegratinTable.ItemId));
+        #                //20170713 v1.1 add start FJ緒方
+        #                if(errorLog == "")
+        #                {
+        #                    errorLog = strFmt("@NTT58",NTT_TmpForeCastIntegratinTable.CustAccountId);
+        #                }
+        #                //20170713 v1.1 add end   FJ緒方
+        #            }
+        #            if(retItem)
+        #            {
+        #                select forUpdate ForeCastIntegratinTableUpdate
+        #                    where ForeCastIntegratinTableUpdate.RecId == NTT_TmpForeCastIntegratinTable.RecId;
+        #
+        #                ForeCastIntegratinTableUpdate.FlagCheck = NoYes::No;
+        #                //20170713 v1.1 add start FJ緒方
+        #                //ForeCastIntegratinTableUpdate.Error = #OK;
+        #                //20170713 v1.1 add end   FJ緒方
+        #                ForeCastIntegratinTableUpdate.update();
+        #            }
+        #            else
+        #            {
+        #                select forUpdate ForeCastIntegratinTableUpdate
+        #                    where ForeCastIntegratinTableUpdate.RecId == NTT_TmpForeCastIntegratinTable.RecId;
+        #
+        #                ForeCastIntegratinTableUpdate.FlagCheck = NoYes::Yes;
+        #                //20170713 v1.1 add start FJ緒方
+        #                //ForeCastIntegratinTableUpdate.Error = #NG;
+        #                //ForeCastIntegratinTableUpdate.Log = errorLog;
+        #                //20170713 v1.1 add end   FJ緒方
+        #                ForeCastIntegratinTableUpdate.update();
+        #
+        #            }
+        #        }
+        #        select forUpdate ForeCastIntegratinTableUpdate
+        #            where ForeCastIntegratinTableUpdate.RecId == NTT_TmpForeCastIntegratinTable.RecId;
+        #        ForeCastIntegratinTableUpdate.IsValidate = NoYes::Yes;
+        #        ForeCastIntegratinTableUpdate.update();
+        #        ttsCommit;
+        #        retCust      = true;
+        #        retItem      = true;
+        #        retCustItem  = true;
+        #        retCustName  = true;
+        #        //20170713 v1.1 add start FJ緒方
+        #        errorLog     = "";
+        #        //20170713 v1.1 add end   FJ緒方
+        #    }
+        #//20170711 v1.1 add end   FJ緒方
+        #}
+      ENDSOURCE
+    ENDMETHODS
+  ENDTABLE
+  
+
+***Element: END

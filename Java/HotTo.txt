@@ -1,0 +1,8 @@
+
+for (String key : paramMap.keySet()) {
+    System.out.println("key:" + key + ", " + "val:" + paramMap.get(key));
+}
+
+// ƒNƒ‰ƒX–¼‚ğo—Í
+System.out.println(getClass().getSimpleName() );
+

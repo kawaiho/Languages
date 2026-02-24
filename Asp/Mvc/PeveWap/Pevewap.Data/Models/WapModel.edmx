@@ -1,0 +1,2204 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Model.Store" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="10.2" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityType Name="ABC">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="ABC" />
+          </Key>
+          <Property Name="CCN" Type="varchar2" MaxLength="6" Nullable="false" />
+          <Property Name="ABC" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="50" />
+          <Property Name="RS_IN" Type="number" Precision="3" Scale="0" />
+          <Property Name="RS_OUT" Type="number" Precision="3" Scale="0" />
+          <Property Name="CYCLE_COUNT_INTVL" Type="number" Precision="3" Scale="0" />
+          <Property Name="WO_COMP_TOLER_QTY_PCT" Type="number" Precision="6" Scale="4" />
+          <Property Name="CYCLE_COUNT_TOLER_PCT" Type="number" Precision="6" Scale="4" />
+          <Property Name="CYCLE_COUNT_TOLER_AMT" Type="number" Precision="24" Scale="4" />
+          <Property Name="RS_IN_HRS" Type="varchar2" MaxLength="1" />
+          <Property Name="RS_OUT_HRS" Type="varchar2" MaxLength="1" />
+          <Property Name="USER_ALPHA1" Type="varchar2" MaxLength="10" />
+          <Property Name="USER_ALPHA2" Type="varchar2" MaxLength="20" />
+          <Property Name="USER_ALPHA3" Type="varchar2" MaxLength="30" />
+          <Property Name="USER_NUM1" Type="number" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="number" Precision="24" Scale="4" />
+          <Property Name="USER_NUM3" Type="number" Precision="24" Scale="4" />
+          <Property Name="USER_DATE" Type="date" />
+          <Property Name="USER_TIME" Type="varchar2" MaxLength="6" />
+        </EntityType>
+        <EntityType Name="C_L101V">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="USER_ID" />
+          </Key>
+          <Property Name="CCN" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="USER_ID" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="USER_NAME" Type="varchar2" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="C_L102V">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="ORGANIZATION_ID" />
+          </Key>
+          <Property Name="CCN" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="ORGANIZATION_ID" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="ORGANIZATION_NAME" Type="varchar2" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="C_L103V">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="ROLE_ID" />
+          </Key>
+          <Property Name="CCN" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="ROLE_ID" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="ROLE_NAME" Type="varchar2" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="C_L104V">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="USER_ID" />
+            <PropertyRef Name="ORGANIZATION_ID" />
+          </Key>
+          <Property Name="CCN" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="USER_ID" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="ORGANIZATION_ID" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="ROLE_ID" Type="varchar2" MaxLength="4" />
+        </EntityType>
+        <EntityType Name="C_L105D">
+          <Key>
+            <PropertyRef Name="MENU_ID" />
+          </Key>
+          <Property Name="MENU_ID" Type="varchar2" MaxLength="6" Nullable="false" />
+          <Property Name="TITLE" Type="varchar2" MaxLength="40" />
+          <Property Name="MENU_LIMIT_FLG" Type="varchar2" MaxLength="1" />
+          <Property Name="USER_ALPHA1" Type="varchar2" MaxLength="10" />
+          <Property Name="USER_ALPHA2" Type="varchar2" MaxLength="20" />
+          <Property Name="USER_ALPHA3" Type="varchar2" MaxLength="30" />
+          <Property Name="USER_NUM1" Type="number" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="number" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="number" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="date" />
+          <Property Name="USER_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="LOCK_DATE" Type="date" />
+          <Property Name="LOCK_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="INSERT_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="INSERT_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="INSERT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="UPDATE_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="UPDATE_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="UPDATE_ID" Type="varchar2" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="C_L106D">
+          <Key>
+            <PropertyRef Name="MENU_ID" />
+            <PropertyRef Name="ORGANIZATION_ID" />
+          </Key>
+          <Property Name="MENU_ID" Type="varchar2" MaxLength="6" Nullable="false" />
+          <Property Name="ORGANIZATION_ID" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="USER_ALPHA1" Type="varchar2" MaxLength="10" />
+          <Property Name="USER_ALPHA2" Type="varchar2" MaxLength="20" />
+          <Property Name="USER_ALPHA3" Type="varchar2" MaxLength="30" />
+          <Property Name="USER_NUM1" Type="number" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="number" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="number" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="date" />
+          <Property Name="USER_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="LOCK_DATE" Type="date" />
+          <Property Name="LOCK_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="INSERT_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="INSERT_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="INSERT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="UPDATE_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="UPDATE_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="UPDATE_ID" Type="varchar2" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="C_L109D">
+          <Key>
+            <PropertyRef Name="MESSAGE_CD" />
+          </Key>
+          <Property Name="MESSAGE_CD" Type="varchar2" MaxLength="5" Nullable="false" />
+          <Property Name="MESSAGE" Type="varchar2" MaxLength="200" />
+          <Property Name="MESSAGE_LEVEL" Type="varchar2" MaxLength="1" />
+          <Property Name="USER_ALPHA1" Type="varchar2" MaxLength="10" />
+          <Property Name="USER_ALPHA2" Type="varchar2" MaxLength="20" />
+          <Property Name="USER_ALPHA3" Type="varchar2" MaxLength="30" />
+          <Property Name="USER_NUM1" Type="number" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="number" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="number" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="date" />
+          <Property Name="USER_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="LOCK_DATE" Type="date" />
+          <Property Name="LOCK_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="INSERT_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="INSERT_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="INSERT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="UPDATE_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="UPDATE_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="UPDATE_ID" Type="varchar2" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="C_L110D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="USER_ID" />
+            <PropertyRef Name="MENU_ID" />
+          </Key>
+          <Property Name="CCN" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="USER_ID" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="MENU_ID" Type="varchar2" MaxLength="5" Nullable="false" />
+          <Property Name="ITEMVALUE" Type="varchar2" MaxLength="3000" />
+          <Property Name="USER_ALPHA1" Type="varchar2" MaxLength="10" />
+          <Property Name="USER_ALPHA2" Type="varchar2" MaxLength="20" />
+          <Property Name="USER_ALPHA3" Type="varchar2" MaxLength="30" />
+          <Property Name="USER_NUM1" Type="number" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="number" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="number" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="date" />
+          <Property Name="USER_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="LOCK_DATE" Type="date" />
+          <Property Name="LOCK_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="INSERT_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="INSERT_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="INSERT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="UPDATE_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="UPDATE_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="UPDATE_ID" Type="varchar2" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="C_L111D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="MAS_LOC" />
+            <PropertyRef Name="CODE_KEY1" />
+            <PropertyRef Name="CODE_KEY2" />
+          </Key>
+          <Property Name="CCN" Type="varchar2" MaxLength="6" Nullable="false" />
+          <Property Name="MAS_LOC" Type="varchar2" MaxLength="3" Nullable="false" />
+          <Property Name="CODE_KEY1" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CODE_KEY2" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CHARACTERS_SHORT1" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT2" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT3" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT4" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT5" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT6" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT7" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT8" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT9" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT10" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT11" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT12" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT13" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT14" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT15" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT16" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT17" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT18" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT19" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_SHORT20" Type="varchar2" MaxLength="30" />
+          <Property Name="CHARACTERS_LONG1" Type="varchar2" MaxLength="80" />
+          <Property Name="CHARACTERS_LONG2" Type="varchar2" MaxLength="80" />
+          <Property Name="CHARACTERS_LONG3" Type="varchar2" MaxLength="80" />
+          <Property Name="CHARACTERS_LONG4" Type="varchar2" MaxLength="80" />
+          <Property Name="CHARACTERS_LONG5" Type="varchar2" MaxLength="80" />
+          <Property Name="NUMERICAL1" Type="number" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL2" Type="number" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL3" Type="number" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL4" Type="number" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL5" Type="number" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL6" Type="number" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL7" Type="number" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL8" Type="number" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL9" Type="number" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL10" Type="number" Precision="15" Scale="4" />
+          <Property Name="LINE_BEF1" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_BEF2" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_BEF3" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_BEF4" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_BEF5" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_BEF6" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_BEF7" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_BEF8" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_BEF9" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_BEF10" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_AFT1" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_AFT2" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_AFT3" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_AFT4" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_AFT5" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_AFT6" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_AFT7" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_AFT8" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_AFT9" Type="varchar2" MaxLength="80" />
+          <Property Name="LINE_AFT10" Type="varchar2" MaxLength="80" />
+          <Property Name="USER_ALPHA1" Type="varchar2" MaxLength="10" />
+          <Property Name="USER_ALPHA2" Type="varchar2" MaxLength="20" />
+          <Property Name="USER_ALPHA3" Type="varchar2" MaxLength="30" />
+          <Property Name="USER_NUM1" Type="number" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="number" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="number" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="date" />
+          <Property Name="USER_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="LOCK_DATE" Type="date" />
+          <Property Name="LOCK_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="INSERT_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="INSERT_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="INSERT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="UPDATE_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="UPDATE_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="UPDATE_ID" Type="varchar2" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="C_L201D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="BUSINESS_PLAN_NO" />
+            <PropertyRef Name="BNO" />
+          </Key>
+          <Property Name="CCN" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="BUSINESS_PLAN_NO" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="BNO" Type="varchar2" MaxLength="5" Nullable="false" />
+          <Property Name="BUDGET_UM" Type="varchar2" MaxLength="5" />
+          <Property Name="PROJECT_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="PROJECT_TYPE" Type="varchar2" MaxLength="2" />
+          <Property Name="PLAN_NAME" Type="varchar2" MaxLength="50" />
+          <Property Name="DATE_ST" Type="date" />
+          <Property Name="DATE_ED" Type="date" />
+          <Property Name="FIRST_APPLY_DATE" Type="date" />
+          <Property Name="FIRST_APPLY_USER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_BUMON_APPR_DATE" Type="date" />
+          <Property Name="FIRST_BUMON_APPR_USER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_KEIRI_APPR_DATE" Type="date" />
+          <Property Name="FIRST_KEIRI_APPR_USER" Type="varchar2" MaxLength="20" />
+          <Property Name="APPLY_DATE" Type="date" />
+          <Property Name="APPLY_USER" Type="varchar2" MaxLength="20" />
+          <Property Name="BUMON_APPR_DATE" Type="date" />
+          <Property Name="BUMON_APPR_USER" Type="varchar2" MaxLength="20" />
+          <Property Name="KEIRI_APPR_DATE" Type="date" />
+          <Property Name="KEIRI_APPR_USER" Type="varchar2" MaxLength="20" />
+          <Property Name="STATUS" Type="varchar2" MaxLength="1" />
+          <Property Name="FIRST_PLAN" Type="varchar2" MaxLength="6" />
+          <Property Name="CURRENT_PLAN" Type="varchar2" MaxLength="6" />
+          <Property Name="COMP_FLG" Type="varchar2" MaxLength="1" />
+          <Property Name="USER_ALPHA1" Type="varchar2" MaxLength="10" />
+          <Property Name="USER_ALPHA2" Type="varchar2" MaxLength="20" />
+          <Property Name="USER_ALPHA3" Type="varchar2" MaxLength="30" />
+          <Property Name="USER_NUM1" Type="number" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="number" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="number" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="date" />
+          <Property Name="USER_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="LOCK_DATE" Type="date" />
+          <Property Name="LOCK_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="INSERT_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="INSERT_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="INSERT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="UPDATE_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="UPDATE_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="UPDATE_ID" Type="varchar2" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="C_L202D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="BUSINESS_PLAN_NO" />
+            <PropertyRef Name="BNO" />
+            <PropertyRef Name="PLAN_TYPE" />
+            <PropertyRef Name="HISTORY_KUBUN" />
+          </Key>
+          <Property Name="CCN" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="BUSINESS_PLAN_NO" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="BNO" Type="varchar2" MaxLength="5" Nullable="false" />
+          <Property Name="PLAN_TYPE" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="HISTORY_KUBUN" Type="varchar2" MaxLength="6" Nullable="false" />
+          <Property Name="BUSINESS_PLAN_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_MORE_PLAN_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_PLAN_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_PLAN_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_PLAN_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_PLAN_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_MORE_PLAN_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_PLAN_4M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_PLAN_5M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_PLAN_6M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_PLAN_7M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_PLAN_8M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_PLAN_9M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_PLAN_10M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_PLAN_11M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_PLAN_12M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_PLAN_13M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_PLAN_14M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_PLAN_15M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_PLAN_4M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_PLAN_5M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_PLAN_6M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_PLAN_7M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_PLAN_8M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_PLAN_9M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_PLAN_10M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_PLAN_11M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_PLAN_12M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_PLAN_13M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_PLAN_14M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_PLAN_15M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_PLAN_4M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_PLAN_5M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_PLAN_6M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_PLAN_7M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_PLAN_8M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_PLAN_9M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_PLAN_10M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_PLAN_11M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_PLAN_12M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_PLAN_13M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_PLAN_14M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_PLAN_15M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_PLAN_4M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_PLAN_5M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_PLAN_6M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_PLAN_7M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_PLAN_8M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_PLAN_9M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_PLAN_10M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_PLAN_11M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_PLAN_12M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_PLAN_13M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_PLAN_14M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_PLAN_15M" Type="number" Precision="12" Scale="0" />
+          <Property Name="USER_ALPHA1" Type="varchar2" MaxLength="10" />
+          <Property Name="USER_ALPHA2" Type="varchar2" MaxLength="20" />
+          <Property Name="USER_ALPHA3" Type="varchar2" MaxLength="30" />
+          <Property Name="USER_NUM1" Type="number" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="number" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="number" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="date" />
+          <Property Name="USER_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="LOCK_DATE" Type="date" />
+          <Property Name="LOCK_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="INSERT_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="INSERT_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="INSERT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="UPDATE_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="UPDATE_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="UPDATE_ID" Type="varchar2" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="C_L203D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="BUSINESS_PLAN_NO" />
+            <PropertyRef Name="BNO" />
+            <PropertyRef Name="PLAN_TYPE" />
+            <PropertyRef Name="HISTORY_KUBUN" />
+          </Key>
+          <Property Name="CCN" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="BUSINESS_PLAN_NO" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="BNO" Type="number" Precision="5" Scale="0" Nullable="false" />
+          <Property Name="PLAN_TYPE" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="HISTORY_KUBUN" Type="varchar2" MaxLength="6" Nullable="false" />
+          <Property Name="RINGI_KESSAI_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_MORE_KESSAI_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_KESSAI_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_KESSAI_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_KESSAI_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_KESSAI_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_MORE_KESSAI_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_KESSAI_4M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_KESSAI_5M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_KESSAI_6M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_KESSAI_7M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_KESSAI_8M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_KESSAI_9M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_KESSAI_10M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_KESSAI_11M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_KESSAI_12M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_KESSAI_13M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_KESSAI_14M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_KESSAI_15M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_KESSAI_4M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_KESSAI_5M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_KESSAI_6M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_KESSAI_7M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_KESSAI_8M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_KESSAI_9M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_KESSAI_10M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_KESSAI_11M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_KESSAI_12M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_KESSAI_13M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_KESSAI_14M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_KESSAI_15M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_KESSAI_4M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_KESSAI_5M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_KESSAI_6M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_KESSAI_7M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_KESSAI_8M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_KESSAI_9M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_KESSAI_10M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_KESSAI_11M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_KESSAI_12M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_KESSAI_13M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_KESSAI_14M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_KESSAI_15M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_KESSAI_4M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_KESSAI_5M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_KESSAI_6M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_KESSAI_7M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_KESSAI_8M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_KESSAI_9M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_KESSAI_10M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_KESSAI_11M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_KESSAI_12M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_KESSAI_13M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_KESSAI_14M" Type="number" Precision="12" Scale="0" />
+          <Property Name="AF2Y_KESSAI_15M" Type="number" Precision="12" Scale="0" />
+          <Property Name="USER_ALPHA1" Type="varchar2" MaxLength="10" />
+          <Property Name="USER_ALPHA2" Type="varchar2" MaxLength="20" />
+          <Property Name="USER_ALPHA3" Type="varchar2" MaxLength="30" />
+          <Property Name="USER_NUM1" Type="number" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="number" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="number" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="date" />
+          <Property Name="USER_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="LOCK_DATE" Type="date" />
+          <Property Name="LOCK_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="INSERT_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="INSERT_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="INSERT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="UPDATE_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="UPDATE_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="UPDATE_ID" Type="varchar2" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="C_L204D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="RINGI_KESSAI_NO" />
+            <PropertyRef Name="RINGI_KESSAI_TYPE" />
+          </Key>
+          <Property Name="CCN" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="RINGI_KESSAI_NO" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="RINGI_KESSAI_TYPE" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="RINGI_NAME" Type="varchar2" MaxLength="50" />
+          <Property Name="DRAFT_BUDGET_UM" Type="varchar2" MaxLength="5" />
+          <Property Name="TRUST_BUDGET_UM" Type="varchar2" MaxLength="5" />
+          <Property Name="BUSINESS_PLAN_NO" Type="varchar2" MaxLength="10" />
+          <Property Name="BUSINESS_PLAN_BNO" Type="varchar2" MaxLength="5" />
+          <Property Name="RINGI_KESSAI_AMT" Type="number" Precision="12" Scale="0" />
+          <Property Name="DATE_ST" Type="date" />
+          <Property Name="DATE_ED" Type="date" />
+          <Property Name="APPLY_DATE" Type="date" />
+          <Property Name="APPLY_USER" Type="varchar2" MaxLength="20" />
+          <Property Name="BUMON_APPR_DATE" Type="date" />
+          <Property Name="BUMON_APPR_USER" Type="varchar2" MaxLength="20" />
+          <Property Name="KEIRI_APPR_DATE" Type="date" />
+          <Property Name="KEIRI_APPR_USER" Type="varchar2" MaxLength="20" />
+          <Property Name="COMP_FLG" Type="varchar2" MaxLength="1" />
+          <Property Name="USER_ALPHA1" Type="varchar2" MaxLength="10" />
+          <Property Name="USER_ALPHA2" Type="varchar2" MaxLength="20" />
+          <Property Name="USER_ALPHA3" Type="varchar2" MaxLength="30" />
+          <Property Name="USER_NUM1" Type="number" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="number" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="number" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="date" />
+          <Property Name="USER_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="LOCK_DATE" Type="date" />
+          <Property Name="LOCK_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="INSERT_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="INSERT_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="INSERT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="UPDATE_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="UPDATE_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="UPDATE_ID" Type="varchar2" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="C_L205D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="DECISION_REQUISITION_NO" />
+            <PropertyRef Name="DECISION_REQUISITION_TYPE" />
+          </Key>
+          <Property Name="CCN" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="DECISION_REQUISITION_NO" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DECISION_REQUISITION_TYPE" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="POLICY_DECISION_BNO" Type="varchar2" MaxLength="5" />
+          <Property Name="PLAN_TYPE" Type="varchar2" MaxLength="1" />
+          <Property Name="TRUST_BUDGET_UM" Type="varchar2" MaxLength="5" />
+          <Property Name="BNOBETU_RINGI_KESSAI_AMT" Type="number" Precision="12" Scale="0" />
+          <Property Name="BNOBETU_CHECK_YM" Type="varchar2" MaxLength="6" />
+          <Property Name="RINGI_BNO_NAME" Type="varchar2" MaxLength="50" />
+          <Property Name="USER_ALPHA1" Type="varchar2" MaxLength="10" />
+          <Property Name="USER_ALPHA2" Type="varchar2" MaxLength="20" />
+          <Property Name="USER_ALPHA3" Type="varchar2" MaxLength="30" />
+          <Property Name="USER_NUM1" Type="number" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="number" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="number" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="date" />
+          <Property Name="USER_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="LOCK_DATE" Type="date" />
+          <Property Name="LOCK_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="INSERT_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="INSERT_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="INSERT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="UPDATE_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="UPDATE_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="UPDATE_ID" Type="varchar2" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="C_L206D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="DECISION_REQUISITION_NO" />
+            <PropertyRef Name="DECISION_REQUISITION_TYPE" />
+            <PropertyRef Name="POLICY_DECISION_BNO" />
+            <PropertyRef Name="PLAN_TYPE" />
+            <PropertyRef Name="TRUST_BUDGET_UM" />
+          </Key>
+          <Property Name="CCN" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="DECISION_REQUISITION_NO" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DECISION_REQUISITION_TYPE" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="POLICY_DECISION_BNO" Type="varchar2" MaxLength="5" Nullable="false" />
+          <Property Name="PLAN_TYPE" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="TRUST_BUDGET_UM" Type="varchar2" MaxLength="5" Nullable="false" />
+          <Property Name="BNOBETU_CONSUMPTION_AMT" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_MORE_CONSUMPTION_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_CONSUMPTION_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_CONSUMPTION_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_CONSUMPTION_SUM" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_CONSUMPTION_4M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_CONSUMPTION_5M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_CONSUMPTION_6M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_CONSUMPTION_7M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_CONSUMPTION_8M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_CONSUMPTION_9M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_CONSUMPTION_10M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_CONSUMPTION_11M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_CONSUMPTION_12M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_CONSUMPTION_13M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_CONSUMPTION_14M" Type="number" Precision="12" Scale="0" />
+          <Property Name="PREV_CONSUMPTION_15M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_CONSUMPTION_4M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_CONSUMPTION_5M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_CONSUMPTION_6M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_CONSUMPTION_7M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_CONSUMPTION_8M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_CONSUMPTION_9M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_CONSUMPTION_10M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_CONSUMPTION_11M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_CONSUMPTION_12M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_CONSUMPTION_13M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_CONSUMPTION_14M" Type="number" Precision="12" Scale="0" />
+          <Property Name="CURR_CONSUMPTION_15M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_CONSUMPTION_4M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_CONSUMPTION_5M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_CONSUMPTION_6M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_CONSUMPTION_7M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_CONSUMPTION_8M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_CONSUMPTION_9M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_CONSUMPTION_10M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_CONSUMPTION_11M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_CONSUMPTION_12M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_CONSUMPTION_13M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_CONSUMPTION_14M" Type="number" Precision="12" Scale="0" />
+          <Property Name="NEXT_CONSUMPTION_15M" Type="number" Precision="12" Scale="0" />
+          <Property Name="USER_ALPHA1" Type="varchar2" MaxLength="10" />
+          <Property Name="USER_ALPHA2" Type="varchar2" MaxLength="20" />
+          <Property Name="USER_ALPHA3" Type="varchar2" MaxLength="30" />
+          <Property Name="USER_NUM1" Type="number" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="number" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="number" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="date" />
+          <Property Name="USER_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="LOCK_DATE" Type="date" />
+          <Property Name="LOCK_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="INSERT_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="INSERT_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="INSERT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="UPDATE_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="UPDATE_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="UPDATE_ID" Type="varchar2" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="C_L301D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="DECISION_REQUISITION_NO" />
+            <PropertyRef Name="DECISION_TYPE" />
+            <PropertyRef Name="DECISION_BNO" />
+            <PropertyRef Name="TYPE_CODE" />
+            <PropertyRef Name="JOURNAL_NO" />
+            <PropertyRef Name="DETAIL_NO" />
+          </Key>
+          <Property Name="CCN" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="DECISION_REQUISITION_NO" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DECISION_TYPE" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="DECISION_BNO" Type="varchar2" MaxLength="5" Nullable="false" />
+          <Property Name="TYPE_CODE" Type="varchar2" MaxLength="2" Nullable="false" />
+          <Property Name="JOURNAL_NO" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="DETAIL_NO" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="BUDGET_UM" Type="varchar2" MaxLength="5" />
+          <Property Name="JOURNAL_AMT" Type="number" Precision="12" Scale="0" />
+          <Property Name="CHECK_SCHED_DATE" Type="date" />
+          <Property Name="CHECK_ACT_DATE" Type="date" />
+          <Property Name="ITEM_REMARKS" Type="varchar2" MaxLength="50" />
+          <Property Name="USER_ALPHA1" Type="varchar2" MaxLength="10" />
+          <Property Name="USER_ALPHA2" Type="varchar2" MaxLength="20" />
+          <Property Name="USER_ALPHA3" Type="varchar2" MaxLength="30" />
+          <Property Name="USER_NUM1" Type="number" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="number" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="number" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="date" />
+          <Property Name="USER_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="LOCK_DATE" Type="date" />
+          <Property Name="LOCK_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="INSERT_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="INSERT_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="INSERT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="UPDATE_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="UPDATE_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="UPDATE_ID" Type="varchar2" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="C_L302D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="DECISION_REQUISITION_NO" />
+            <PropertyRef Name="DECISION_TYPE" />
+            <PropertyRef Name="DECISION_BNO" />
+            <PropertyRef Name="TYPE_CODE" />
+            <PropertyRef Name="JOURNAL_NO" />
+            <PropertyRef Name="DETAIL_NO" />
+            <PropertyRef Name="KOTEISISAN_NO" />
+            <PropertyRef Name="REVISION" />
+          </Key>
+          <Property Name="CCN" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="DECISION_REQUISITION_NO" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DECISION_TYPE" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="DECISION_BNO" Type="varchar2" MaxLength="5" Nullable="false" />
+          <Property Name="TYPE_CODE" Type="varchar2" MaxLength="2" Nullable="false" />
+          <Property Name="JOURNAL_NO" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="DETAIL_NO" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="KOTEISISAN_NO" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="REVISION" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="DIVIDE_REMARKS" Type="varchar2" MaxLength="50" />
+          <Property Name="AMOUNT" Type="number" Precision="12" Scale="0" />
+          <Property Name="DIVIDE_ACT_DATE" Type="date" />
+          <Property Name="USER_ALPHA1" Type="varchar2" MaxLength="10" />
+          <Property Name="USER_ALPHA2" Type="varchar2" MaxLength="20" />
+          <Property Name="USER_ALPHA3" Type="varchar2" MaxLength="30" />
+          <Property Name="USER_NUM1" Type="number" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="number" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="number" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="date" />
+          <Property Name="USER_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="LOCK_DATE" Type="date" />
+          <Property Name="LOCK_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="INSERT_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="INSERT_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="INSERT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="UPDATE_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="UPDATE_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="UPDATE_ID" Type="varchar2" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="C_L303D">
+          <Key>
+            <PropertyRef Name="KOTEISISAN_NO" />
+            <PropertyRef Name="REVISION" />
+          </Key>
+          <Property Name="KOTEISISAN_NO" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="REVISION" Type="varchar2" MaxLength="4" Nullable="false" />
+          <Property Name="AMOUNT" Type="number" Precision="12" Scale="0" />
+          <Property Name="REPAY_DATE" Type="date" />
+          <Property Name="ITEM_REMARKS" Type="varchar2" MaxLength="50" />
+          <Property Name="USER_ALPHA1" Type="varchar2" MaxLength="10" />
+          <Property Name="USER_ALPHA2" Type="varchar2" MaxLength="20" />
+          <Property Name="USER_ALPHA3" Type="varchar2" MaxLength="30" />
+          <Property Name="USER_NUM1" Type="number" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="number" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="number" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="date" />
+          <Property Name="USER_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="LOCK_DATE" Type="date" />
+          <Property Name="LOCK_TIME" Type="varchar2" MaxLength="6" />
+          <Property Name="INSERT_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="INSERT_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="INSERT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="UPDATE_DTM" Type="varchar2" MaxLength="19" />
+          <Property Name="UPDATE_PROGRAM" Type="varchar2" MaxLength="30" />
+          <Property Name="UPDATE_ID" Type="varchar2" MaxLength="20" />
+        </EntityType>
+        <EntityContainer Name="ModelStoreContainer">
+          <EntitySet Name="ABC" EntityType="Self.ABC" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L101V" EntityType="Self.C_L101V" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L102V" EntityType="Self.C_L102V" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L103V" EntityType="Self.C_L103V" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L104V" EntityType="Self.C_L104V" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L105D" EntityType="Self.C_L105D" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L106D" EntityType="Self.C_L106D" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L109D" EntityType="Self.C_L109D" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L110D" EntityType="Self.C_L110D" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L111D" EntityType="Self.C_L111D" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L201D" EntityType="Self.C_L201D" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L202D" EntityType="Self.C_L202D" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L203D" EntityType="Self.C_L203D" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L204D" EntityType="Self.C_L204D" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L205D" EntityType="Self.C_L205D" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L206D" EntityType="Self.C_L206D" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L301D" EntityType="Self.C_L301D" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L302D" EntityType="Self.C_L302D" Schema="GLOVIA" store:Type="Tables" />
+          <EntitySet Name="C_L303D" EntityType="Self.C_L303D" Schema="GLOVIA" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Model" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityType Name="C_L201D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="BUSINESS_PLAN_NO" />
+            <PropertyRef Name="BNO" />
+          </Key>
+          <Property Name="CCN" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="BUSINESS_PLAN_NO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="BNO" Type="String" MaxLength="5" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="BUDGET_UM" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="PROJECT_CODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="PROJECT_TYPE" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="PLAN_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DATE_ST" Type="DateTime" />
+          <Property Name="DATE_ED" Type="DateTime" />
+          <Property Name="FIRST_APPLY_DATE" Type="DateTime" />
+          <Property Name="FIRST_APPLY_USER" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="FIRST_BUMON_APPR_DATE" Type="DateTime" />
+          <Property Name="FIRST_BUMON_APPR_USER" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="FIRST_KEIRI_APPR_DATE" Type="DateTime" />
+          <Property Name="FIRST_KEIRI_APPR_USER" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="APPLY_DATE" Type="DateTime" />
+          <Property Name="APPLY_USER" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="BUMON_APPR_DATE" Type="DateTime" />
+          <Property Name="BUMON_APPR_USER" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="KEIRI_APPR_DATE" Type="DateTime" />
+          <Property Name="KEIRI_APPR_USER" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="FIRST_PLAN" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="CURRENT_PLAN" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="COMP_FLG" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA1" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA3" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NUM1" Type="Decimal" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="Decimal" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="DateTime" />
+          <Property Name="USER_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="LOCK_DATE" Type="DateTime" />
+          <Property Name="LOCK_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="C_L202D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="BUSINESS_PLAN_NO" />
+            <PropertyRef Name="BNO" />
+            <PropertyRef Name="PLAN_TYPE" />
+            <PropertyRef Name="HISTORY_KUBUN" />
+          </Key>
+          <Property Name="CCN" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="BUSINESS_PLAN_NO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="BNO" Type="String" MaxLength="5" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PLAN_TYPE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="HISTORY_KUBUN" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="BUSINESS_PLAN_SUM" Type="Int64" />
+          <Property Name="PREV_MORE_PLAN_SUM" Type="Int64" />
+          <Property Name="PREV_PLAN_SUM" Type="Int64" />
+          <Property Name="CURR_PLAN_SUM" Type="Int64" />
+          <Property Name="NEXT_PLAN_SUM" Type="Int64" />
+          <Property Name="AF2Y_PLAN_SUM" Type="Int64" />
+          <Property Name="NEXT_MORE_PLAN_SUM" Type="Int64" />
+          <Property Name="PREV_PLAN_4M" Type="Int64" />
+          <Property Name="PREV_PLAN_5M" Type="Int64" />
+          <Property Name="PREV_PLAN_6M" Type="Int64" />
+          <Property Name="PREV_PLAN_7M" Type="Int64" />
+          <Property Name="PREV_PLAN_8M" Type="Int64" />
+          <Property Name="PREV_PLAN_9M" Type="Int64" />
+          <Property Name="PREV_PLAN_10M" Type="Int64" />
+          <Property Name="PREV_PLAN_11M" Type="Int64" />
+          <Property Name="PREV_PLAN_12M" Type="Int64" />
+          <Property Name="PREV_PLAN_13M" Type="Int64" />
+          <Property Name="PREV_PLAN_14M" Type="Int64" />
+          <Property Name="PREV_PLAN_15M" Type="Int64" />
+          <Property Name="CURR_PLAN_4M" Type="Int64" />
+          <Property Name="CURR_PLAN_5M" Type="Int64" />
+          <Property Name="CURR_PLAN_6M" Type="Int64" />
+          <Property Name="CURR_PLAN_7M" Type="Int64" />
+          <Property Name="CURR_PLAN_8M" Type="Int64" />
+          <Property Name="CURR_PLAN_9M" Type="Int64" />
+          <Property Name="CURR_PLAN_10M" Type="Int64" />
+          <Property Name="CURR_PLAN_11M" Type="Int64" />
+          <Property Name="CURR_PLAN_12M" Type="Int64" />
+          <Property Name="CURR_PLAN_13M" Type="Int64" />
+          <Property Name="CURR_PLAN_14M" Type="Int64" />
+          <Property Name="CURR_PLAN_15M" Type="Int64" />
+          <Property Name="NEXT_PLAN_4M" Type="Int64" />
+          <Property Name="NEXT_PLAN_5M" Type="Int64" />
+          <Property Name="NEXT_PLAN_6M" Type="Int64" />
+          <Property Name="NEXT_PLAN_7M" Type="Int64" />
+          <Property Name="NEXT_PLAN_8M" Type="Int64" />
+          <Property Name="NEXT_PLAN_9M" Type="Int64" />
+          <Property Name="NEXT_PLAN_10M" Type="Int64" />
+          <Property Name="NEXT_PLAN_11M" Type="Int64" />
+          <Property Name="NEXT_PLAN_12M" Type="Int64" />
+          <Property Name="NEXT_PLAN_13M" Type="Int64" />
+          <Property Name="NEXT_PLAN_14M" Type="Int64" />
+          <Property Name="NEXT_PLAN_15M" Type="Int64" />
+          <Property Name="AF2Y_PLAN_4M" Type="Int64" />
+          <Property Name="AF2Y_PLAN_5M" Type="Int64" />
+          <Property Name="AF2Y_PLAN_6M" Type="Int64" />
+          <Property Name="AF2Y_PLAN_7M" Type="Int64" />
+          <Property Name="AF2Y_PLAN_8M" Type="Int64" />
+          <Property Name="AF2Y_PLAN_9M" Type="Int64" />
+          <Property Name="AF2Y_PLAN_10M" Type="Int64" />
+          <Property Name="AF2Y_PLAN_11M" Type="Int64" />
+          <Property Name="AF2Y_PLAN_12M" Type="Int64" />
+          <Property Name="AF2Y_PLAN_13M" Type="Int64" />
+          <Property Name="AF2Y_PLAN_14M" Type="Int64" />
+          <Property Name="AF2Y_PLAN_15M" Type="Int64" />
+          <Property Name="USER_ALPHA1" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA3" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NUM1" Type="Decimal" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="Decimal" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="DateTime" />
+          <Property Name="USER_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="LOCK_DATE" Type="DateTime" />
+          <Property Name="LOCK_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="C_L203D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="BUSINESS_PLAN_NO" />
+            <PropertyRef Name="BNO" />
+            <PropertyRef Name="PLAN_TYPE" />
+            <PropertyRef Name="HISTORY_KUBUN" />
+          </Key>
+          <Property Name="CCN" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="BUSINESS_PLAN_NO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="BNO" Type="Int16" Nullable="false" />
+          <Property Name="PLAN_TYPE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="HISTORY_KUBUN" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="RINGI_KESSAI_SUM" Type="Int64" />
+          <Property Name="PREV_MORE_KESSAI_SUM" Type="Int64" />
+          <Property Name="PREV_KESSAI_SUM" Type="Int64" />
+          <Property Name="CURR_KESSAI_SUM" Type="Int64" />
+          <Property Name="NEXT_KESSAI_SUM" Type="Int64" />
+          <Property Name="AF2Y_KESSAI_SUM" Type="Int64" />
+          <Property Name="NEXT_MORE_KESSAI_SUM" Type="Int64" />
+          <Property Name="PREV_KESSAI_4M" Type="Int64" />
+          <Property Name="PREV_KESSAI_5M" Type="Int64" />
+          <Property Name="PREV_KESSAI_6M" Type="Int64" />
+          <Property Name="PREV_KESSAI_7M" Type="Int64" />
+          <Property Name="PREV_KESSAI_8M" Type="Int64" />
+          <Property Name="PREV_KESSAI_9M" Type="Int64" />
+          <Property Name="PREV_KESSAI_10M" Type="Int64" />
+          <Property Name="PREV_KESSAI_11M" Type="Int64" />
+          <Property Name="PREV_KESSAI_12M" Type="Int64" />
+          <Property Name="PREV_KESSAI_13M" Type="Int64" />
+          <Property Name="PREV_KESSAI_14M" Type="Int64" />
+          <Property Name="PREV_KESSAI_15M" Type="Int64" />
+          <Property Name="CURR_KESSAI_4M" Type="Int64" />
+          <Property Name="CURR_KESSAI_5M" Type="Int64" />
+          <Property Name="CURR_KESSAI_6M" Type="Int64" />
+          <Property Name="CURR_KESSAI_7M" Type="Int64" />
+          <Property Name="CURR_KESSAI_8M" Type="Int64" />
+          <Property Name="CURR_KESSAI_9M" Type="Int64" />
+          <Property Name="CURR_KESSAI_10M" Type="Int64" />
+          <Property Name="CURR_KESSAI_11M" Type="Int64" />
+          <Property Name="CURR_KESSAI_12M" Type="Int64" />
+          <Property Name="CURR_KESSAI_13M" Type="Int64" />
+          <Property Name="CURR_KESSAI_14M" Type="Int64" />
+          <Property Name="CURR_KESSAI_15M" Type="Int64" />
+          <Property Name="NEXT_KESSAI_4M" Type="Int64" />
+          <Property Name="NEXT_KESSAI_5M" Type="Int64" />
+          <Property Name="NEXT_KESSAI_6M" Type="Int64" />
+          <Property Name="NEXT_KESSAI_7M" Type="Int64" />
+          <Property Name="NEXT_KESSAI_8M" Type="Int64" />
+          <Property Name="NEXT_KESSAI_9M" Type="Int64" />
+          <Property Name="NEXT_KESSAI_10M" Type="Int64" />
+          <Property Name="NEXT_KESSAI_11M" Type="Int64" />
+          <Property Name="NEXT_KESSAI_12M" Type="Int64" />
+          <Property Name="NEXT_KESSAI_13M" Type="Int64" />
+          <Property Name="NEXT_KESSAI_14M" Type="Int64" />
+          <Property Name="NEXT_KESSAI_15M" Type="Int64" />
+          <Property Name="AF2Y_KESSAI_4M" Type="Int64" />
+          <Property Name="AF2Y_KESSAI_5M" Type="Int64" />
+          <Property Name="AF2Y_KESSAI_6M" Type="Int64" />
+          <Property Name="AF2Y_KESSAI_7M" Type="Int64" />
+          <Property Name="AF2Y_KESSAI_8M" Type="Int64" />
+          <Property Name="AF2Y_KESSAI_9M" Type="Int64" />
+          <Property Name="AF2Y_KESSAI_10M" Type="Int64" />
+          <Property Name="AF2Y_KESSAI_11M" Type="Int64" />
+          <Property Name="AF2Y_KESSAI_12M" Type="Int64" />
+          <Property Name="AF2Y_KESSAI_13M" Type="Int64" />
+          <Property Name="AF2Y_KESSAI_14M" Type="Int64" />
+          <Property Name="AF2Y_KESSAI_15M" Type="Int64" />
+          <Property Name="USER_ALPHA1" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA3" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NUM1" Type="Decimal" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="Decimal" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="DateTime" />
+          <Property Name="USER_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="LOCK_DATE" Type="DateTime" />
+          <Property Name="LOCK_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="C_L204D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="RINGI_KESSAI_NO" />
+            <PropertyRef Name="RINGI_KESSAI_TYPE" />
+          </Key>
+          <Property Name="CCN" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="RINGI_KESSAI_NO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="RINGI_KESSAI_TYPE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="RINGI_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DRAFT_BUDGET_UM" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="TRUST_BUDGET_UM" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="BUSINESS_PLAN_NO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="BUSINESS_PLAN_BNO" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="RINGI_KESSAI_AMT" Type="Int64" />
+          <Property Name="DATE_ST" Type="DateTime" />
+          <Property Name="DATE_ED" Type="DateTime" />
+          <Property Name="APPLY_DATE" Type="DateTime" />
+          <Property Name="APPLY_USER" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="BUMON_APPR_DATE" Type="DateTime" />
+          <Property Name="BUMON_APPR_USER" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="KEIRI_APPR_DATE" Type="DateTime" />
+          <Property Name="KEIRI_APPR_USER" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="COMP_FLG" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA1" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA3" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NUM1" Type="Decimal" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="Decimal" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="DateTime" />
+          <Property Name="USER_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="LOCK_DATE" Type="DateTime" />
+          <Property Name="LOCK_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="C_L205D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="DECISION_REQUISITION_NO" />
+            <PropertyRef Name="DECISION_REQUISITION_TYPE" />
+          </Key>
+          <Property Name="CCN" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DECISION_REQUISITION_NO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DECISION_REQUISITION_TYPE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="POLICY_DECISION_BNO" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="PLAN_TYPE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="TRUST_BUDGET_UM" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="BNOBETU_RINGI_KESSAI_AMT" Type="Int64" />
+          <Property Name="BNOBETU_CHECK_YM" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="RINGI_BNO_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA1" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA3" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NUM1" Type="Decimal" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="Decimal" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="DateTime" />
+          <Property Name="USER_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="LOCK_DATE" Type="DateTime" />
+          <Property Name="LOCK_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="C_L206D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="DECISION_REQUISITION_NO" />
+            <PropertyRef Name="DECISION_REQUISITION_TYPE" />
+            <PropertyRef Name="POLICY_DECISION_BNO" />
+            <PropertyRef Name="PLAN_TYPE" />
+            <PropertyRef Name="TRUST_BUDGET_UM" />
+          </Key>
+          <Property Name="CCN" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DECISION_REQUISITION_NO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DECISION_REQUISITION_TYPE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="POLICY_DECISION_BNO" Type="String" MaxLength="5" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PLAN_TYPE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TRUST_BUDGET_UM" Type="String" MaxLength="5" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="BNOBETU_CONSUMPTION_AMT" Type="Int64" />
+          <Property Name="PREV_MORE_CONSUMPTION_SUM" Type="Int64" />
+          <Property Name="PREV_CONSUMPTION_SUM" Type="Int64" />
+          <Property Name="CURR_CONSUMPTION_SUM" Type="Int64" />
+          <Property Name="NEXT_CONSUMPTION_SUM" Type="Int64" />
+          <Property Name="PREV_CONSUMPTION_4M" Type="Int64" />
+          <Property Name="PREV_CONSUMPTION_5M" Type="Int64" />
+          <Property Name="PREV_CONSUMPTION_6M" Type="Int64" />
+          <Property Name="PREV_CONSUMPTION_7M" Type="Int64" />
+          <Property Name="PREV_CONSUMPTION_8M" Type="Int64" />
+          <Property Name="PREV_CONSUMPTION_9M" Type="Int64" />
+          <Property Name="PREV_CONSUMPTION_10M" Type="Int64" />
+          <Property Name="PREV_CONSUMPTION_11M" Type="Int64" />
+          <Property Name="PREV_CONSUMPTION_12M" Type="Int64" />
+          <Property Name="PREV_CONSUMPTION_13M" Type="Int64" />
+          <Property Name="PREV_CONSUMPTION_14M" Type="Int64" />
+          <Property Name="PREV_CONSUMPTION_15M" Type="Int64" />
+          <Property Name="CURR_CONSUMPTION_4M" Type="Int64" />
+          <Property Name="CURR_CONSUMPTION_5M" Type="Int64" />
+          <Property Name="CURR_CONSUMPTION_6M" Type="Int64" />
+          <Property Name="CURR_CONSUMPTION_7M" Type="Int64" />
+          <Property Name="CURR_CONSUMPTION_8M" Type="Int64" />
+          <Property Name="CURR_CONSUMPTION_9M" Type="Int64" />
+          <Property Name="CURR_CONSUMPTION_10M" Type="Int64" />
+          <Property Name="CURR_CONSUMPTION_11M" Type="Int64" />
+          <Property Name="CURR_CONSUMPTION_12M" Type="Int64" />
+          <Property Name="CURR_CONSUMPTION_13M" Type="Int64" />
+          <Property Name="CURR_CONSUMPTION_14M" Type="Int64" />
+          <Property Name="CURR_CONSUMPTION_15M" Type="Int64" />
+          <Property Name="NEXT_CONSUMPTION_4M" Type="Int64" />
+          <Property Name="NEXT_CONSUMPTION_5M" Type="Int64" />
+          <Property Name="NEXT_CONSUMPTION_6M" Type="Int64" />
+          <Property Name="NEXT_CONSUMPTION_7M" Type="Int64" />
+          <Property Name="NEXT_CONSUMPTION_8M" Type="Int64" />
+          <Property Name="NEXT_CONSUMPTION_9M" Type="Int64" />
+          <Property Name="NEXT_CONSUMPTION_10M" Type="Int64" />
+          <Property Name="NEXT_CONSUMPTION_11M" Type="Int64" />
+          <Property Name="NEXT_CONSUMPTION_12M" Type="Int64" />
+          <Property Name="NEXT_CONSUMPTION_13M" Type="Int64" />
+          <Property Name="NEXT_CONSUMPTION_14M" Type="Int64" />
+          <Property Name="NEXT_CONSUMPTION_15M" Type="Int64" />
+          <Property Name="USER_ALPHA1" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA3" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NUM1" Type="Decimal" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="Decimal" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="DateTime" />
+          <Property Name="USER_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="LOCK_DATE" Type="DateTime" />
+          <Property Name="LOCK_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="C_L301D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="DECISION_REQUISITION_NO" />
+            <PropertyRef Name="DECISION_TYPE" />
+            <PropertyRef Name="DECISION_BNO" />
+            <PropertyRef Name="TYPE_CODE" />
+            <PropertyRef Name="JOURNAL_NO" />
+            <PropertyRef Name="DETAIL_NO" />
+          </Key>
+          <Property Name="CCN" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DECISION_REQUISITION_NO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DECISION_TYPE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DECISION_BNO" Type="String" MaxLength="5" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TYPE_CODE" Type="String" MaxLength="2" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="JOURNAL_NO" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DETAIL_NO" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="BUDGET_UM" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="JOURNAL_AMT" Type="Int64" />
+          <Property Name="CHECK_SCHED_DATE" Type="DateTime" />
+          <Property Name="CHECK_ACT_DATE" Type="DateTime" />
+          <Property Name="ITEM_REMARKS" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA1" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA3" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NUM1" Type="Decimal" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="Decimal" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="DateTime" />
+          <Property Name="USER_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="LOCK_DATE" Type="DateTime" />
+          <Property Name="LOCK_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="C_L302D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="DECISION_REQUISITION_NO" />
+            <PropertyRef Name="DECISION_TYPE" />
+            <PropertyRef Name="DECISION_BNO" />
+            <PropertyRef Name="TYPE_CODE" />
+            <PropertyRef Name="JOURNAL_NO" />
+            <PropertyRef Name="DETAIL_NO" />
+            <PropertyRef Name="KOTEISISAN_NO" />
+            <PropertyRef Name="REVISION" />
+          </Key>
+          <Property Name="CCN" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DECISION_REQUISITION_NO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DECISION_TYPE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DECISION_BNO" Type="String" MaxLength="5" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TYPE_CODE" Type="String" MaxLength="2" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="JOURNAL_NO" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DETAIL_NO" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="KOTEISISAN_NO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="REVISION" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DIVIDE_REMARKS" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="AMOUNT" Type="Int64" />
+          <Property Name="DIVIDE_ACT_DATE" Type="DateTime" />
+          <Property Name="USER_ALPHA1" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA3" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NUM1" Type="Decimal" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="Decimal" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="DateTime" />
+          <Property Name="USER_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="LOCK_DATE" Type="DateTime" />
+          <Property Name="LOCK_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="C_L303D">
+          <Key>
+            <PropertyRef Name="KOTEISISAN_NO" />
+            <PropertyRef Name="REVISION" />
+          </Key>
+          <Property Name="KOTEISISAN_NO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="REVISION" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="AMOUNT" Type="Int64" />
+          <Property Name="REPAY_DATE" Type="DateTime" />
+          <Property Name="ITEM_REMARKS" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA1" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA3" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NUM1" Type="Decimal" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="Decimal" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="DateTime" />
+          <Property Name="USER_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="LOCK_DATE" Type="DateTime" />
+          <Property Name="LOCK_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityContainer Name="WapEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="C_L201D" EntityType="Self.C_L201D" />
+          <EntitySet Name="C_L202D" EntityType="Self.C_L202D" />
+          <EntitySet Name="C_L203D" EntityType="Self.C_L203D" />
+          <EntitySet Name="C_L204D" EntityType="Self.C_L204D" />
+          <EntitySet Name="C_L205D" EntityType="Self.C_L205D" />
+          <EntitySet Name="C_L206D" EntityType="Self.C_L206D" />
+          <EntitySet Name="C_L301D" EntityType="Self.C_L301D" />
+          <EntitySet Name="C_L302D" EntityType="Self.C_L302D" />
+          <EntitySet Name="C_L303D" EntityType="Self.C_L303D" />
+          <EntitySet Name="C_L109D" EntityType="Model.C_L109D" />
+          <EntitySet Name="C_L101V" EntityType="Model.C_L101V" />
+          <EntitySet Name="C_L102V" EntityType="Model.C_L102V" />
+          <EntitySet Name="C_L103V" EntityType="Model.C_L103V" />
+          <EntitySet Name="C_L104V" EntityType="Model.C_L104V" />
+          <EntitySet Name="C_L105D" EntityType="Model.C_L105D" />
+          <EntitySet Name="C_L106D" EntityType="Model.C_L106D" />
+          <EntitySet Name="ABC" EntityType="Model.ABC" />
+          <EntitySet Name="C_L110D" EntityType="Model.C_L110D" />
+          <EntitySet Name="C_L111D" EntityType="Model.C_L111D" />
+        </EntityContainer>
+        <EntityType Name="C_L109D">
+          <Key>
+            <PropertyRef Name="MESSAGE_CD" />
+          </Key>
+          <Property Name="MESSAGE_CD" Type="String" Nullable="false" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="MESSAGE" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="MESSAGE_LEVEL" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA1" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA3" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NUM1" Type="Decimal" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="Decimal" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="DateTime" />
+          <Property Name="USER_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="LOCK_DATE" Type="DateTime" />
+          <Property Name="LOCK_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="C_L101V">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="USER_ID" />
+          </Key>
+          <Property Name="CCN" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ID" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NAME" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="C_L102V">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="ORGANIZATION_ID" />
+          </Key>
+          <Property Name="CCN" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="ORGANIZATION_ID" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="ORGANIZATION_NAME" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="C_L103V">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="ROLE_ID" />
+          </Key>
+          <Property Name="CCN" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="ROLE_ID" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="ROLE_NAME" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="C_L104V">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="USER_ID" />
+            <PropertyRef Name="ORGANIZATION_ID" />
+          </Key>
+          <Property Name="CCN" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ID" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="ORGANIZATION_ID" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="ROLE_ID" Type="String" MaxLength="4" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="C_L105D">
+          <Key>
+            <PropertyRef Name="MENU_ID" />
+          </Key>
+          <Property Name="MENU_ID" Type="String" Nullable="false" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="TITLE" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="MENU_LIMIT_FLG" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA1" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA3" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NUM1" Type="Decimal" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="Decimal" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="DateTime" />
+          <Property Name="USER_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="LOCK_DATE" Type="DateTime" />
+          <Property Name="LOCK_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="C_L106D">
+          <Key>
+            <PropertyRef Name="MENU_ID" />
+            <PropertyRef Name="ORGANIZATION_ID" />
+          </Key>
+          <Property Name="MENU_ID" Type="String" Nullable="false" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="ORGANIZATION_ID" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA1" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA3" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NUM1" Type="Decimal" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="Decimal" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="DateTime" />
+          <Property Name="USER_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="LOCK_DATE" Type="DateTime" />
+          <Property Name="LOCK_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="ABC">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="ABC1" />
+          </Key>
+          <Property Name="CCN" Type="String" Nullable="false" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="ABC1" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RS_IN" Type="Int16" />
+          <Property Name="RS_OUT" Type="Int16" />
+          <Property Name="CYCLE_COUNT_INTVL" Type="Int16" />
+          <Property Name="WO_COMP_TOLER_QTY_PCT" Type="Decimal" Precision="6" Scale="4" />
+          <Property Name="CYCLE_COUNT_TOLER_PCT" Type="Decimal" Precision="6" Scale="4" />
+          <Property Name="CYCLE_COUNT_TOLER_AMT" Type="Decimal" Precision="24" Scale="4" />
+          <Property Name="RS_IN_HRS" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="RS_OUT_HRS" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA1" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA3" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NUM1" Type="Decimal" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="Decimal" Precision="24" Scale="4" />
+          <Property Name="USER_NUM3" Type="Decimal" Precision="24" Scale="4" />
+          <Property Name="USER_DATE" Type="DateTime" />
+          <Property Name="USER_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="C_L110D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="USER_ID" />
+            <PropertyRef Name="MENU_ID" />
+          </Key>
+          <Property Name="CCN" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ID" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="MENU_ID" Type="String" Nullable="false" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="ITEMVALUE" Type="String" MaxLength="3000" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA1" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA3" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NUM1" Type="Decimal" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="Decimal" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="DateTime" />
+          <Property Name="USER_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="LOCK_DATE" Type="DateTime" />
+          <Property Name="LOCK_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="C_L111D">
+          <Key>
+            <PropertyRef Name="CCN" />
+            <PropertyRef Name="MAS_LOC" />
+            <PropertyRef Name="CODE_KEY1" />
+            <PropertyRef Name="CODE_KEY2" />
+          </Key>
+          <Property Name="CCN" Type="String" Nullable="false" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="MAS_LOC" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="CODE_KEY1" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CODE_KEY2" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT1" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT2" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT3" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT4" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT5" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT6" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT7" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT8" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT9" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT10" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT11" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT12" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT13" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT14" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT15" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT16" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT17" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT18" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT19" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_SHORT20" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_LONG1" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_LONG2" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_LONG3" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_LONG4" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="CHARACTERS_LONG5" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="NUMERICAL1" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL2" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL3" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL4" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL5" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL6" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL7" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL8" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL9" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="NUMERICAL10" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="LINE_BEF1" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_BEF2" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_BEF3" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_BEF4" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_BEF5" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_BEF6" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_BEF7" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_BEF8" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_BEF9" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_BEF10" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_AFT1" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_AFT2" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_AFT3" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_AFT4" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_AFT5" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_AFT6" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_AFT7" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_AFT8" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_AFT9" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_AFT10" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA1" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="USER_ALPHA3" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="USER_NUM1" Type="Decimal" Precision="11" Scale="4" />
+          <Property Name="USER_NUM2" Type="Decimal" Precision="13" Scale="4" />
+          <Property Name="USER_NUM3" Type="Decimal" Precision="15" Scale="4" />
+          <Property Name="USER_DATE" Type="DateTime" />
+          <Property Name="USER_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="LOCK_DATE" Type="DateTime" />
+          <Property Name="LOCK_TIME" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="INSERT_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_DTM" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_PROGRAM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="UPDATE_ID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ModelStoreContainer" CdmEntityContainer="WapEntities">
+          <EntitySetMapping Name="C_L201D">
+            <EntityTypeMapping TypeName="Model.C_L201D">
+              <MappingFragment StoreEntitySet="C_L201D">
+                <ScalarProperty Name="CCN" ColumnName="CCN" />
+                <ScalarProperty Name="BUSINESS_PLAN_NO" ColumnName="BUSINESS_PLAN_NO" />
+                <ScalarProperty Name="BNO" ColumnName="BNO" />
+                <ScalarProperty Name="BUDGET_UM" ColumnName="BUDGET_UM" />
+                <ScalarProperty Name="PROJECT_CODE" ColumnName="PROJECT_CODE" />
+                <ScalarProperty Name="PROJECT_TYPE" ColumnName="PROJECT_TYPE" />
+                <ScalarProperty Name="PLAN_NAME" ColumnName="PLAN_NAME" />
+                <ScalarProperty Name="DATE_ST" ColumnName="DATE_ST" />
+                <ScalarProperty Name="DATE_ED" ColumnName="DATE_ED" />
+                <ScalarProperty Name="FIRST_APPLY_DATE" ColumnName="FIRST_APPLY_DATE" />
+                <ScalarProperty Name="FIRST_APPLY_USER" ColumnName="FIRST_APPLY_USER" />
+                <ScalarProperty Name="FIRST_BUMON_APPR_DATE" ColumnName="FIRST_BUMON_APPR_DATE" />
+                <ScalarProperty Name="FIRST_BUMON_APPR_USER" ColumnName="FIRST_BUMON_APPR_USER" />
+                <ScalarProperty Name="FIRST_KEIRI_APPR_DATE" ColumnName="FIRST_KEIRI_APPR_DATE" />
+                <ScalarProperty Name="FIRST_KEIRI_APPR_USER" ColumnName="FIRST_KEIRI_APPR_USER" />
+                <ScalarProperty Name="APPLY_DATE" ColumnName="APPLY_DATE" />
+                <ScalarProperty Name="APPLY_USER" ColumnName="APPLY_USER" />
+                <ScalarProperty Name="BUMON_APPR_DATE" ColumnName="BUMON_APPR_DATE" />
+                <ScalarProperty Name="BUMON_APPR_USER" ColumnName="BUMON_APPR_USER" />
+                <ScalarProperty Name="KEIRI_APPR_DATE" ColumnName="KEIRI_APPR_DATE" />
+                <ScalarProperty Name="KEIRI_APPR_USER" ColumnName="KEIRI_APPR_USER" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="FIRST_PLAN" ColumnName="FIRST_PLAN" />
+                <ScalarProperty Name="CURRENT_PLAN" ColumnName="CURRENT_PLAN" />
+                <ScalarProperty Name="COMP_FLG" ColumnName="COMP_FLG" />
+                <ScalarProperty Name="USER_ALPHA1" ColumnName="USER_ALPHA1" />
+                <ScalarProperty Name="USER_ALPHA2" ColumnName="USER_ALPHA2" />
+                <ScalarProperty Name="USER_ALPHA3" ColumnName="USER_ALPHA3" />
+                <ScalarProperty Name="USER_NUM1" ColumnName="USER_NUM1" />
+                <ScalarProperty Name="USER_NUM2" ColumnName="USER_NUM2" />
+                <ScalarProperty Name="USER_NUM3" ColumnName="USER_NUM3" />
+                <ScalarProperty Name="USER_DATE" ColumnName="USER_DATE" />
+                <ScalarProperty Name="USER_TIME" ColumnName="USER_TIME" />
+                <ScalarProperty Name="LOCK_DATE" ColumnName="LOCK_DATE" />
+                <ScalarProperty Name="LOCK_TIME" ColumnName="LOCK_TIME" />
+                <ScalarProperty Name="INSERT_DTM" ColumnName="INSERT_DTM" />
+                <ScalarProperty Name="INSERT_PROGRAM" ColumnName="INSERT_PROGRAM" />
+                <ScalarProperty Name="INSERT_ID" ColumnName="INSERT_ID" />
+                <ScalarProperty Name="UPDATE_DTM" ColumnName="UPDATE_DTM" />
+                <ScalarProperty Name="UPDATE_PROGRAM" ColumnName="UPDATE_PROGRAM" />
+                <ScalarProperty Name="UPDATE_ID" ColumnName="UPDATE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L202D">
+            <EntityTypeMapping TypeName="Model.C_L202D">
+              <MappingFragment StoreEntitySet="C_L202D">
+                <ScalarProperty Name="CCN" ColumnName="CCN" />
+                <ScalarProperty Name="BUSINESS_PLAN_NO" ColumnName="BUSINESS_PLAN_NO" />
+                <ScalarProperty Name="BNO" ColumnName="BNO" />
+                <ScalarProperty Name="PLAN_TYPE" ColumnName="PLAN_TYPE" />
+                <ScalarProperty Name="HISTORY_KUBUN" ColumnName="HISTORY_KUBUN" />
+                <ScalarProperty Name="BUSINESS_PLAN_SUM" ColumnName="BUSINESS_PLAN_SUM" />
+                <ScalarProperty Name="PREV_MORE_PLAN_SUM" ColumnName="PREV_MORE_PLAN_SUM" />
+                <ScalarProperty Name="PREV_PLAN_SUM" ColumnName="PREV_PLAN_SUM" />
+                <ScalarProperty Name="CURR_PLAN_SUM" ColumnName="CURR_PLAN_SUM" />
+                <ScalarProperty Name="NEXT_PLAN_SUM" ColumnName="NEXT_PLAN_SUM" />
+                <ScalarProperty Name="AF2Y_PLAN_SUM" ColumnName="AF2Y_PLAN_SUM" />
+                <ScalarProperty Name="NEXT_MORE_PLAN_SUM" ColumnName="NEXT_MORE_PLAN_SUM" />
+                <ScalarProperty Name="PREV_PLAN_4M" ColumnName="PREV_PLAN_4M" />
+                <ScalarProperty Name="PREV_PLAN_5M" ColumnName="PREV_PLAN_5M" />
+                <ScalarProperty Name="PREV_PLAN_6M" ColumnName="PREV_PLAN_6M" />
+                <ScalarProperty Name="PREV_PLAN_7M" ColumnName="PREV_PLAN_7M" />
+                <ScalarProperty Name="PREV_PLAN_8M" ColumnName="PREV_PLAN_8M" />
+                <ScalarProperty Name="PREV_PLAN_9M" ColumnName="PREV_PLAN_9M" />
+                <ScalarProperty Name="PREV_PLAN_10M" ColumnName="PREV_PLAN_10M" />
+                <ScalarProperty Name="PREV_PLAN_11M" ColumnName="PREV_PLAN_11M" />
+                <ScalarProperty Name="PREV_PLAN_12M" ColumnName="PREV_PLAN_12M" />
+                <ScalarProperty Name="PREV_PLAN_13M" ColumnName="PREV_PLAN_13M" />
+                <ScalarProperty Name="PREV_PLAN_14M" ColumnName="PREV_PLAN_14M" />
+                <ScalarProperty Name="PREV_PLAN_15M" ColumnName="PREV_PLAN_15M" />
+                <ScalarProperty Name="CURR_PLAN_4M" ColumnName="CURR_PLAN_4M" />
+                <ScalarProperty Name="CURR_PLAN_5M" ColumnName="CURR_PLAN_5M" />
+                <ScalarProperty Name="CURR_PLAN_6M" ColumnName="CURR_PLAN_6M" />
+                <ScalarProperty Name="CURR_PLAN_7M" ColumnName="CURR_PLAN_7M" />
+                <ScalarProperty Name="CURR_PLAN_8M" ColumnName="CURR_PLAN_8M" />
+                <ScalarProperty Name="CURR_PLAN_9M" ColumnName="CURR_PLAN_9M" />
+                <ScalarProperty Name="CURR_PLAN_10M" ColumnName="CURR_PLAN_10M" />
+                <ScalarProperty Name="CURR_PLAN_11M" ColumnName="CURR_PLAN_11M" />
+                <ScalarProperty Name="CURR_PLAN_12M" ColumnName="CURR_PLAN_12M" />
+                <ScalarProperty Name="CURR_PLAN_13M" ColumnName="CURR_PLAN_13M" />
+                <ScalarProperty Name="CURR_PLAN_14M" ColumnName="CURR_PLAN_14M" />
+                <ScalarProperty Name="CURR_PLAN_15M" ColumnName="CURR_PLAN_15M" />
+                <ScalarProperty Name="NEXT_PLAN_4M" ColumnName="NEXT_PLAN_4M" />
+                <ScalarProperty Name="NEXT_PLAN_5M" ColumnName="NEXT_PLAN_5M" />
+                <ScalarProperty Name="NEXT_PLAN_6M" ColumnName="NEXT_PLAN_6M" />
+                <ScalarProperty Name="NEXT_PLAN_7M" ColumnName="NEXT_PLAN_7M" />
+                <ScalarProperty Name="NEXT_PLAN_8M" ColumnName="NEXT_PLAN_8M" />
+                <ScalarProperty Name="NEXT_PLAN_9M" ColumnName="NEXT_PLAN_9M" />
+                <ScalarProperty Name="NEXT_PLAN_10M" ColumnName="NEXT_PLAN_10M" />
+                <ScalarProperty Name="NEXT_PLAN_11M" ColumnName="NEXT_PLAN_11M" />
+                <ScalarProperty Name="NEXT_PLAN_12M" ColumnName="NEXT_PLAN_12M" />
+                <ScalarProperty Name="NEXT_PLAN_13M" ColumnName="NEXT_PLAN_13M" />
+                <ScalarProperty Name="NEXT_PLAN_14M" ColumnName="NEXT_PLAN_14M" />
+                <ScalarProperty Name="NEXT_PLAN_15M" ColumnName="NEXT_PLAN_15M" />
+                <ScalarProperty Name="AF2Y_PLAN_4M" ColumnName="AF2Y_PLAN_4M" />
+                <ScalarProperty Name="AF2Y_PLAN_5M" ColumnName="AF2Y_PLAN_5M" />
+                <ScalarProperty Name="AF2Y_PLAN_6M" ColumnName="AF2Y_PLAN_6M" />
+                <ScalarProperty Name="AF2Y_PLAN_7M" ColumnName="AF2Y_PLAN_7M" />
+                <ScalarProperty Name="AF2Y_PLAN_8M" ColumnName="AF2Y_PLAN_8M" />
+                <ScalarProperty Name="AF2Y_PLAN_9M" ColumnName="AF2Y_PLAN_9M" />
+                <ScalarProperty Name="AF2Y_PLAN_10M" ColumnName="AF2Y_PLAN_10M" />
+                <ScalarProperty Name="AF2Y_PLAN_11M" ColumnName="AF2Y_PLAN_11M" />
+                <ScalarProperty Name="AF2Y_PLAN_12M" ColumnName="AF2Y_PLAN_12M" />
+                <ScalarProperty Name="AF2Y_PLAN_13M" ColumnName="AF2Y_PLAN_13M" />
+                <ScalarProperty Name="AF2Y_PLAN_14M" ColumnName="AF2Y_PLAN_14M" />
+                <ScalarProperty Name="AF2Y_PLAN_15M" ColumnName="AF2Y_PLAN_15M" />
+                <ScalarProperty Name="USER_ALPHA1" ColumnName="USER_ALPHA1" />
+                <ScalarProperty Name="USER_ALPHA2" ColumnName="USER_ALPHA2" />
+                <ScalarProperty Name="USER_ALPHA3" ColumnName="USER_ALPHA3" />
+                <ScalarProperty Name="USER_NUM1" ColumnName="USER_NUM1" />
+                <ScalarProperty Name="USER_NUM2" ColumnName="USER_NUM2" />
+                <ScalarProperty Name="USER_NUM3" ColumnName="USER_NUM3" />
+                <ScalarProperty Name="USER_DATE" ColumnName="USER_DATE" />
+                <ScalarProperty Name="USER_TIME" ColumnName="USER_TIME" />
+                <ScalarProperty Name="LOCK_DATE" ColumnName="LOCK_DATE" />
+                <ScalarProperty Name="LOCK_TIME" ColumnName="LOCK_TIME" />
+                <ScalarProperty Name="INSERT_DTM" ColumnName="INSERT_DTM" />
+                <ScalarProperty Name="INSERT_PROGRAM" ColumnName="INSERT_PROGRAM" />
+                <ScalarProperty Name="INSERT_ID" ColumnName="INSERT_ID" />
+                <ScalarProperty Name="UPDATE_DTM" ColumnName="UPDATE_DTM" />
+                <ScalarProperty Name="UPDATE_PROGRAM" ColumnName="UPDATE_PROGRAM" />
+                <ScalarProperty Name="UPDATE_ID" ColumnName="UPDATE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L203D">
+            <EntityTypeMapping TypeName="Model.C_L203D">
+              <MappingFragment StoreEntitySet="C_L203D">
+                <ScalarProperty Name="CCN" ColumnName="CCN" />
+                <ScalarProperty Name="BUSINESS_PLAN_NO" ColumnName="BUSINESS_PLAN_NO" />
+                <ScalarProperty Name="BNO" ColumnName="BNO" />
+                <ScalarProperty Name="PLAN_TYPE" ColumnName="PLAN_TYPE" />
+                <ScalarProperty Name="HISTORY_KUBUN" ColumnName="HISTORY_KUBUN" />
+                <ScalarProperty Name="RINGI_KESSAI_SUM" ColumnName="RINGI_KESSAI_SUM" />
+                <ScalarProperty Name="PREV_MORE_KESSAI_SUM" ColumnName="PREV_MORE_KESSAI_SUM" />
+                <ScalarProperty Name="PREV_KESSAI_SUM" ColumnName="PREV_KESSAI_SUM" />
+                <ScalarProperty Name="CURR_KESSAI_SUM" ColumnName="CURR_KESSAI_SUM" />
+                <ScalarProperty Name="NEXT_KESSAI_SUM" ColumnName="NEXT_KESSAI_SUM" />
+                <ScalarProperty Name="AF2Y_KESSAI_SUM" ColumnName="AF2Y_KESSAI_SUM" />
+                <ScalarProperty Name="NEXT_MORE_KESSAI_SUM" ColumnName="NEXT_MORE_KESSAI_SUM" />
+                <ScalarProperty Name="PREV_KESSAI_4M" ColumnName="PREV_KESSAI_4M" />
+                <ScalarProperty Name="PREV_KESSAI_5M" ColumnName="PREV_KESSAI_5M" />
+                <ScalarProperty Name="PREV_KESSAI_6M" ColumnName="PREV_KESSAI_6M" />
+                <ScalarProperty Name="PREV_KESSAI_7M" ColumnName="PREV_KESSAI_7M" />
+                <ScalarProperty Name="PREV_KESSAI_8M" ColumnName="PREV_KESSAI_8M" />
+                <ScalarProperty Name="PREV_KESSAI_9M" ColumnName="PREV_KESSAI_9M" />
+                <ScalarProperty Name="PREV_KESSAI_10M" ColumnName="PREV_KESSAI_10M" />
+                <ScalarProperty Name="PREV_KESSAI_11M" ColumnName="PREV_KESSAI_11M" />
+                <ScalarProperty Name="PREV_KESSAI_12M" ColumnName="PREV_KESSAI_12M" />
+                <ScalarProperty Name="PREV_KESSAI_13M" ColumnName="PREV_KESSAI_13M" />
+                <ScalarProperty Name="PREV_KESSAI_14M" ColumnName="PREV_KESSAI_14M" />
+                <ScalarProperty Name="PREV_KESSAI_15M" ColumnName="PREV_KESSAI_15M" />
+                <ScalarProperty Name="CURR_KESSAI_4M" ColumnName="CURR_KESSAI_4M" />
+                <ScalarProperty Name="CURR_KESSAI_5M" ColumnName="CURR_KESSAI_5M" />
+                <ScalarProperty Name="CURR_KESSAI_6M" ColumnName="CURR_KESSAI_6M" />
+                <ScalarProperty Name="CURR_KESSAI_7M" ColumnName="CURR_KESSAI_7M" />
+                <ScalarProperty Name="CURR_KESSAI_8M" ColumnName="CURR_KESSAI_8M" />
+                <ScalarProperty Name="CURR_KESSAI_9M" ColumnName="CURR_KESSAI_9M" />
+                <ScalarProperty Name="CURR_KESSAI_10M" ColumnName="CURR_KESSAI_10M" />
+                <ScalarProperty Name="CURR_KESSAI_11M" ColumnName="CURR_KESSAI_11M" />
+                <ScalarProperty Name="CURR_KESSAI_12M" ColumnName="CURR_KESSAI_12M" />
+                <ScalarProperty Name="CURR_KESSAI_13M" ColumnName="CURR_KESSAI_13M" />
+                <ScalarProperty Name="CURR_KESSAI_14M" ColumnName="CURR_KESSAI_14M" />
+                <ScalarProperty Name="CURR_KESSAI_15M" ColumnName="CURR_KESSAI_15M" />
+                <ScalarProperty Name="NEXT_KESSAI_4M" ColumnName="NEXT_KESSAI_4M" />
+                <ScalarProperty Name="NEXT_KESSAI_5M" ColumnName="NEXT_KESSAI_5M" />
+                <ScalarProperty Name="NEXT_KESSAI_6M" ColumnName="NEXT_KESSAI_6M" />
+                <ScalarProperty Name="NEXT_KESSAI_7M" ColumnName="NEXT_KESSAI_7M" />
+                <ScalarProperty Name="NEXT_KESSAI_8M" ColumnName="NEXT_KESSAI_8M" />
+                <ScalarProperty Name="NEXT_KESSAI_9M" ColumnName="NEXT_KESSAI_9M" />
+                <ScalarProperty Name="NEXT_KESSAI_10M" ColumnName="NEXT_KESSAI_10M" />
+                <ScalarProperty Name="NEXT_KESSAI_11M" ColumnName="NEXT_KESSAI_11M" />
+                <ScalarProperty Name="NEXT_KESSAI_12M" ColumnName="NEXT_KESSAI_12M" />
+                <ScalarProperty Name="NEXT_KESSAI_13M" ColumnName="NEXT_KESSAI_13M" />
+                <ScalarProperty Name="NEXT_KESSAI_14M" ColumnName="NEXT_KESSAI_14M" />
+                <ScalarProperty Name="NEXT_KESSAI_15M" ColumnName="NEXT_KESSAI_15M" />
+                <ScalarProperty Name="AF2Y_KESSAI_4M" ColumnName="AF2Y_KESSAI_4M" />
+                <ScalarProperty Name="AF2Y_KESSAI_5M" ColumnName="AF2Y_KESSAI_5M" />
+                <ScalarProperty Name="AF2Y_KESSAI_6M" ColumnName="AF2Y_KESSAI_6M" />
+                <ScalarProperty Name="AF2Y_KESSAI_7M" ColumnName="AF2Y_KESSAI_7M" />
+                <ScalarProperty Name="AF2Y_KESSAI_8M" ColumnName="AF2Y_KESSAI_8M" />
+                <ScalarProperty Name="AF2Y_KESSAI_9M" ColumnName="AF2Y_KESSAI_9M" />
+                <ScalarProperty Name="AF2Y_KESSAI_10M" ColumnName="AF2Y_KESSAI_10M" />
+                <ScalarProperty Name="AF2Y_KESSAI_11M" ColumnName="AF2Y_KESSAI_11M" />
+                <ScalarProperty Name="AF2Y_KESSAI_12M" ColumnName="AF2Y_KESSAI_12M" />
+                <ScalarProperty Name="AF2Y_KESSAI_13M" ColumnName="AF2Y_KESSAI_13M" />
+                <ScalarProperty Name="AF2Y_KESSAI_14M" ColumnName="AF2Y_KESSAI_14M" />
+                <ScalarProperty Name="AF2Y_KESSAI_15M" ColumnName="AF2Y_KESSAI_15M" />
+                <ScalarProperty Name="USER_ALPHA1" ColumnName="USER_ALPHA1" />
+                <ScalarProperty Name="USER_ALPHA2" ColumnName="USER_ALPHA2" />
+                <ScalarProperty Name="USER_ALPHA3" ColumnName="USER_ALPHA3" />
+                <ScalarProperty Name="USER_NUM1" ColumnName="USER_NUM1" />
+                <ScalarProperty Name="USER_NUM2" ColumnName="USER_NUM2" />
+                <ScalarProperty Name="USER_NUM3" ColumnName="USER_NUM3" />
+                <ScalarProperty Name="USER_DATE" ColumnName="USER_DATE" />
+                <ScalarProperty Name="USER_TIME" ColumnName="USER_TIME" />
+                <ScalarProperty Name="LOCK_DATE" ColumnName="LOCK_DATE" />
+                <ScalarProperty Name="LOCK_TIME" ColumnName="LOCK_TIME" />
+                <ScalarProperty Name="INSERT_DTM" ColumnName="INSERT_DTM" />
+                <ScalarProperty Name="INSERT_PROGRAM" ColumnName="INSERT_PROGRAM" />
+                <ScalarProperty Name="INSERT_ID" ColumnName="INSERT_ID" />
+                <ScalarProperty Name="UPDATE_DTM" ColumnName="UPDATE_DTM" />
+                <ScalarProperty Name="UPDATE_PROGRAM" ColumnName="UPDATE_PROGRAM" />
+                <ScalarProperty Name="UPDATE_ID" ColumnName="UPDATE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L204D">
+            <EntityTypeMapping TypeName="Model.C_L204D">
+              <MappingFragment StoreEntitySet="C_L204D">
+                <ScalarProperty Name="CCN" ColumnName="CCN" />
+                <ScalarProperty Name="RINGI_KESSAI_NO" ColumnName="RINGI_KESSAI_NO" />
+                <ScalarProperty Name="RINGI_KESSAI_TYPE" ColumnName="RINGI_KESSAI_TYPE" />
+                <ScalarProperty Name="RINGI_NAME" ColumnName="RINGI_NAME" />
+                <ScalarProperty Name="DRAFT_BUDGET_UM" ColumnName="DRAFT_BUDGET_UM" />
+                <ScalarProperty Name="TRUST_BUDGET_UM" ColumnName="TRUST_BUDGET_UM" />
+                <ScalarProperty Name="BUSINESS_PLAN_NO" ColumnName="BUSINESS_PLAN_NO" />
+                <ScalarProperty Name="BUSINESS_PLAN_BNO" ColumnName="BUSINESS_PLAN_BNO" />
+                <ScalarProperty Name="RINGI_KESSAI_AMT" ColumnName="RINGI_KESSAI_AMT" />
+                <ScalarProperty Name="DATE_ST" ColumnName="DATE_ST" />
+                <ScalarProperty Name="DATE_ED" ColumnName="DATE_ED" />
+                <ScalarProperty Name="APPLY_DATE" ColumnName="APPLY_DATE" />
+                <ScalarProperty Name="APPLY_USER" ColumnName="APPLY_USER" />
+                <ScalarProperty Name="BUMON_APPR_DATE" ColumnName="BUMON_APPR_DATE" />
+                <ScalarProperty Name="BUMON_APPR_USER" ColumnName="BUMON_APPR_USER" />
+                <ScalarProperty Name="KEIRI_APPR_DATE" ColumnName="KEIRI_APPR_DATE" />
+                <ScalarProperty Name="KEIRI_APPR_USER" ColumnName="KEIRI_APPR_USER" />
+                <ScalarProperty Name="COMP_FLG" ColumnName="COMP_FLG" />
+                <ScalarProperty Name="USER_ALPHA1" ColumnName="USER_ALPHA1" />
+                <ScalarProperty Name="USER_ALPHA2" ColumnName="USER_ALPHA2" />
+                <ScalarProperty Name="USER_ALPHA3" ColumnName="USER_ALPHA3" />
+                <ScalarProperty Name="USER_NUM1" ColumnName="USER_NUM1" />
+                <ScalarProperty Name="USER_NUM2" ColumnName="USER_NUM2" />
+                <ScalarProperty Name="USER_NUM3" ColumnName="USER_NUM3" />
+                <ScalarProperty Name="USER_DATE" ColumnName="USER_DATE" />
+                <ScalarProperty Name="USER_TIME" ColumnName="USER_TIME" />
+                <ScalarProperty Name="LOCK_DATE" ColumnName="LOCK_DATE" />
+                <ScalarProperty Name="LOCK_TIME" ColumnName="LOCK_TIME" />
+                <ScalarProperty Name="INSERT_DTM" ColumnName="INSERT_DTM" />
+                <ScalarProperty Name="INSERT_PROGRAM" ColumnName="INSERT_PROGRAM" />
+                <ScalarProperty Name="INSERT_ID" ColumnName="INSERT_ID" />
+                <ScalarProperty Name="UPDATE_DTM" ColumnName="UPDATE_DTM" />
+                <ScalarProperty Name="UPDATE_PROGRAM" ColumnName="UPDATE_PROGRAM" />
+                <ScalarProperty Name="UPDATE_ID" ColumnName="UPDATE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L205D">
+            <EntityTypeMapping TypeName="Model.C_L205D">
+              <MappingFragment StoreEntitySet="C_L205D">
+                <ScalarProperty Name="CCN" ColumnName="CCN" />
+                <ScalarProperty Name="DECISION_REQUISITION_NO" ColumnName="DECISION_REQUISITION_NO" />
+                <ScalarProperty Name="DECISION_REQUISITION_TYPE" ColumnName="DECISION_REQUISITION_TYPE" />
+                <ScalarProperty Name="POLICY_DECISION_BNO" ColumnName="POLICY_DECISION_BNO" />
+                <ScalarProperty Name="PLAN_TYPE" ColumnName="PLAN_TYPE" />
+                <ScalarProperty Name="TRUST_BUDGET_UM" ColumnName="TRUST_BUDGET_UM" />
+                <ScalarProperty Name="BNOBETU_RINGI_KESSAI_AMT" ColumnName="BNOBETU_RINGI_KESSAI_AMT" />
+                <ScalarProperty Name="BNOBETU_CHECK_YM" ColumnName="BNOBETU_CHECK_YM" />
+                <ScalarProperty Name="RINGI_BNO_NAME" ColumnName="RINGI_BNO_NAME" />
+                <ScalarProperty Name="USER_ALPHA1" ColumnName="USER_ALPHA1" />
+                <ScalarProperty Name="USER_ALPHA2" ColumnName="USER_ALPHA2" />
+                <ScalarProperty Name="USER_ALPHA3" ColumnName="USER_ALPHA3" />
+                <ScalarProperty Name="USER_NUM1" ColumnName="USER_NUM1" />
+                <ScalarProperty Name="USER_NUM2" ColumnName="USER_NUM2" />
+                <ScalarProperty Name="USER_NUM3" ColumnName="USER_NUM3" />
+                <ScalarProperty Name="USER_DATE" ColumnName="USER_DATE" />
+                <ScalarProperty Name="USER_TIME" ColumnName="USER_TIME" />
+                <ScalarProperty Name="LOCK_DATE" ColumnName="LOCK_DATE" />
+                <ScalarProperty Name="LOCK_TIME" ColumnName="LOCK_TIME" />
+                <ScalarProperty Name="INSERT_DTM" ColumnName="INSERT_DTM" />
+                <ScalarProperty Name="INSERT_PROGRAM" ColumnName="INSERT_PROGRAM" />
+                <ScalarProperty Name="INSERT_ID" ColumnName="INSERT_ID" />
+                <ScalarProperty Name="UPDATE_DTM" ColumnName="UPDATE_DTM" />
+                <ScalarProperty Name="UPDATE_PROGRAM" ColumnName="UPDATE_PROGRAM" />
+                <ScalarProperty Name="UPDATE_ID" ColumnName="UPDATE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L206D">
+            <EntityTypeMapping TypeName="Model.C_L206D">
+              <MappingFragment StoreEntitySet="C_L206D">
+                <ScalarProperty Name="CCN" ColumnName="CCN" />
+                <ScalarProperty Name="DECISION_REQUISITION_NO" ColumnName="DECISION_REQUISITION_NO" />
+                <ScalarProperty Name="DECISION_REQUISITION_TYPE" ColumnName="DECISION_REQUISITION_TYPE" />
+                <ScalarProperty Name="POLICY_DECISION_BNO" ColumnName="POLICY_DECISION_BNO" />
+                <ScalarProperty Name="PLAN_TYPE" ColumnName="PLAN_TYPE" />
+                <ScalarProperty Name="TRUST_BUDGET_UM" ColumnName="TRUST_BUDGET_UM" />
+                <ScalarProperty Name="BNOBETU_CONSUMPTION_AMT" ColumnName="BNOBETU_CONSUMPTION_AMT" />
+                <ScalarProperty Name="PREV_MORE_CONSUMPTION_SUM" ColumnName="PREV_MORE_CONSUMPTION_SUM" />
+                <ScalarProperty Name="PREV_CONSUMPTION_SUM" ColumnName="PREV_CONSUMPTION_SUM" />
+                <ScalarProperty Name="CURR_CONSUMPTION_SUM" ColumnName="CURR_CONSUMPTION_SUM" />
+                <ScalarProperty Name="NEXT_CONSUMPTION_SUM" ColumnName="NEXT_CONSUMPTION_SUM" />
+                <ScalarProperty Name="PREV_CONSUMPTION_4M" ColumnName="PREV_CONSUMPTION_4M" />
+                <ScalarProperty Name="PREV_CONSUMPTION_5M" ColumnName="PREV_CONSUMPTION_5M" />
+                <ScalarProperty Name="PREV_CONSUMPTION_6M" ColumnName="PREV_CONSUMPTION_6M" />
+                <ScalarProperty Name="PREV_CONSUMPTION_7M" ColumnName="PREV_CONSUMPTION_7M" />
+                <ScalarProperty Name="PREV_CONSUMPTION_8M" ColumnName="PREV_CONSUMPTION_8M" />
+                <ScalarProperty Name="PREV_CONSUMPTION_9M" ColumnName="PREV_CONSUMPTION_9M" />
+                <ScalarProperty Name="PREV_CONSUMPTION_10M" ColumnName="PREV_CONSUMPTION_10M" />
+                <ScalarProperty Name="PREV_CONSUMPTION_11M" ColumnName="PREV_CONSUMPTION_11M" />
+                <ScalarProperty Name="PREV_CONSUMPTION_12M" ColumnName="PREV_CONSUMPTION_12M" />
+                <ScalarProperty Name="PREV_CONSUMPTION_13M" ColumnName="PREV_CONSUMPTION_13M" />
+                <ScalarProperty Name="PREV_CONSUMPTION_14M" ColumnName="PREV_CONSUMPTION_14M" />
+                <ScalarProperty Name="PREV_CONSUMPTION_15M" ColumnName="PREV_CONSUMPTION_15M" />
+                <ScalarProperty Name="CURR_CONSUMPTION_4M" ColumnName="CURR_CONSUMPTION_4M" />
+                <ScalarProperty Name="CURR_CONSUMPTION_5M" ColumnName="CURR_CONSUMPTION_5M" />
+                <ScalarProperty Name="CURR_CONSUMPTION_6M" ColumnName="CURR_CONSUMPTION_6M" />
+                <ScalarProperty Name="CURR_CONSUMPTION_7M" ColumnName="CURR_CONSUMPTION_7M" />
+                <ScalarProperty Name="CURR_CONSUMPTION_8M" ColumnName="CURR_CONSUMPTION_8M" />
+                <ScalarProperty Name="CURR_CONSUMPTION_9M" ColumnName="CURR_CONSUMPTION_9M" />
+                <ScalarProperty Name="CURR_CONSUMPTION_10M" ColumnName="CURR_CONSUMPTION_10M" />
+                <ScalarProperty Name="CURR_CONSUMPTION_11M" ColumnName="CURR_CONSUMPTION_11M" />
+                <ScalarProperty Name="CURR_CONSUMPTION_12M" ColumnName="CURR_CONSUMPTION_12M" />
+                <ScalarProperty Name="CURR_CONSUMPTION_13M" ColumnName="CURR_CONSUMPTION_13M" />
+                <ScalarProperty Name="CURR_CONSUMPTION_14M" ColumnName="CURR_CONSUMPTION_14M" />
+                <ScalarProperty Name="CURR_CONSUMPTION_15M" ColumnName="CURR_CONSUMPTION_15M" />
+                <ScalarProperty Name="NEXT_CONSUMPTION_4M" ColumnName="NEXT_CONSUMPTION_4M" />
+                <ScalarProperty Name="NEXT_CONSUMPTION_5M" ColumnName="NEXT_CONSUMPTION_5M" />
+                <ScalarProperty Name="NEXT_CONSUMPTION_6M" ColumnName="NEXT_CONSUMPTION_6M" />
+                <ScalarProperty Name="NEXT_CONSUMPTION_7M" ColumnName="NEXT_CONSUMPTION_7M" />
+                <ScalarProperty Name="NEXT_CONSUMPTION_8M" ColumnName="NEXT_CONSUMPTION_8M" />
+                <ScalarProperty Name="NEXT_CONSUMPTION_9M" ColumnName="NEXT_CONSUMPTION_9M" />
+                <ScalarProperty Name="NEXT_CONSUMPTION_10M" ColumnName="NEXT_CONSUMPTION_10M" />
+                <ScalarProperty Name="NEXT_CONSUMPTION_11M" ColumnName="NEXT_CONSUMPTION_11M" />
+                <ScalarProperty Name="NEXT_CONSUMPTION_12M" ColumnName="NEXT_CONSUMPTION_12M" />
+                <ScalarProperty Name="NEXT_CONSUMPTION_13M" ColumnName="NEXT_CONSUMPTION_13M" />
+                <ScalarProperty Name="NEXT_CONSUMPTION_14M" ColumnName="NEXT_CONSUMPTION_14M" />
+                <ScalarProperty Name="NEXT_CONSUMPTION_15M" ColumnName="NEXT_CONSUMPTION_15M" />
+                <ScalarProperty Name="USER_ALPHA1" ColumnName="USER_ALPHA1" />
+                <ScalarProperty Name="USER_ALPHA2" ColumnName="USER_ALPHA2" />
+                <ScalarProperty Name="USER_ALPHA3" ColumnName="USER_ALPHA3" />
+                <ScalarProperty Name="USER_NUM1" ColumnName="USER_NUM1" />
+                <ScalarProperty Name="USER_NUM2" ColumnName="USER_NUM2" />
+                <ScalarProperty Name="USER_NUM3" ColumnName="USER_NUM3" />
+                <ScalarProperty Name="USER_DATE" ColumnName="USER_DATE" />
+                <ScalarProperty Name="USER_TIME" ColumnName="USER_TIME" />
+                <ScalarProperty Name="LOCK_DATE" ColumnName="LOCK_DATE" />
+                <ScalarProperty Name="LOCK_TIME" ColumnName="LOCK_TIME" />
+                <ScalarProperty Name="INSERT_DTM" ColumnName="INSERT_DTM" />
+                <ScalarProperty Name="INSERT_PROGRAM" ColumnName="INSERT_PROGRAM" />
+                <ScalarProperty Name="INSERT_ID" ColumnName="INSERT_ID" />
+                <ScalarProperty Name="UPDATE_DTM" ColumnName="UPDATE_DTM" />
+                <ScalarProperty Name="UPDATE_PROGRAM" ColumnName="UPDATE_PROGRAM" />
+                <ScalarProperty Name="UPDATE_ID" ColumnName="UPDATE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L301D">
+            <EntityTypeMapping TypeName="Model.C_L301D">
+              <MappingFragment StoreEntitySet="C_L301D">
+                <ScalarProperty Name="CCN" ColumnName="CCN" />
+                <ScalarProperty Name="DECISION_REQUISITION_NO" ColumnName="DECISION_REQUISITION_NO" />
+                <ScalarProperty Name="DECISION_TYPE" ColumnName="DECISION_TYPE" />
+                <ScalarProperty Name="DECISION_BNO" ColumnName="DECISION_BNO" />
+                <ScalarProperty Name="TYPE_CODE" ColumnName="TYPE_CODE" />
+                <ScalarProperty Name="JOURNAL_NO" ColumnName="JOURNAL_NO" />
+                <ScalarProperty Name="DETAIL_NO" ColumnName="DETAIL_NO" />
+                <ScalarProperty Name="BUDGET_UM" ColumnName="BUDGET_UM" />
+                <ScalarProperty Name="JOURNAL_AMT" ColumnName="JOURNAL_AMT" />
+                <ScalarProperty Name="CHECK_SCHED_DATE" ColumnName="CHECK_SCHED_DATE" />
+                <ScalarProperty Name="CHECK_ACT_DATE" ColumnName="CHECK_ACT_DATE" />
+                <ScalarProperty Name="ITEM_REMARKS" ColumnName="ITEM_REMARKS" />
+                <ScalarProperty Name="USER_ALPHA1" ColumnName="USER_ALPHA1" />
+                <ScalarProperty Name="USER_ALPHA2" ColumnName="USER_ALPHA2" />
+                <ScalarProperty Name="USER_ALPHA3" ColumnName="USER_ALPHA3" />
+                <ScalarProperty Name="USER_NUM1" ColumnName="USER_NUM1" />
+                <ScalarProperty Name="USER_NUM2" ColumnName="USER_NUM2" />
+                <ScalarProperty Name="USER_NUM3" ColumnName="USER_NUM3" />
+                <ScalarProperty Name="USER_DATE" ColumnName="USER_DATE" />
+                <ScalarProperty Name="USER_TIME" ColumnName="USER_TIME" />
+                <ScalarProperty Name="LOCK_DATE" ColumnName="LOCK_DATE" />
+                <ScalarProperty Name="LOCK_TIME" ColumnName="LOCK_TIME" />
+                <ScalarProperty Name="INSERT_DTM" ColumnName="INSERT_DTM" />
+                <ScalarProperty Name="INSERT_PROGRAM" ColumnName="INSERT_PROGRAM" />
+                <ScalarProperty Name="INSERT_ID" ColumnName="INSERT_ID" />
+                <ScalarProperty Name="UPDATE_DTM" ColumnName="UPDATE_DTM" />
+                <ScalarProperty Name="UPDATE_PROGRAM" ColumnName="UPDATE_PROGRAM" />
+                <ScalarProperty Name="UPDATE_ID" ColumnName="UPDATE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L302D">
+            <EntityTypeMapping TypeName="Model.C_L302D">
+              <MappingFragment StoreEntitySet="C_L302D">
+                <ScalarProperty Name="CCN" ColumnName="CCN" />
+                <ScalarProperty Name="DECISION_REQUISITION_NO" ColumnName="DECISION_REQUISITION_NO" />
+                <ScalarProperty Name="DECISION_TYPE" ColumnName="DECISION_TYPE" />
+                <ScalarProperty Name="DECISION_BNO" ColumnName="DECISION_BNO" />
+                <ScalarProperty Name="TYPE_CODE" ColumnName="TYPE_CODE" />
+                <ScalarProperty Name="JOURNAL_NO" ColumnName="JOURNAL_NO" />
+                <ScalarProperty Name="DETAIL_NO" ColumnName="DETAIL_NO" />
+                <ScalarProperty Name="KOTEISISAN_NO" ColumnName="KOTEISISAN_NO" />
+                <ScalarProperty Name="REVISION" ColumnName="REVISION" />
+                <ScalarProperty Name="DIVIDE_REMARKS" ColumnName="DIVIDE_REMARKS" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="DIVIDE_ACT_DATE" ColumnName="DIVIDE_ACT_DATE" />
+                <ScalarProperty Name="USER_ALPHA1" ColumnName="USER_ALPHA1" />
+                <ScalarProperty Name="USER_ALPHA2" ColumnName="USER_ALPHA2" />
+                <ScalarProperty Name="USER_ALPHA3" ColumnName="USER_ALPHA3" />
+                <ScalarProperty Name="USER_NUM1" ColumnName="USER_NUM1" />
+                <ScalarProperty Name="USER_NUM2" ColumnName="USER_NUM2" />
+                <ScalarProperty Name="USER_NUM3" ColumnName="USER_NUM3" />
+                <ScalarProperty Name="USER_DATE" ColumnName="USER_DATE" />
+                <ScalarProperty Name="USER_TIME" ColumnName="USER_TIME" />
+                <ScalarProperty Name="LOCK_DATE" ColumnName="LOCK_DATE" />
+                <ScalarProperty Name="LOCK_TIME" ColumnName="LOCK_TIME" />
+                <ScalarProperty Name="INSERT_DTM" ColumnName="INSERT_DTM" />
+                <ScalarProperty Name="INSERT_PROGRAM" ColumnName="INSERT_PROGRAM" />
+                <ScalarProperty Name="INSERT_ID" ColumnName="INSERT_ID" />
+                <ScalarProperty Name="UPDATE_DTM" ColumnName="UPDATE_DTM" />
+                <ScalarProperty Name="UPDATE_PROGRAM" ColumnName="UPDATE_PROGRAM" />
+                <ScalarProperty Name="UPDATE_ID" ColumnName="UPDATE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L303D">
+            <EntityTypeMapping TypeName="Model.C_L303D">
+              <MappingFragment StoreEntitySet="C_L303D">
+                <ScalarProperty Name="KOTEISISAN_NO" ColumnName="KOTEISISAN_NO" />
+                <ScalarProperty Name="REVISION" ColumnName="REVISION" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="REPAY_DATE" ColumnName="REPAY_DATE" />
+                <ScalarProperty Name="ITEM_REMARKS" ColumnName="ITEM_REMARKS" />
+                <ScalarProperty Name="USER_ALPHA1" ColumnName="USER_ALPHA1" />
+                <ScalarProperty Name="USER_ALPHA2" ColumnName="USER_ALPHA2" />
+                <ScalarProperty Name="USER_ALPHA3" ColumnName="USER_ALPHA3" />
+                <ScalarProperty Name="USER_NUM1" ColumnName="USER_NUM1" />
+                <ScalarProperty Name="USER_NUM2" ColumnName="USER_NUM2" />
+                <ScalarProperty Name="USER_NUM3" ColumnName="USER_NUM3" />
+                <ScalarProperty Name="USER_DATE" ColumnName="USER_DATE" />
+                <ScalarProperty Name="USER_TIME" ColumnName="USER_TIME" />
+                <ScalarProperty Name="LOCK_DATE" ColumnName="LOCK_DATE" />
+                <ScalarProperty Name="LOCK_TIME" ColumnName="LOCK_TIME" />
+                <ScalarProperty Name="INSERT_DTM" ColumnName="INSERT_DTM" />
+                <ScalarProperty Name="INSERT_PROGRAM" ColumnName="INSERT_PROGRAM" />
+                <ScalarProperty Name="INSERT_ID" ColumnName="INSERT_ID" />
+                <ScalarProperty Name="UPDATE_DTM" ColumnName="UPDATE_DTM" />
+                <ScalarProperty Name="UPDATE_PROGRAM" ColumnName="UPDATE_PROGRAM" />
+                <ScalarProperty Name="UPDATE_ID" ColumnName="UPDATE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L109D">
+            <EntityTypeMapping TypeName="Model.C_L109D">
+              <MappingFragment StoreEntitySet="C_L109D">
+                <ScalarProperty Name="UPDATE_ID" ColumnName="UPDATE_ID" />
+                <ScalarProperty Name="UPDATE_PROGRAM" ColumnName="UPDATE_PROGRAM" />
+                <ScalarProperty Name="UPDATE_DTM" ColumnName="UPDATE_DTM" />
+                <ScalarProperty Name="INSERT_ID" ColumnName="INSERT_ID" />
+                <ScalarProperty Name="INSERT_PROGRAM" ColumnName="INSERT_PROGRAM" />
+                <ScalarProperty Name="INSERT_DTM" ColumnName="INSERT_DTM" />
+                <ScalarProperty Name="LOCK_TIME" ColumnName="LOCK_TIME" />
+                <ScalarProperty Name="LOCK_DATE" ColumnName="LOCK_DATE" />
+                <ScalarProperty Name="USER_TIME" ColumnName="USER_TIME" />
+                <ScalarProperty Name="USER_DATE" ColumnName="USER_DATE" />
+                <ScalarProperty Name="USER_NUM3" ColumnName="USER_NUM3" />
+                <ScalarProperty Name="USER_NUM2" ColumnName="USER_NUM2" />
+                <ScalarProperty Name="USER_NUM1" ColumnName="USER_NUM1" />
+                <ScalarProperty Name="USER_ALPHA3" ColumnName="USER_ALPHA3" />
+                <ScalarProperty Name="USER_ALPHA2" ColumnName="USER_ALPHA2" />
+                <ScalarProperty Name="USER_ALPHA1" ColumnName="USER_ALPHA1" />
+                <ScalarProperty Name="MESSAGE_LEVEL" ColumnName="MESSAGE_LEVEL" />
+                <ScalarProperty Name="MESSAGE" ColumnName="MESSAGE" />
+                <ScalarProperty Name="MESSAGE_CD" ColumnName="MESSAGE_CD" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L101V">
+            <EntityTypeMapping TypeName="Model.C_L101V">
+              <MappingFragment StoreEntitySet="C_L101V">
+                <ScalarProperty Name="USER_NAME" ColumnName="USER_NAME" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="CCN" ColumnName="CCN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L102V">
+            <EntityTypeMapping TypeName="Model.C_L102V">
+              <MappingFragment StoreEntitySet="C_L102V">
+                <ScalarProperty Name="ORGANIZATION_NAME" ColumnName="ORGANIZATION_NAME" />
+                <ScalarProperty Name="ORGANIZATION_ID" ColumnName="ORGANIZATION_ID" />
+                <ScalarProperty Name="CCN" ColumnName="CCN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L103V">
+            <EntityTypeMapping TypeName="Model.C_L103V">
+              <MappingFragment StoreEntitySet="C_L103V">
+                <ScalarProperty Name="ROLE_NAME" ColumnName="ROLE_NAME" />
+                <ScalarProperty Name="ROLE_ID" ColumnName="ROLE_ID" />
+                <ScalarProperty Name="CCN" ColumnName="CCN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L104V">
+            <EntityTypeMapping TypeName="Model.C_L104V">
+              <MappingFragment StoreEntitySet="C_L104V">
+                <ScalarProperty Name="ROLE_ID" ColumnName="ROLE_ID" />
+                <ScalarProperty Name="ORGANIZATION_ID" ColumnName="ORGANIZATION_ID" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="CCN" ColumnName="CCN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L105D">
+            <EntityTypeMapping TypeName="Model.C_L105D">
+              <MappingFragment StoreEntitySet="C_L105D">
+                <ScalarProperty Name="UPDATE_ID" ColumnName="UPDATE_ID" />
+                <ScalarProperty Name="UPDATE_PROGRAM" ColumnName="UPDATE_PROGRAM" />
+                <ScalarProperty Name="UPDATE_DTM" ColumnName="UPDATE_DTM" />
+                <ScalarProperty Name="INSERT_ID" ColumnName="INSERT_ID" />
+                <ScalarProperty Name="INSERT_PROGRAM" ColumnName="INSERT_PROGRAM" />
+                <ScalarProperty Name="INSERT_DTM" ColumnName="INSERT_DTM" />
+                <ScalarProperty Name="LOCK_TIME" ColumnName="LOCK_TIME" />
+                <ScalarProperty Name="LOCK_DATE" ColumnName="LOCK_DATE" />
+                <ScalarProperty Name="USER_TIME" ColumnName="USER_TIME" />
+                <ScalarProperty Name="USER_DATE" ColumnName="USER_DATE" />
+                <ScalarProperty Name="USER_NUM3" ColumnName="USER_NUM3" />
+                <ScalarProperty Name="USER_NUM2" ColumnName="USER_NUM2" />
+                <ScalarProperty Name="USER_NUM1" ColumnName="USER_NUM1" />
+                <ScalarProperty Name="USER_ALPHA3" ColumnName="USER_ALPHA3" />
+                <ScalarProperty Name="USER_ALPHA2" ColumnName="USER_ALPHA2" />
+                <ScalarProperty Name="USER_ALPHA1" ColumnName="USER_ALPHA1" />
+                <ScalarProperty Name="MENU_LIMIT_FLG" ColumnName="MENU_LIMIT_FLG" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="MENU_ID" ColumnName="MENU_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L106D">
+            <EntityTypeMapping TypeName="Model.C_L106D">
+              <MappingFragment StoreEntitySet="C_L106D">
+                <ScalarProperty Name="UPDATE_ID" ColumnName="UPDATE_ID" />
+                <ScalarProperty Name="UPDATE_PROGRAM" ColumnName="UPDATE_PROGRAM" />
+                <ScalarProperty Name="UPDATE_DTM" ColumnName="UPDATE_DTM" />
+                <ScalarProperty Name="INSERT_ID" ColumnName="INSERT_ID" />
+                <ScalarProperty Name="INSERT_PROGRAM" ColumnName="INSERT_PROGRAM" />
+                <ScalarProperty Name="INSERT_DTM" ColumnName="INSERT_DTM" />
+                <ScalarProperty Name="LOCK_TIME" ColumnName="LOCK_TIME" />
+                <ScalarProperty Name="LOCK_DATE" ColumnName="LOCK_DATE" />
+                <ScalarProperty Name="USER_TIME" ColumnName="USER_TIME" />
+                <ScalarProperty Name="USER_DATE" ColumnName="USER_DATE" />
+                <ScalarProperty Name="USER_NUM3" ColumnName="USER_NUM3" />
+                <ScalarProperty Name="USER_NUM2" ColumnName="USER_NUM2" />
+                <ScalarProperty Name="USER_NUM1" ColumnName="USER_NUM1" />
+                <ScalarProperty Name="USER_ALPHA3" ColumnName="USER_ALPHA3" />
+                <ScalarProperty Name="USER_ALPHA2" ColumnName="USER_ALPHA2" />
+                <ScalarProperty Name="USER_ALPHA1" ColumnName="USER_ALPHA1" />
+                <ScalarProperty Name="ORGANIZATION_ID" ColumnName="ORGANIZATION_ID" />
+                <ScalarProperty Name="MENU_ID" ColumnName="MENU_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ABC">
+            <EntityTypeMapping TypeName="Model.ABC">
+              <MappingFragment StoreEntitySet="ABC">
+                <ScalarProperty Name="USER_TIME" ColumnName="USER_TIME" />
+                <ScalarProperty Name="USER_DATE" ColumnName="USER_DATE" />
+                <ScalarProperty Name="USER_NUM3" ColumnName="USER_NUM3" />
+                <ScalarProperty Name="USER_NUM2" ColumnName="USER_NUM2" />
+                <ScalarProperty Name="USER_NUM1" ColumnName="USER_NUM1" />
+                <ScalarProperty Name="USER_ALPHA3" ColumnName="USER_ALPHA3" />
+                <ScalarProperty Name="USER_ALPHA2" ColumnName="USER_ALPHA2" />
+                <ScalarProperty Name="USER_ALPHA1" ColumnName="USER_ALPHA1" />
+                <ScalarProperty Name="RS_OUT_HRS" ColumnName="RS_OUT_HRS" />
+                <ScalarProperty Name="RS_IN_HRS" ColumnName="RS_IN_HRS" />
+                <ScalarProperty Name="CYCLE_COUNT_TOLER_AMT" ColumnName="CYCLE_COUNT_TOLER_AMT" />
+                <ScalarProperty Name="CYCLE_COUNT_TOLER_PCT" ColumnName="CYCLE_COUNT_TOLER_PCT" />
+                <ScalarProperty Name="WO_COMP_TOLER_QTY_PCT" ColumnName="WO_COMP_TOLER_QTY_PCT" />
+                <ScalarProperty Name="CYCLE_COUNT_INTVL" ColumnName="CYCLE_COUNT_INTVL" />
+                <ScalarProperty Name="RS_OUT" ColumnName="RS_OUT" />
+                <ScalarProperty Name="RS_IN" ColumnName="RS_IN" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ABC1" ColumnName="ABC" />
+                <ScalarProperty Name="CCN" ColumnName="CCN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L110D">
+            <EntityTypeMapping TypeName="Model.C_L110D">
+              <MappingFragment StoreEntitySet="C_L110D">
+                <ScalarProperty Name="UPDATE_ID" ColumnName="UPDATE_ID" />
+                <ScalarProperty Name="UPDATE_PROGRAM" ColumnName="UPDATE_PROGRAM" />
+                <ScalarProperty Name="UPDATE_DTM" ColumnName="UPDATE_DTM" />
+                <ScalarProperty Name="INSERT_ID" ColumnName="INSERT_ID" />
+                <ScalarProperty Name="INSERT_PROGRAM" ColumnName="INSERT_PROGRAM" />
+                <ScalarProperty Name="INSERT_DTM" ColumnName="INSERT_DTM" />
+                <ScalarProperty Name="LOCK_TIME" ColumnName="LOCK_TIME" />
+                <ScalarProperty Name="LOCK_DATE" ColumnName="LOCK_DATE" />
+                <ScalarProperty Name="USER_TIME" ColumnName="USER_TIME" />
+                <ScalarProperty Name="USER_DATE" ColumnName="USER_DATE" />
+                <ScalarProperty Name="USER_NUM3" ColumnName="USER_NUM3" />
+                <ScalarProperty Name="USER_NUM2" ColumnName="USER_NUM2" />
+                <ScalarProperty Name="USER_NUM1" ColumnName="USER_NUM1" />
+                <ScalarProperty Name="USER_ALPHA3" ColumnName="USER_ALPHA3" />
+                <ScalarProperty Name="USER_ALPHA2" ColumnName="USER_ALPHA2" />
+                <ScalarProperty Name="USER_ALPHA1" ColumnName="USER_ALPHA1" />
+                <ScalarProperty Name="ITEMVALUE" ColumnName="ITEMVALUE" />
+                <ScalarProperty Name="MENU_ID" ColumnName="MENU_ID" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="CCN" ColumnName="CCN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="C_L111D">
+            <EntityTypeMapping TypeName="Model.C_L111D">
+              <MappingFragment StoreEntitySet="C_L111D">
+                <ScalarProperty Name="UPDATE_ID" ColumnName="UPDATE_ID" />
+                <ScalarProperty Name="UPDATE_PROGRAM" ColumnName="UPDATE_PROGRAM" />
+                <ScalarProperty Name="UPDATE_DTM" ColumnName="UPDATE_DTM" />
+                <ScalarProperty Name="INSERT_ID" ColumnName="INSERT_ID" />
+                <ScalarProperty Name="INSERT_PROGRAM" ColumnName="INSERT_PROGRAM" />
+                <ScalarProperty Name="INSERT_DTM" ColumnName="INSERT_DTM" />
+                <ScalarProperty Name="LOCK_TIME" ColumnName="LOCK_TIME" />
+                <ScalarProperty Name="LOCK_DATE" ColumnName="LOCK_DATE" />
+                <ScalarProperty Name="USER_TIME" ColumnName="USER_TIME" />
+                <ScalarProperty Name="USER_DATE" ColumnName="USER_DATE" />
+                <ScalarProperty Name="USER_NUM3" ColumnName="USER_NUM3" />
+                <ScalarProperty Name="USER_NUM2" ColumnName="USER_NUM2" />
+                <ScalarProperty Name="USER_NUM1" ColumnName="USER_NUM1" />
+                <ScalarProperty Name="USER_ALPHA3" ColumnName="USER_ALPHA3" />
+                <ScalarProperty Name="USER_ALPHA2" ColumnName="USER_ALPHA2" />
+                <ScalarProperty Name="USER_ALPHA1" ColumnName="USER_ALPHA1" />
+                <ScalarProperty Name="LINE_AFT10" ColumnName="LINE_AFT10" />
+                <ScalarProperty Name="LINE_AFT9" ColumnName="LINE_AFT9" />
+                <ScalarProperty Name="LINE_AFT8" ColumnName="LINE_AFT8" />
+                <ScalarProperty Name="LINE_AFT7" ColumnName="LINE_AFT7" />
+                <ScalarProperty Name="LINE_AFT6" ColumnName="LINE_AFT6" />
+                <ScalarProperty Name="LINE_AFT5" ColumnName="LINE_AFT5" />
+                <ScalarProperty Name="LINE_AFT4" ColumnName="LINE_AFT4" />
+                <ScalarProperty Name="LINE_AFT3" ColumnName="LINE_AFT3" />
+                <ScalarProperty Name="LINE_AFT2" ColumnName="LINE_AFT2" />
+                <ScalarProperty Name="LINE_AFT1" ColumnName="LINE_AFT1" />
+                <ScalarProperty Name="LINE_BEF10" ColumnName="LINE_BEF10" />
+                <ScalarProperty Name="LINE_BEF9" ColumnName="LINE_BEF9" />
+                <ScalarProperty Name="LINE_BEF8" ColumnName="LINE_BEF8" />
+                <ScalarProperty Name="LINE_BEF7" ColumnName="LINE_BEF7" />
+                <ScalarProperty Name="LINE_BEF6" ColumnName="LINE_BEF6" />
+                <ScalarProperty Name="LINE_BEF5" ColumnName="LINE_BEF5" />
+                <ScalarProperty Name="LINE_BEF4" ColumnName="LINE_BEF4" />
+                <ScalarProperty Name="LINE_BEF3" ColumnName="LINE_BEF3" />
+                <ScalarProperty Name="LINE_BEF2" ColumnName="LINE_BEF2" />
+                <ScalarProperty Name="LINE_BEF1" ColumnName="LINE_BEF1" />
+                <ScalarProperty Name="NUMERICAL10" ColumnName="NUMERICAL10" />
+                <ScalarProperty Name="NUMERICAL9" ColumnName="NUMERICAL9" />
+                <ScalarProperty Name="NUMERICAL8" ColumnName="NUMERICAL8" />
+                <ScalarProperty Name="NUMERICAL7" ColumnName="NUMERICAL7" />
+                <ScalarProperty Name="NUMERICAL6" ColumnName="NUMERICAL6" />
+                <ScalarProperty Name="NUMERICAL5" ColumnName="NUMERICAL5" />
+                <ScalarProperty Name="NUMERICAL4" ColumnName="NUMERICAL4" />
+                <ScalarProperty Name="NUMERICAL3" ColumnName="NUMERICAL3" />
+                <ScalarProperty Name="NUMERICAL2" ColumnName="NUMERICAL2" />
+                <ScalarProperty Name="NUMERICAL1" ColumnName="NUMERICAL1" />
+                <ScalarProperty Name="CHARACTERS_LONG5" ColumnName="CHARACTERS_LONG5" />
+                <ScalarProperty Name="CHARACTERS_LONG4" ColumnName="CHARACTERS_LONG4" />
+                <ScalarProperty Name="CHARACTERS_LONG3" ColumnName="CHARACTERS_LONG3" />
+                <ScalarProperty Name="CHARACTERS_LONG2" ColumnName="CHARACTERS_LONG2" />
+                <ScalarProperty Name="CHARACTERS_LONG1" ColumnName="CHARACTERS_LONG1" />
+                <ScalarProperty Name="CHARACTERS_SHORT20" ColumnName="CHARACTERS_SHORT20" />
+                <ScalarProperty Name="CHARACTERS_SHORT19" ColumnName="CHARACTERS_SHORT19" />
+                <ScalarProperty Name="CHARACTERS_SHORT18" ColumnName="CHARACTERS_SHORT18" />
+                <ScalarProperty Name="CHARACTERS_SHORT17" ColumnName="CHARACTERS_SHORT17" />
+                <ScalarProperty Name="CHARACTERS_SHORT16" ColumnName="CHARACTERS_SHORT16" />
+                <ScalarProperty Name="CHARACTERS_SHORT15" ColumnName="CHARACTERS_SHORT15" />
+                <ScalarProperty Name="CHARACTERS_SHORT14" ColumnName="CHARACTERS_SHORT14" />
+                <ScalarProperty Name="CHARACTERS_SHORT13" ColumnName="CHARACTERS_SHORT13" />
+                <ScalarProperty Name="CHARACTERS_SHORT12" ColumnName="CHARACTERS_SHORT12" />
+                <ScalarProperty Name="CHARACTERS_SHORT11" ColumnName="CHARACTERS_SHORT11" />
+                <ScalarProperty Name="CHARACTERS_SHORT10" ColumnName="CHARACTERS_SHORT10" />
+                <ScalarProperty Name="CHARACTERS_SHORT9" ColumnName="CHARACTERS_SHORT9" />
+                <ScalarProperty Name="CHARACTERS_SHORT8" ColumnName="CHARACTERS_SHORT8" />
+                <ScalarProperty Name="CHARACTERS_SHORT7" ColumnName="CHARACTERS_SHORT7" />
+                <ScalarProperty Name="CHARACTERS_SHORT6" ColumnName="CHARACTERS_SHORT6" />
+                <ScalarProperty Name="CHARACTERS_SHORT5" ColumnName="CHARACTERS_SHORT5" />
+                <ScalarProperty Name="CHARACTERS_SHORT4" ColumnName="CHARACTERS_SHORT4" />
+                <ScalarProperty Name="CHARACTERS_SHORT3" ColumnName="CHARACTERS_SHORT3" />
+                <ScalarProperty Name="CHARACTERS_SHORT2" ColumnName="CHARACTERS_SHORT2" />
+                <ScalarProperty Name="CHARACTERS_SHORT1" ColumnName="CHARACTERS_SHORT1" />
+                <ScalarProperty Name="CODE_KEY2" ColumnName="CODE_KEY2" />
+                <ScalarProperty Name="CODE_KEY1" ColumnName="CODE_KEY1" />
+                <ScalarProperty Name="MAS_LOC" ColumnName="MAS_LOC" />
+                <ScalarProperty Name="CCN" ColumnName="CCN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="なし" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

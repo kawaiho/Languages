@@ -1,0 +1,223 @@
+﻿Exportfile for AOT version 1.0 or later
+Formatversion: 1
+
+***Element: DBT
+
+; Microsoft Dynamics AX Table : FJ_ForecastActiveSummary unloaded
+; --------------------------------------------------------------------------------
+  TABLEVERSION 1
+  
+  TABLE #FJ_ForecastActiveSummary
+    EnforceFKRelation 1
+    PROPERTIES
+      Name                #FJ_ForecastActiveSummary
+      CreateRecIdIndex    #Yes
+      PrimaryIndex        #SurrogateKey
+      ClusterIndex        #SurrogateKey
+      Origin              #{6341B37D-34CD-467F-A6FD-0222FA305C8C}
+    ENDPROPERTIES
+    
+    FIELDS
+      FIELD #AccountName
+        STRING
+        PROPERTIES
+          Name                #AccountName
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{5504CE0B-B210-4D06-865B-E8FF996A6F43}
+          ExtendedDataType    #AccountName
+          StringSize          #60
+        ENDPROPERTIES
+        
+      FIELD #AccountNum
+        STRING
+        PROPERTIES
+          Name                #AccountNum
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{8CB1B64B-5C0A-40C6-84AB-574FD2D5E277}
+          StringSize          #60
+        ENDPROPERTIES
+        
+      FIELD #BaseDate
+        STRING
+        PROPERTIES
+          Name                #BaseDate
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{D63B2442-B0E7-49A3-BD8C-7D8D48E56AB7}
+          StringSize          #6
+        ENDPROPERTIES
+        
+      FIELD #CustItemId
+        STRING
+        PROPERTIES
+          Name                #CustItemId
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{53B8C0F9-C3BE-445D-A9FD-CDEA7A6948C7}
+          ExtendedDataType    #ItemId
+          StringSize          #20
+        ENDPROPERTIES
+        
+      FIELD #DataKb
+        STRING
+        PROPERTIES
+          Name                #DataKb
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{48B5B0FE-8AB7-4B37-8BC7-44AC3942F80B}
+          StringSize          #3
+        ENDPROPERTIES
+        
+      FIELD #DataTypeName
+        STRING
+        PROPERTIES
+          Name                #DataTypeName
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{D026A85C-CC73-46A0-8F5D-A649D39347E0}
+          StringSize          #50
+        ENDPROPERTIES
+        
+      FIELD #ExecDate
+        STRING
+        PROPERTIES
+          Name                #ExecDate
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{1F6D9F20-3D33-4A9F-8E8E-A3714054C68A}
+          StringSize          #6
+        ENDPROPERTIES
+        
+      FIELD #ItemGroupId
+        STRING
+        PROPERTIES
+          Name                #ItemGroupId
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{F7791AFC-4655-458E-B903-EF81102B816D}
+          ExtendedDataType    #ItemGroupId
+        ENDPROPERTIES
+        
+      FIELD #ItemId
+        STRING
+        PROPERTIES
+          Name                #ItemId
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{EE8739D4-FFF6-4A7F-ACCA-5906D27A3F3A}
+          ExtendedDataType    #ItemId
+          StringSize          #20
+        ENDPROPERTIES
+        
+      FIELD #Qty1MonthsAgo
+        REAL
+        PROPERTIES
+          Name                #Qty1MonthsAgo
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{E65F2EF6-96D5-429F-9C9D-100E910D1258}
+          ExtendedDataType    #SalesQty
+        ENDPROPERTIES
+        
+      FIELD #Qty2MonthsAgo
+        REAL
+        PROPERTIES
+          Name                #Qty2MonthsAgo
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{F0D12421-5D42-4D55-A76F-509B4EC69DAA}
+          ExtendedDataType    #SalesQty
+        ENDPROPERTIES
+        
+      FIELD #Qty3MonthsAgo
+        REAL
+        PROPERTIES
+          Name                #Qty3MonthsAgo
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{A40B2AC9-4B4E-4A25-8633-5383F9BFE740}
+          ExtendedDataType    #SalesQty
+        ENDPROPERTIES
+        
+      FIELD #Qty4MonthsAgo
+        REAL
+        PROPERTIES
+          Name                #Qty4MonthsAgo
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{B8116E72-A118-4F9E-9CF5-CFE5CF3F8A0D}
+          ExtendedDataType    #SalesQty
+        ENDPROPERTIES
+        
+      FIELD #QtyAfter1Months
+        REAL
+        PROPERTIES
+          Name                #QtyAfter1Months
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{8B56F275-8A51-4955-8D42-D1CED80ECC9D}
+          ExtendedDataType    #SalesQty
+        ENDPROPERTIES
+        
+      FIELD #QtyAfter2Months
+        REAL
+        PROPERTIES
+          Name                #QtyAfter2Months
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{3608E4E7-633F-4F33-BCE8-2C88F3201C41}
+          ExtendedDataType    #SalesQty
+        ENDPROPERTIES
+        
+      FIELD #QtyAfter3Months
+        REAL
+        PROPERTIES
+          Name                #QtyAfter3Months
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{CA136398-E07B-4878-8AEF-F81106AA6661}
+          ExtendedDataType    #SalesQty
+        ENDPROPERTIES
+        
+      FIELD #QtyAfter4Months
+        REAL
+        PROPERTIES
+          Name                #QtyAfter4Months
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{C548BE13-95FE-420F-90F0-D23BA691D7EA}
+          ExtendedDataType    #SalesQty
+        ENDPROPERTIES
+        
+      FIELD #QtyAfter5Months
+        REAL
+        PROPERTIES
+          Name                #QtyAfter5Months
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{703D89D9-0428-44E0-967B-A913BB47BBA1}
+          ExtendedDataType    #SalesQty
+        ENDPROPERTIES
+        
+      FIELD #QtyAfter6Months
+        REAL
+        PROPERTIES
+          Name                #QtyAfter6Months
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{80E9316F-7E10-4D24-AD88-F22744F33208}
+          ExtendedDataType    #SalesQty
+        ENDPROPERTIES
+        
+      FIELD #QtyThisMonth
+        REAL
+        PROPERTIES
+          Name                #QtyThisMonth
+          Table               #FJ_ForecastActiveSummary
+          Origin              #{9291E227-27A7-41D7-9BA8-73508B6B18EB}
+          ExtendedDataType    #SalesQty
+        ENDPROPERTIES
+        
+    ENDFIELDS
+    GROUPS
+    ENDGROUPS
+    
+    INDICES
+    ENDINDICES
+    FULLTEXTINDICES
+    ENDFULLTEXTINDICES
+    REFERENCES
+    ENDREFERENCES
+    
+    DELETEACTIONS
+    ENDDELETEACTIONS
+    
+    METHODS
+    ENDMETHODS
+  ENDTABLE
+  
+
+***Element: END

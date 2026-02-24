@@ -1,0 +1,23 @@
+
+１．bin\を別フォルダにバックアップ。（コピー）
+２．bin\にunregist.bat配置しunregist.bat実行。
+３．bin\のdll,exe,ocxを上書き更新(svnより最新取得)
+４．bin\にregist.bat配置しregist.bat実行。
+５．GENPYOU.xlaの参照設定の再設定
+    １．エクセルのマクロセキリティを　中　以下に設定する。
+　　２．\暴力団情報管理システム\Bin\GENPYOU.xlaを開く。
+　　　　開く際、マクロに関するダイアログが出た場合は、マクロを有効にする。
+　　３．メニューバーからツール、マクロ、Visual Basic Editorを選択する。
+　　　　左プロジェクトのGENPYOUを選択する。パスワードは　4brJmWWDdDZx
+　　４．メニューバーからツール、参照設定を選択する。
+　　　　
+　　　　参照不可のライブラリのチェックをはずす。
+　　　　
+　　　　参照ボタンから以下5ファイルを選択する。
+　　　　kngSTIgnp_ysk.dll
+　　　　kngSTIgnp_ysk_sky.dll
+        kngSTIsch_kjnssk.dll
+        kngSTIsch_kjnssk_all.dll
+        kngSTIsch_kjnssk_sky.dll
+　　　　
+　　５．保存する。

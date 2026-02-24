@@ -1,0 +1,609 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{0F814291-07E9-4B4A-B03D-7E761F070BE9}</ProjectGuid>
+    <ProjectTypeGuids>{E53F8FEA-EAE0-44A6-8774-FFD645390401};{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Pevewap.Web</RootNamespace>
+    <AssemblyName>Pevewap</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+    <MvcProjectUpgradeChecked>true</MvcProjectUpgradeChecked>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ClosedXML">
+      <HintPath>..\packages\ClosedXML.0.76.0\lib\net40-client\ClosedXML.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml">
+      <HintPath>..\packages\DocumentFormat.OpenXml.2.5\lib\DocumentFormat.OpenXml.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\packages\log4net.2.0.3\lib\net40-full\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Oracle.DataAccess, Version=4.121.2.0, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Lib\Oracle.DataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.4.0.40804.0\lib\net40\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.2.0.30506.0\lib\net40\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controllers\ErrorController.cs" />
+    <Compile Include="Controllers\L0102Controller.cs" />
+    <Compile Include="Controllers\L0103Controller.cs" />
+    <Compile Include="Controllers\L0203Controller.cs" />
+    <Compile Include="Controllers\L0202Controller.cs" />
+    <Compile Include="Controllers\L0204Controller.cs" />
+    <Compile Include="Controllers\L0301Controller.cs" />
+    <Compile Include="Controllers\L0302Controller.cs" />
+    <Compile Include="Controllers\L0401Controller.cs" />
+    <Compile Include="Controllers\L0402Controller.cs" />
+    <Compile Include="Controllers\L0403Controller.cs" />
+    <Compile Include="Controllers\L0404Controller.cs" />
+    <Compile Include="Controllers\L0405Controller.cs" />
+    <Compile Include="Controllers\L0406Controller.cs" />
+    <Compile Include="Controllers\L0501Controller.cs" />
+    <Compile Include="Controllers\L0502Controller.cs" />
+    <Compile Include="Controllers\L0503Controller.cs" />
+    <Compile Include="Controllers\L0601Controller.cs" />
+    <Compile Include="Controllers\L0907Controller.cs" />
+    <Compile Include="Controllers\L0906Controller.cs" />
+    <Compile Include="Controllers\L0905Controller.cs" />
+    <Compile Include="Controllers\L0904Controller.cs" />
+    <Compile Include="Controllers\L0903Controller.cs" />
+    <Compile Include="Controllers\L0902Controller.cs" />
+    <Compile Include="Controllers\MockController.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controllers\L0000Controller.cs" />
+    <Compile Include="Controllers\L0101Controller.cs" />
+    <Compile Include="Controllers\SetupController.cs" />
+    <Compile Include="Controllers\L0901Controller.cs" />
+    <Compile Include="Controllers\T0001Controller.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\HtmlBasicHelper.cs" />
+    <Compile Include="Helpers\HtmlHelper.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Models\ErrorModel.cs" />
+    <Compile Include="Models\L0102Model.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Models\L0203Model.cs" />
+    <Compile Include="Models\L0202Model.cs" />
+    <Compile Include="Models\L0204Model.cs" />
+    <Compile Include="Models\L0301Model.cs" />
+    <Compile Include="Models\L0302Model.cs" />
+    <Compile Include="Models\L0401Model.cs" />
+    <Compile Include="Models\L0402Model.cs" />
+    <Compile Include="Models\L0404Model.cs" />
+    <Compile Include="Models\L0403Model.cs" />
+    <Compile Include="Models\L0405Model.cs" />
+    <Compile Include="Models\L0406Model.cs" />
+    <Compile Include="Models\L0501Model.cs" />
+    <Compile Include="Models\L0502Model.cs" />
+    <Compile Include="Models\L0503Model.cs" />
+    <Compile Include="Models\L0601Model.cs" />
+    <Compile Include="Models\L0907Model.cs" />
+    <Compile Include="Models\L0906Model.cs" />
+    <Compile Include="Models\L0905Model.cs" />
+    <Compile Include="Models\L0904Model.cs" />
+    <Compile Include="Models\L0903Model.cs" />
+    <Compile Include="Models\L0902Model.cs" />
+    <Compile Include="Models\MockModel.cs" />
+    <Compile Include="Models\L0103Model.cs" />
+    <Compile Include="Models\L0000Model.cs" />
+    <Compile Include="Models\L0901Model.cs" />
+    <Compile Include="Models\T0001Model.cs" />
+    <Compile Include="Models\SetupModel.cs" />
+    <Compile Include="Models\L0101Model.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Transaction\L0302Transaction.cs" />
+    <Compile Include="Transaction\L0403Transaction.cs" />
+    <Compile Include="Transaction\L0502Transaction.cs" />
+    <Compile Include="Transaction\L0203Transaction.cs" />
+    <Compile Include="Transaction\L0204Transaction.cs" />
+    <Compile Include="Transaction\L0301Transaction.cs" />
+    <Compile Include="Transaction\L0401Transaction.cs" />
+    <Compile Include="Transaction\L0402Transaction.cs" />
+    <Compile Include="Transaction\L0404Transaction.cs" />
+    <Compile Include="Transaction\L0406Transaction.cs" />
+    <Compile Include="Transaction\L0501Transaction.cs" />
+    <Compile Include="Transaction\L0503Transaction.cs" />
+    <Compile Include="Transaction\L0601Transaction.cs" />
+    <Compile Include="Transaction\L0901Transaction.cs" />
+    <Compile Include="Transaction\L0902Transaction.cs" />
+    <Compile Include="Transaction\L0903Transaction.cs" />
+    <Compile Include="Transaction\L0904Transaction.cs" />
+    <Compile Include="Transaction\L0905Transaction.cs" />
+    <Compile Include="Transaction\L0906Transaction.cs" />
+    <Compile Include="Transaction\L0907Transaction.cs" />
+    <Compile Include="Transaction\T0001Transaction.cs" />
+    <Content Include="App_Data\sql\L0000\SQL_L0000_S03.sql" />
+    <Content Include="App_Data\sql\L0000\SQL_L0000_S02.sql" />
+    <Content Include="App_Data\sql\L0000\SQL_L0000_S01.sql" />
+    <Compile Include="Transaction\L0102Transaction.cs" />
+    <Compile Include="Transaction\L0103Transaction.cs" />
+    <Compile Include="Transaction\L0202Transaction.cs" />
+    <Compile Include="Transaction\L0405Transaction.cs" />
+    <Compile Include="Transaction\SetupTransaction.cs" />
+    <Compile Include="Transaction\L0000Transaction.cs" />
+    <Compile Include="Transaction\L0101Transaction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\sql\L0000\SQL_L0000_S04.sql" />
+    <Content Include="App_Data\sql\L0000\SQL_L0000_S07.sql" />
+    <Content Include="App_Data\sql\L0000\SQL_L0000_S06.sql" />
+    <Content Include="App_Data\sql\L0000\SQL_L0000_S05.sql" />
+    <Content Include="App_Data\sql\L0000\SQL_L0000_S08.sql" />
+    <Content Include="App_Data\sql\L0000\SQL_L0000_S09.sql" />
+    <Content Include="App_Data\sql\L0000\SQL_L0000_S10.sql" />
+    <Content Include="App_Data\sql\L0101\SQL_L0101_S03.sql" />
+    <Content Include="App_Data\sql\L0101\SQL_L0101_S04.sql" />
+    <Content Include="App_Data\sql\L0101\SQL_L0101_S05.sql" />
+    <Content Include="App_Data\sql\L0101\SQL_L0101_U04.sql" />
+    <Content Include="App_Data\sql\L0101\SQL_L0101_U03.sql" />
+    <Content Include="App_Data\sql\L0101\SQL_L0101_U02.sql" />
+    <Content Include="App_Data\sql\L0101\SQL_L0101_U01.sql" />
+    <Content Include="App_Data\sql\L0101\SQL_L0101_S02.sql" />
+    <Content Include="App_Data\sql\L0101\SQL_L0101_S01.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_A01.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_A02.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_A03.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_A04.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_A05.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_D05.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_D04.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_D03.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_D02.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_S01.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_S02.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_S03.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_S04.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_S05.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_S06.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_U01.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_U02.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_D01.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_U03.sql" />
+    <Content Include="App_Data\sql\L0102\SQL_L0102_U04.sql" />
+    <Content Include="App_Data\sql\L0103\SQL_L0103_S01.sql" />
+    <Content Include="App_Data\sql\L0103\SQL_L0103_S02.sql" />
+    <Content Include="App_Data\sql\L0103\SQL_L0103_S03.sql" />
+    <Content Include="App_Data\sql\L0103\SQL_L0103_S04.sql" />
+    <Content Include="App_Data\sql\L0103\SQL_L0103_S05.sql" />
+    <Content Include="App_Data\sql\L0103\SQL_L0103_U01.sql" />
+    <Content Include="App_Data\sql\L0103\SQL_L0103_U02.sql" />
+    <Content Include="App_Data\sql\L0203\SQL_L0203_I01.sql" />
+    <Content Include="App_Data\sql\L0203\SQL_L0203_S02.sql" />
+    <Content Include="App_Data\sql\L0203\SQL_L0203_U01.sql" />
+    <Content Include="App_Data\sql\L0204\SQL_L0204_S01.sql" />
+    <Content Include="App_Data\sql\L0203\SQL_L0203_S01.sql" />
+    <Content Include="App_Data\sql\L0202\SQL_L0202_S01.sql" />
+    <Content Include="App_Data\sql\L0301\SQL_L0301_S01.sql" />
+    <Content Include="App_Data\sql\L0302\SQL_L0302_S01.sql" />
+    <Content Include="App_Data\sql\L0401\SQL_L0401_D01.sql" />
+    <Content Include="App_Data\sql\L0401\SQL_L0401_I01.sql" />
+    <Content Include="App_Data\sql\L0401\SQL_L0401_S02.sql" />
+    <Content Include="App_Data\sql\L0401\SQL_L0401_S01.sql" />
+    <Content Include="App_Data\sql\L0401\SQL_L0401_U01.sql" />
+    <Content Include="App_Data\sql\L0402\SQL_L0402_D01.sql" />
+    <Content Include="App_Data\sql\L0402\SQL_L0402_D02.sql" />
+    <Content Include="App_Data\sql\L0402\SQL_L0402_S01.sql" />
+    <Content Include="App_Data\sql\L0402\SQL_L0402_S02.sql" />
+    <Content Include="App_Data\sql\L0402\SQL_L0402_S03.sql" />
+    <Content Include="App_Data\sql\L0402\SQL_L0402_S04.sql" />
+    <Content Include="App_Data\sql\L0402\SQL_L0402_S05.sql" />
+    <Content Include="App_Data\sql\L0402\SQL_L0402_U01.sql" />
+    <Content Include="App_Data\sql\L0402\SQL_L0402_U02.sql" />
+    <Content Include="App_Data\sql\L0402\SQL_L0402_U03.sql" />
+    <Content Include="App_Data\sql\L0402\SQL_L0402_U04.sql" />
+    <Content Include="App_Data\sql\L0402\SQL_L0402_U07.sql" />
+    <Content Include="App_Data\sql\L0402\SQL_L0402_U08.sql" />
+    <Content Include="App_Data\sql\L0403\SQL_L0403_S01.sql" />
+    <Content Include="App_Data\sql\L0403\SQL_L0403_S02.sql" />
+    <Content Include="App_Data\sql\L0404\SQL_L0404_S02.sql" />
+    <Content Include="App_Data\sql\L0404\SQL_L0404_S01.sql" />
+    <Content Include="App_Data\sql\L0405\SQL_L0405_I01.sql" />
+    <Content Include="App_Data\sql\L0405\SQL_L0405_S01.sql" />
+    <Content Include="App_Data\sql\L0406\SQL_L0406_S03.sql" />
+    <Content Include="App_Data\sql\L0406\SQL_L0406_S02.sql" />
+    <Content Include="App_Data\sql\L0406\SQL_L0406_S04.sql" />
+    <Content Include="App_Data\sql\L0406\SQL_L0406_S05.sql" />
+    <Content Include="App_Data\sql\L0406\SQL_L0406_S10.sql" />
+    <Content Include="App_Data\sql\L0406\SQL_L0406_S09.sql" />
+    <Content Include="App_Data\sql\L0406\SQL_L0406_S06.sql" />
+    <Content Include="App_Data\sql\L0406\SQL_L0406_S07.sql" />
+    <Content Include="App_Data\sql\L0406\SQL_L0406_U01.sql" />
+    <Content Include="App_Data\sql\L0406\SQL_L0406_S01.sql" />
+    <Content Include="App_Data\sql\L0406\SQL_L0406_S08.sql" />
+    <Content Include="App_Data\sql\L0501\SQL_L0501_A01.sql" />
+    <Content Include="App_Data\sql\L0501\SQL_L0501_D01.sql" />
+    <Content Include="App_Data\sql\L0501\SQL_L0501_S01.sql" />
+    <Content Include="App_Data\sql\L0501\SQL_L0501_S02.sql" />
+    <Content Include="App_Data\sql\L0502\SQL_L0502_S01.sql" />
+    <Content Include="App_Data\sql\L0502\SQL_L0502_U01.sql" />
+    <Content Include="App_Data\sql\L0502\SQL_L0502_U02.sql" />
+    <Content Include="App_Data\sql\L0502\SQL_L0502_S02.sql" />
+    <Content Include="App_Data\sql\L0503\SQL_L0503_S02.sql" />
+    <Content Include="App_Data\sql\L0503\SQL_L0503_S01.sql" />
+    <Content Include="App_Data\sql\L0503\SQL_L0503_U01.sql" />
+    <Content Include="App_Data\sql\L0503\SQL_L0503_S03.sql" />
+    <Content Include="App_Data\sql\L0601\SQL_L0601_S01.sql" />
+    <Content Include="App_Data\sql\L0601\SQL_L0601_S02.sql" />
+    <Content Include="App_Data\sql\L0901\SQL_L0901_S01.sql" />
+    <Content Include="App_Data\sql\L0902\SQL_L0902_S01.sql" />
+    <Content Include="App_Data\sql\L0902\SQL_L0902_S02.sql" />
+    <Content Include="App_Data\sql\L0902\SQL_L0902_S03.sql" />
+    <Content Include="App_Data\sql\L0903\SQL_L0903_S01.sql" />
+    <Content Include="App_Data\sql\L0904\SQL_L0904_S01.sql" />
+    <Content Include="App_Data\sql\L0905\SQL_L0905_S01.sql" />
+    <Content Include="App_Data\sql\L0906\SQL_L0906_S01.sql" />
+    <Content Include="App_Data\sql\L0907\SQL_L0907_S01.sql" />
+    <Content Include="App_Data\sql\T0001\SQL_T0001_S04.sql" />
+    <Content Include="App_Data\sql\T0001\SQL_T0001_S08.sql" />
+    <Content Include="App_Data\sql\T0001\SQL_T0001_S05.sql" />
+    <Content Include="Content\Images\button-check_off.png" />
+    <Content Include="Content\Images\button-check_on.png" />
+    <Content Include="Content\Images\calendar-icon.png" />
+    <Content Include="Content\Images\dialog\confirm.png" />
+    <Content Include="Content\Images\dialog\error.png" />
+    <Content Include="Content\Images\dialog\info.png" />
+    <Content Include="Content\Images\dialog\question.png" />
+    <Content Include="Content\Images\dialog\warning.png" />
+    <Content Include="Content\Images\indicator.gif" />
+    <Content Include="Content\Images\indicator_msg.gif" />
+    <Content Include="Content\Images\arrow_first.png" />
+    <Content Include="Content\Images\arrow_last.png" />
+    <Content Include="Content\Images\arrow_next.png" />
+    <Content Include="Content\Images\arrow_prev.png" />
+    <Content Include="Content\Images\item-setting.png" />
+    <Content Include="Content\Images\sort-asc.png" />
+    <Content Include="Content\Images\sort-desc.png" />
+    <Content Include="Content\Images\sort-button.png" />
+    <Content Include="Content\Images\sort-down-active.png" />
+    <Content Include="Content\Images\sort-down.png" />
+    <Content Include="Content\Images\sort-up-active.png" />
+    <Content Include="Content\Images\sort-up.png" />
+    <Content Include="Content\Styles\basic.css" />
+    <Content Include="Content\Styles\layout.css" />
+    <Content Include="Content\Styles\Grid.css" />
+    <Content Include="Content\Styles\jquery-ui-1.11.4.css" />
+    <Content Include="Content\Styles\theme.css" />
+    <Content Include="Content\theme\images\ui-bg_diagonals-thick_18_b81900_40x40.png" />
+    <Content Include="Content\theme\images\ui-bg_diagonals-thick_20_666666_40x40.png" />
+    <Content Include="Content\theme\images\ui-bg_flat_10_000000_40x100.png" />
+    <Content Include="Content\theme\images\ui-bg_glass_100_f6f6f6_1x400.png" />
+    <Content Include="Content\theme\images\ui-bg_glass_100_fdf5ce_1x400.png" />
+    <Content Include="Content\theme\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Content\theme\images\ui-bg_gloss-wave_35_f6a828_500x100.png" />
+    <Content Include="Content\theme\images\ui-bg_highlight-soft_100_eeeeee_1x100.png" />
+    <Content Include="Content\theme\images\ui-bg_highlight-soft_75_ffe45c_1x100.png" />
+    <Content Include="Content\theme\images\ui-icons_222222_256x240.png" />
+    <Content Include="Content\theme\images\ui-icons_228ef1_256x240.png" />
+    <Content Include="Content\theme\images\ui-icons_ef8c08_256x240.png" />
+    <Content Include="Content\theme\images\ui-icons_ffd27a_256x240.png" />
+    <Content Include="Content\theme\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="Content\theme\jquery-ui.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="log4net.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="login.html" />
+    <Content Include="Scripts\Grid.js" />
+    <None Include="Properties\PublishProfiles\pevewap-IT.pubxml" />
+    <None Include="Properties\PublishProfiles\pevewap-ST.pubxml" />
+    <None Include="Properties\PublishProfiles\pevewap-本番.pubxml" />
+    <None Include="Scripts\jquery-2.1.3.intellisense.js" />
+    <Content Include="Scripts\jquery-2.1.3.js" />
+    <Content Include="Scripts\jquery-2.1.3.min.js" />
+    <Content Include="Scripts\jquery-ui-1.11.4.js" />
+    <Content Include="Scripts\jquery-ui-1.11.4.min.js" />
+    <Content Include="Scripts\jquery.blockUI.js" />
+    <Content Include="Scripts\jquery.cookie.js" />
+    <Content Include="Scripts\jquery.numeric.js" />
+    <Content Include="Scripts\jquery.ui.datepicker-ja.js" />
+    <Content Include="Scripts\MicrosoftAjax.debug.js" />
+    <Content Include="Scripts\MicrosoftAjax.js" />
+    <Content Include="Scripts\MicrosoftMvcAjax.debug.js" />
+    <Content Include="Scripts\MicrosoftMvcAjax.js" />
+    <Content Include="Scripts\MicrosoftMvcValidation.debug.js" />
+    <Content Include="Scripts\MicrosoftMvcValidation.js" />
+    <Content Include="Scripts\wap.bind.js" />
+    <Content Include="Scripts\wap.ui.js" />
+    <Content Include="packages.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Scripts\jquery-2.1.3.min.map" />
+    <None Include="Scripts\_references.js" />
+    <Content Include="Views\L0000\Index.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\L0101\EditorTemplates\Query.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\L0101\Index.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\L0102\Index.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\Shared\Header\Header.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\Shared\Layout\ListLayout.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Shared\Layout\SimpleLayout.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Pager.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\Setup\Index.cshtml" />
+    <Content Include="Views\Shared\Layout\EmptyLayout.cshtml" />
+    <Content Include="Views\L0103\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0103\Index.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\SimpleGrid.cshtml" />
+    <Content Include="Views\Mock\Index.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\CheckedGrid.cshtml" />
+    <Content Include="Views\Shared\ScriptUtil\_ShowMessage_script.cshtml" />
+    <Content Include="Views\L0405\Index.cshtml" />
+    <Content Include="Views\L0405\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0202\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0202\Index.cshtml" />
+    <Content Include="Views\T0001\Index.cshtml" />
+    <Content Include="Views\L0901\Index.cshtml" />
+    <Content Include="Views\L0901\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0902\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0902\Index.cshtml" />
+    <Content Include="Views\L0903\Index.cshtml" />
+    <Content Include="Views\L0903\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0904\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0904\Index.cshtml" />
+    <Content Include="Views\L0905\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0905\Index.cshtml" />
+    <Content Include="Views\L0906\Index.cshtml" />
+    <Content Include="Views\L0906\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0907\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0907\Index.cshtml" />
+    <Content Include="Views\L0203\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0203\Index.cshtml" />
+    <Content Include="Views\L0301\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0301\Index.cshtml" />
+    <Content Include="Views\L0406\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0406\Index.cshtml" />
+    <Content Include="Views\T0001\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0102\EditorTemplates\Query.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\L0204\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0204\Index.cshtml" />
+    <Content Include="Views\L0102\EditorTemplates\QueryMonthlyList.cshtml" />
+    <Content Include="Views\L0102\EditorTemplates\QueryList.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\L0404\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0404\Index.cshtml" />
+    <Content Include="Views\L0401\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0401\Index.cshtml" />
+    <Content Include="Views\L0402\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0402\Index.cshtml" />
+    <Content Include="Views\L0402\EditorTemplates\QueryList.cshtml" />
+    <Content Include="Views\L0501\Index.cshtml" />
+    <Content Include="Views\L0501\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0905\EditorTemplates\QueryList.cshtml" />
+    <Content Include="Views\L0502\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0502\Index.cshtml" />
+    <Content Include="Views\L0601\EditorTemplates\Query.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\L0601\Index.cshtml" />
+    <Content Include="Views\L0403\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0403\Index.cshtml" />
+    <Content Include="Views\L0302\Index.cshtml" />
+    <Content Include="Views\L0302\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0503\EditorTemplates\Query.cshtml" />
+    <Content Include="Views\L0503\Index.cshtml" />
+    <Content Include="Views\L0904\EditorTemplates\QueryList.cshtml" />
+    <Content Include="Views\L0906\EditorTemplates\QueryList.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\sql\Shared\" />
+    <Folder Include="App_Data\template\" />
+    <Folder Include="App_Data\upload\" />
+    <Folder Include="bin\" />
+    <Folder Include="UI\Globalization\" />
+    <Folder Include="UI\Util\" />
+    <Folder Include="UI\Validation\Attributes\" />
+    <Folder Include="UI\WebControls\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="VBIDE">
+      <Guid>{0002E157-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>5</VersionMajor>
+      <VersionMinor>3</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\Error\Index.cshtml" />
+    <Content Include="Views\Error\_Error.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Error\_ErrorSub.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Error\_TimeoutSub.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Pevewap.Core\Pevewap.Core.csproj">
+      <Project>{66e78963-9f8e-4d48-becb-cc169d2a6d2d}</Project>
+      <Name>Pevewap.Core</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>False</AutoAssignPort>
+          <DevelopmentServerPort>2741</DevelopmentServerPort>
+          <DevelopmentServerVPath>/viz</DevelopmentServerVPath>
+          <IISUrl>http://localhost:2741/wap</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

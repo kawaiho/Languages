@@ -1,0 +1,275 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0202Model.L0202Query
+@{
+    //コードマスタ
+    var businessPlanNo = ViewData.GetCodeMaster(SystemConst.DIV_NO.BUSINESS_PLAN_NO);
+    var masterApprovalType = ViewData.GetCodeMaster(SystemConst.DIV_NO.APPROVAL_TYPE);
+    var masterApprovalItem = ViewData.GetCodeMaster(SystemConst.DIV_NO.APPROVAL_ITEM);
+    var masterPurposeLarge = ViewData.GetCodeMaster(SystemConst.DIV_NO.INVEST_PURPOSE_L);
+    var masterPurposeSmall = ViewData.GetCodeMaster(SystemConst.DIV_NO.INVEST_PURPOSE_S);
+    var masterExtendFlg = ViewData.GetCodeMaster(SystemConst.DIV_NO.EXTEND_FLAG);
+    var masterCompFlg = ViewData.GetCodeMaster(SystemConst.DIV_NO.COMP_FLAG);
+}
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:10%" />
+        <col style="width:20%;" />
+        <col style="width:10%" />
+        <col style="width:10%;" />
+        <col style="width:15%" />
+        <col style="width:10%;" />
+        <col style="width:10%" />
+        <col style="width:10%;" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td>起案予算単位</td>
+        <td colspan="7">
+            @Html.TextBoxGeneralFor(x => x.DRAFT_BUDGET, HtmlFormHelper.Width.SHORT, 5, style: "text-align: center")
+            @Html.ButtonOpenWin("OpenModal_DRAFT_BUDGET")
+            @Html.TextBoxReadOnlyFor(x => x.DRAFT_BUDGET_NAME, 200)
+        </td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td>発注予算単位</td>
+        <td colspan="7">
+            @Html.TextBoxGeneralFor(x => x.CONTRACT_BUDGET, HtmlFormHelper.Width.SHORT, 5, style: "text-align:center;")
+            @Html.ButtonOpenWin("OpenModal_CONTRACT_BUDGET")
+            @Html.TextBoxReadOnlyFor(x => x.CONTRACT_BUDGET_NAME, 200)
+        </td>
+    </tr>
+    <tr>
+        <!--3行目-->
+        <td>事業計画番号</td>
+        <td colspan="7">
+            @Html.TextBoxGeneralFor(x => x.BUSINESS_PLAN_NO, HtmlFormHelper.Width.DEFAULT, 20, style: "text-align:center;", listid: "List_BUSINESS_PLAN_NO")
+            @Html.DataListFor("List_BUSINESS_PLAN_NO", businessPlanNo.ToKeyList(), businessPlanNo.ToNameBoxList())
+            @Html.ButtonOpenWin("OpenModal_BUSINESS_PLAN_NO")
+            @Html.TextBoxReadOnlyFor(x => x.PLAN_NAME, 200)
+        </td>
+    </tr>
+    <tr>
+        <!--4行目-->
+        <td>稟議決裁番号</td>
+        <td colspan="2">
+            @Html.TextBoxGeneralFor(x => x.APPROVAL_NO, HtmlFormHelper.Width.SHORT, 7, style: "text-align:center;")
+            @Html.ButtonOpenWin("OpenModal_APPROVAL_NO")
+            @Html.TextBoxReadOnlyFor(x => x.APPROVAL_NAME, 200)
+        </td>
+        <td colspan="5">
+            稟議種別&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            @Html.TextBoxGeneralFor(x => x.APPROVAL_TYPE, HtmlFormHelper.Width.SHORT, 1, style: "text-align:center;", listid: "List_APPROVAL_TYPE")
+            @Html.DataListFor("List_APPROVAL_TYPE", masterApprovalType.ToKeyList(), masterApprovalType.ToNameBoxList())
+            @Html.NameBox("Query_APPROVAL_TYPE", masterApprovalType.ToNameList("すべて"), HtmlFormHelper.Width.SHORT)
+        </td>
+    </tr>
+    <tr>
+        <!--5行目-->
+        <td>期間</td>
+        <td colspan="2">
+            @Html.TextBoxFor(x => x.PERIOD_BEG, new { @class = "theme-default wap-bind-namebox", @style = "text-align:center;", size = 10, maxlength = 10 })
+            ～
+            @Html.TextBoxFor(x => x.PERIOD_END, new { @class = "theme-default wap-bind-namebox", @style = "text-align:center;", size = 10, maxlength = 10 })
+        </td>
+        <td colspan="5">
+            費目&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            @Html.TextBoxGeneralFor(x => x.APPROVAL_ITEM, HtmlFormHelper.Width.SHORT, 1, style: "text-align:center;", listid: "List_APPROVAL_ITEM")
+            @Html.DataListFor("List_APPROVAL_ITEM", masterApprovalItem.ToKeyList(), masterApprovalItem.ToNameBoxList())
+            @Html.NameBox("Query_APPROVAL_ITEM", masterApprovalItem.ToNameList("すべて"), HtmlFormHelper.Width.SHORT)
+        </td>
+    </tr>
+    <tr>
+        <!--6行目-->
+        <td>投資目的大分類</td>
+        <td colspan="2">
+            @Html.TextBoxGeneralFor(x => x.PURPOSE_L_CLASS, HtmlFormHelper.Width.SHORT, 8, style: "text-align:center;", listid: "List_PURPOSE_L_CLASS")
+            @Html.DataListFor("List_PURPOSE_L_CLASS", masterPurposeLarge.ToKeyList(), masterPurposeLarge.ToNameBoxList())
+            @Html.NameBox("Query_PURPOSE_L_CLASS", masterPurposeLarge.ToNameList(), HtmlFormHelper.Width.DEFAULT)
+        </td>
+        <td colspan="5">
+            投資目的小分類
+            @Html.TextBoxGeneralFor(x => x.PURPOSE_S_CLASS, HtmlFormHelper.Width.SHORT, 8, style: "text-align:center;", listid: "List_PURPOSE_S_CLASS")
+            @Html.DataListFor("List_PURPOSE_S_CLASS", masterPurposeSmall.ToKeyList(), masterPurposeSmall.ToNameBoxList())
+            @Html.NameBox("Query_PURPOSE_S_CLASS", masterPurposeSmall.ToNameList(), HtmlFormHelper.Width.DEFAULT)
+        </td>
+    </tr>
+    <tr>
+        <!--7行目-->
+        <td>投資目的その他</td>
+        <td colspan="3">
+            @Html.TextBoxDefaultFor(x => x.PURPOSE_NOTE, HtmlFormHelper.Width.DEFAULT)
+            @Html.RadioButtonFor(x => x.PURPOSE_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "PURPOSE_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.PURPOSE_SRCH_METHOD, "前方一致", new { @for = "PURPOSE_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.PURPOSE_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "PURPOSE_PARTIAL_MATCH" }) @Html.LabelFor(x => x.PURPOSE_SRCH_METHOD, "部分一致", new { @for = "PURPOSE_PARTIAL_MATCH" })
+        </td>
+        <td colspan="4"></td>
+    </tr>
+    <tr>
+        <!--8行目-->
+        <td>期間延長有無</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.EXTEND_FLAG, HtmlFormHelper.Width.SHORT, 1, style: "text-align:center;", listid: "List_EXTEND_FLAG")
+            @Html.DataListFor("List_EXTEND_FLAG", masterExtendFlg.ToKeyList(), masterExtendFlg.ToNameBoxList())
+            @Html.NameBox("Query_EXTEND_FLAG", masterExtendFlg.ToNameList("すべて"), HtmlFormHelper.Width.SHORT)
+        </td>
+        <td colspan="6">
+            完了フラグ&nbsp;&nbsp;&nbsp;&nbsp;
+            @Html.TextBoxGeneralFor(x => x.COMP_FLAG, HtmlFormHelper.Width.SHORT, 1, style: "text-align:center;", listid: "List_COMP_FLAG")
+            @Html.DataListFor("List_COMP_FLAG", masterCompFlg.ToKeyList(), masterCompFlg.ToNameBoxList())
+            @Html.NameBox("Query_COMP_FLAG", masterCompFlg.ToNameList("すべて"), HtmlFormHelper.Width.SHORT)
+        </td>
+    </tr>
+    <tr>
+        @Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+        @Html.HiddenFor(x => x.REDIRECT_SRC)
+        @Html.HiddenFor(x => x.LINK_VALUE)
+        @Html.HiddenFor(x => x.PerPage)
+        @Html.HiddenFor(x => x.CurrentPage)
+        @Html.HiddenFor(x => x.TotalCount)
+    </tr>
+</table>
+<div class="query-action-continer">
+    @Html.ButtonQuery("btn_search", "検索")
+    @Html.ButtonQuery("btn_clear", "クリア")
+</div>
+<script type="text/javascript">
+    $(function () {
+        //DatePicker
+        $("#Query_PERIOD_BEG").datepicker({
+            dateFormat: "yy/mm/dd",
+            changeYear: true,
+            changeMonth: true,
+            buttonImage: wap.ui.getImageUrl("calendar-icon.png"),
+            buttonText: "",
+            buttonImageOnly: true,
+            showOn: "button"
+        });
+        $("#Query_PERIOD_END").datepicker({
+            dateFormat: "yy/mm/dd",
+            changeYear: true,
+            changeMonth: true,
+            buttonImage: wap.ui.getImageUrl("calendar-icon.png"),
+            buttonText: "",
+            buttonImageOnly: true,
+            showOn: "button"
+        });
+        //起案予算単位の検索ボタン
+        $("#OpenModal_DRAFT_BUDGET").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0902)");
+            $("#Query_REDIRECT_SRC").val("DRAFT_BUDGET");
+            wap.ui.call('Redirect');
+        });
+        //発注予算予算単位の検索ボタン
+        $("#OpenModal_CONTRACT_BUDGET").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0902)");
+            $("#Query_REDIRECT_SRC").val("CONTRACT_BUDGET");
+            wap.ui.call('Redirect');
+        });
+        //事業計画番号の検索ボタン
+        $("#OpenModal_BUSINESS_PLAN_NO").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0901)");
+            wap.ui.call('Redirect');
+        });
+        //稟議決裁番号の検索ボタン
+        $("#OpenModal_APPROVAL_NO").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0904)");
+            wap.ui.call('Redirect');
+        });
+        //起案予算単位テキストボックスの値変更時に
+        //起案予算単位名と事業計画番号コンボボックスのリストを更新する。
+        $("#Query_DRAFT_BUDGET").change(function () {
+            var budget = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetBusinessPlanNoList"),
+                data: { budget: budget },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    //起案予算単位名を設定
+                    $("#Query_DRAFT_BUDGET_NAME").val(data.name);
+                    //事業計画番号のリストを設定
+                    var items = "<option value=''></option>";
+                    $.each(data.list, function (i, number) {
+                        items += "<option value='" + number.Value + "'>" + number.Text + "</option>";
+                    });
+                    $('#List_BUSINESS_PLAN_NO').html(items);
+                    //事業計画番号と計画名称をクリア
+                    $('#Query_BUSINESS_PLAN_NO').val("");
+                    $('#Query_PLAN_NAME').val("");
+                }
+            });
+        });
+        //発注予算単位テキストボックスの値変更時に
+        //発注予算単位名を更新する。
+        $("#Query_CONTRACT_BUDGET").change(function () {
+            var budget = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetBusinessPlanNoList"),
+                data: { budget: budget },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    //発注予算単位名を設定
+                    $("#Query_CONTRACT_BUDGET_NAME").val(data.name);
+                }
+            });
+        });
+        //事業計画番号コンボボックスの値変更時に
+        //計画名称を更新する。
+        $("#Query_BUSINESS_PLAN_NO").change(function () {
+            var bpno = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetPlanName"),
+                data: { businessPlanNo: bpno },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    var planName = "";
+                    $.each(data, function (i, listItem) {
+                        planName = listItem.Text;
+                    });
+                    $("#Query_PLAN_NAME").val(planName);
+                }
+            });
+        });
+        //稟議決裁番号コンボボックスの値変更時に
+        //計画名称を更新する。
+        $("#Query_APPROVAL_NO").change(function () {
+            var aprNo = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetApprovalName"),
+                data: { approvalNo: aprNo },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    var planName = "";
+                    $.each(data, function (i, listItem) {
+                        planName = listItem.Text;
+                    });
+                    $("#Query_APPROVAL_NAME").val(planName);
+                }
+
+            });
+        });
+        // 検索画面から値設定された場合はchangeイベントを発砲する。
+        if ("@Model.APPROVAL_NO" != "") {
+            $("#Query_APPROVAL_NO").change();
+        }
+        if ("@Model.BUSINESS_PLAN_NO" != "") {
+            $("#Query_BUSINESS_PLAN_NO").change();
+        }
+        if ("@Model.DRAFT_BUDGET" != "") {
+            $("#Query_DRAFT_BUDGET").change();
+        }
+        if ("@Model.CONTRACT_BUDGET" != "") {
+            $("#Query_CONTRACT_BUDGET").change();
+        }
+    });
+</script>

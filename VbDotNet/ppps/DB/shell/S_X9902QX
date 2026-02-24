@@ -1,0 +1,121 @@
+#!/bin/bash
+#####################################################################
+##
+##  タイプ    : バッチジョブ
+##
+##  機能      : Centric Manager 対象ファイル更新
+##
+##  概要      : Systemwalker Centric Managerの対象ファイルを更新します。
+##
+## 戻り値     : 処理結果コード ( 0 = 正常 / 1 = 警告 / 100 = 異常 )
+##
+## 備考       : 文字コード    UTF-8
+##              改行コード    LF
+##
+## 履歴       : 2018-02-28    CR)Keita TATAMI     新規作成
+##              2018-03-12    FJ)Yoneyama         更新
+##                              ・ログ出力先、出力タイプ変更対応
+##                              ・出力タイプ変更に伴い、ロジックを簡略化
+#####################################################################
+
+#-------------------#
+# 環境設定          #
+#-------------------#
+  
+  export NLS_LANG=Japanese_Japan.AL32UTF8
+  export SHELL_DIR=`dirname $0`
+  source $SHELL_DIR/USERENV
+  
+  
+#-------------------#
+# 定数設定          #
+#-------------------#
+  
+  # バッチ名
+  readonly BATCH_NAME="C_X9902QX"
+  
+  # ログファイルパス
+  readonly LOGFILE_DIR="${SYSLOG_DIR}"
+  readonly LOGFILE_DIR_INFO="${SYSLOG_DIR_INFO}"
+  
+  
+#-------------------#
+# 変数設定          #
+#-------------------#
+  
+  # ログ画面表示フラグ ( 1 = 表示 / 0 = 非表示 )
+  echo_log=1
+  
+  # 終了コード
+  exit_code=0
+  
+  # ログファイルパス
+  log_path=""
+  
+  # ファイル名
+  warning_log_name=""
+  error_log_file_name=""
+  
+  # 現在日付
+  nowdate=""
+  
+  
+#----------------#
+# ファンクション #
+#----------------#
+  
+  ## ---------------------------------------- ##
+  ##   現在日時の取得                         ##
+  ##  【引数】                                ##
+  ##     なし                                 ##
+  ##  【戻り値】                              ##
+  ##     「YYYY-MM-DD HH:MM:SS」形式          ##
+  ## ---------------------------------------- ##
+  function Fn_GetDateTime() {
+      #echo "`date +'%Y-%m-%d %H:%M:%S'`"
+      echo "`date +%F` `date +%T`"
+  }
+   
+  ## ---------------------------------------- 
+  ##   ログ出力                               ##
+  ##  【引数】                                ##
+  ##     1.出力メッセージ                     ##
+  ##  【戻り値】                              ##
+  ##     なし                                 ##
+  ## ---------------------------------------- ##
+  function Fn_WriteLog() {
+  if [ $echo_log -eq 1 ]; then
+    echo "${1}"
+  fi
+  }
+  
+  
+#-------------------#
+# 処理開始          #
+#-------------------#
+  
+  # ファイルパスとファイル名の設定
+  log_path="$LOGFILE_DIR"/"`date +%Y%m%d`"
+  warning_log_name="${WARNING_FILE_NAME}"
+  error_log_file_name="${ERROR_FILE_NAME}"
+  
+  # フォルダとログファイルの作成
+  ## 【警告ログ】ログディレクトリの作成とログファイルの作成
+  if [ ! -d $log_path ]; then
+    mkdir $log_path
+    chmod 777 $log_path
+    ## ログファイルの作成【警告・エラー】
+    echo -e "${HEAD_MSG}" >> $log_path/$warning_log_name 2>&1
+    chmod 777 $log_path/$warning_log_name
+    
+    echo -e "${HEAD_MSG}" >> $log_path/$error_log_file_name 2>&1
+    chmod 777 $log_path/$error_log_file_name
+  fi
+  
+  # 監視ファイルの参照先パスを書換え
+  echo "$log_path/$warning_log_name" > $LOGFILE_DIR_INFO/${WARNING_TARGET_NAME}
+  Fn_WriteLog "$log_path/$warning_log_name > $LOGFILE_DIR_INFO/${WARNING_TARGET_NAME}"
+  echo "$log_path/$error_log_file_name" > $LOGFILE_DIR_INFO/${ERROR_TARGET_NAME}
+  Fn_WriteLog "$log_path/$error_log_file_name > $LOGFILE_DIR_INFO/${ERROR_TARGET_NAME}"
+  
+  exit $exit_code

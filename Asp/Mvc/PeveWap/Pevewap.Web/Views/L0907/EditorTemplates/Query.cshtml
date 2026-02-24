@@ -1,0 +1,65 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0907Model.L0907Query
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:10%" />
+        <col style="width:15%;" />
+        <col style="width:15%" />
+        <col style="width:15%;" />
+        <col style="width:10%" />
+        <col style="width:15%;" />
+        <col style="width:10%" />
+        <col style="width:10%;" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td>部門コード</td>
+        <td colspan="2">
+            @Html.TextBoxFor(x => x.DEP_CODE, new { @class = "theme-default", @style = "text-align:center;width:100px", @autocomplete = "off", @maxlength = "8" })
+        </td>
+        <td colspan="3">
+            @Html.RadioButtonFor(x => x.DEP_CODE_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "DEP_CODE_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.DEP_CODE_SRCH_METHOD, "前方一致", new { @for = "DEP_CODE_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.DEP_CODE_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "DEP_CODE_PARTIAL_MATCH" }) @Html.LabelFor(x => x.DEP_CODE_SRCH_METHOD, "部分一致", new { @for = "DEP_CODE_PARTIAL_MATCH" })
+        </td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td>部門名称</td>
+        <td colspan="2">
+            @Html.TextBoxFor(x => x.DEP_NAME, new { @class = "theme-default", @style = "width:200px", @autocomplete = "off", @maxlength = "30" })
+        </td>
+        <td colspan="3">
+            @Html.RadioButtonFor(x => x.DEP_NAME_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "DEP_NAME_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.DEP_NAME_SRCH_METHOD, "前方一致", new { @for = "DEP_NAME_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.DEP_NAME_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "DEP_NAME_PARTIAL_MATCH" }) @Html.LabelFor(x => x.DEP_NAME_SRCH_METHOD, "部分一致", new { @for = "DEP_NAME_PARTIAL_MATCH" })
+        </td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <!--3行目-->
+        <td>&nbsp;</td>
+        <td colspan="2"></td>
+        <td colspan="5"></td>
+    </tr>
+    <tr>
+        <!--4行目-->
+        <td>&nbsp;</td>
+        <td colspan="2"></td>
+        <td colspan="5"></td>
+    </tr>
+    <tr>
+        @Html.HiddenFor(x => x.VALUE)
+        @Html.HiddenFor(x => x.TotalCount)
+        @Html.HiddenFor(x => x.CurrentPage)
+        @Html.HiddenFor(x => x.PerPage)
+    </tr>
+</table>
+<div class="query-action-continer">
+    @Html.ButtonQuery("btn_search", "検索")
+    @Html.ButtonQuery("btn_clear", "クリア")
+</div>

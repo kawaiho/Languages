@@ -1,0 +1,263 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0102Model.L0102Query
+@{
+    var masterPlanKb = ViewData.GetCodeMaster(SystemConst.DIV_NO.PLAN_KB);
+    var masterInvestKb = ViewData.GetCodeMaster(SystemConst.DIV_NO.INVEST_KB);
+    var masterDepartment = ViewData.GetCodeMaster(SystemConst.DIV_NO.DEPARTMENT);
+    var masterBusinessPlanType = ViewData.GetCodeMaster(SystemConst.DIV_NO.BUSINESS_PLAN_TYPE);
+    var masterInvestPurposeL = ViewData.GetCodeMaster(SystemConst.DIV_NO.INVEST_PURPOSE_L);
+    var masterInvestPurposeS = ViewData.GetCodeMaster(SystemConst.DIV_NO.INVEST_PURPOSE_S);
+}
+@Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+@Html.HiddenFor(x => x.DEFAULT_PERIOD_END)
+@Html.HiddenFor(x => x.STATUS)
+@Html.HiddenFor(x => x.COMP_FLAG)
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:8%" />
+        <col style="width:10%;" />
+        <col style="width:5%" />
+        <col style="width:5%;" />
+        <col style="width:5%" />
+        <col style="width:20%;" />
+        <col style="width:20%" />
+        <col style="width:20%;" />
+    </colgroup>
+    @if (Model.IS_CREATE_MODE)
+    {
+        <tr>
+            <td>企画区分</td>
+            <td colspan="3">
+                @Html.TextBoxRequireFor(x => x.PLAN_KB, 30, style: "text-align:center;", listid: "List_PLAN_KB")
+                @Html.DataListFor("List_PLAN_KB", masterPlanKb.ToKeyList(), masterPlanKb.ToNameBoxList())
+                @Html.NameBox("Query_PLAN_KB", masterPlanKb.ToNameList(), HtmlFormHelper.Width.DEFAULT)
+            </td>
+            <td>投資区分</td>
+            <td colspan="3">
+                @Html.TextBoxRequireFor(x => x.INVEST_KB, 30, style: "text-align:center;", listid: "List_INVEST_KB")
+                @Html.DataListFor("List_INVEST_KB", masterInvestKb.ToKeyList(), masterInvestKb.ToNameBoxList())
+                @Html.NameBox("Query_INVEST_KB", masterInvestKb.ToNameList(), 240)
+            </td>
+        </tr>
+        <tr>
+            <td>部門</td>
+            <td colspan="3">
+                @Html.TextBoxRequireFor(x => x.DEPARTMENT, 30, style: "text-align:center;", listid: "List_DEPARTMENT")
+                @Html.DataListFor("List_DEPARTMENT", masterDepartment.ToKeyList(), masterDepartment.ToNameBoxList())
+                @Html.NameBox("Query_DEPARTMENT", masterDepartment.ToNameList(), HtmlFormHelper.Width.DEFAULT)
+            </td>
+            <td>任意欄</td>
+            <td colspan="3">
+                @Html.TextBoxDefaultFor(x => x.FREE_PART, 30, numericKind: "positive-integer", style: "text-align:center;")
+            </td>
+        </tr>
+    }
+    else
+    {
+        <tr>
+            <td>企画区分</td>
+            <td colspan="3">
+                @Html.TextBoxReadOnlyFor(x => x.PLAN_KB, 30, style: "text-align:center;")
+                @Html.DataListFor("List_PLAN_KB", masterPlanKb.ToKeyList(), masterPlanKb.ToNameBoxList())
+                @Html.NameBox("Query_PLAN_KB", masterPlanKb.ToNameList(), HtmlFormHelper.Width.DEFAULT)
+            </td>
+            <td>投資区分</td>
+            <td colspan="3">
+                @Html.TextBoxReadOnlyFor(x => x.INVEST_KB, 30, style: "text-align:center;")
+                @Html.DataListFor("List_INVEST_KB", masterInvestKb.ToKeyList(), masterInvestKb.ToNameBoxList())
+                @Html.NameBox("Query_INVEST_KB", masterInvestKb.ToNameList(), 240)
+            </td>
+        </tr>
+        <tr>
+            <td>部門</td>
+            <td colspan="3">
+                @Html.TextBoxReadOnlyFor(x => x.DEPARTMENT, 30, style: "text-align:center;")
+                @Html.DataListFor("List_DEPARTMENT", masterDepartment.ToKeyList(), masterDepartment.ToNameBoxList())
+                @Html.NameBox("Query_DEPARTMENT", masterDepartment.ToNameList(), HtmlFormHelper.Width.DEFAULT)
+            </td>
+            <td>任意欄</td>
+            <td colspan="3">
+                @Html.TextBoxReadOnlyFor(x => x.FREE_PART, 30, style: "text-align:center;")
+            </td>
+        </tr>
+    }
+    <tr>
+        <td>事業計画番号</td>
+        <td colspan="7">
+            @Html.TextBoxReadOnlyFor(x => x.BUSINESS_PLAN_NO, 110, style: "text-align:center;")
+            &nbsp;　　計画名称
+            @Html.TextBoxRequireFor(x => x.PLAN_NAME, 300)
+        </td>
+    </tr>
+    <tr>
+        <td>予算単位</td>
+        <td colspan="3">
+            @if (Model.IS_KEIRI_APPR)
+            {
+                @Html.TextBoxReadOnlyFor(x => x.BUDGET_UM, HtmlFormHelper.Width.SHORT, style: "text-align:center;")
+            }
+            else
+            {
+                @Html.TextBoxRequireFor(x => x.BUDGET_UM, HtmlFormHelper.Width.SHORT, style: "text-align:center;")
+            }
+            @if (!Model.IS_KEIRI_APPR)
+            {
+                @Html.ButtonOpenWin("OpenModal_BUDGET_UM")
+            }
+            @Html.TextBoxReadOnlyFor(x => x.BUDGET_NAME, HtmlFormHelper.Width.DEFAULT)
+        </td>
+        <td>予算外</td>
+        <td colspan="3">
+            @Html.CheckBoxFor(x => x.CHECKED_BUDGET_TYPE, (Model.IS_KEIRI_APPR) ? new { disabled = "disabled" } : null)
+        </td>
+    </tr>
+    <tr>
+        <td>プロジェクトコード</td>
+        <td colspan="3">
+            @Html.TextBoxRequireFor(x => x.PROJECT_CODE, HtmlFormHelper.Width.SHORT, style: "text-align:center;")
+            @Html.ButtonOpenWin("OpenModal_PROJECT_CODE")
+            @Html.TextBoxReadOnlyFor(x => x.PROJECT_NAME, HtmlFormHelper.Width.DEFAULT)
+        </td>
+        <td>事業計画種別</td>
+        <td colspan="3">
+            @Html.TextBoxRequireFor(x => x.BUSINESS_PLAN_TYPE, 30, style: "text-align:center;", listid: "List_BUSINESS_PLAN_TYPE")
+            @Html.DataListFor("List_BUSINESS_PLAN_TYPE", masterBusinessPlanType.ToKeyList(), masterBusinessPlanType.ToNameBoxList())
+            @Html.NameBox("Query_BUSINESS_PLAN_TYPE", masterBusinessPlanType.ToNameList(), HtmlFormHelper.Width.SHORT)
+        </td>
+    </tr>
+    <tr>
+        <td>期間</td>
+        <td colspan="7">
+            @Html.TextBoxRequireFor(x => x.PERIOD_BEG, 80, style: "text-align:center;")
+            ～
+            @Html.TextBoxRequireFor(x => x.PERIOD_END, 80, style: "text-align:center;")
+            <input name="ApplyButton" id="ApplyButton" type="button" value="適用" />
+        </td>
+    </tr>
+    <tr>
+        <td>投資目的</td>
+        <td colspan="7">
+            @Html.TextBoxGeneralFor(x => x.PURPOSE_L_CLASS, HtmlFormHelper.Width.SHORT, 8, style: "text-align: center;", listid: "List_PURPOSE_L_CLASS")
+            @Html.DataListFor("List_PURPOSE_L_CLASS", masterInvestPurposeL.ToKeyList(), masterInvestPurposeL.ToNameBoxList())
+            @Html.NameBox("Query_PURPOSE_L_CLASS", masterInvestPurposeL.ToNameList(), HtmlFormHelper.Width.DEFAULT)
+            @Html.TextBoxGeneralFor(x => x.PURPOSE_S_CLASS, HtmlFormHelper.Width.SHORT, 8, style: "text-align: center;", listid: "List_PURPOSE_S_CLASS")
+            @Html.DataListFor("List_PURPOSE_S_CLASS", masterInvestPurposeS.ToKeyList(), masterInvestPurposeS.ToNameBoxList())
+            @Html.NameBox("Query_PURPOSE_S_CLASS", masterInvestPurposeS.ToNameList(), HtmlFormHelper.Width.DEFAULT)
+            @Html.TextBoxDefaultFor(x => x.PURPOSE_OTHER, HtmlFormHelper.Width.LONG)
+        </td>
+    </tr>
+    <tr>
+        <td>任意入力欄１</td>
+        <td colspan="7">
+            @Html.TextBoxDefaultFor(x => x.FREE_NOTE1, 320)
+            &nbsp;　　任意入力欄２
+            @Html.TextBoxDefaultFor(x => x.FREE_NOTE2, 320)
+        </td>
+    </tr>
+    <tr>
+        <td>&nbsp;</td>
+        <td colspan="7">
+            @Html.HiddenFor(x => x.LOCK_DATE)
+            @Html.HiddenFor(x => x.LOCK_TIME)
+        </td>
+    </tr>
+</table>
+<script type="text/javascript">
+    $(function () {
+        //予算単位の検索ボタン
+        $("#OpenModal_BUDGET_UM").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0902)");
+            wap.ui.call('Redirect');
+        });
+        //プロジェクトコードの検索ボタン
+        $("#OpenModal_PROJECT_CODE").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0903)");
+            wap.ui.call('Redirect');
+        });
+        //予算単位名を取得する。
+        $("#Query_BUDGET_UM").change(function () {
+            var budget = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetBudgetName"),
+                data: { budget: budget },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    //予算単位名を設定
+                    $("#Query_BUDGET_NAME").val(data.name);
+                }
+            });
+        });
+        //プロジェクト名称を取得する。
+        $("#Query_PROJECT_CODE").change(function () {
+            var planNo = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetProjectName"),
+                data: { planNo: planNo },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    $("#Query_PROJECT_NAME").val(data.name);
+                }
+            });
+        });
+        // 以下、特殊文字を空文字に置換する処理
+        // 事業計画名称
+        $("#Query_PLAN_NAME").change(function () {
+            $("#Query_PLAN_NAME").val(wap.ui.replaceInput($("#Query_PLAN_NAME").val()));
+        });
+        // 投資目的その他
+        $("#Query_PURPOSE_OTHER").change(function () {
+            $("#Query_PURPOSE_OTHER").val(wap.ui.replaceInput($("#Query_PURPOSE_OTHER").val()));
+        });
+        // 任意入力欄１
+        $("#Query_FREE_NOTE1").change(function () {
+            $("#Query_FREE_NOTE1").val(wap.ui.replaceInput($("#Query_FREE_NOTE1").val()));
+        });
+        // 任意入力欄２
+        $("#Query_FREE_NOTE2").change(function () {
+            $("#Query_FREE_NOTE2").val(wap.ui.replaceInput($("#Query_FREE_NOTE2").val()));
+        });
+
+        //検索画面から値設定された場合はchangeイベントを発砲する。
+        if ("@Model.TARGET" != "") {
+            $("#Query_BUDGET_UM").change();
+            $("#Query_PROJECT_CODE").change();
+        }
+        //投資区分：3文字
+        $("#Query_INVEST_KB").maxLength(3);
+        //企画区分：1文字
+        $("#Query_PLAN_KB").maxLength(1);
+        //部門
+        $("#Query_DEPARTMENT").maxLength(2);
+        //任意欄
+        $("#Query_FREE_PART").maxLength(3);
+        //事業計画名称
+        $("#Query_PLAN_NAME").maxLength(50);
+        //予算単位
+        $("#Query_BUDGET_UM").maxLength(5);
+        //プロジェクトコード
+        $("#Query_PROJECT_CODE").maxLength(10);
+        //事業計画種別
+        $("#Query_BUSINESS_PLAN_TYPE").maxLength(1);
+        //期間開始
+        $("#Query_PERIOD_BEG").maxLength(7);
+        //期間終了
+        $("#Query_PERIOD_END").maxLength(7);
+        //投資目的大分類：30文字
+        $("#Query_PURPOSE_L_CLASS").maxLength(30);
+        //投資目的小分類：30文字
+        $("#Query_PURPOSE_S_CLASS").maxLength(30);
+        //投資目的その他：50文字
+        $("#Query_PURPOSE_OTHER").maxLength(50);
+        //任意入力欄１の最大長：20文字
+        $("#Query_FREE_NOTE1").maxLength(20);
+        //任意入力欄２の最大長：20文字
+        $("#Query_FREE_NOTE2").maxLength(20);
+    });
+</script>

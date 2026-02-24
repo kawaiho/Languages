@@ -1,0 +1,11 @@
+﻿SELECT
+    C_L102D.USER_ID
+   ,C_L102D.MANAGE_BUDGET		            AS BUDGET_UM
+   ,TO_CHAR(C_L102D.LOCK_DATE,'yyyy/MM/dd') AS LOCK_DATE
+   ,C_L102D.LOCK_TIME                       AS LOCK_TIME
+FROM
+    C_L102D
+WHERE
+      C_L102D.CCN = :ccn
+  AND C_L102D.USER_ID = :user_id
+  AND C_L102D.MANAGE_BUDGET = :manage_budget

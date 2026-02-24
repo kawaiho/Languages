@@ -1,0 +1,254 @@
+#!/bin/bash
+##########################################################################
+#
+# タイプ  ：バッチジョブ
+# 機能    ：MPS処理
+# 概要    ：MPSを実行する。(PLSQLバッチの起動）
+# 名前    ：
+# 履歴    ：
+#   2015-02-20 FWEST)Shige      新規作成
+#   2015-03-19 FWEST)Shige      MPS待合せ処理前に変数RETを初期化する
+#   2015-04-14 FWEST)Shige      バッチ化対応の不具合修正(基準日をTRUNCする)
+#   2015-04-22 PEVE)Noda        LiB予算単位追加に伴う修正
+#   2015-08-17 PEVE)Noda        宮城第3工場予算単位追加に伴う修正
+#   2015-11-19 FWEST)Shige      MRP起動取消対応
+#   2016-08-24 PEVE)Noda        マスタLOC(RC1)追加
+#   2017-05-15 FJ)Shige         修正 gloviaG2移行
+#   2018-05-02 FJ)TATAMI Keita  修正 Oracleの接続先情報を変更
+#   2018-05-06 FJ)Shige         修正 MPS待合せ回数を20->40に変更
+#
+# 備考：（使用方法）
+#
+# 第１引数  B(バッチ起動)または空白1Byte(通常起動)
+#
+##########################################################################
+# 環境設定
+export SHELL_DIR=`dirname $0`
+source $SHELL_DIR/USERENV
+
+# 変数定義
+RT=0       # MPS実行結果
+i=1        # 配列添字
+flg_GRP1=0 # グループ１処理フラグ(MPS)
+flg_GRP2=0 # グループ２処理フラグ(MPS)
+flg_GRP3=0 # グループ３処理フラグ(MPS)
+flg_GRP4=0 # グループ４処理フラグ(MPS)
+max_Cnt=0  # MPS待ち合わせ回数
+
+    echo "***** MPS起動 *****"
+
+    # ** MPS処理のグループ設定 ** -> S_B0504QX の配列設定と合わせる
+    # 配列設定      MPS_CYCLE  MPS_GROUP   MRP_CYCLE  DESCRIPTION
+        vmrp=("")
+        vmrp+=("OM1" "GRP2" "" "大森第1工場")
+        vmrp+=("OM2" "GRP1" "" "大森第2工場")
+        vmrp+=("OM3" "GRP1" "" "大森第3工場")
+        vmrp+=("OM4" "GRP4" "" "大森第4工場")
+        vmrp+=("SK1" "GRP2" "" "境宿1工場")
+        vmrp+=("SK2" "GRP4" "" "境宿2工場")
+        vmrp+=("SK3" "GRP3" "" "境宿3工場")
+        vmrp+=("SK4" "GRP4" "" "境宿4工場")
+        vmrp+=("MY1" "GRP3" "" "宮城第1工場")
+        vmrp+=("MY2" "GRP1" "" "宮城第2工場")
+        vmrp+=("MY3" "GRP2" "" "宮城第3工場")
+        vmrp+=("TH1" "GRP1" "" "貞宝工場")
+        vmrp+=("IR1" "GRP3" "" "生産管理補給外部梱包")
+        vmrp+=("RC1" "GRP3" "" "日本リサイクルセンター（原町）")
+                
+    # バッチ実行の場合、全てのMRP対象サイクルIDのMRP起動フラグをONにする。
+    # （画面からの指示の場合、画面でMRP起動フラグがONに設定されているため、当処理は不要）
+
+    if [ "${1}" = "B" ]
+    then
+        # SQL文の設定
+        SELECT_STR="select 'ret:'||count(*) FROM MRP_CYC WHERE CCN='PEVE' AND MPS_TYPE=' '  AND NVL(SUBSTR(CYC_USER_ALPHA2,1,1),' ')=' ' AND NVL(SUBSTR(CYC_USER_ALPHA2,2,1),' ')='Y';"
+        RET=0
+
+        # SQL文の実行
+        RET=`$ORACLE_HOME/bin/sqlplus $ORA_USER/$ORA_PASSWD@$ORA_CONN << EOFCHK | grep "ret:" | sed "s/^ret://"
+        $SELECT_STR
+        exit;
+EOFCHK`
+        # SQL文実行結果確認
+        if [ ${RET} -eq 0 ]
+        then
+            # SQL文の設定
+            UPDATE_STR="update MRP_CYC set AS_OF_DATE = TRUNC(SYSDATE), CYC_USER_ALPHA2 = ' YY'||SUBSTR(CYC_USER_ALPHA2,4,7) WHERE CCN='PEVE' AND MPS_TYPE=' '  AND NVL(SUBSTR(CYC_USER_ALPHA2,1,1),' ')=' ' AND NVL(SUBSTR(CYC_USER_ALPHA2,2,1),' ')=' ';"
+            RET=0
+
+            # SQL文の実行
+            $ORACLE_HOME/bin/sqlplus $ORA_USER/$ORA_PASSWD@$ORA_CONN << EOFCHK1
+            $UPDATE_STR
+            exit
+EOFCHK1
+        else
+            echo MRP処理が既に起動されています。
+            exit 1
+        fi
+    fi
+
+    # 繰返処理
+    while [ $i -lt ${#vmrp[@]} ]
+    do
+        j=`expr $i + 1`
+        RET=0
+
+        # SQL文の設定
+        SELECT_STR="select 'ret:'||count(*) FROM MRP_CYC WHERE CCN='PEVE' AND MPS_TYPE=' ' AND MPS_CYCLE IN ('${vmrp[i]}') AND NVL(SUBSTR(CYC_USER_ALPHA2,2,1),' ')='Y';"
+
+        # SQL文の実行
+        RET=`$ORACLE_HOME/bin/sqlplus $ORA_USER/$ORA_PASSWD@$ORA_CONN << EOFPREMPS | grep "ret:" | sed "s/^ret://"
+        $SELECT_STR
+        exit;
+EOFPREMPS`
+
+        # SQL文実行結果確認
+        if [ ${RET} -ne 0 ]
+        then
+            # SQL文の設定
+            UPDATE_STR="update MRP_CYC set CYC_USER_ALPHA2 = ' Y'||SUBSTR(CYC_USER_ALPHA2,3,8) WHERE CCN='PEVE' AND MPS_TYPE='CUR'  AND MRP_CYCLE_ID='${vmrp[i]}' AND NVL(SUBSTR(CYC_USER_ALPHA2,1,1),' ')=' ' AND NVL(SUBSTR(CYC_USER_ALPHA2,2,1),' ')=' ';"
+
+            # SQL文の実行
+            $ORACLE_HOME/bin/sqlplus $ORA_USER/$ORA_PASSWD@$ORA_CONN << EOFGRP
+            $UPDATE_STR
+            exit;
+EOFGRP
+
+            case "${vmrp[j]}" in
+              "GRP1")
+                   flg_GRP1=1;;
+              "GRP2")
+                   flg_GRP2=1;;
+              "GRP3")
+                   flg_GRP3=1;;
+              "GRP4")
+                   flg_GRP4=1;;
+            esac
+        fi
+        i=`expr $i + 4`
+    done
+
+    # グループ毎にMPS処理を起動する
+    # GRP1:
+    if [ ${flg_GRP1} -eq 0 ]
+    then
+        echo GRP1 MPS処理を起動しません。
+    else
+        echo GRP1 MPS処理を起動します。
+        # MPS処理起動
+        # バッチ実行の場合は突き放し実行はしない
+        if [ "${1}" = "B" ]
+        then
+            $SHELL_DIR/S_B0504QX "GRP1"
+            RT=$?
+            if [ "${RT}" = "0" ]
+            then
+                echo GRP1 MPS処理 正常終了。
+            else
+                echo GRP1 MPS処理 異常終了。
+                exit 1
+            fi
+        else
+            $SHELL_DIR/S_B0504QX "GRP1" &
+        fi
+    fi
+    # GRP2
+    if [ ${flg_GRP2} -eq 0 ]
+    then
+        echo GRP2 MPS処理を起動しません。
+    else
+        echo GRP2 MPS処理を起動します。
+        # MPS処理起動
+        # バッチ実行の場合は突き放し実行はしない
+        if [ "${1}" = "B" ]
+        then
+            $SHELL_DIR/S_B0504QX "GRP2"
+            RT=$?
+            if [ "${RT}" = "0" ]
+            then
+                echo GRP2 MPS処理 正常終了。
+            else
+                echo GRP2 MPS処理 異常終了。
+                exit 1
+            fi
+        else
+            echo $SHELL_DIR
+            $SHELL_DIR/S_B0504QX "GRP2" &
+        fi
+    fi
+    # GRP3
+    if [ ${flg_GRP3} -eq 0 ]
+    then
+        echo GRP3 MPS処理を起動しません。
+    else
+        echo GRP3 MPS処理を起動します。
+        # MPS処理起動
+        if [ "${1}" = "B" ]
+        then
+            $SHELL_DIR/S_B0504QX "GRP3"
+            RT=$?
+            if [ "${RT}" = "0" ]
+            then
+                echo GRP3 MPS処理 正常終了。
+            else
+                echo GRP3 MPS処理 異常終了。
+                exit 1
+            fi
+        else
+            $SHELL_DIR/S_B0504QX "GRP3" &
+        fi
+    fi
+    # GRP4
+    if [ ${flg_GRP4} -eq 0 ]
+    then
+        echo GRP4 MPS処理を起動しません。
+    else
+        echo GRP4 MPS処理を起動します。
+        # MPS処理起動
+        if [ "${1}" = "B" ]
+        then
+            $SHELL_DIR/S_B0504QX "GRP4"
+            RT=$?
+            if [ "${RT}" = "0" ]
+            then
+                echo GRP4 MPS処理 正常終了。
+            else
+                echo GRP4 MPS処理 異常終了。
+                exit 1
+            fi
+        else
+            $SHELL_DIR/S_B0504QX "GRP4" &
+        fi
+    fi
+
+    # MPS処理終了の待ち合わせ
+    # 繰返処理
+
+    RET=999
+    max_Cnt=0
+    while [ ${RET} -ne 0 ]
+    do
+        # SQL文の設定
+        SELECT_STR="select 'ret:'||count(*) FROM MRP_CYC WHERE CCN='PEVE' AND MPS_TYPE='CUR' AND NVL(SUBSTR(CYC_USER_ALPHA2,2,1),' ')='Y';"
+
+        # SQL文の実行
+        RET=`$ORACLE_HOME/bin/sqlplus $ORA_USER/$ORA_PASSWD@$ORA_CONN << EOFCHKMPS | grep "ret:" | sed "s/^ret://"
+        $SELECT_STR
+        exit;
+EOFCHKMPS`
+        # SQL文実行結果確認
+        if [ ${RET} -eq 0 ]
+        then
+            echo ＭＰＳ終了。
+        else
+            echo ＭＰＳ実行中・・・
+            if [ $max_Cnt -gt 40 ]
+            then
+                RET=0
+                exit 1
+            else
+                max_Cnt=`expr $max_Cnt + 1`
+                sleep 30
+            fi
+        fi
+    done

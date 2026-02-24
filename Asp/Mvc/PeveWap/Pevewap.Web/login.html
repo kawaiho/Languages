@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <title>Peve-WAP ログインページ</title>
+</head>
+<body>
+    <form action="/wap/L0000/Login" method="post">
+        個人コード(MBR_CODE)：<input type="text" name="MBR_CODE" value="4036154" list="USER" placeholder="ExchangeUSEの個人コードを入力してください。" autocomplete="on" />
+        <datalist id="USER">
+            <option value="4036154"></option>
+            <option value="3550172"></option>
+            <option value="3630010"></option>
+        </datalist>
+        <br />
+        部署コード(DEP_CODE)：<input type="text" name="DEP_CODE" value="02D0004" list="DEP" placeholder="ExchangeUSEの部署コードを入力してください。" autocomplete="on" />
+        <datalist id="DEP">
+            <option value="02D0004"></option>
+            <option value="02D2003"></option>
+            <option value="02T1004"></option>
+        </datalist>
+        <br />
+        <input type="submit" name="submit" value="ログイン" />
+    </form>
+    <!--MBR_CODE=3550172&DEP_CODE=02D2003 中川-->
+    <script>
+        function submitAction(url) {
+            $('form').attr('action', url);
+            $('form').submit();
+        }
+    </script>
+</body>
+</html>

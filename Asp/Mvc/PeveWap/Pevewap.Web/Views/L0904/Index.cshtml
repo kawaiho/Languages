@@ -1,0 +1,71 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Models;
+@model Pevewap.Web.Models.L0904Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+    // メッセージの定義
+    MessageModel NoSelectMsgmdl = Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1135];
+    string UnSelectedErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "行");
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+@* 条件部 *@
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+</div>
+@* 一覧操作部 *@
+@Html.EditorFor(x => x.Query, "Pager")
+@* 一覧部 *@
+<div id="list-container" class="list-container" style="height: 150px;">
+    @Html.EditorFor(x => x.Result, "SimpleGrid")
+</div>
+@* 処理判定用一覧部（非表示） *@
+<div id="list-container2" style="display:none;">
+    @Html.EditorFor(x => x, "QueryList")
+</div>
+<script type="text/javascript">
+    //初期化処理
+    wap.bind.initialize(function () {
+        //検索
+        $("#btn_search").click(function () {
+            wap.ui.search(1, true);
+        });
+        //条件部のクリア
+        $("#btn_clear").click(function () {
+            wap.ui.call("Clear");
+        });
+        //グリッド初期化
+        wap.bind.grid({ fixedCols: 2 }, null);
+        //ページングボタン初期化
+        wap.bind.pagerbtn();
+        //名前変換テキストボックス初期化
+        wap.bind.namebox();
+        //ＯＫアクション
+        $("#TopMenuButton_Commit").click(function () {
+            if (!$("#Query_O_APPROVAL_NO").val()) {
+                wap.ui.alert("エラー", "@UnSelectedErrorMsg", "@(MsgType.E.ToString())");
+            } else {
+                wap.ui.call("Commit");
+            }
+        });
+        $(document).on("click", ".g_BR", function (event) {
+            var key = "";
+            var event = event || window.event;
+            var target = event.target || event.srcElement;
+            var targetClass;
+            var rowIdx;
+            targetClass = target.className || "";
+            while (targetClass.indexOf("g_BR") === -1 && targetClass !== "g_Body") {
+                targetClass = (target = target.parentNode).className || "";
+            }
+            if (targetClass.indexOf("g_BR") > -1) {
+                rowIdx = parseInt(/g_R(\d+)/.exec(targetClass)[1], 10);
+                key = $('input[name="GridEdit[' + rowIdx + '].ROWKEY"]').val();
+                //選択キーから対象行のデータを格納
+                $("#Query_O_APPROVAL_NO").val($("input[name='msTable[" + key + "].L206_APPROVAL_NO'").val());
+                $("#Query_O_APPROVAL_BNO").val($("input[name='msTable[" + key + "].L206_APPROVAL_BNO'").val());
+            }
+        });
+    });
+</script>

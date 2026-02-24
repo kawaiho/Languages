@@ -1,0 +1,94 @@
+#!/bin/bash
+##########################################################################
+#
+# タイプ  ：バッチジョブ
+# 機能    ：MPS処理
+# 概要    ：MPSを実行する。(PLSQLバッチの起動）
+# 名前    ：
+# 履歴    ：
+#   2015-02-20 FWEST)Shige      新規作成
+#   2015-04-22 PEVE)Noda        LiB予算谷追加に伴う修正
+#   2015-08-17 PEVE)Noda        宮城第3工場予算単位追加に伴う修正
+#   2016-08-24 PEVE)Noda        マスタLOC(RC1)追加
+#   2017-05-15 FJ)Shige         修正 gloviaG2移行
+#   2018-05-02 FJ)TATAMI Keita  修正 Oracleの接続先情報を変更
+#
+# 備考：（使用方法）
+#
+# 第１引数  GRP1～GRP4
+#
+##########################################################################
+# 環境設定
+export SHELL_DIR=`dirname $0`
+source $SHELL_DIR/USERENV
+
+# 変数定義
+RT=0       # MPS実行結果
+i=1        # 配列添字
+
+    echo "***** MPS起動($1) *****"
+
+    # ** MPS処理のグループ設定 ** -> S_B0503QX の配列設定と合わせる
+    # 配列設定      MPS_CYCLE  MPS_GROUP   MRP_CYCLE  DESCRIPTION
+        vmrp=("")
+        vmrp+=("OM1" "GRP2" "" "大森第1工場")
+        vmrp+=("OM2" "GRP1" "" "大森第2工場")
+        vmrp+=("OM3" "GRP1" "" "大森第3工場")
+        vmrp+=("OM4" "GRP4" "" "大森第4工場")
+        vmrp+=("SK1" "GRP2" "" "境宿1工場")
+        vmrp+=("SK2" "GRP4" "" "境宿2工場")
+        vmrp+=("SK3" "GRP3" "" "境宿3工場")
+        vmrp+=("SK4" "GRP4" "" "境宿4工場")
+        vmrp+=("MY1" "GRP3" "" "宮城第1工場")
+        vmrp+=("MY2" "GRP1" "" "宮城第2工場")
+        vmrp+=("MY3" "GRP2" "" "宮城第3工場")
+        vmrp+=("TH1" "GRP1" "" "貞宝工場")
+        vmrp+=("IR1" "GRP3" "" "生産管理補給外部梱包")
+        vmrp+=("RC1" "GRP3" "" "日本リサイクルセンター（原町）")
+
+    # 繰返処理
+    while [ $i -lt ${#vmrp[@]} ]
+    do
+        j=`expr $i + 1`
+        k=`expr $i + 3`
+        RET=0
+
+        if [ "${1}" = "${vmrp[j]}" ]
+        then
+        
+            # SQL文の設定
+            SELECT_STR="select 'ret:'||count(*) FROM MRP_CYC WHERE CCN='PEVE' AND MPS_TYPE='CUR' AND MRP_CYCLE_ID IN ('${vmrp[i]}') AND NVL(SUBSTR(CYC_USER_ALPHA2,2,1),' ')='Y';"
+
+            # SQL文の実行
+            RET=`$ORACLE_HOME/bin/sqlplus $ORA_USER/$ORA_PASSWD@$ORA_CONN << EOFCHKMPS | grep "ret:" | sed "s/^ret://"
+            $SELECT_STR
+            exit;
+EOFCHKMPS`
+
+            # SQL文実行結果確認
+            if [ ${RET} -gt 0 ]
+            then
+
+                # MPS実行
+                $SHELL_DIR/S_B0501QD PEVE "'${vmrp[i]}','CUR'"
+                RT=$?
+                if [ "${RT}" = "0" ]
+                then
+                    echo MPS実行（${vmrp[k]}）正常終了
+                else
+                    echo MPS実行（${vmrp[k]}）異常終了
+                    exit 1
+                fi
+
+                # SQL文の設定
+                UPDATE_STR="update MRP_CYC set CYC_USER_ALPHA2 = NVL(RTRIM('  '||SUBSTR(CYC_USER_ALPHA2,3,8)),' ') WHERE CCN='PEVE' AND MPS_TYPE='CUR'  AND MRP_CYCLE_ID='${vmrp[i]}' AND NVL(SUBSTR(CYC_USER_ALPHA2,1,1),' ')=' ' AND NVL(SUBSTR(CYC_USER_ALPHA2,2,1),' ')='Y';"
+
+                # SQL文の実行
+                $ORACLE_HOME/bin/sqlplus $ORA_USER/$ORA_PASSWD@$ORA_CONN << EOFCLR
+                $UPDATE_STR
+                exit;
+EOFCLR
+            fi
+        fi
+        i=`expr $i + 4`
+    done

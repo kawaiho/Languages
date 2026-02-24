@@ -1,0 +1,1581 @@
+﻿Exportfile for AOT version 1.0 or later
+Formatversion: 1
+
+***Element: DBT
+
+; Microsoft Dynamics AX Table : FJ_ForecastSalesBackUp unloaded
+; --------------------------------------------------------------------------------
+  TABLEVERSION 1
+  
+  TABLE #FJ_ForecastSalesBackUp
+    EnforceFKRelation 1
+    PROPERTIES
+      Name                #FJ_ForecastSalesBackUp
+      FormRef             #ForecastSales
+      TitleField1         #ModelId
+      TitleField2         #Itemid
+      CreateRecIdIndex    #Yes
+      PrimaryIndex        #SurrogateKey
+      ClusterIndex        #SurrogateKey
+      ModifiedBy          #Yes
+      CreatedDateTime     #Yes
+      Origin              #{D3F2C95A-1E54-4243-824C-7A56085AA9DE}
+    ENDPROPERTIES
+    
+    FIELDS
+      FIELD #Active
+        ENUM
+        PROPERTIES
+          Name                #Active
+          Label               #@Sys14584
+          HelpText            #@SYS25049
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{111E7188-5B4D-4C51-B342-E6A31F04C4DA}
+          LegacyId            #5
+          EnumType            #NoYes
+        ENDPROPERTIES
+        
+      FIELD #ActivityNumber
+        STRING
+        PROPERTIES
+          Name                #ActivityNumber
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{E16106A3-74FB-48B0-926E-EEF82B12CEA6}
+          LegacyId            #50
+          ExtendedDataType    #ProjActivityNumber
+          StringSize          #50
+        ENDPROPERTIES
+        
+      FIELD #AllocateMethod
+        ENUM
+        PROPERTIES
+          Name                #AllocateMethod
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{46798A37-21C1-45C3-A6B1-930A7CAF8320}
+          LegacyId            #35
+          EnumType            #BudgetAllocateMethod
+        ENDPROPERTIES
+        
+      FIELD #Amount
+        REAL
+        PROPERTIES
+          Name                #Amount
+          Label               #@SYS12227
+          HelpText            #@SYS25962
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{EA7C3EA5-6E9E-4573-BAB6-F3D134753093}
+          LegacyId            #33
+          ExtendedDataType    #AmountCur
+        ENDPROPERTIES
+        
+      FIELD #Comment
+        STRING
+        PROPERTIES
+          Name                #Comment
+          HelpText            #@SYS25971
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{344D64D7-FE69-4D68-8AB3-77B7B30518AB}
+          LegacyId            #9
+          ExtendedDataType    #BudgetComment
+          StringSize          #60
+        ENDPROPERTIES
+        
+      FIELD #CostPrice
+        REAL
+        PROPERTIES
+          Name                #CostPrice
+          HelpText            #@SYS340357
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{676CCC60-8CE6-44C3-AC1B-65EF0FC21449}
+          LegacyId            #24
+          ExtendedDataType    #CostPrice
+        ENDPROPERTIES
+        
+      FIELD #Cov
+        ENUM
+        PROPERTIES
+          Name                #Cov
+          HelpText            #@SYS7656
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{1951B688-92EF-462F-AAE9-BA4E46B18177}
+          LegacyId            #26
+          ExtendedDataType    #LedgerAppropriation
+          EnumType            #NoYes
+        ENDPROPERTIES
+        
+      FIELD #CovStatus
+        INT
+        PROPERTIES
+          Name                #CovStatus
+          HelpText            #@SYS25965
+          AllowEditOnCreate   #No
+          AllowEdit           #No
+          Visible             #No
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{3EA4A835-39C2-4972-9A91-5CE8A0BEFE79}
+          LegacyId            #27
+          ExtendedDataType    #CovStatus
+        ENDPROPERTIES
+        
+      FIELD #CreationDate
+        DATE
+        PROPERTIES
+          Name                #CreationDate
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{07AD9ED8-47CF-40A9-B31F-6252892C64A2}
+          ExtendedDataType    #TransDate
+        ENDPROPERTIES
+        
+      FIELD #Currency
+        STRING
+        PROPERTIES
+          Name                #Currency
+          HelpText            #@SYS25969
+          Mandatory           #Yes
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{569CE5A7-19D6-4CAA-BED0-A53EA48B7EAD}
+          LegacyId            #16
+          ExtendedDataType    #CurrencyCode
+          StringSize          #3
+        ENDPROPERTIES
+        
+      FIELD #CustAccountId
+        STRING
+        PROPERTIES
+          Name                #CustAccountId
+          HelpText            #@SYS3649
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{3B104587-EF8D-4F2A-8F21-796C2EFF18FC}
+          LegacyId            #14
+          ExtendedDataType    #CustAccount
+          StringSize          #20
+        ENDPROPERTIES
+        
+      FIELD #CustGroupId
+        STRING
+        PROPERTIES
+          Name                #CustGroupId
+          HelpText            #@SYS16732
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{29C8B525-E0D2-42B5-8822-9182D4A25878}
+          LegacyId            #11
+          ExtendedDataType    #CustGroupId
+        ENDPROPERTIES
+        
+      FIELD #CustItemId
+        STRING
+        PROPERTIES
+          Name                #CustItemId
+          Label               #@NTT6
+          Table               #FJ_ForecastSalesBackUp
+          CountryRegionCodes  #TH
+          Origin              #{FAED856A-73C9-4300-99D1-A74CD671346B}
+          ExtendedDataType    #Name
+          StringSize          #60
+        ENDPROPERTIES
+        
+      FIELD #DefaultDimension
+        INT64
+        PROPERTIES
+          Name                #DefaultDimension
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{3815C4A1-2FB9-4CF9-95A6-32E2F967CC77}
+          LegacyId            #38
+          ExtendedDataType    #DimensionDefault
+        ENDPROPERTIES
+        
+      FIELD #DiscAmount
+        REAL
+        PROPERTIES
+          Name                #DiscAmount
+          HelpText            #@SYS9155
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{26773F33-5DA6-4C2D-B614-BC7F26BC159C}
+          LegacyId            #22
+          ExtendedDataType    #DiscAmount
+        ENDPROPERTIES
+        
+      FIELD #DiscPercent
+        REAL
+        PROPERTIES
+          Name                #DiscPercent
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{64841773-BFE0-4E50-BA76-C8C13B33F78D}
+          LegacyId            #8
+          ExtendedDataType    #DiscPct
+        ENDPROPERTIES
+        
+      FIELD #EndDate
+        DATE
+        PROPERTIES
+          Name                #EndDate
+          Label               #@SYS101261
+          HelpText            #@SYS9830
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{50520C4C-F0EF-484E-9341-4CB569A030C9}
+          LegacyId            #3
+          ExtendedDataType    #EndDate
+        ENDPROPERTIES
+        
+      FIELD #ExpandId
+        INT64
+        PROPERTIES
+          Name                #ExpandId
+          Label               #@Sys21776
+          AllowEditOnCreate   #No
+          AllowEdit           #No
+          Visible             #No
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{00A18280-A582-4034-B31D-6281F184AA4C}
+          LegacyId            #17
+          ExtendedDataType    #ForecastSalesRefRecId
+        ENDPROPERTIES
+        
+      FIELD #Freq
+        INT
+        PROPERTIES
+          Name                #Freq
+          HelpText            #@SYS4591
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{36443BCB-256C-435F-8B79-0FFF6D792C1A}
+          LegacyId            #31
+          ExtendedDataType    #Periods
+        ENDPROPERTIES
+        
+      FIELD #FreqCode
+        ENUM
+        PROPERTIES
+          Name                #FreqCode
+          HelpText            #@SYS25972
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{FD0CC9E9-B4CA-4243-9493-516145BA915F}
+          LegacyId            #4
+          EnumType            #PeriodUnit
+        ENDPROPERTIES
+        
+      FIELD #InventDimId
+        STRING
+        PROPERTIES
+          Name                #InventDimId
+          Visible             #No
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{C41935C2-80CF-428A-B29A-0E1D63EAAFB1}
+          LegacyId            #42
+          ExtendedDataType    #InventDimId
+          StringSize          #20
+        ENDPROPERTIES
+        
+      FIELD #InventQty
+        REAL
+        PROPERTIES
+          Name                #InventQty
+          Label               #@SYS21676
+          HelpText            #@SYS10309
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{64C3D6C1-6408-46FE-8203-11617AC6C52E}
+          LegacyId            #6
+          ExtendedDataType    #InventQty
+        ENDPROPERTIES
+        
+      FIELD #ItemAllocateId
+        STRING
+        PROPERTIES
+          Name                #ItemAllocateId
+          HelpText            #@SYS25964
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{0DFBF86B-26EE-4FFD-ACF9-681D9F0DC65C}
+          LegacyId            #28
+          ExtendedDataType    #ForecastItemAllocationId
+        ENDPROPERTIES
+        
+      FIELD #ItemBOMId
+        STRING
+        PROPERTIES
+          Name                #ItemBOMId
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{F9A90650-BF7F-43C6-A79A-EC4BD878B31F}
+          LegacyId            #36
+          ExtendedDataType    #ItemBOMId
+          StringSize          #20
+        ENDPROPERTIES
+        
+      FIELD #ItemGroupId
+        STRING
+        PROPERTIES
+          Name                #ItemGroupId
+          HelpText            #@SYS20801
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{DDDE48F1-EA05-42C0-885C-405A9F0A276A}
+          LegacyId            #13
+          ExtendedDataType    #ItemGroupId
+        ENDPROPERTIES
+        
+      FIELD #Itemid
+        STRING
+        PROPERTIES
+          Name                #Itemid
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{090BB8AA-8099-4775-A52E-CD9ECA597A03}
+          LegacyId            #1
+          ExtendedDataType    #ItemId
+          StringSize          #20
+        ENDPROPERTIES
+        
+      FIELD #ItemRouteId
+        STRING
+        PROPERTIES
+          Name                #ItemRouteId
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{BC6E1BB7-87DB-4F65-BB70-8B42707E21BC}
+          LegacyId            #37
+          ExtendedDataType    #ItemRouteId
+          StringSize          #20
+        ENDPROPERTIES
+        
+      FIELD #KeyId
+        STRING
+        PROPERTIES
+          Name                #KeyId
+          HelpText            #@SYS16394
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{A6E7DB5F-AF3A-4437-9CAB-97C3D2890BB6}
+          LegacyId            #15
+          ExtendedDataType    #LedgerAllocateKeyId
+        ENDPROPERTIES
+        
+      FIELD #ModelId
+        STRING
+        PROPERTIES
+          Name                #ModelId
+          HelpText            #@SYS25961
+          Mandatory           #Yes
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{68366ADF-B46E-424E-A475-CB3C1454F091}
+          LegacyId            #34
+          ExtendedDataType    #ForecastModelHeadId
+        ENDPROPERTIES
+        
+      FIELD #NTT_SalesSimulationId
+        STRING
+        PROPERTIES
+          Name                #NTT_SalesSimulationId
+          Table               #FJ_ForecastSalesBackUp
+          CountryRegionCodes  #TH
+          Origin              #{808B161D-489B-47D5-A50A-77E7355F3901}
+          ExtendedDataType    #NTT_SalesSimulationId
+          StringSize          #20
+        ENDPROPERTIES
+        
+      FIELD #PdsCWQty
+        REAL
+        PROPERTIES
+          Name                #PdsCWQty
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{81407B5E-B6DB-4AE8-9A8B-989041C03D8E}
+          LegacyId            #16001
+          ExtendedDataType    #PdsCWInventQty
+        ENDPROPERTIES
+        
+      FIELD #PdsCWUnitId
+        STRING
+        PROPERTIES
+          Name                #PdsCWUnitId
+          AllowEditOnCreate   #No
+          AllowEdit           #No
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{304EEBDB-4220-4D4C-9011-F6F28C5CD0AB}
+          LegacyId            #16002
+          ExtendedDataType    #PdsCWUnitId
+        ENDPROPERTIES
+        
+      FIELD #PriceUnit
+        REAL
+        PROPERTIES
+          Name                #PriceUnit
+          HelpText            #@SYS12723
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{8B802D3E-2387-460A-9E8D-5A01EB2FA96D}
+          LegacyId            #23
+          ExtendedDataType    #PriceUnit
+        ENDPROPERTIES
+        
+      FIELD #ProjCategoryId
+        STRING
+        PROPERTIES
+          Name                #ProjCategoryId
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{E3844997-8C51-42B6-B081-1DE408763058}
+          LegacyId            #40
+          ExtendedDataType    #ProjCategoryId
+          StringSize          #30
+        ENDPROPERTIES
+        
+      FIELD #ProjForecastBudgetType
+        ENUM
+        PROPERTIES
+          Name                #ProjForecastBudgetType
+          AllowEditOnCreate   #No
+          AllowEdit           #No
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{3C364D11-C46E-4B49-B309-2862948DA86F}
+          LegacyId            #51
+          EnumType            #ProjForecastBudgetType
+        ENDPROPERTIES
+        
+      FIELD #ProjForecastCostPaymDate
+        DATE
+        PROPERTIES
+          Name                #ProjForecastCostPaymDate
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{4D324D8F-F08D-446F-B832-016F1BE38542}
+          LegacyId            #45
+          ExtendedDataType    #ProjForecastCostPaymDate
+        ENDPROPERTIES
+        
+      FIELD #ProjForecastEliminationDate
+        DATE
+        PROPERTIES
+          Name                #ProjForecastEliminationDate
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{370E7475-D7B9-4644-896F-DD0B38DBE889}
+          LegacyId            #47
+          ExtendedDataType    #ProjForecastEliminationDate
+        ENDPROPERTIES
+        
+      FIELD #ProjForecastInvoiceDate
+        DATE
+        PROPERTIES
+          Name                #ProjForecastInvoiceDate
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{1C3DE661-0CFE-48A4-BB00-45D717FFE9AF}
+          LegacyId            #46
+          ExtendedDataType    #ProjForecastInvoiceDate
+        ENDPROPERTIES
+        
+      FIELD #ProjForecastSalesPaymDate
+        DATE
+        PROPERTIES
+          Name                #ProjForecastSalesPaymDate
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{1A48220A-1244-4629-B3DE-F8B79643A0D1}
+          LegacyId            #44
+          ExtendedDataType    #ProjForecastSalesPaymDate
+        ENDPROPERTIES
+        
+      FIELD #ProjFundingSource
+        INT64
+        PROPERTIES
+          Name                #ProjFundingSource
+          HelpText            #@SYS330836
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{B358FDDF-CAE5-4BA2-B146-4476B41946AA}
+          LegacyId            #53
+          ExtendedDataType    #ProjFundingSourceRefId
+        ENDPROPERTIES
+        
+      FIELD #ProjId
+        STRING
+        PROPERTIES
+          Name                #ProjId
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{C47C169A-F3BD-44C0-B85A-85AEE978CA4F}
+          LegacyId            #39
+          ExtendedDataType    #ProjId
+          StringSize          #20
+        ENDPROPERTIES
+        
+      FIELD #ProjLinePropertyId
+        STRING
+        PROPERTIES
+          Name                #ProjLinePropertyId
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{4D6B2D6D-366A-46EF-BDEE-033502AA716A}
+          LegacyId            #41
+          ExtendedDataType    #ProjLinePropertyId
+        ENDPROPERTIES
+        
+      FIELD #ProjTransId
+        STRING
+        PROPERTIES
+          Name                #ProjTransId
+          AllowEditOnCreate   #No
+          AllowEdit           #No
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{BDBAFBC7-9DF2-4EA0-8CD2-B7082B031E14}
+          LegacyId            #43
+          ExtendedDataType    #ProjTransIdBase
+          StringSize          #20
+        ENDPROPERTIES
+        
+      FIELD #PSARefPurchLine
+        INT64
+        PROPERTIES
+          Name                #PSARefPurchLine
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{87DB1139-4DC3-4A70-B433-E1BA839D43A4}
+          LegacyId            #16000
+          ExtendedDataType    #PSAPurchRefRecId
+        ENDPROPERTIES
+        
+      FIELD #Report
+        ENUM
+        PROPERTIES
+          Name                #Report
+          Label               #@Sys16399
+          HelpText            #@SYS10846
+          AllowEditOnCreate   #No
+          AllowEdit           #No
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{D12146A2-7F3F-42DA-992B-71F64CB20A29}
+          LegacyId            #18
+          EnumType            #NoYes
+        ENDPROPERTIES
+        
+      FIELD #SalesMarkup
+        REAL
+        PROPERTIES
+          Name                #SalesMarkup
+          HelpText            #@SYS16916
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{2CA63674-37C1-4A15-AA43-46E1ECFFE7E1}
+          LegacyId            #21
+          ExtendedDataType    #SalesMarkup
+        ENDPROPERTIES
+        
+      FIELD #SalesPrice
+        REAL
+        PROPERTIES
+          Name                #SalesPrice
+          Label               #@SYS3987
+          HelpText            #@SYS340356
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{CAE2F0D5-58A4-4D38-9393-26C433F7586B}
+          LegacyId            #7
+          ExtendedDataType    #SalesPrice
+        ENDPROPERTIES
+        
+      FIELD #SalesQty
+        REAL
+        PROPERTIES
+          Name                #SalesQty
+          HelpText            #@SYS8586
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{CC9D2CAD-FAB1-4D00-99BB-DA5594CE30E5}
+          LegacyId            #19
+          ExtendedDataType    #SalesQty
+        ENDPROPERTIES
+        
+      FIELD #SalesUnitId
+        STRING
+        PROPERTIES
+          Name                #SalesUnitId
+          HelpText            #@SYS6379
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{06F3CE53-294F-4183-A481-942B2A0F5609}
+          LegacyId            #20
+          ExtendedDataType    #UnitOfMeasureSymbol
+        ENDPROPERTIES
+        
+      FIELD #StartDate
+        DATE
+        PROPERTIES
+          Name                #StartDate
+          Label               #@SYS7402
+          HelpText            #@SYS13097
+          Mandatory           #Yes
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{AC477A20-586C-4C56-8C2F-75FAD9D63F5D}
+          LegacyId            #2
+          ExtendedDataType    #StartDate
+        ENDPROPERTIES
+        
+      FIELD #TaxGroupId
+        STRING
+        PROPERTIES
+          Name                #TaxGroupId
+          HelpText            #@SYS25963
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{3EFDDB37-04B9-4A36-891E-C0CF8BAAC315}
+          LegacyId            #30
+          ExtendedDataType    #TaxGroup
+        ENDPROPERTIES
+        
+      FIELD #TaxItemGroupId
+        STRING
+        PROPERTIES
+          Name                #TaxItemGroupId
+          HelpText            #@SYS25966
+          Table               #FJ_ForecastSalesBackUp
+          IgnoreEDTRelation   #Yes
+          Origin              #{9F3BFBF7-2541-4E88-A75E-74EDBF369C32}
+          LegacyId            #25
+          ExtendedDataType    #TaxItemGroup
+        ENDPROPERTIES
+        
+      FIELD #VersionNum
+        INT64
+        PROPERTIES
+          Name                #VersionNum
+          Table               #FJ_ForecastSalesBackUp
+          Origin              #{09B27164-1E8D-44A2-BEE5-91AF5FD9DD8E}
+        ENDPROPERTIES
+        
+    ENDFIELDS
+    GROUPS
+      GROUP #AutoReport
+        PROPERTIES
+          Name                #AutoReport
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #ModelId
+          #Itemid
+          #StartDate
+          #SalesQty
+          #SalesUnitId
+          #SalesPrice
+          #DiscAmount
+          #Amount
+          #AllocateMethod
+          #Freq
+          #FreqCode
+          #EndDate
+          #KeyId
+          #ItemAllocateId
+          #CustAccountId
+          #CustGroupId
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #Allocation
+        PROPERTIES
+          Name                #Allocation
+          Label               #@SYS12895
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #AllocateMethod
+          #Freq
+          #FreqCode
+          #StartDate
+          #EndDate
+          #KeyId
+          #ItemAllocateId
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #Amount
+        PROPERTIES
+          Name                #Amount
+          Label               #@SYS6928
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #Amount
+          #Currency
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #BOMRoute
+        PROPERTIES
+          Name                #BOMRoute
+          Label               #@SYS22227
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #ItemBOMId
+          #ItemRouteId
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #BudgetRevision
+        PROPERTIES
+          Name                #BudgetRevision
+          Label               #@PSA2281
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #BudgetType
+        PROPERTIES
+          Name                #BudgetType
+          Label               #@SYS153332
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #ProjForecastBudgetType
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #Dates
+        PROPERTIES
+          Name                #Dates
+          Label               #@SYS80293
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #StartDate
+          #ProjForecastInvoiceDate
+          #ProjForecastEliminationDate
+          #ProjForecastCostPaymDate
+          #ProjForecastSalesPaymDate
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #Dimension
+        PROPERTIES
+          Name                #Dimension
+          Label               #@SYS14926
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #DefaultDimension
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #Discount
+        PROPERTIES
+          Name                #Discount
+          Label               #@SYS11829
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #DiscAmount
+          #DiscPercent
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #Identification
+        PROPERTIES
+          Name                #Identification
+          Label               #@SYS5711
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #Itemid
+          #ItemGroupId
+          #CustAccountId
+          #CustGroupId
+          #ModelId
+          #Report
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #InventoryQuantity
+        PROPERTIES
+          Name                #InventoryQuantity
+          Label               #@SYS21676
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #InventQty
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #Overview
+        PROPERTIES
+          Name                #Overview
+          Label               #@SYS50012
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #ProjId
+          #Itemid
+          #SalesQty
+          #CostPrice
+          #SalesUnitId
+          #SalesPrice
+          #Amount
+          #Comment
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #PdsCatchWeight
+        PROPERTIES
+          Name                #PdsCatchWeight
+          Label               #@PDS72
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #PdsCWQty
+          #PdsCWUnitId
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #Price
+        PROPERTIES
+          Name                #Price
+          Label               #@SYS11865
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #SalesPrice
+          #CostPrice
+          #PriceUnit
+          #SalesMarkup
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #Project
+        PROPERTIES
+          Name                #Project
+          Label               #@SYS4534
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #ProjId
+          #ProjCategoryId
+          #ProjLinePropertyId
+          #PSARefPurchLine
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #ProjectAdministration
+        PROPERTIES
+          Name                #ProjectAdministration
+          Label               #@SYS9853
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #Active
+          #modifiedBy
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #ProjectCostPrice
+        PROPERTIES
+          Name                #ProjectCostPrice
+          Label               #@SYS13134
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #SalesQty
+          #CostPrice
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #ProjectIdentification
+        PROPERTIES
+          Name                #ProjectIdentification
+          Label               #@SYS89920
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #StartDate
+          #ProjId
+          #ProjFundingSource
+          #ActivityNumber
+          #ProjCategoryId
+          #Itemid
+          #ProjLinePropertyId
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #ProjectSalesPrice
+        PROPERTIES
+          Name                #ProjectSalesPrice
+          Label               #@SYS5755
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #Currency
+          #SalesUnitId
+          #SalesPrice
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #ProjectTransaction
+        PROPERTIES
+          Name                #ProjectTransaction
+          Label               #@SYS15191
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #ProjTransId
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #PSA
+        PROPERTIES
+          Name                #PSA
+          Label               #@PSA43
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #Itemid
+          #SalesQty
+          #SalesUnitId
+          #CostPrice
+          #SalesPrice
+          #Amount
+          #ProjCategoryId
+          #ModelId
+          #ProjId
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #PSAOriginalBudgetInventory
+        PROPERTIES
+          Name                #PSAOriginalBudgetInventory
+          Label               #@PSA2522
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #InventQty
+          #ItemBOMId
+          #ItemRouteId
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #PSAOriginalBudgetPrice
+        PROPERTIES
+          Name                #PSAOriginalBudgetPrice
+          Label               #@PSA2570
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #CostPrice
+          #SalesPrice
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #SalesForecast
+        PROPERTIES
+          Name                #SalesForecast
+          Label               #@SYS15056
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #Comment
+          #Active
+          #Cov
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #SalesQuantity
+        PROPERTIES
+          Name                #SalesQuantity
+          Label               #@SYS11990
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #SalesQty
+          #SalesUnitId
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #SalesTax
+        PROPERTIES
+          Name                #SalesTax
+          Label               #@SYS5878
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #TaxGroupId
+          #TaxItemGroupId
+        ENDGROUPFIELDS
+      ENDGROUP
+      GROUP #Service
+        PROPERTIES
+          Name                #Service
+          Label               #@SYS25500
+        ENDPROPERTIES
+        
+        GROUPFIELDS
+          #SalesUnitId
+          #SalesQty
+          #InventQty
+        ENDGROUPFIELDS
+      ENDGROUP
+    ENDGROUPS
+    
+    INDICES
+      #ItemIdx
+      PROPERTIES
+        Name                #ItemIdx
+        Origin              #{55F7285A-77E6-4E72-83A4-A0D8871E2BB5}
+        LegacyId            #1
+      ENDPROPERTIES
+      
+      INDEXFIELDS
+        #Itemid
+        #ModelId
+        #StartDate
+      ENDINDEXFIELDS
+      
+      #ModelIdx
+      PROPERTIES
+        Name                #ModelIdx
+        Origin              #{610A62BF-187F-4EEA-8934-909A6A2CD1E6}
+        LegacyId            #2
+      ENDPROPERTIES
+      
+      INDEXFIELDS
+        #ModelId
+      ENDINDEXFIELDS
+      
+      #AccountIdx
+      PROPERTIES
+        Name                #AccountIdx
+        Origin              #{25E674F5-3B86-406D-8293-0B3413ED8C9C}
+        LegacyId            #3
+      ENDPROPERTIES
+      
+      INDEXFIELDS
+        #CustAccountId
+        #ModelId
+        #StartDate
+      ENDINDEXFIELDS
+      
+      #ItemGroupIdx
+      PROPERTIES
+        Name                #ItemGroupIdx
+        Origin              #{63ECC6A8-CBB1-460D-9695-474C8C7308D6}
+        LegacyId            #4
+      ENDPROPERTIES
+      
+      INDEXFIELDS
+        #ItemGroupId
+        #Itemid
+        #ModelId
+        #StartDate
+      ENDINDEXFIELDS
+      
+      #AccounGrouptIdx
+      PROPERTIES
+        Name                #AccounGrouptIdx
+        Origin              #{3C3E3D5B-6E40-4C96-A843-48D2E77C5847}
+        LegacyId            #5
+      ENDPROPERTIES
+      
+      INDEXFIELDS
+        #CustGroupId
+        #CustAccountId
+        #ModelId
+        #StartDate
+      ENDINDEXFIELDS
+      
+      #ExpandIdx
+      PROPERTIES
+        Name                #ExpandIdx
+        AllowDuplicates     #No
+        Origin              #{42BF496A-7111-4E7F-820F-0B5B719ABEFC}
+        LegacyId            #6
+      ENDPROPERTIES
+      
+      INDEXFIELDS
+        #ExpandId
+        #RecId
+      ENDINDEXFIELDS
+      
+      #CovIdx
+      PROPERTIES
+        Name                #CovIdx
+        Origin              #{EC23EC38-F38B-4EBF-AFF2-C4C941E56814}
+        LegacyId            #7
+      ENDPROPERTIES
+      
+      INDEXFIELDS
+        #CovStatus
+      ENDINDEXFIELDS
+      
+      #ProjIdx
+      PROPERTIES
+        Name                #ProjIdx
+        Origin              #{EE9D8C6F-B695-45DD-9E81-AF0A68B7E2B7}
+        LegacyId            #8
+      ENDPROPERTIES
+      
+      INDEXFIELDS
+        #ProjCategoryId
+        #ProjId
+        #ModelId
+      ENDINDEXFIELDS
+      
+      #ProjTransIdx
+      PROPERTIES
+        Name                #ProjTransIdx
+        Origin              #{9FD29964-1C56-4D1B-B1CE-8BF86EB8228A}
+        LegacyId            #9
+      ENDPROPERTIES
+      
+      INDEXFIELDS
+        #ProjTransId
+      ENDINDEXFIELDS
+      
+      #ProjFundingSourceIdx
+      PROPERTIES
+        Name                #ProjFundingSourceIdx
+        Origin              #{751BC59A-166E-47A7-BF33-64D6F6354FF3}
+        LegacyId            #12
+      ENDPROPERTIES
+      
+      INDEXFIELDS
+        #ProjFundingSource
+      ENDINDEXFIELDS
+      
+      #PSARefPurchRecIdIdx
+      PROPERTIES
+        Name                #PSARefPurchRecIdIdx
+        Origin              #{31EA2248-849E-424C-8CEA-1C2D2E146691}
+        LegacyId            #16003
+      ENDPROPERTIES
+      
+      INDEXFIELDS
+        #PSARefPurchLine
+      ENDINDEXFIELDS
+      
+    ENDINDICES
+    FULLTEXTINDICES
+    ENDFULLTEXTINDICES
+    REFERENCES
+      REFERENCE #Currency
+        PROPERTIES
+          Name                #Currency
+          Table               #Currency
+          RelatedTableCardinality   #ExactlyOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #Currency
+            RelatedField        #CurrencyCode
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #CustGroup
+        PROPERTIES
+          Name                #CustGroup
+          Table               #CustGroup
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #CustGroupId
+            RelatedField        #CustGroup
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #CustTable
+        PROPERTIES
+          Name                #CustTable
+          Table               #CustTable
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #CustAccountId
+            RelatedField        #AccountNum
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #DefaultDimension
+        PROPERTIES
+          Name                #DefaultDimension
+          Table               #DimensionAttributeValueSet
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          RelatedTableRole    #DefaultDimension
+          Role                #SalesForecast
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #DefaultDimension
+            RelatedField        #RecId
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #ExpandForecastSales
+        PROPERTIES
+          Name                #ExpandForecastSales
+          Table               #FJ_ForecastSalesBackUp
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #ExpandId
+            RelatedField        #RecId
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #ForecastItemAllocation
+        PROPERTIES
+          Name                #ForecastItemAllocation
+          Table               #ForecastItemAllocation
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #ItemAllocateId
+            RelatedField        #AllocateId
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #ForecastModel
+        PROPERTIES
+          Name                #ForecastModel
+          Table               #ForecastModel
+          RelatedTableCardinality   #ExactlyOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE NORMAL
+          PROPERTIES
+            Field               #ModelId
+            RelatedField        #ModelId
+          ENDPROPERTIES
+          
+          REFERENCETYPE EXTERNFIXED
+          PROPERTIES
+            Table               #ForecastModel
+            RelatedField        #Type
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #InventDim
+        PROPERTIES
+          Name                #InventDim
+          Table               #InventDim
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #InventDimId
+            RelatedField        #inventDimId
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #InventItemGroup
+        PROPERTIES
+          Name                #InventItemGroup
+          Table               #InventItemGroup
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #ItemGroupId
+            RelatedField        #ItemGroupId
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #InventTable
+        PROPERTIES
+          Name                #InventTable
+          Table               #InventTable
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Aggregation
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #Itemid
+            RelatedField        #ItemId
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #LedgerAllocateKey
+        PROPERTIES
+          Name                #LedgerAllocateKey
+          Table               #LedgerAllocateKey
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #KeyId
+            RelatedField        #Key
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #NTT_SalesSimulationTable
+        PROPERTIES
+          Name                #NTT_SalesSimulationTable
+          Table               #NTT_SalesSimulationTable
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #NTT_SalesSimulationId
+            RelatedField        #SalesSimulationId
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #ProjCategory
+        PROPERTIES
+          Name                #ProjCategory
+          Table               #ProjCategory
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #ProjCategoryId
+            RelatedField        #CategoryId
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #ProjFundingSource
+        PROPERTIES
+          Name                #ProjFundingSource
+          Table               #ProjFundingSource
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          RelatedTableRole    #ProjFundingSource
+          Role                #ProjFundingSource_ForecastSales
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #ProjFundingSource
+            RelatedField        #RecId
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #ProjLineProperty
+        PROPERTIES
+          Name                #ProjLineProperty
+          Table               #ProjLineProperty
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #ProjLinePropertyId
+            RelatedField        #LinePropertyId
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #ProjTable
+        PROPERTIES
+          Name                #ProjTable
+          Table               #ProjTable
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Aggregation
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #ProjId
+            RelatedField        #ProjId
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #PurchLine
+        PROPERTIES
+          Name                #PurchLine
+          Table               #PurchLine
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+          EDTRelation         #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #PSARefPurchLine
+            RelatedField        #RecId
+            SourceEDT           #PSAPurchRefRecId
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #RouteTable
+        PROPERTIES
+          Name                #RouteTable
+          Table               #RouteTable
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #ItemRouteId
+            RelatedField        #RouteId
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #SalesUnitId
+        PROPERTIES
+          Name                #SalesUnitId
+          Table               #UnitOfMeasure
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          RelatedTableRole    #Unit
+          Role                #DemandForecast
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE NORMAL
+          PROPERTIES
+            Field               #SalesUnitId
+            RelatedField        #Symbol
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #smmActivities
+        PROPERTIES
+          Name                #smmActivities
+          Table               #smmActivities
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #ActivityNumber
+            RelatedField        #ActivityNumber
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #SubBOMTable
+        PROPERTIES
+          Name                #SubBOMTable
+          Table               #BOMTable
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #ItemBOMId
+            RelatedField        #BOMId
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #TaxGroupHeading
+        PROPERTIES
+          Name                #TaxGroupHeading
+          Table               #TaxGroupHeading
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #TaxGroupId
+            RelatedField        #TaxGroup
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+      REFERENCE #TaxItemGroupHeading
+        PROPERTIES
+          Name                #TaxItemGroupHeading
+          Table               #TaxItemGroupHeading
+          RelatedTableCardinality   #ZeroOne
+          Cardinality         #ZeroMore
+          RelationshipType    #Association
+          UseDefaultRoleNames #Yes
+        ENDPROPERTIES
+        
+        FIELDREFERENCES
+          REFERENCETYPE PKFK
+          PROPERTIES
+            Field               #TaxItemGroupId
+            RelatedField        #TaxItemGroup
+          ENDPROPERTIES
+          
+        ENDFIELDREFERENCES
+      ENDREFERENCE
+    ENDREFERENCES
+    
+    DELETEACTIONS
+    ENDDELETEACTIONS
+    
+    METHODS
+    ENDMETHODS
+  ENDTABLE
+  
+
+***Element: END

@@ -1,0 +1,82 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Core.Util;
+@model List<Pevewap.Web.Models.L0102Model.L0102Result>
+
+<table id="list-table" class="list-table">
+    <thead>
+        <tr>
+            <th>選択</th>
+            <th>事業計画番号</th>
+            <th>枝番</th>
+            <th>予算単位</th>
+            <th>Prj-CD</th>
+            <th>Prj種別</th>
+            <th>計画名称</th>
+            <th>開始</th>
+            <th>終了</th>
+            <th>ステータス</th>
+            <th>当初計画</th>
+            <th>カレント</th>
+            <th>完了フラグ</th>
+            <th>事業計画総合計</th>
+            <th>当年度計画金額合計</th>
+            <th>4月</th>
+            <th>5月</th>
+            <th>6月</th>
+            <th>7月</th>
+            <th>8月</th>
+            <th>9月</th>
+            <th>10月</th>
+            <th>11月</th>
+            <th>12月</th>
+            <th>1月</th>
+            <th>2月</th>
+            <th>3月</th>
+            <th style="overflow: hidden;">
+                &nbsp;
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model)
+        { 
+            <tr>
+                <td class="center">
+                    @Html.Hidden("Keys", row.L201_BUSINESS_PLAN_NO + "_" + row.L201_BNO)
+
+                    @Html.RowCheckBox("Keys", row.L201_BUSINESS_PLAN_NO + "_" + row.L201_BNO, false )
+                </td>
+                <td class="center"> @row.L201_BUSINESS_PLAN_NO </td>@*[事業計画(ヘッダ情報)]事業計画番号*@
+                <td class="center"> @row.L201_BNO </td>@*[事業計画(ヘッダ情報)]枝番*@
+                <td class="center"> @row.L201_BUDGET_UM </td>@*[事業計画(ヘッダ情報)]予算単位*@
+                <td class="center"> @row.L201_PROJECT_CODE </td>@*[事業計画(ヘッダ情報)]プロジェクトコード*@
+                <td class="center"> @row.L201_PROJECT_TYPE </td>@*[汎用マスタ].文字１*@
+                <td class="center"> @row.L201_PLAN_NAME </td>@*[事業計画(ヘッダ情報)]計画名称*@
+                <td class="center"> @row.L201_DATE_ST </td>@*[事業計画(ヘッダ情報)]期間(開始)*@
+                <td class="center"> @row.L201_DATE_ED </td>@*[事業計画(ヘッダ情報)]期間(終了)*@
+                <td class="center"> @row.L201_STATUS </td>@*[汎用マスタ].文字１*@
+                <td class="center"> @row.L202_FIRST_PLAN </td>@*[事業計画(ヘッダ情報)]当初計画*@
+                <td class="center"> @row.L202_CURRENT_PLAN </td>@*[事業計画(ヘッダ情報)]カレント計画*@
+                <td class="center"> @row.L202_COMP_FLG </td>@*[汎用マスタ].文字１*@
+                <td class="center"> @row.L202_BUSINESS_PLAN_SUM </td>@*[事業計画(計画明細情報)]事業計画金額総合計*@
+                <td class="center"> @row.L202_CURR_PLAN_SUM </td>@*[事業計画(計画明細情報)]当年度計画金額合計*@
+                <td class="center"> @row.L202_CURR_PLAN_4M </td>@*[事業計画(計画明細情報)]当年度計画4月*@
+                <td class="center"> @row.L202_CURR_PLAN_5M  </td>@*[事業計画(計画明細情報)]当年度計画5月*@
+                <td class="center"> @row.L202_CURR_PLAN_6M  </td>@*[事業計画(計画明細情報)]当年度計画6月*@
+                <td class="center"> @row.L202_CURR_PLAN_7M  </td>@*[事業計画(計画明細情報)]当年度計画7月*@
+                <td class="center"> @row.L202_CURR_PLAN_8M  </td>@*[事業計画(計画明細情報)]当年度計画8月*@
+                <td class="center"> @row.L202_CURR_PLAN_9M  </td>@*[事業計画(計画明細情報)]当年度計画9月*@
+                <td class="center"> @row.L202_CURR_PLAN_10M  </td>@*[事業計画(計画明細情報)]当年度計画10月*@
+                <td class="center"> @row.L202_CURR_PLAN_11M  </td>@*[事業計画(計画明細情報)]当年度計画11月*@
+                <td class="center"> @row.L202_CURR_PLAN_12M  </td>@*[事業計画(計画明細情報)]当年度計画12月*@
+                <td class="center"> @row.L202_CURR_PLAN_13M  </td>@*[事業計画(計画明細情報)]当年度計画1月*@
+                <td class="center"> @row.L202_CURR_PLAN_14M  </td>@*[事業計画(計画明細情報)]当年度計画2月*@
+                <td class="center"> @row.L202_CURR_PLAN_15M  </td>@*[事業計画(計画明細情報)]当年度計画3月*@
+                <td style="overflow: hidden;">
+                    &nbsp;
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,216 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0503Model.L0503Query
+@{
+    //コードマスタ
+    var businessPlanNo = ViewData.GetCodeMaster(SystemConst.DIV_NO.BUSINESS_PLAN_NO);
+}
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:10%" />
+        <col style="width:20%;" />
+        <col style="width:10%" />
+        <col style="width:10%;" />
+        <col style="width:15%" />
+        <col style="width:10%;" />
+        <col style="width:10%" />
+        <col style="width:10%;" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td>起案予算単位</td>
+        <td colspan="2">
+            @Html.TextBoxGeneralFor(x => x.DRAFT_BUDGET, HtmlFormHelper.Width.SHORT, 8, style: "text-align: center")
+            @Html.ButtonOpenWin("OpenModal_DRAFT_BUDGET")
+            @Html.TextBoxReadOnlyFor(x => x.DRAFT_BUDGET_NAME, 200)
+        </td>
+        <td colspan="5">
+            @Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+            @Html.HiddenFor(x => x.REDIRECT_PARAM)
+            @Html.HiddenFor(x => x.PerPage)
+            @Html.HiddenFor(x => x.CurrentPage)
+            @Html.HiddenFor(x => x.TotalCount)
+            @Html.HiddenFor(x => x.CurrentYear)
+        </td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td>発注予算単位</td>
+        <td colspan="2">
+            @Html.TextBoxGeneralFor(x => x.CONTRACT_BUDGET, HtmlFormHelper.Width.SHORT, 8, style: "text-align:center;")
+            @Html.ButtonOpenWin("OpenModal_CONTRACT_BUDGET")
+            @Html.TextBoxReadOnlyFor(x => x.CONTRACT_BUDGET_NAME, 200)
+        </td>
+    </tr>
+    <tr>
+        <!--3行目-->
+        <td>事業計画番号</td>
+        <td colspan="2">
+            @Html.TextBoxGeneralFor(x => x.BUSINESS_PLAN_NO, HtmlFormHelper.Width.DEFAULT, 20, style: "text-align:center;", listid: "List_BUSINESS_PLAN_NO")
+            @Html.DataListFor("List_BUSINESS_PLAN_NO", businessPlanNo.ToKeyList(), businessPlanNo.ToNameBoxList())
+            @Html.ButtonOpenWin("OpenModal_BUSINESS_PLAN_NO")
+            @Html.TextBoxReadOnlyFor(x => x.PLAN_NAME, 200)
+        </td>
+    </tr>
+    <tr>
+        <!--4行目-->
+        <td>稟議決裁番号</td>
+        <td colspan="2">
+            @Html.TextBoxGeneralFor(x => x.APPROVAL_NO, HtmlFormHelper.Width.DEFAULT, 10, HtmlFormHelper.RequireKind.ANY, style: "text-align:center;")
+            @Html.TextBoxGeneralFor(x => x.APPROVAL_BNO, 40, 5, HtmlFormHelper.RequireKind.ANY, style: "text-align:center;")
+            @Html.ButtonOpenWin("OpenModal_APPROVAL_NO")
+            @Html.TextBoxReadOnlyFor(x => x.APPROVAL_NAME, 200)
+        </td>
+    </tr>
+    <tr>
+        <!--5行目-->
+        <td>期間</td>
+        <td colspan="2">
+            @Html.TextBoxFor(x => x.PERIOD_BEG, new { @class = "theme-default wap-bind-namebox", @style = "text-align:center;", size = 10, maxlength = 10 })
+            ～
+            @Html.TextBoxFor(x => x.PERIOD_END, new { @class = "theme-default wap-bind-namebox", @style = "text-align:center;", size = 10, maxlength = 10 })
+        </td>
+    </tr>
+</table>
+<div class="query-action-continer">
+    @Html.ButtonQuery("btn_search", "検索")
+    @Html.ButtonQuery("btn_clear", "クリア")
+</div>
+<script type="text/javascript">
+    $(function () {
+        //DatePicker
+        $("#Query_PERIOD_BEG").datepicker({
+            dateFormat: "yy/mm/dd",
+            changeYear: true,
+            changeMonth: true,
+            buttonImage: wap.ui.getImageUrl("calendar-icon.png"),
+            buttonText: "",
+            buttonImageOnly: true,
+            showOn: "button"
+        });
+        $("#Query_PERIOD_END").datepicker({
+            dateFormat: "yy/mm/dd",
+            changeYear: true,
+            changeMonth: true,
+            buttonImage: wap.ui.getImageUrl("calendar-icon.png"),
+            buttonText: "",
+            buttonImageOnly: true,
+            showOn: "button"
+        });
+        //起案予算単位の検索ボタン
+        $("#OpenModal_DRAFT_BUDGET").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0902)");
+            wap.ui.call('RedirectDraftBudget');
+        });
+        //発注予算予算単位の検索ボタン
+        $("#OpenModal_CONTRACT_BUDGET").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0902)");
+            wap.ui.call('RedirectContractBudget');
+        });
+        //事業計画番号の検索ボタン
+        $("#OpenModal_BUSINESS_PLAN_NO").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0901)");
+            wap.ui.call('Redirect');
+        });
+        //稟議決裁番号の検索ボタン
+        $("#OpenModal_APPROVAL_NO").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0904)");
+            wap.ui.call('Redirect');
+        });
+        //予算単位テキストボックスの値変更時に
+        //予算単位名と事業計画番号コンボボックスのリストを更新する。
+        $("#Query_DRAFT_BUDGET").change(function () {
+            var budget = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetBusinessPlanNoList"),
+                data: { budget: budget, isContract: "@SystemConst.FLAG.NO" },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    //予算単位名を設定
+                    $("#Query_DRAFT_BUDGET_NAME").val(data.name);
+                    //事業計画番号のリストを設定
+                    var items = "<option value=''></option>";
+                    $.each(data.list, function (i, number) {
+                        items += "<option value='" + number.Value + "'>" + number.Text + "</option>";
+                    });
+                    $('#List_BUSINESS_PLAN_NO').html(items);
+                }
+            });
+        });
+        //予算単位テキストボックスの値変更時に
+        //予算単位名を更新する。
+        $("#Query_CONTRACT_BUDGET").change(function () {
+            var budget = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetBusinessPlanNoList"),
+                data: { budget: budget, isContract: "@SystemConst.FLAG.YES" },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    //予算単位名を設定
+                    $("#Query_CONTRACT_BUDGET_NAME").val(data.name);
+                }
+            });
+        });
+        //事業計画番号コンボボックスの値変更時に
+        //計画名称を更新する。
+        $("#Query_BUSINESS_PLAN_NO").change(function () {
+            var bpno = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetPlanName"),
+                data: { businessPlanNo: bpno },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    var planName = "";
+                    $.each(data, function (i, listItem) {
+                        planName = listItem.Text;
+                    });
+                    $("#Query_PLAN_NAME").val(planName);
+                }
+            });
+        });
+        //稟議決裁番号コンボボックスの値変更時に
+        //計画名称を更新する。
+        $("#Query_APPROVAL_NO").change(function () {
+            var aprNo = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetApprovalName"),
+                data: { approvalNo: aprNo },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    var planName = "";
+                    $.each(data, function (i, listItem) {
+                        planName = listItem.Text;
+                    });
+                    $("#Query_APPROVAL_NAME").val(planName);
+                }
+            });
+        });
+        //対象期間（開始）の最大長：7文字
+        $("#Query_PERIOD_FROM_DISPLAY").maxLength(7);
+        //対象期間（終了）の最大長：7文字
+        $("#Query_PERIOD_TO_DISPLAY").maxLength(7);
+        // 検索画面から値設定された場合はchangeイベントを発砲する。
+        if ("@Model.APPROVAL_NO" != "") {
+            $("#Query_APPROVAL_NO").change();
+        }
+        if ("@Model.BUSINESS_PLAN_NO" != "") {
+            $("#Query_BUSINESS_PLAN_NO").change();
+        }
+        if ("@Model.DRAFT_BUDGET" != "") {
+            $("#Query_DRAFT_BUDGET").change();
+        }
+        if ("@Model.CONTRACT_BUDGET" != "") {
+            $("#Query_CONTRACT_BUDGET").change();
+        }
+    });
+</script>

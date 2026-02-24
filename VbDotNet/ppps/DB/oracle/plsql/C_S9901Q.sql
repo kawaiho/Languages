@@ -1,0 +1,485 @@
+CREATE OR REPLACE PACKAGE C_S9901Q AS
+/*******************************************************************************
+  タイプ : パッケージ
+  機能   : メッセージID定数定義(新調達/共通以外)
+  概要   : 新調達で使用するメッセージIDの定数を定義する。
+  名前   : C_S9901Q
+  履歴   :
+    2017-10-12  FJ)K.YONEYAMA          新規作成  V1.000
+*******************************************************************************/
+  
+  --------------------------------------
+  -- 共通定義
+  --------------------------------------
+  TYPE rec_msg_id     IS RECORD (val VARCHAR2(5));   -- メッセージID
+  TYPE tbl_msg_id     IS TABLE OF rec_msg_id     INDEX BY VARCHAR2(30);
+  
+  g_tbl_msg_id  C_S9901Q.tbl_msg_id;
+  
+END C_S9901Q;
+/
+
+
+CREATE OR REPLACE PACKAGE BODY C_S9901Q AS
+BEGIN
+  DECLARE
+  BEGIN
+    -------------------------------
+    -- メッセージIDの定数(共通以外)
+    -------------------------------
+    /** 情報メッセージ(I) **/
+    g_tbl_msg_id('c_msg_id_I0072').val  :=  'I0072';     -- 対象データはありませんでした。
+    
+    /** 警告メッセージ(W) **/
+    g_tbl_msg_id('c_msg_id_W0003').val  :=  'W0003';     -- 該当するデータが存在しません。
+    g_tbl_msg_id('c_msg_id_W0130').val  :=  'W0130';     -- 排他エラー
+    g_tbl_msg_id('c_msg_id_W1256').val  :=  'W1256';     -- 計算バッチ二重起動ワーニング
+    g_tbl_msg_id('c_msg_id_W1267').val  :=  'W1267';     -- 計算バッチ二重起動ワーニング
+    g_tbl_msg_id('c_msg_id_W1272').val  :=  'W1272';     -- バッチ二重起動ワーニング
+    g_tbl_msg_id('c_msg_id_W1274').val  :=  'W1274';     -- 対象データなしワーニング
+    g_tbl_msg_id('c_msg_id_W1282').val  :=  'W1282';     -- 手配マスタ[C_S101D]に有効な品番が登録されていません。
+    g_tbl_msg_id('c_msg_id_W1283').val  :=  'W1283';     -- 品目仕入先相互参照・単価[IVEN_PQ]に有効な品目が登録されていません。
+    g_tbl_msg_id('c_msg_id_W1284').val  :=  'W1284';     -- TOPICS後工程納品書発行IF[C_S503D]にマスタなし品番がありました。
+    g_tbl_msg_id('c_msg_id_W1298').val  :=  'W1298';     -- TOPICS納品書発行[C_S208D]の追加でデータが重複します。
+    g_tbl_msg_id('c_msg_id_W1299').val  :=  'W1299';     -- TOPICSかんばん発行[C_S209D]の追加でデータが重複します。
+    g_tbl_msg_id('c_msg_id_W1303').val  :=  'W1303';     -- 外付け仕入先マスタ[C_A107D]が登録されていません。
+    
+    /** エラーメッセージ(E) **/
+    g_tbl_msg_id('c_msg_id_E0001').val  :=  'E0001';     -- 異常終了しました。
+    g_tbl_msg_id('c_msg_id_E0002').val  :=  'E0002';     -- 会社コードが[会社コード]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0003').val  :=  'E0003';     -- マスタLOCが[マスタLOC]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0004').val  :=  'E0004';     -- 品番が[品目マスタ]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0005').val  :=  'E0005';     -- 品番が[品目カタログ]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0006').val  :=  'E0006';     -- 削除品番は処理できません。
+    --g_tbl_msg_id('c_msg_id_E0007').val  :=  'E0007';     -- コンフィギュア品目は処理できません。
+    g_tbl_msg_id('c_msg_id_E0008').val  :=  'E0008';     -- ワークセンターロケーションが設定されていません。
+    g_tbl_msg_id('c_msg_id_E0009').val  :=  'E0009';     -- [繰返計画]は電子カンバン結合されているので、[繰返計画スケジュール]計画数を減らすことはできません。
+    g_tbl_msg_id('c_msg_id_E0010').val  :=  'E0010';     -- [繰返計画]は電子カンバン結合されているので、[繰返計画スケジュール]は削除できません。
+    g_tbl_msg_id('c_msg_id_E0011').val  :=  'E0011';     -- [繰返計画スケジュール]完了数が設定されている[繰返計画スケジュール]は削除できません。
+    g_tbl_msg_id('c_msg_id_E0012').val  :=  'E0012';     -- [繰返計画スケジュール]計画数を[繰返計画スケジュール]完了数未満にすることはできません。
+    g_tbl_msg_id('c_msg_id_E0013').val  :=  'E0013';     -- [繰返計画工順]の複写元の[工順]と[繰返計画部品表]の複写元の[部品表]がありません。
+    g_tbl_msg_id('c_msg_id_E0014').val  :=  'E0014';     -- [繰返計画工順]の複写元の[工順]がありません。
+    g_tbl_msg_id('c_msg_id_E0015').val  :=  'E0015';     -- [繰返計画部品表]の複写元の[部品表]がありません。
+    g_tbl_msg_id('c_msg_id_E0016').val  :=  'E0016';     -- [繰返計画保守ヘッダTK I/F]工順使用フラグの値が"I"でも"N"でもありません。
+    g_tbl_msg_id('c_msg_id_E0017').val  :=  'E0017';     -- [繰返計画保守ヘッダTK I/F]部品表使用フラグの値が"I"でも"N"でもありません。
+    g_tbl_msg_id('c_msg_id_E0018').val  :=  'E0018';     -- [繰返計画]はすでに製造締済です。
+    g_tbl_msg_id('c_msg_id_E0019').val  :=  'E0019';     -- [繰返計画]の追加または変更に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0020').val  :=  'E0020';     -- [繰返計画スケジュール]の追加、変更、または削除に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0021').val  :=  'E0021';     -- ロケーションが[ロケーション]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0022').val  :=  'E0022';     -- ロケーションのロケーションタイプが"WC"でありません。
+    g_tbl_msg_id('c_msg_id_E0023').val  :=  'E0023';     -- 会社コードのセキュリティエラーです。
+    g_tbl_msg_id('c_msg_id_E0024').val  :=  'E0024';     -- マスタLOCのセキュリティエラーです。
+    g_tbl_msg_id('c_msg_id_E0025').val  :=  'E0025';     -- [繰返計画保守明細TK I/F]計画元予算単位が[予算単位]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0026').val  :=  'E0026';     -- [会社コード]購買会社コードが設定されていません。
+    g_tbl_msg_id('c_msg_id_E0027').val  :=  'E0027';     -- 会社コードが[購買会社コード]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0028').val  :=  'E0028';     -- MRPサイクルが[MRPサイクル]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0029').val  :=  'E0029';     -- マスタLOCが[MRPロケーション]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0030').val  :=  'E0030';     -- MRP処理が実行中です。
+    g_tbl_msg_id('c_msg_id_E0031').val  :=  'E0031';     -- MPS処理が実行中です。
+    g_tbl_msg_id('c_msg_id_E0032').val  :=  'E0032';     -- MRP処理でエラーが発生しています。
+    g_tbl_msg_id('c_msg_id_E0033').val  :=  'E0033';     -- MPS処理でエラーが発生しています。
+    g_tbl_msg_id('c_msg_id_E0034').val  :=  'E0034';     -- [品目マスタ]A/C区分が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0035').val  :=  'E0035';     -- 会社コードが[買掛ロケーション]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0036').val  :=  'E0036';     -- 調達担当が[調達担当者]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0037').val  :=  'E0037';     -- コンフィグレーション品番は指定できません。
+    g_tbl_msg_id('c_msg_id_E0038').val  :=  'E0038';     -- CPOは既に変換済です
+    g_tbl_msg_id('c_msg_id_E0039').val  :=  'E0039';     -- 削除フラグが立っている品番は指定できません。
+    g_tbl_msg_id('c_msg_id_E0040').val  :=  'E0040';     -- [品目マスタ]調達担当が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0041').val  :=  'E0041';     -- 品目単価が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0042').val  :=  'E0042';     -- 通貨の変換レートが設定されていません。
+    g_tbl_msg_id('c_msg_id_E0043').val  :=  'E0043';     -- 検査区分が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0044').val  :=  'E0044';     -- 削除購買ロケーションは指定できません。
+    g_tbl_msg_id('c_msg_id_E0045').val  :=  'E0045';     -- 保留購買ロケーションは指定できません。
+    g_tbl_msg_id('c_msg_id_E0046').val  :=  'E0046';     -- 品番の仕入先単価の使用通貨が異なっています。
+    g_tbl_msg_id('c_msg_id_E0047').val  :=  'E0047';     -- 単位変換が定義されていません。
+    g_tbl_msg_id('c_msg_id_E0048').val  :=  'E0048';     -- 削除買掛ロケーションは指定できません。
+    g_tbl_msg_id('c_msg_id_E0049').val  :=  'E0049';     -- [品目マスタ]または[マスタLOC別品目マスタ]に仕入先が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0050').val  :=  'E0050';     -- 削除仕入先ロケーションは指定できません。
+    g_tbl_msg_id('c_msg_id_E0051').val  :=  'E0051';     -- 仕入先ロケーションが[仕入先ロケーション]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0052').val  :=  'E0052';     -- 予算単位が[予算単位マスタ]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0053').val  :=  'E0053';     -- 品番が[外付品目マスタ]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0054').val  :=  'E0054';     -- 仕入先ロケーションが[仕入先購買]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0055').val  :=  'E0055';     -- プログレスエンジニアリング品番は指定できません。
+    g_tbl_msg_id('c_msg_id_E0056').val  :=  'E0056';     -- [個別発注ワーク]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0057').val  :=  'E0057';     -- 個別発注登録処理でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0058').val  :=  'E0058';     -- 間材用の稼働日WCが設定されていません。
+    g_tbl_msg_id('c_msg_id_E0059').val  :=  'E0059';     -- 購買オーダ番号の採番に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0060').val  :=  'E0060';     -- 購買オーダの作成に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0061').val  :=  'E0061';     -- [外付購買オーダ納入便情報]の追加処理が上位レコードと同期していません。
+    g_tbl_msg_id('c_msg_id_E0062').val  :=  'E0062';     -- 使用区分が発注停止の品番は指定できません。
+    g_tbl_msg_id('c_msg_id_E0063').val  :=  'E0063';     -- サービスの不正な呼び出しが行われました。アプリケーションを停止します。再度、アプリケーションを起動しなおして下さい。
+    g_tbl_msg_id('c_msg_id_E0064').val  :=  'E0064';     -- [品目マスタメンテデータ]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0065').val  :=  'E0065';     -- Shellの起動に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0066').val  :=  'E0066';     -- [材料受入、出庫、移動TKIF]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0067').val  :=  'E0067';     -- 購入実績入力処理でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0068').val  :=  'E0068';     -- 補給需要登録処理でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0069').val  :=  'E0069';     -- 注文変更処理でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0070').val  :=  'E0070';     -- 受入日が有効期間外です。
+    g_tbl_msg_id('c_msg_id_E0071').val  :=  'E0071';     -- 処理日が有効期間外です。
+    g_tbl_msg_id('c_msg_id_E0072').val  :=  'E0072';     -- 購買オーダの受入に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0073').val  :=  'E0073';     -- 購買オーダが[購買オーダヘッダ]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0074').val  :=  'E0074';     -- 購買オーダが[購買オーダ明細]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0075').val  :=  'E0075';     -- 購買オーダの受入数がオーダ数を超えています。
+    g_tbl_msg_id('c_msg_id_E0076').val  :=  'E0076';     -- 購買オーダが[購買オーダ納入明細]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0077').val  :=  'E0077';     -- 購買オーダが[外付購買オーダ付加情報]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0078').val  :=  'E0078';     -- 購買オーダが[外付購買オーダ納入便情報]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0079').val  :=  'E0079';     -- 委託ロケーションはこの業務で使用できません。
+    g_tbl_msg_id('c_msg_id_E0080').val  :=  'E0080';     -- 棚管理されているロケーションの棚が指定されていません。
+    g_tbl_msg_id('c_msg_id_E0081').val  :=  'E0081';     -- 棚が[棚]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0082').val  :=  'E0082';     -- 棚が保留中なので、この業務で使用できません。
+    g_tbl_msg_id('c_msg_id_E0083').val  :=  'E0083';     -- 受入公差が[受入公差]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0084').val  :=  'E0084';     -- 購買オーダの受入数が受入公差を超えています。
+    g_tbl_msg_id('c_msg_id_E0085').val  :=  'E0085';     -- 受入番号の採番に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0086').val  :=  'E0086';     -- [入庫、出庫、移動TKIF]処理種別が処理対象外です。
+    g_tbl_msg_id('c_msg_id_E0087').val  :=  'E0087';     -- 品番が在庫管理品ではありません。
+    g_tbl_msg_id('c_msg_id_E0088').val  :=  'E0088';     -- 品番が[品目原価]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0089').val  :=  'E0089';     -- 品番が[品目原価詳細]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0090').val  :=  'E0090';     -- 品番が[品目自動車その他]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0091').val  :=  'E0091';     -- 品番が[品目A/C区分]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0092').val  :=  'E0092';     -- 理由コードが[理由コード]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0093').val  :=  'E0093';     -- 移動チケット番号の採番に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0094').val  :=  'E0094';     -- 材料受入に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0095').val  :=  'E0095';     -- 在庫がありません。
+    g_tbl_msg_id('c_msg_id_E0096').val  :=  'E0096';     -- 在庫が足りません。
+    g_tbl_msg_id('c_msg_id_E0097').val  :=  'E0097';     -- 材料出庫に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0098').val  :=  'E0098';     -- 移動先のマスタLOCが[マスタLOC]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0099').val  :=  'E0099';     -- 移動先のマスタLOCのセキュリティエラーです。
+    g_tbl_msg_id('c_msg_id_E0100').val  :=  'E0100';     -- 移動先の予算単位が[予算単位]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0101').val  :=  'E0101';     -- 移動先のロケーションが[ロケーション]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0102').val  :=  'E0102';     -- 移動元のロケーション・棚と移動先のロケーション・棚が同じです。
+    g_tbl_msg_id('c_msg_id_E0103').val  :=  'E0103';     -- 移動先の棚管理されているロケーションの棚が指定されていません。
+    g_tbl_msg_id('c_msg_id_E0104').val  :=  'E0104';     -- 移動先の棚が[棚]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0105').val  :=  'E0105';     -- 移動先の棚が保留中なので、この業務で使用できません。
+    g_tbl_msg_id('c_msg_id_E0106').val  :=  'E0106';     -- マスタLOC間在庫移動に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0107').val  :=  'E0107';     -- 出庫明細番号の採番に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0108').val  :=  'E0108';     -- 会社コードが[会社コード追加情報]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0109').val  :=  'E0109';     -- 品番が[品目PRP A/C区分]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0110').val  :=  'E0110';     -- 購買オーダのクローズに失敗しました。
+    g_tbl_msg_id('c_msg_id_E0111').val  :=  'E0111';     -- 購買オーダの変更に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0112').val  :=  'E0112';     -- 購買オーダは既にクローズされているので、変更できません。
+    g_tbl_msg_id('c_msg_id_E0113').val  :=  'E0113';     -- 購買オーダのオーダ数を受入数未満に変更することはできません。
+    g_tbl_msg_id('c_msg_id_E0114').val  :=  'E0114';     -- 注文書印刷情報が[注文書印刷情報]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0115').val  :=  'E0115';     -- 納品書印刷情報が[納品書印刷情報]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0116').val  :=  'E0116';     -- ロケーション間移動に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0117').val  :=  'E0117';     -- 購買オーダは既にクローズされているので、受入できません。
+    g_tbl_msg_id('c_msg_id_E0118').val  :=  'E0118';     -- 会社コードが[会社コード処理グループ]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0119').val  :=  'E0119';     -- ロケーションが指定されていません。
+    g_tbl_msg_id('c_msg_id_E0120').val  :=  'E0120';     -- 伝票番号の採番に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0121').val  :=  'E0121';     -- [INPUTパラメータ]プロセスIDが設定されていません。
+    g_tbl_msg_id('c_msg_id_E0122').val  :=  'E0122';     -- [INPUTパラメータ]会社コードが設定されていません。
+    g_tbl_msg_id('c_msg_id_E0123').val  :=  'E0123';     -- [マスタLOC別品目マスタ]に間材の納入ロケーション・棚が未設定です。
+    g_tbl_msg_id('c_msg_id_E0124').val  :=  'E0124';     -- [peve受入履歴]の追加に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0125').val  :=  'E0125';     -- [peve入出庫履歴]の追加に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0126').val  :=  'E0126';     -- [実数管理品]の追加に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0127').val  :=  'E0127';     -- ロットNoが[実数管理品]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0128').val  :=  'E0128';     -- ロットNoは既に出庫されています。
+    g_tbl_msg_id('c_msg_id_E0129').val  :=  'E0129';     -- ロットNoの採番に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0130').val  :=  'E0130';     -- [BB材料受入ヘッダ]の追加に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0131').val  :=  'E0131';     -- [BB材料出庫ヘッダ]の追加に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0132').val  :=  'E0132';     -- [BB材料出庫明細]の追加に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0133').val  :=  'E0133';     -- [SFDC ML間在庫移動I/F]の追加に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0134').val  :=  'E0134';     -- [SFDC購買オーダ受入I/F]の追加に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0135').val  :=  'E0135';     -- ファイル転送が処理中のため、ファイル転送を実行できません。$CR$転送の完了を待つか、エラーがある場合は管理者に連絡して下さい。
+    g_tbl_msg_id('c_msg_id_E0136').val  :=  'E0136';     -- HHT取込データのフォーマットが正しくありません
+    g_tbl_msg_id('c_msg_id_E0137').val  :=  'E0137';     -- 購買オーダ情報が取得できませんでした。
+    g_tbl_msg_id('c_msg_id_E0138').val  :=  'E0138';     -- 受入処理でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0139').val  :=  'E0139';     -- 受入ファイルの保存に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0140').val  :=  'E0140';     -- HHT通信処理でエラーが発生しました。HHTの接続を確認して再度実行してください。
+    g_tbl_msg_id('c_msg_id_E0141').val  :=  'E0141';     -- HHT通信中にタイムアウトしました。HHTデータ取込処理を再度実行してください。
+    g_tbl_msg_id('c_msg_id_E0142').val  :=  'E0142';     -- 振替処理でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0143').val  :=  'E0143';     -- 注文書印刷前処理でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0144').val  :=  'E0144';     -- 顧客支給品単価決定処理でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0145').val  :=  'E0145';     -- [INPUTパラメータ]支給年月が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0146').val  :=  'E0146';     -- [INPUTパラメータ]支給年月が存在しない年月で設定されています。
+    g_tbl_msg_id('c_msg_id_E0147').val  :=  'E0147';     -- 移動先の会社コードが[会社コード]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0148').val  :=  'E0148';     -- 移動先の会社コードのセキュリティエラーです。
+    g_tbl_msg_id('c_msg_id_E0149').val  :=  'E0149';     -- 出庫ファイルの保存に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0150').val  :=  'E0150';     -- [購買オーダ受入TKIF]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0151').val  :=  'E0151';     -- HHTデバイスが見つかりませんでした。
+    g_tbl_msg_id('c_msg_id_E0152').val  :=  'E0152';     -- 出庫処理でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0153').val  :=  'E0153';     -- 原価繰越で翌期原価（FTR）が利用できません。
+    g_tbl_msg_id('c_msg_id_E0154').val  :=  'E0154';     -- ファイル転送処理でディレクトリ操作が失敗しました。$CR$ディレクトリがアクセスされている可能性があります。
+    g_tbl_msg_id('c_msg_id_E0155').val  :=  'E0155';     -- [原価品目]のFTRデータ削除に失敗しました。翌期単価準備処理を中止します。
+    g_tbl_msg_id('c_msg_id_E0156').val  :=  'E0156';     -- [原価品目詳細]のFTRデータ削除に失敗しました。翌期単価準備処理を中止します。
+    --g_tbl_msg_id('c_msg_id_E0157').val  :=  'E0157';     -- 翌期単価準備処理エラーファイルを開けませんでした。
+    --g_tbl_msg_id('c_msg_id_E0158').val  :=  'E0158';     -- 翌期単価準備処理エラーファイルのフォーマットが不正です。
+    g_tbl_msg_id('c_msg_id_E0159').val  :=  'E0159';     -- [棚卸管理]の追加に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0160').val  :=  'E0160';     -- 棚卸関連テーブルの内容が想定外の異常な状態です。管理者に連絡してください。
+    g_tbl_msg_id('c_msg_id_E0161').val  :=  'E0161';     -- 棚卸実施単位が[棚卸実施単位マスタ]が見つかりません。
+    g_tbl_msg_id('c_msg_id_E0162').val  :=  'E0162';     -- 循環棚卸IDが[棚卸管理]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0163').val  :=  'E0163';     -- マスタLOC, ロケーション、棚卸実施単位の組合せが[LOC棚卸実施単位紐付マスタ]が見つかりません。
+    g_tbl_msg_id('c_msg_id_E0164').val  :=  'E0164';     -- [繰返計画保守明細TK I/F]計画元予算単位が[MRPサイクル]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0165').val  :=  'E0165';     -- 生産計画日の年の稼働日カレンダーが設定されていません。
+    g_tbl_msg_id('c_msg_id_E0166').val  :=  'E0166';     -- 指定された稼働日WCは既に[MRPサイクル]に存在します。
+    g_tbl_msg_id('c_msg_id_E0167').val  :=  'E0167';     -- 支払条件が設定されていません。設定してください。
+    g_tbl_msg_id('c_msg_id_E0168').val  :=  'E0168';     -- 原材料在庫一覧表データ作成処理に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0169').val  :=  'E0169';     -- 単価調整更新処理に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0170').val  :=  'E0170';     -- 依頼番号の採番に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0171').val  :=  'E0171';     -- 保全品発注承認処理でエラーが発生しました。
+    --g_tbl_msg_id('c_msg_id_E0172').val  :=  'E0172';     -- 
+    g_tbl_msg_id('c_msg_id_E0173').val  :=  'E0173';     -- 予算単位が存在しないか、またはマスタLOCが見つかりません。
+    g_tbl_msg_id('c_msg_id_E0174').val  :=  'E0174';     -- フェリカが使用できません。$CR$フェリカをPCに差し込んだ上でアプリケーションを起動し直して下さい。$CR$（ドライバーのインストールも必要です。）
+    --g_tbl_msg_id('c_msg_id_E0175').val  :=  'E0175';     -- 
+    g_tbl_msg_id('c_msg_id_E0176').val  :=  'E0176';     -- 日報ヘッダ[C_E201D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0177').val  :=  'E0177';     -- 日報承認[C_E202D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0178').val  :=  'E0178';     -- 設備稼働実績[C_E203D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0179').val  :=  'E0179';     -- 勤務時間実績[C_E204D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0180').val  :=  'E0180';     -- 生産実績[C_E205D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0181').val  :=  'E0181';     -- 不良・ロス実績[C_E206D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0182').val  :=  'E0182';     -- 生産計画[C_E207D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0183').val  :=  'E0183';     -- [INPUTパラメータ]の更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0184').val  :=  'E0184';     -- 充放電工程別生産実績[C_E225D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0185').val  :=  'E0185';     -- 作業日報出庫指示情報[C_U236D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0186').val  :=  'E0186';     -- 生産実績材料[C_E221D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0187').val  :=  'E0187';     -- 不良ロス実績材料[C_E227D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0188').val  :=  'E0188';     -- peve入出庫履歴[C_C206D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0189').val  :=  'E0189';     -- 仕掛品収支[C_E216D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0190').val  :=  'E0190';     -- 理論在庫[C_E215D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0191').val  :=  'E0191';     -- 理論在庫詳細[C_E228D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0192').val  :=  'E0192';     -- 工程別材料品番表示順[C_E229D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0193').val  :=  'E0193';     -- 材料収支[C_E217D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0194').val  :=  'E0194';     -- [INPUTパラメータ]が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0195').val  :=  'E0195';     -- 原価連携仕掛品収支[C_E218D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0196').val  :=  'E0196';     -- 原価連携材料収支[C_E219D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0197').val  :=  'E0197';     -- 出庫指示情報[C_E226D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0198').val  :=  'E0198';     -- 仕入先変換マスタ[C_W102D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0199').val  :=  'E0199';     -- 会計連携仕訳情報[C_W501D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0200').val  :=  'E0200';     -- 材料収支データが存在しません。
+    g_tbl_msg_id('c_msg_id_E0201').val  :=  'E0201';     -- peve受入履歴[C_C205D]の更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0202').val  :=  'E0202';     -- peve入出庫履歴[C_C205D]の更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0203').val  :=  'E0203';     -- ヘッダー情報と既存データに差異があります。調達費内訳アップロードを中止します。
+    g_tbl_msg_id('c_msg_id_E0204').val  :=  'E0204';     -- 仕入先が存在しません。
+    g_tbl_msg_id('c_msg_id_E0205').val  :=  'E0205';     -- 品番が存在しません。
+    g_tbl_msg_id('c_msg_id_E0206').val  :=  'E0206';     -- 品種パターンが存在しません。
+    g_tbl_msg_id('c_msg_id_E0207').val  :=  'E0207';     -- 数値のみ可能です。
+    g_tbl_msg_id('c_msg_id_E0208').val  :=  'E0208';     -- 品番と仕入先の関連性が不正です。
+    g_tbl_msg_id('c_msg_id_E0209').val  :=  'E0209';     -- 日報ヘッダ[C_E201D]の連携フラグの更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0210').val  :=  'E0210';     -- 業務年月の取得でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0211').val  :=  'E0211';     -- 収支表データ（材料）の作成に失敗しました。システム管理者に問い合わせてください
+    g_tbl_msg_id('c_msg_id_E0212').val  :=  'E0212';     -- 収支表データ（仕掛品）の作成に失敗しました。システム管理者に問い合わせてください
+    g_tbl_msg_id('c_msg_id_E0213').val  :=  'E0213';     -- 年月(終了)には、年月(開始)以降の年月を入力してください。
+    --g_tbl_msg_id('c_msg_id_E0214').val  :=  'E0214';     -- 材料消費バッチ[C_E0332Q]処理中にエラーが発生しました。
+    --g_tbl_msg_id('c_msg_id_E0215').val  :=  'E0215';     -- 出庫指示バッチ[C_E0331Q]処理中にエラーが発生しました。
+    --g_tbl_msg_id('c_msg_id_E0216').val  :=  'E0216';     -- 収支表テーブル作成(材料）[C_E0506Q]処理中にエラーが発生しました。
+    --g_tbl_msg_id('c_msg_id_E0217').val  :=  'E0217';     -- 収支表テーブル作成(仕掛品）[C_E0507Q]処理中にエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0218').val  :=  'E0218';     -- 予約残数が不足しています。
+    g_tbl_msg_id('c_msg_id_E0219').val  :=  'E0219';     -- 相場変動見合分の合計単価が間違っています。調達費内訳CSVを再作成してください。
+    g_tbl_msg_id('c_msg_id_E0220').val  :=  'E0220';     -- 調達努力可能分の合計単価が間違っています。調達費内訳CSVを再作成してください。
+    g_tbl_msg_id('c_msg_id_E0221').val  :=  'E0221';     -- 単価内訳（合計）の合計単価が間違っています。調達費内訳CSVを再作成してください。
+    g_tbl_msg_id('c_msg_id_E0222').val  :=  'E0222';     -- ［INPUTパラメタ］の相場変動見合分と調達努力可能分の合計単価が間違っています。調達費内訳CSVを再作成してください。
+    g_tbl_msg_id('c_msg_id_E0223').val  :=  'E0223';     -- 調達費内訳基礎情報更新処理に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0224').val  :=  'E0224';     -- 経費計上で、AGC2（間接材料費）、AGC5（修繕費）以外が登録されています。
+    g_tbl_msg_id('c_msg_id_E0225').val  :=  'E0225';     -- 汎用マスタ[C_X107D]が登録されていません。
+    g_tbl_msg_id('c_msg_id_E0226').val  :=  'E0226';     -- 会計連携仕訳情報[C_W501D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0227').val  :=  'E0227';     -- 区分明細マスタ[C_A120D]が登録されていません。
+    g_tbl_msg_id('c_msg_id_E0228').val  :=  'E0228';     -- 品番が[標準原価積上情報]に見つかりません。
+    g_tbl_msg_id('c_msg_id_E0229').val  :=  'E0229';     -- 原価連携材料収支[C_E219D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0230').val  :=  'E0230';     -- peve入出庫履歴[C_C206D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0231').val  :=  'E0231';     -- 出庫指示情報[C_E226D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0232').val  :=  'E0232';     -- 予約数、スポット数が不足しています。
+    g_tbl_msg_id('c_msg_id_E0233').val  :=  'E0233';     -- トヨタ協定単価情報更新処理に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0234').val  :=  'E0234';     -- 原価連携仕掛品収支[C_E218D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0235').val  :=  'E0235';     -- 生産実績材料[C_E221D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0236').val  :=  'E0236';     -- 不良ロス実績材料[C_E227D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0237').val  :=  'E0237';     -- 理論在庫[C_E215D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0238').val  :=  'E0238';     -- 理論在庫詳細[C_E228D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0239').val  :=  'E0239';     -- 仕掛品収支[C_E216D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0240').val  :=  'E0240';     -- 材料収支[C_E217D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0241').val  :=  'E0241';     -- 会計連携仕訳情報[C_W501D]の入力番号取得でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0242').val  :=  'E0242';     -- 調達費内訳アップロードファイルの項目数が正しくありません。
+    g_tbl_msg_id('c_msg_id_E0243').val  :=  'E0243';     -- 原価連携材料収支[C_E219D]の更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0244').val  :=  'E0244';     -- 原価連携仕掛品収支[C_E218D]の更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0245').val  :=  'E0245';     -- 発注依頼データ[C_C218D]から購買オーダ追加、変更TK IF[C_V603D]への変換でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0246').val  :=  'E0246';     -- 単価情報が既に登録済みです。調達費内訳アップロードを中止します。
+    g_tbl_msg_id('c_msg_id_E0247').val  :=  'E0247';     -- [INPUTパラメータ]に存在する[INPUTパラメータ]を入力してください。
+    g_tbl_msg_id('c_msg_id_E0248').val  :=  'E0248';     -- ワークテーブルの削除でエラーが発生しました。
+    --g_tbl_msg_id('c_msg_id_E0249').val  :=  'E0249';     -- 保全品フラグが指定されている品目が保全品の条件を満たしていません。
+    g_tbl_msg_id('c_msg_id_E0250').val  :=  'E0250';     -- 発注依頼データ変換IF[C_C218D]の更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0251').val  :=  'E0251';     -- 見積回答ファイルの項目数が正しくありません。
+    g_tbl_msg_id('c_msg_id_E0252').val  :=  'E0252';     -- 見積依頼情報が未登録です。[見積依頼]に登録されている見積回答ファイルを選択してください。
+    g_tbl_msg_id('c_msg_id_E0253').val  :=  'E0253';     -- Excel出力「内示差異一覧」でエラーが発生しました。$CR$システム管理者に問い合わせてください。
+    g_tbl_msg_id('c_msg_id_E0254').val  :=  'E0254';     -- Excel出力「補給内示差異一覧」でエラーが発生しました。$CR$システム管理者に問い合わせてください。
+    g_tbl_msg_id('c_msg_id_E0255').val  :=  'E0255';     -- Excel出力「納入計画差異一覧」でエラーが発生しました。$CR$システム管理者に問い合わせてください。
+    g_tbl_msg_id('c_msg_id_E0256').val  :=  'E0256';     -- 理論在庫[C_E215D]の更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0257').val  :=  'E0257';     -- 作業日報出庫指示情報[C_U236D]の削除でエラーが発生しました。
+    --g_tbl_msg_id('c_msg_id_E0258').val  :=  'E0258';     -- 購買オーダの返品数が受入数を超えています。
+    g_tbl_msg_id('c_msg_id_E0259').val  :=  'E0259';     -- 作業日報の反映が完了していない為、承認できません。$CR$しばらく時間をおいてから実行してください。
+    g_tbl_msg_id('c_msg_id_E0260').val  :=  'E0260';     -- 「有効開始日」が設定されていません。調達費内訳CSVを再作成してください。
+    g_tbl_msg_id('c_msg_id_E0261').val  :=  'E0261';     -- 「有効終了日」が設定されていません。調達費内訳CSVを再作成してください。
+    g_tbl_msg_id('c_msg_id_E0262').val  :=  'E0262';     -- 経理用収支の作成に失敗しました。システム管理者に問い合わせてください。
+    g_tbl_msg_id('c_msg_id_E0263').val  :=  'E0263';     -- 会計連携処理で必要なマスタが存在しません。
+    g_tbl_msg_id('c_msg_id_E0264').val  :=  'E0264';     -- 会計連携中間ワーク[C_W502D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0265').val  :=  'E0265';     -- 会計連携中間ワーク[C_W502D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0266').val  :=  'E0266';     -- [入庫、出庫、移動TKIF]処理種別が処理対象外です。
+    g_tbl_msg_id('c_msg_id_E0267').val  :=  'E0267';     -- 振替依頼情報I/F[C_C220D]から材料受入・出庫・移動TK IF[C_V604D]への変換でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0268').val  :=  'E0268';     -- 付加価値登録指示ファイルの項目数が正しくありません。
+    g_tbl_msg_id('c_msg_id_E0269').val  :=  'E0269';     -- 標準原価繰越処理でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0270').val  :=  'E0270';     -- 下位構成品番の構成不正フラグがON
+    g_tbl_msg_id('c_msg_id_E0271').val  :=  'E0271';     -- 付加価値チェック対象ゾーンでダミー品以外の場合で、付加価値設定が0
+    g_tbl_msg_id('c_msg_id_E0272').val  :=  'E0272';     -- 品番の拘束数乗算フラグがONで、拘束数が0
+    g_tbl_msg_id('c_msg_id_E0273').val  :=  'E0273';     -- 内訳管理品で、調達費内訳が0
+    g_tbl_msg_id('c_msg_id_E0274').val  :=  'E0274';     -- 積上合計値が0
+    g_tbl_msg_id('c_msg_id_E0275').val  :=  'E0275';     -- 仕掛品指定時は、先に材料の繰越を行ってください。
+    g_tbl_msg_id('c_msg_id_E0276').val  :=  'E0276';     -- 材料繰越後は、仕掛品を繰越してください。
+    g_tbl_msg_id('c_msg_id_E0277').val  :=  'E0277';     -- 差分は、全体繰越後に行ってください。
+    g_tbl_msg_id('c_msg_id_E0278').val  :=  'E0278';     -- ジョブ起動指示ファイルの作成に失敗しました。$CR$システム管理者に問い合わせてください。
+    g_tbl_msg_id('c_msg_id_E0279').val  :=  'E0279';     -- 標準原価内訳合計が標準原価積上情報の自品番付加価値と一致しません。標準原価内訳CSVを再作成してください。
+    g_tbl_msg_id('c_msg_id_E0280').val  :=  'E0280';     -- 棚卸原票への白票追加で、予期せぬ結果を取得しました。棚卸原票を確認してください。（ポカ除け）
+    g_tbl_msg_id('c_msg_id_E0281').val  :=  'E0281';     -- 製造棚卸入力バッチ[C_H2101Q]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0282').val  :=  'E0282';     -- 日報承認[C_E202D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0283').val  :=  'E0283';     -- 材料収支ワーク[C_E302D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0284').val  :=  'E0284';     -- 材料収支ワーク[C_E302D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0285').val  :=  'E0285';     -- 仕掛品収支ワーク[C_E301D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0286').val  :=  'E0286';     -- 仕掛品収支ワーク[C_E301D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0287').val  :=  'E0287';     -- 収支月締承認[C_E230D]の更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0288').val  :=  'E0288';     -- {0}$CR$は、製造未承認「×」の為、承認解除できません。
+    g_tbl_msg_id('c_msg_id_E0289').val  :=  'E0289';     -- MRP取消し処理に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0290').val  :=  'E0290';     -- 発注時の単位と品番に設定されている単位が異なっているため登録できません。
+    g_tbl_msg_id('c_msg_id_E0291').val  :=  'E0291';     -- 想定外のエラーが発生しました。管理者に連絡してください。
+    g_tbl_msg_id('c_msg_id_E0292').val  :=  'E0292';     -- 発注依頼データ変換_投資予算IF[C_C221D]の更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0293').val  :=  'E0293';     -- 検収実績IF[C_L208D]の更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0294').val  :=  'E0294';     -- 固定資産管理台帳[C_L210D]の更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0295').val  :=  'E0295';     -- かんばん設定枚数計算結果[C_S202D]の登録または、更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0296').val  :=  'E0296';     -- かんばん設定枚数計算結果履歴[C_S206D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0297').val  :=  'E0297';     -- 手配かんばん設定枚数[C_S102D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0298').val  :=  'E0298';     -- 他の人が連携中のため、しばらく待ってから再度実行してください。
+    g_tbl_msg_id('c_msg_id_E0299').val  :=  'E0299';     -- 手配仕入先マスタ[C_S103D]の更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0300').val  :=  'E0300';     -- TOPICS連携一時ファイルへの出力でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0301').val  :=  'E0301';     -- 手配マスタ[C_S101D]、手配仕入先マスタ[C_S103D]の作成処理でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0302').val  :=  'E0302';     -- かんばん発注品CPO削除処理でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0303').val  :=  'E0303';     -- かんばん必要数結果[C_S201D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0304').val  :=  'E0304';     -- かんばん設定枚数計算結果[C_S202D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0305').val  :=  'E0305';     -- 手配仕入先マスタに有効な仕入先が登録されていません。
+    g_tbl_msg_id('c_msg_id_E0306').val  :=  'E0306';     -- 手配マスタに有効な品番が登録されていません。
+    g_tbl_msg_id('c_msg_id_E0307').val  :=  'E0307';     -- 手配マスタ[C_S101D]の登録または、更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0308').val  :=  'E0308';     -- TOPICS連携一時ファイル「TOPICSかんばんマスタ登録」への出力でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0309').val  :=  'E0309';     -- TOPICS連携一時ファイル「TOPICSかんばんマスタ変更」への出力でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0310').val  :=  'E0310';     -- TOPICS連携一時ファイル「TOPICS収容数変更」への出力でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0311').val  :=  'E0311';     -- 手配マスタに収容数が設定されていないためかんばん必要枚数が計算できません。
+    g_tbl_msg_id('c_msg_id_E0312').val  :=  'E0312';     -- 手配かんばん設定枚数[C_S102D]の更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0313').val  :=  'E0313';     -- TOPICS仕入先マスタ連携バッチ[S0301Q]が異常終了しました。
+    g_tbl_msg_id('c_msg_id_E0314').val  :=  'E0314';     -- TOPICSかんばんマスタ連携バッチ[S0302Q]が異常終了しました。
+    g_tbl_msg_id('c_msg_id_E0315').val  :=  'E0315';     -- TOPICS受入実績受信処理でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0316').val  :=  'E0316';     -- TOPICS連携用のフォルダが取得できません。
+    g_tbl_msg_id('c_msg_id_E0317').val  :=  'E0317';     -- 手配仕入先マスタ[C_S103D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0318').val  :=  'E0318';     -- 手配仕入先マスタ[C_S103D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0319').val  :=  'E0319';     -- 手配マスタ[C_S101D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0320').val  :=  'E0320';     -- TOPICS送受信管理Noの採番に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0321').val  :=  'E0321';     -- 手配かんばん設定枚数[C_S102D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0322').val  :=  'E0322';     -- TOPICSかんばん設定枚数連携バッチが異常終了しました。
+    g_tbl_msg_id('c_msg_id_E0323').val  :=  'E0323';     -- かんばん設定枚数計算バッチが異常終了しました。
+    g_tbl_msg_id('c_msg_id_E0324').val  :=  'E0324';     -- peveMacs受入実績取込（TOPICS受入履歴作成処理）でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0325').val  :=  'E0325';     -- peveMacs受入実績取込（入庫、出庫、移動TKIF（入庫）作成処理）でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0326').val  :=  'E0326';     -- peveMacs受入実績取込（TOPICS受入履歴入庫結果更新処理）でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0327').val  :=  'E0327';     -- 受入処理で警告/エラーになった明細があります。ログファイルを確認してください。
+    g_tbl_msg_id('c_msg_id_E0328').val  :=  'E0328';     -- DBサーバの送信一時ファイルのリネームに失敗しました。$CR$システム管理者に問い合わせてください。
+    g_tbl_msg_id('c_msg_id_E0329').val  :=  'E0329';     -- TOPICSサーバのログインに失敗しました。$CR$システム管理者に問い合わせてください。
+    g_tbl_msg_id('c_msg_id_E0330').val  :=  'E0330';     -- TOPICSサーバへのファイル転送に失敗しました。$CR$システム管理者に問い合わせてください。
+    g_tbl_msg_id('c_msg_id_E0331').val  :=  'E0331';     -- TOPICSサーバワークファイルのリネームに失敗しました。$CR$システム管理者に問い合わせてください。
+    g_tbl_msg_id('c_msg_id_E0332').val  :=  'E0332';     -- DBサーバの送信一時ファイルのバックアップに失敗しました。$CR$システム管理者に問い合わせてください。
+    g_tbl_msg_id('c_msg_id_E0333').val  :=  'E0333';     -- TOPICSかんばん設定枚数連携バッチが異常終了しました。
+    g_tbl_msg_id('c_msg_id_E0334').val  :=  'E0334';     -- Excel出力「かんばん発注品部品必要数結果」でエラーが発生しました。$CR$システム管理者に問い合わせてください。
+    g_tbl_msg_id('c_msg_id_E0335').val  :=  'E0335';     -- Excel出力「かんばん設定枚数計算結果」でエラーが発生しました。$CR$システム管理者に問い合わせてください。
+    g_tbl_msg_id('c_msg_id_E0336').val  :=  'E0336';     -- かんばん発注品部品必要数結果履歴[C_S205D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0337').val  :=  'E0337';     -- 部品必要数計算の取消し処理に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0338').val  :=  'E0338';     -- かんばん起動管理[C_S107D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0339').val  :=  'E0339';     -- 必須パラメタが設定されていません。
+    g_tbl_msg_id('c_msg_id_E0340').val  :=  'E0340';     -- かんばん発注品部品必要数結果[C_S201D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0341').val  :=  'E0341';     -- バッチロック制御[C_S105D]の更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0342').val  :=  'E0342';     -- peveMacs受入実績取込（入庫、出庫、移動処理）でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0343').val  :=  'E0343';     -- 手配仕入先マスタにサイクルが設定されていません。
+    g_tbl_msg_id('c_msg_id_E0344').val  :=  'E0344';     -- 手配マスタワーク[C_S301D]の登録または、更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0345').val  :=  'E0345';     -- TOPICS送受信JOB実行履歴[C_S204D]の登録または、更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0346').val  :=  'E0346';     -- Excel出力「手配マスタ未設定一覧」でエラーが発生しました。$CR$システム管理者に問い合わせてください。
+    g_tbl_msg_id('c_msg_id_E0347').val  :=  'E0347';     -- 手配マスタ累積ワーク[C_S304D]の登録でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0348').val  :=  'E0348';     -- PROFOURS生産計画IF[C_S502D]の登録 または 更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0349').val  :=  'E0349';     -- 
+    g_tbl_msg_id('c_msg_id_E0350').val  :=  'E0350';     -- 手配マスタ累積ワーク[C_S304D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0352').val  :=  'E0352';     -- TOPICS後工程納品書発行データファイルのオープンでエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0353').val  :=  'E0353';     -- TOPICS後工程納品書発行データファイルの読込みでエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0354').val  :=  'E0354';     -- TOPICS後工程納品書発行データファイルのクローズでエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0355').val  :=  'E0355';     -- TOPICS後工程納品書発行データファイルのレコードサイズが異常です。
+    g_tbl_msg_id('c_msg_id_E0356').val  :=  'E0356';     -- TOPICS後工程納品書発行データファイルの[発注納番]が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0357').val  :=  'E0357';     -- TOPICS後工程納品書発行データファイルの[工場コード]が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0358').val  :=  'E0358';     -- TOPICS後工程納品書発行データファイルの[納入日]が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0359').val  :=  'E0359';     -- TOPICS後工程納品書発行データファイルの[納入便]が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0360').val  :=  'E0360';     -- TOPICS後工程納品書発行データファイルの[頁No]が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0361').val  :=  'E0361';     -- TOPICS後工程納品書発行データファイルの[納入日]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0362').val  :=  'E0362';     -- TOPICS後工程納品書発行データファイルの[発注日]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0363').val  :=  'E0363';     -- TOPICS後工程納品書発行データファイルの[EDI納入指示日]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0364').val  :=  'E0364';     -- TOPICS後工程納品書発行データファイルの[EDI発行日]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0365').val  :=  'E0365';     -- TOPICS後工程かんばん発行データファイルの[納入日]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0366').val  :=  'E0366';     -- TOPICS後工程かんばん発行データファイルの[EDI発行日]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0367').val  :=  'E0367';     -- TOPICS後工程かんばん発行データファイルの[発注日]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0368').val  :=  'E0368';     -- TOPICS後工程かんばん発行データファイルの[EDI納入指示日]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0369').val  :=  'E0369';     -- TOPICS後工程かんばん発行データファイルの[EDI納入指示時刻]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0370').val  :=  'E0370';     -- TOPICS後工程納品書発行データファイルの[総箱数]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0371').val  :=  'E0371';     -- TOPICS後工程納品書発行データファイルの[頁No]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0372').val  :=  'E0372';     -- TOPICS後工程納品書発行データファイルの[総頁No]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0373').val  :=  'E0373';     -- TOPICS後工程納品書発行データファイルの明細が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0374').val  :=  'E0374';     -- TOPICS後工程納品書発行データファイルの[明細行No]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0375').val  :=  'E0375';     -- TOPICS後工程納品書発行データファイルの[EDI収容数]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0376').val  :=  'E0376';     -- TOPICS後工程納品書発行データファイルの[箱数]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0377').val  :=  'E0377';     -- TOPICS後工程納品書発行データファイルの[EDI納入数]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0378').val  :=  'E0378';     -- 
+    g_tbl_msg_id('c_msg_id_E0379').val  :=  'E0379';     -- TOPICS後工程納品書発行データファイルにエラー項目がありました。
+    g_tbl_msg_id('c_msg_id_E0380').val  :=  'E0380';     -- TOPICS後工程納品書発行IF[C_S503D]の追加でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0381').val  :=  'E0381';     -- TOPICS後工程かんばん発行データファイルのオープンでエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0382').val  :=  'E0382';     -- TOPICS後工程かんばん発行データファイルの読込みでエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0383').val  :=  'E0383';     -- TOPICS後工程かんばん発行データファイルのクローズでエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0384').val  :=  'E0384';     -- TOPICS後工程かんばん発行データファイルのレコードサイズが異常です。
+    g_tbl_msg_id('c_msg_id_E0385').val  :=  'E0385';     -- TOPICS後工程かんばん発行データファイルの[発注納番]が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0386').val  :=  'E0386';     -- TOPICS後工程かんばん発行データファイルの[工場コード]が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0387').val  :=  'E0387';     -- TOPICS後工程かんばん発行データファイルの[納入日]が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0388').val  :=  'E0388';     -- TOPICS後工程かんばん発行データファイルの[納入便]が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0389').val  :=  'E0389';     -- TOPICS後工程かんばん発行データファイルの[かんSELF]が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0390').val  :=  'E0390';     -- TOPICS後工程かんばん発行データファイルの[かん改訂]が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0391').val  :=  'E0391';     -- TOPICS後工程かんばん発行データファイルの[EDI納入指示明細]が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0392').val  :=  'E0392';     -- TOPICS後工程かんばん発行データファイルの[EDIかん枝番]が設定されていません。
+    g_tbl_msg_id('c_msg_id_E0393').val  :=  'E0393';     -- TOPICS後工程かんばん発行データファイルにエラー項目がありました。
+    g_tbl_msg_id('c_msg_id_E0394').val  :=  'E0394';     -- TOPICS後工程かんばん発行IF[C_S504D]の追加でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0395').val  :=  'E0395';     -- 手配マスタワーク[C_S301D]の削除でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0396').val  :=  'E0396';     -- ゾーン予算単位紐付マスタ[C_A116D]から予算単位コードを取得できませんでした。
+    g_tbl_msg_id('c_msg_id_E0397').val  :=  'E0397';     -- ゾーン予算単位紐付マスタ[C_A116D]からラインコードを取得できませんでした。
+    g_tbl_msg_id('c_msg_id_E0398').val  :=  'E0398';     -- PROFOURS生産計画IF[C_S502D]の登録 または 更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0399').val  :=  'E0399';     -- 
+    g_tbl_msg_id('c_msg_id_E0400').val  :=  'E0400';     -- 
+    g_tbl_msg_id('c_msg_id_E0401').val  :=  'E0401';     -- 
+    g_tbl_msg_id('c_msg_id_E0402').val  :=  'E0402';     -- TOPICS後工程納品書発行データファイルの[前工程発行区分]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0403').val  :=  'E0403';     -- 
+    g_tbl_msg_id('c_msg_id_E0404').val  :=  'E0404';     -- 
+    g_tbl_msg_id('c_msg_id_E0405').val  :=  'E0405';     -- 
+    g_tbl_msg_id('c_msg_id_E0406').val  :=  'E0406';     -- 
+    g_tbl_msg_id('c_msg_id_E0407').val  :=  'E0407';     -- 
+    g_tbl_msg_id('c_msg_id_E0408').val  :=  'E0408';     -- TOPICS後工程かんばん発行データファイルの[EDI品番単位連番]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0409').val  :=  'E0409';     -- TOPICS後工程かんばん発行データファイルの[EDI品番単位総枚数]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0410').val  :=  'E0410';     -- TOPICS後工程かんばん発行データファイルの[EDIEDI納番単位連番]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0411').val  :=  'E0411';     -- TOPICS後工程かんばん発行データファイルの[EDI納番単位総枚数]の書式が異常です。
+    g_tbl_msg_id('c_msg_id_E0412').val  :=  'E0412';     -- 
+    g_tbl_msg_id('c_msg_id_E0413').val  :=  'E0413';     -- TOPICS送受信履歴[C_S204D]の追加でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0414').val  :=  'E0414';     -- TOPICS後工程納品書発行データファイルのバックアップに失敗しました。
+    g_tbl_msg_id('c_msg_id_E0415').val  :=  'E0415';     -- TOPICS後工程かんばん発行データファイルのバックアップに失敗しました。
+    g_tbl_msg_id('c_msg_id_E0416').val  :=  'E0416';     -- TOPICS後工程納品書発行データファイルのエラーフォルダへの移動に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0417').val  :=  'E0417';     -- TOPICS後工程かんばん発行データファイルのエラーフォルダへの移動に失敗しました。
+    g_tbl_msg_id('c_msg_id_E0418').val  :=  'E0418';     -- TOPICS後工程納品書発行IF[C_S503D]の更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0419').val  :=  'E0419';     -- TOPICS後工程かんばん発行IF[C_S504D]の更新でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0420').val  :=  'E0420';     -- TOPICS連携エラー用のフォルダが取得できません。
+    g_tbl_msg_id('c_msg_id_E0421').val  :=  'E0421';     -- TOPICS受信ファイルフォルダが存在しません。
+    g_tbl_msg_id('c_msg_id_E0422').val  :=  'E0422';     -- TOPICS受信ファイルバックアップフォルダが存在しません。
+    g_tbl_msg_id('c_msg_id_E0423').val  :=  'E0423';     -- TOPICS受信ファイルエラーフォルダが存在しません。
+    g_tbl_msg_id('c_msg_id_E0424').val  :=  'E0424';     -- 後工程発行帳票送信が異常終了しました。
+    g_tbl_msg_id('c_msg_id_E0425').val  :=  'E0425';     -- TOPICS納品書発行[C_S208D]の追加でエラーが発生しました。
+    g_tbl_msg_id('c_msg_id_E0426').val  :=  'E0426';     -- TOPICSかんばん発行[C_S209D]の追加でエラーが発生しました。
+    
+  EXCEPTION
+    WHEN OTHERS THEN
+      DBMS_OUTPUT.put_line('【システムエラー】C_S9901Q メッセージコードが登録されていません');
+      RAISE;
+  END;
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.put_line('【システムエラー】C_S9901Q メッセージコードが登録されていません');
+    RAISE;
+END C_S9901Q;
+/
+show error

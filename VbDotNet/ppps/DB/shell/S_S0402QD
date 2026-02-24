@@ -1,0 +1,89 @@
+#!/bin/bash
+##########################################################################
+#
+# タイプ  ：バッチジョブ
+# 機能　　：かんばん発注品部品必要数計算実行
+# 概要　　：かんばん発注品部品必要数計算を呼出し、
+#           [手配マスタ]等ら[かんばん発注品部品必要数結果]を作成する。
+# 名前    ：S_S0402QD
+# 履歴　　：
+#   2018-02-12 FJ)MIYAMOTO   新規作成
+#
+# 備考：（使用方法）
+#
+# 第１引数  CCN　　　　　PEVE
+#
+# 文字コード: UTF-8
+# 改行コード: LF
+#
+##########################################################################
+#システム標準環境変数の設定
+export SHELL_DIR=`dirname $0`
+source $SHELL_DIR/USERENV
+
+#PID5桁で採取
+DM_PID=`echo $$|awk '{printf "%05s",$0}'`
+
+#日付をYYYYMMDDHHMISSで採取
+DM_DATESTR=`date '+%Y%m%d'`
+DM_DATESTR_FILE=`date '+%Y%m%d'`
+
+#UID
+UID='S0402QD'
+
+#PLSQL処理名
+DM_PLSQL_NAME=C_S0402Q.pr_s0402q_sub_main
+
+#CCN
+DM_CCN=$1
+
+#Oracle接続用スクリプト作成
+SQL_CONNECT_CMD="connect ${ORA_USER}/${ORA_PASSWD}@${ORA_CONN};"
+echo $SQL_CONNECT_CMD
+
+#PL/SQL起動用スクリプト作成
+DM_SQL_STR="${DM_PLSQL_NAME}('${DM_PID}', '${DM_DATESTR}', '${PLSQL_LOG_DIR}', '${UID}', '${DM_CCN}', msgcode, retvalue);"
+echo $DM_SQL_STR
+
+#PLSQL処理起動
+export NLS_LANG=Japanese_Japan.AL32UTF8
+$ORACLE_HOME/bin/sqlplus -S /nolog << EOF
+  whenever oserror  exit 255;
+  whenever sqlerror exit 255;
+  SET SERVEROUTPUT ON;
+  ${SQL_CONNECT_CMD}
+  declare
+    msgcode  varchar2(10);
+    retvalue varchar2(10);
+  begin
+    C_S0402Q.pr_s0402q_sub_main('${DM_PID}', '${DM_DATESTR}', '${PLSQL_LOG_DIR}', '${UID}', '${DM_CCN}', msgcode, retvalue);
+    dbms_output.put_line('msgcode:  ' || NVL(msgcode,  '(NULL)'));
+    dbms_output.put_line('retvalue: ' || NVL(retvalue, '(NULL)'));
+  end;
+  /
+  exit;
+EOF
+
+#詳細ログファイルのファイル名
+## PLSQL処理名のうち前半部分を切り出す
+DM_PLSQL=`echo $DM_PLSQL_NAME | awk 'BEGIN{FS="."}{print $1}'`
+
+DM_DETAIL_LOGFILE=`echo $DM_DATESTR"_"$DM_PLSQL"_"$DM_PID".log"`
+
+#日次ログファイルに記録（エラーがあったときのみ記録される。）
+export LANG=ja_JP.PCK
+awk -f $SHELL_DIR/log_recode.awk $DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE >> $MANAGE_LOGDIR/$MANAGE_LOGFILE
+
+
+#詳細ログのエラーチェック(shellのエラーコードに結果を反映）
+RT=`awk -f $SHELL_DIR/log_check.awk $DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE`
+
+#日次ログファイル,エラーログファイルに詳細ログファイルを記載
+if [ $RT = 0 ]
+then
+   echo "-----> "$DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE >> $MANAGE_LOGDIR/$MANAGE_LOGFILE
+else
+   echo "-----> "$DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE >> $ERROR_LOGDIR/$ERROR_LOGFILE
+fi
+
+exit $RT

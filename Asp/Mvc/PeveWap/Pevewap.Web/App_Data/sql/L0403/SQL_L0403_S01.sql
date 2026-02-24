@@ -1,0 +1,14 @@
+﻿SELECT    C_L210D.ASSETS_NO
+        , C_L210D.REVISION
+        , C_L210D.EXPENSES_FLAG
+        , C_L210D.ASSETS_NAME
+        , C_L210D.REMARKS
+        , C_L210D.AMOUNT
+        , TO_CHAR( C_L210D.REPAY_DATE, 'yyyy/MM/dd' ) AS REPAY_DATE 
+        , C_L210D.MODEL_NUMBER
+        , C_L210D.BUMON_CODE
+        , C_L210D.BUMON_NAME
+FROM      C_L210D
+WHERE     C_L210D.CCN       = :ccn
+      AND C_L210D.ASSETS_NO = :assets_no
+      AND C_L210D.REVISION  = :revision

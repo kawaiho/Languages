@@ -1,0 +1,17 @@
+NET
+jobnetname,jobnetcomment,starttime,jobschprintr,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,holidaycalendar,holidayshift,execattr,job
+"JNSD0008","累積データ削除","0600","2018,00000000,00000000,00000000,00000000,7FFFFFF9,3FFFFFFF,7FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,7FFFFFFF,0FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,7FFFFFFF,1FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF","1;SUN;MON;TUE;WED;THU;FRI;SAT","2;SUN;MON;TUE;WED;THU;FRI;SAT","3;SUN;MON;TUE;WED;THU;FRI;SAT","4;SUN;MON;TUE;WED;THU;FRI;SAT","5;SUN;MON;TUE;WED;THU;FRI;SAT","6;SUN;MON;TUE;WED;THU;FRI;SAT","7;SUN;MON;TUE;WED;THU;FRI;SAT","8;SUN;MON;TUE;WED;THU;FRI;SAT","9;SUN;MON;TUE;WED;THU;FRI;SAT","10;SUN;MON;TUE;WED;THU;FRI;SAT","11;SUN;MON;TUE;WED;THU;FRI;SAT","12;SUN;MON;TUE;WED;THU;FRI;SAT","SYSTEM_CALENDAR","IGN","JES","12"
+JOB
+jobname,jobnumber,jobparam,jobname_jes,jobcomment,directory,nooutput,normallimit,execuser,iconposition,pre_job
+"S_S0901QX","1","1 PEVE /glovia/trans/send/backup/om 60","TOPICS送信バックアップファイル削除_大森","コマンド実行","/glovia/script","ON","99","peve_opman_sa","1;1",
+"S_S0901QX","2","1 PEVE /glovia/trans/send/backup/my 60","TOPICS送信バックアップファイル削除_宮城","コマンド実行","/glovia/script","ON","99","peve_opman_sa","2;1","1"
+"S_S0901QX","3","1 PEVE /glovia/trans/send/backup/sk 60","TOPICS送信バックアップファイル削除_境宿","コマンド実行","/glovia/script","ON","99","peve_opman_sa","3;1","2"
+"S_S0901QX","4","1 PEVE /glovia/trans/recv/backup/om 60","TOPICS受信バックアップファイル削除_大森","コマンド実行","/glovia/script","ON","99","peve_opman_sa","1;2","3"
+"S_S0901QX","5","1 PEVE /glovia/trans/recv/backup/my 60","TOPICS受信バックアップファイル削除_宮城","コマンド実行","/glovia/script","ON","99","peve_opman_sa","2;2","4"
+"S_S0901QX","6","1 PEVE /glovia/trans/recv/backup/sk 60","TOPICS受信バックアップファイル削除_境宿","コマンド実行","/glovia/script","ON","99","peve_opman_sa","3;2","5"
+"S_S0901QX","7","1 PEVE /glovia/trans/send/error/om 60","TOPICS送信エラーファイル削除_大森","コマンド実行","/glovia/script","ON","99","peve_opman_sa","1;3","6"
+"S_S0901QX","8","1 PEVE /glovia/trans/send/error/my 60","TOPICS送信エラーファイル削除_宮城","コマンド実行","/glovia/script","ON","99","peve_opman_sa","2;3","7"
+"S_S0901QX","9","1 PEVE /glovia/trans/send/error/sk 60","TOPICS送信エラーファイル削除_境宿","コマンド実行","/glovia/script","ON","99","peve_opman_sa","3;3","8"
+"S_S0901QX","10","1 PEVE /glovia/trans/recv/error/om 60","TOPICS受信エラーファイル削除_大森","コマンド実行","/glovia/script","ON","99","peve_opman_sa","1;4","9"
+"S_S0901QX","11","1 PEVE /glovia/trans/recv/error/my 60","TOPICS受信エラーファイル削除_宮城","コマンド実行","/glovia/script","ON","99","peve_opman_sa","2;4","10"
+"S_S0901QX","12","1 PEVE /glovia/trans/recv/error/sk 60","TOPICS受信エラーファイル削除_境宿","コマンド実行","/glovia/script","ON","99","peve_opman_sa","3;4","11"

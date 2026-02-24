@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="3d8ee0e3745244949863ded825105ca3" Name="Diagram1" ZoomLevel="48">
+        <EntityTypeShape EntityType="Model.C_L201D" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.C_L202D" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.C_L203D" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.C_L204D" Width="1.5" PointX="6.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.C_L205D" Width="1.5" PointX="8.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.C_L206D" Width="1.5" PointX="16.5" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.C_L301D" Width="1.5" PointX="10.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.C_L302D" Width="1.5" PointX="14.625" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.C_L303D" Width="1.5" PointX="12.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.C_L109D" Width="1.5" PointX="7.375" PointY="14.75" />
+        <EntityTypeShape EntityType="Model.C_L101V" Width="1.5" PointX="13.375" PointY="8.75" />
+        <EntityTypeShape EntityType="Model.C_L102V" Width="1.5" PointX="13.375" PointY="11.75" />
+        <EntityTypeShape EntityType="Model.C_L103V" Width="1.5" PointX="13.375" PointY="14.75" />
+        <EntityTypeShape EntityType="Model.C_L104V" Width="1.5" PointX="15.375" PointY="16.75" />
+        <EntityTypeShape EntityType="Model.C_L105D" Width="1.5" PointX="9.375" PointY="8.75" />
+        <EntityTypeShape EntityType="Model.C_L106D" Width="1.5" PointX="9.375" PointY="14.75" />
+        <EntityTypeShape EntityType="Model.ABC" Width="1.5" PointX="17.375" PointY="16.75" />
+        <EntityTypeShape EntityType="Model.C_L110D" Width="1.5" PointX="11.375" PointY="17.75" />
+        <EntityTypeShape EntityType="Model.C_L111D" Width="1.5" PointX="19.375" PointY="0.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

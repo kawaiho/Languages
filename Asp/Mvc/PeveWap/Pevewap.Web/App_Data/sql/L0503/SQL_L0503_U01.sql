@@ -1,0 +1,15 @@
+UPDATE C_L206D L206D
+   SET L206D.CONTRACT_BUDGET          = :budget
+      ,L206D.CONTRACT_BUDGET_NAME     = :budget_name
+	  ,L206D.PRE_CONTRACT_BUDGET      = L206D.CONTRACT_BUDGET
+      ,L206D.PRE_CONTRACT_BUDGET_NAME = L206D.CONTRACT_BUDGET_NAME
+      ,L206D.LOCK_DATE          = TRUNC(SYSDATE)
+      ,L206D.LOCK_TIME          = TO_CHAR(SYSDATE, 'HH24MISS')
+      ,L206D.UPDATE_DTM         = TO_CHAR(SYSDATE, 'YYYY/MM/DD HH24:MI:SS')
+      ,L206D.UPDATE_PROGRAM     = :screen_id
+      ,L206D.UPDATE_ID          = :user_id
+ WHERE L206D.CCN                = :ccn
+   AND L206D.APPROVAL_NO        = :approval_no
+   AND L206D.APPROVAL_BNO       = :approval_bno
+   AND ( L206D.LOCK_DATE         IS NULL
+      OR (TO_CHAR(L206D.LOCK_DATE, 'YYYY/MM/DD') || L206D.LOCK_TIME) <= :lock_datetime)

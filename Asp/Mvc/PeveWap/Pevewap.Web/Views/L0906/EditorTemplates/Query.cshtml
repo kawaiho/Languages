@@ -1,0 +1,92 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0906Model.L0906Query
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:10%;" />
+        <col style="width:20%;" />
+        <col style="width:10%;" />
+        <col style="width:10%;" />
+        <col style="width:15%;" />
+        <col style="width:10%;" />
+        <col style="width:10%;" />
+        <col style="width:10%;" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td>ユーザコード</td>
+        <td colspan="4">
+            @Html.TextBoxGeneralFor(x => x.MBR_CODE, HtmlFormHelper.Width.SHORT, 10, style: "text-align: center;")
+            @Html.RadioButtonFor(x => x.MBR_CODE_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "MBR_CODE_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.MBR_CODE_SRCH_METHOD, "前方一致", new { @for = "MBR_CODE_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.MBR_CODE_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "MBR_CODE_PARTIAL_MATCH" }) @Html.LabelFor(x => x.MBR_CODE_SRCH_METHOD, "部分一致", new { @for = "MBR_CODE_PARTIAL_MATCH" })
+        </td>
+        <td colspan="3"></td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td>ユーザ名称</td>
+        <td colspan="4">
+            @Html.TextBoxGeneralFor(x => x.MBR_NAME, 200, 30)
+            @Html.RadioButtonFor(x => x.MBR_NAME_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "MBR_NAME_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.MBR_NAME_SRCH_METHOD, "前方一致", new { @for = "MBR_NAME_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.MBR_NAME_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "MBR_NAME_PARTIAL_MATCH" }) @Html.LabelFor(x => x.MBR_NAME_SRCH_METHOD, "部分一致", new { @for = "MBR_NAME_PARTIAL_MATCH" })
+        </td>
+        <td colspan="3"></td>
+    </tr>
+    <tr>
+        <!--3行目-->
+        <td>部門コード</td>
+        <td colspan="7">
+            @Html.TextBoxGeneralFor(x => x.DEP_CODE, HtmlFormHelper.Width.SHORT, 8, style: "text-align: center;")
+            @Html.ButtonOpenWin("OpenModal_DEP_CODE")
+            @Html.TextBoxReadOnlyFor(x => x.DEP_NAME, HtmlFormHelper.Width.DEFAULT)
+        </td>
+    </tr>
+    <tr style="height:40px;">
+        <td colspan="8">
+            @Html.HiddenFor(x => x.PerPage)
+            @Html.HiddenFor(x => x.CurrentPage)
+            @Html.HiddenFor(x => x.TotalCount)
+            @Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+            @Html.HiddenFor(x => x.REDIRECT_SRC)
+            @Html.HiddenFor(x => x.VALUE)
+            @Html.HiddenFor(x => x.O_MBR_UID)
+            @Html.HiddenFor(x => x.O_MBR_CODE)
+            @Html.HiddenFor(x => x.O_MBR_NAME)
+            @Html.HiddenFor(x => x.O_DEP_CODE)
+            @Html.HiddenFor(x => x.O_DEP_NAME)
+        </td>
+    </tr>
+</table>
+<div class="query-action-continer">
+    @Html.ButtonQuery("btn_search", "検索")
+    @Html.ButtonQuery("btn_clear", "クリア")
+</div>
+<script type="text/javascript">
+    $(function () {
+        //部門コードの検索ボタン
+        $("#OpenModal_DEP_CODE").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0907)");
+            wap.ui.call('Redirect');
+        });
+        //部門名称を取得する。
+        $("#Query_DEP_CODE").change(function () {
+            var depCd = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetDepartmentName"),
+                data: { depCd: depCd },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    $("#Query_DEP_NAME").val(data.name);
+                }
+            });
+        });
+        // 検索画面から値設定された場合はchangeイベントを発砲する。
+        if ("@Model.DEP_CODE" != "") {
+            $("#Query_DEP_CODE").change();
+        }
+    });
+</script>

@@ -1,0 +1,53 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0904Model
+@{
+    var columns = Model.Result.GetColumnList();
+    System.Data.DataTable mappingStatusTable = Model.Result.Table;
+    string sSetStr = "";
+}
+<table id="list-table-status" class="list-table" border="1">
+    <thead>
+        <tr>
+            <th>KEYCARAM</th>@*キー（稟議決済番号＋枝番）*@
+            <th>APPROVAL_NO</th>@*稟議決済番号*@
+            <th>APPROVAL_BNO</th>@*稟議決済枝番*@
+        </tr>
+    </thead>
+    <tbody>
+        @*グリッド選択時に対象行の各パラメータをhiddenに出力（name=ROWKEY id=rowIndex指定）
+            グリッドのSelectedKeysからnameセレクタによってアクセスし値を取得する*@
+        @foreach (System.Data.DataRow row in mappingStatusTable.Rows)
+        {
+            <tr>
+                <td>
+                    @ViewUtil.RowToString(row, "ROWKEY")
+                </td>
+                <td>
+                    @{ sSetStr = ViewUtil.RowToString(row, "L206_APPROVAL_NO"); }
+                    @sSetStr
+                    @Html.TextBox(string.Format("msTable[{0}].{1}", row["ROWKEY"].ToString(), "L206_APPROVAL_NO"),
+                        sSetStr,
+                        new
+                        {
+                            id = string.Format("msTable[{0}]_{1}", mappingStatusTable.Rows.IndexOf(row), "L206_APPROVAL_NO"),
+                            type = "hidden"
+                        })
+                </td>
+                <td>
+                    @{ sSetStr = ViewUtil.RowToString(row, "L206_APPROVAL_BNO"); }
+                    @sSetStr
+                    @Html.TextBox(string.Format("msTable[{0}].{1}", row["ROWKEY"].ToString(), "L206_APPROVAL_BNO"),
+                        sSetStr,
+                        new
+                        {
+                            id = string.Format("msTable[{0}]_{1}", mappingStatusTable.Rows.IndexOf(row), "L206_APPROVAL_BNO"),
+                            type = "hidden"
+                        })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

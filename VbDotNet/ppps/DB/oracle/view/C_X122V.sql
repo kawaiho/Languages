@@ -1,0 +1,20 @@
+CREATE OR REPLACE VIEW C_X122V
+    (CCN,MAS_LOC,MLOC_DESC)
+AS
+SELECT
+  ml.CCN                       AS CCN
+ ,ml.MAS_LOC                   AS MAS_LOC
+ ,ml.MLOC_DESC                 AS MLOC_DESC
+
+FROM
+  MAS_LOC ml
+
+/
+COMMENT ON TABLE C_X122V IS 'マスタロケーションビュー'
+/
+COMMENT ON COLUMN C_X122V.CCN IS '会社コード'
+/
+COMMENT ON COLUMN C_X122V.MAS_LOC IS 'マスターLOC'
+/
+COMMENT ON COLUMN C_X122V.MLOC_DESC IS 'マスターLOC名'
+/

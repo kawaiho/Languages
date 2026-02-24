@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN"
+   "http://www.w3.org/TR/html4/strict.dtd">
+
+<html lang="en">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>on demand js</title>
+</head>
+<body>
+
+<button id="gogo">fetch and execute</button>
+
+<script>
+
+function require(file, callback) {
+
+    var script=document.getElementsByTagName('script')[0],
+        newjs=document.createElement('script');
+
+    // IE
+    newjs.onreadystatechange=function () {
+        if (newjs.readyState=== 'loaded' || newjs.readyState=== 'complete') {
+            callback();
+        }
+    };
+
+    // others
+    newjs.onload=function () {
+        callback();
+    };
+    
+    newjs.src=file;
+    script.parentNode.insertBefore(newjs, script);
+}
+
+
+document.getElementById('gogo').onclick=function () {
+    require('ondemand.js.php', function () {
+        extraFunction('loaded from the parent page');
+        document.body.appendChild(document.createTextNode('done!'));
+    });
+};
+
+</script>
+
+
+
+</body>
+</html>

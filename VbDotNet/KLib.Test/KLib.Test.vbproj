@@ -1,0 +1,656 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>
+    </SchemaVersion>
+    <ProjectGuid>{310BAA37-D2D5-4A7F-A03F-F22F66E9C59A}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>KLib.Test</RootNamespace>
+    <AssemblyName>KLib.Test</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsFormsWithCustomSubMain</MyType>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>KLib.Test.xml</DocumentationFile>
+    <NoWarn>
+    </NoWarn>
+    <WarningsAsErrors>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036</WarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>KLib.Test.xml</DocumentationFile>
+    <NoWarn>
+    </NoWarn>
+    <WarningsAsErrors>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036</WarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>On</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>Sub Main</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>My Project\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.OracleClient" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App\Control\ComboClassTest.designer.vb">
+      <DependentUpon>ComboClassTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="App\Control\ComboClassTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="App\DrawUtil\frmCopy.Designer.vb">
+      <DependentUpon>frmCopy.vb</DependentUpon>
+    </Compile>
+    <Compile Include="App\DrawUtil\frmCopy.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="App\DrawUtil\frmImage.Designer.vb">
+      <DependentUpon>frmImage.vb</DependentUpon>
+    </Compile>
+    <Compile Include="App\DrawUtil\frmImage.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="App\DrawUtil\Trimming\frmTrimming.Designer.vb">
+      <DependentUpon>frmTrimming.vb</DependentUpon>
+    </Compile>
+    <Compile Include="App\DrawUtil\Trimming\frmTrimming.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="App\Logging\Dummy.vb" />
+    <Compile Include="App\Logging\LogTest.designer.vb">
+      <DependentUpon>LogTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="App\Logging\LogTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="App\_アプリ例外\CalcInputCheck.vb" />
+    <Compile Include="App\_アプリ例外\frmCalc.Designer.vb">
+      <DependentUpon>frmCalc.vb</DependentUpon>
+    </Compile>
+    <Compile Include="App\_アプリ例外\frmCalc.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="App\_アプリ例外\Validation.vb" />
+    <Compile Include="Control\KDialog\ListSelectTest.Designer.vb">
+      <DependentUpon>ListSelectTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KDialog\ListSelectTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\KDialog\MultiThreadFormTest.Designer.vb">
+      <DependentUpon>MultiThreadFormTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KDialog\MultiThreadFormTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\KDialog\dlgPasswordTest.Designer.vb">
+      <DependentUpon>dlgPasswordTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KDialog\dlgPasswordTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\KDialog\ProgressDialogTest.Designer.vb">
+      <DependentUpon>ProgressDialogTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KDialog\ProgressDialogTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\KDialog\procWaitMsgTest.designer.vb">
+      <DependentUpon>procWaitMsgTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KDialog\procWaitMsgTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\KDialog\OkOnlyDialogTest.Designer.vb">
+      <DependentUpon>OkOnlyDialogTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KDialog\OkOnlyDialogTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\KForm\frmForm.designer.vb">
+      <DependentUpon>frmForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KForm\frmForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\KForm\frmInformatiion.Designer.vb">
+      <DependentUpon>frmInformatiion.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KForm\frmInformatiion.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\KForm\LoginFormTest.designer.vb">
+      <DependentUpon>LoginFormTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KForm\LoginFormTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DebugUtil\_MakeDataTest.vb" />
+    <Compile Include="FileUtil\CsvTest.Designer.vb">
+      <DependentUpon>CsvTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FileUtil\CsvTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FileUtil\DriveTest.designer.vb">
+      <DependentUpon>DriveTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FileUtil\DriveTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FileUtil\FileOpenDialogTest.Designer.vb">
+      <DependentUpon>FileOpenDialogTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FileUtil\FileOpenDialogTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FileUtil\FileIOTest.Designer.vb">
+      <DependentUpon>FileIOTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FileUtil\FileIOTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FileUtil\FormPositionTest.designer.vb">
+      <DependentUpon>FormPositionTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FileUtil\FormPositionTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FileUtil\FileFolderTest.Designer.vb">
+      <DependentUpon>FileFolderTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FileUtil\FileFolderTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FileUtil\UserIniTest.designer.vb">
+      <DependentUpon>UserIniTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FileUtil\UserIniTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FileUtil\SerializeTest.designer.vb">
+      <DependentUpon>SerializeTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FileUtil\SerializeTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FileUtil\ImportCsvTest.vb" />
+    <Compile Include="FileUtil\ImportExcelTest.vb" />
+    <Compile Include="InputCheck\ErrorProviderCustomTest.Designer.vb">
+      <DependentUpon>ErrorProviderCustomTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="InputCheck\ErrorProviderCustomTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\CustomControl\CurrencyTextBoxTest.Designer.vb">
+      <DependentUpon>CurrencyTextBoxTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\CustomControl\CurrencyTextBoxTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\CustomControl\DateTextBoxTest.Designer.vb">
+      <DependentUpon>DateTextBoxTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\CustomControl\DateTextBoxTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Meta\OutputStoredInfoForm.Designer.vb">
+      <DependentUpon>OutputStoredInfoForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Meta\OutputStoredInfoForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Meta\OutputTableInfoForm.Designer.vb">
+      <DependentUpon>OutputTableInfoForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Meta\OutputTableInfoForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Util\DisplayUtilTest.Designer.vb">
+      <DependentUpon>DisplayUtilTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Util\DisplayUtilTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="App\frmEvent.Designer.vb">
+      <DependentUpon>frmEvent.vb</DependentUpon>
+    </Compile>
+    <Compile Include="App\frmEvent.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Util\ControlUtilTest2.Designer.vb">
+      <DependentUpon>ControlUtilTest2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Util\ControlUtilTest2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\CustomControl\MyTextBoxTest.Designer.vb">
+      <DependentUpon>MyTextBoxTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\CustomControl\MyTextBoxTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\CustomControl\TimeTextBoxTest.Designer.vb">
+      <DependentUpon>TimeTextBoxTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\CustomControl\TimeTextBoxTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DB\SQLServerUtilTest.designer.vb">
+      <DependentUpon>SQLServerUtilTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="DB\SQLServerUtilTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DB\OracleUtilTest.vb" />
+    <Compile Include="DebugUtil\DWTest.Designer.vb">
+      <DependentUpon>DWTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="DebugUtil\DWTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DebugUtil\MyStopWatchTest.Designer.vb">
+      <DependentUpon>MyStopWatchTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="DebugUtil\MyStopWatchTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="InputCheck\TextBoxInputCheckTest.Designer.vb">
+      <DependentUpon>TextBoxInputCheckTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="InputCheck\TextBoxInputCheckTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="KConst\MessageTest.vb" />
+    <Compile Include="Meta\ReflectionTest.Designer.vb">
+      <DependentUpon>ReflectionTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Meta\ReflectionTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="My Project\Test.vb" />
+    <Compile Include="My Project\Test1.vb" />
+    <Compile Include="SystemUtil\ProcessUtilTest.designer.vb">
+      <DependentUpon>ProcessUtilTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SystemUtil\ProcessUtilTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SystemUtil\NetWorkUtilTest.Designer.vb">
+      <DependentUpon>NetWorkUtilTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SystemUtil\NetWorkUtilTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SystemUtil\UserUtilTest.Designer.vb">
+      <DependentUpon>UserUtilTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SystemUtil\UserUtilTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SystemUtil\WmiTest.Designer.vb">
+      <DependentUpon>WmiTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SystemUtil\WmiTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TestStart.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Util\DateUtilTest.Designer.vb">
+      <DependentUpon>DateUtilTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Util\DateUtilTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Util\ConvertUtilTest.designer.vb">
+      <DependentUpon>ConvertUtilTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Util\ConvertUtilTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Util\ControlUtilTest.designer.vb">
+      <DependentUpon>ControlUtilTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Util\ControlUtilTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Util\DataUtilTest.Designer.vb">
+      <DependentUpon>DataUtilTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Util\DataUtilTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Util\DataUtilTest2.Designer.vb">
+      <DependentUpon>DataUtilTest2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Util\DataUtilTest2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Util\FormUtilTest.designer.vb">
+      <DependentUpon>FormUtilTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Util\FormUtilTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Util\StringInformationTest.Designer.vb">
+      <DependentUpon>StringInformationTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Util\StringInformationTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Util\ListCompareTest.Designer.vb">
+      <DependentUpon>ListCompareTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Util\ListCompareTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Util\MathUtilTest.Designer.vb">
+      <DependentUpon>MathUtilTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Util\MathUtilTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Util\_MessageUtilTest.vb" />
+    <Compile Include="Util\String\ExtractTest.Designer.vb">
+      <DependentUpon>ExtractTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Util\String\ExtractTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Util\String\ConversionTest.Designer.vb">
+      <DependentUpon>ConversionTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Util\String\ConversionTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Util\String\CountTest.Designer.vb">
+      <DependentUpon>CountTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Util\String\CountTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Util\String\TransferTest.Designer.vb">
+      <DependentUpon>TransferTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Util\String\TransferTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Util\String\RepetitionTest.designer.vb">
+      <DependentUpon>RepetitionTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Util\String\RepetitionTest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="App\Control\ComboClassTest.resx">
+      <DependentUpon>ComboClassTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="App\DrawUtil\frmCopy.resx">
+      <DependentUpon>frmCopy.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="App\DrawUtil\frmImage.resx">
+      <DependentUpon>frmImage.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="App\DrawUtil\Trimming\frmTrimming.resx">
+      <DependentUpon>frmTrimming.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="App\Logging\LogTest.resx">
+      <DependentUpon>LogTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="App\_アプリ例外\frmCalc.resx">
+      <DependentUpon>frmCalc.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KDialog\ListSelectTest.resx">
+      <DependentUpon>ListSelectTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KDialog\MultiThreadFormTest.resx">
+      <DependentUpon>MultiThreadFormTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KDialog\dlgPasswordTest.resx">
+      <DependentUpon>dlgPasswordTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KDialog\ProgressDialogTest.resx">
+      <DependentUpon>ProgressDialogTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KDialog\procWaitMsgTest.resx">
+      <DependentUpon>procWaitMsgTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KDialog\OkOnlyDialogTest.resx">
+      <DependentUpon>OkOnlyDialogTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KForm\frmForm.resx">
+      <DependentUpon>frmForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KForm\frmInformatiion.resx">
+      <DependentUpon>frmInformatiion.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KForm\LoginFormTest.resx">
+      <DependentUpon>LoginFormTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FileUtil\CsvTest.resx">
+      <DependentUpon>CsvTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FileUtil\DriveTest.resx">
+      <DependentUpon>DriveTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FileUtil\FileOpenDialogTest.resx">
+      <DependentUpon>FileOpenDialogTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FileUtil\FileIOTest.resx">
+      <DependentUpon>FileIOTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FileUtil\FormPositionTest.resx">
+      <DependentUpon>FormPositionTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FileUtil\FileFolderTest.resx">
+      <DependentUpon>FileFolderTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FileUtil\UserIniTest.resx">
+      <DependentUpon>UserIniTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FileUtil\SerializeTest.resx">
+      <DependentUpon>SerializeTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InputCheck\ErrorProviderCustomTest.resx">
+      <DependentUpon>ErrorProviderCustomTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\CustomControl\CurrencyTextBoxTest.resx">
+      <DependentUpon>CurrencyTextBoxTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\CustomControl\DateTextBoxTest.resx">
+      <DependentUpon>DateTextBoxTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Meta\OutputStoredInfoForm.resx">
+      <DependentUpon>OutputStoredInfoForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Meta\OutputTableInfoForm.resx">
+      <DependentUpon>OutputTableInfoForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Util\DisplayUtilTest.resx">
+      <DependentUpon>DisplayUtilTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="App\frmEvent.resx">
+      <DependentUpon>frmEvent.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Util\ControlUtilTest2.resx">
+      <DependentUpon>ControlUtilTest2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\CustomControl\MyTextBoxTest.resx">
+      <DependentUpon>MyTextBoxTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\CustomControl\TimeTextBoxTest.resx">
+      <DependentUpon>TimeTextBoxTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DB\SQLServerUtilTest.resx">
+      <DependentUpon>SQLServerUtilTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DebugUtil\DWTest.resx">
+      <DependentUpon>DWTest.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DebugUtil\MyStopWatchTest.resx">
+      <DependentUpon>MyStopWatchTest.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InputCheck\TextBoxInputCheckTest.resx">
+      <DependentUpon>TextBoxInputCheckTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Meta\ReflectionTest.resx">
+      <DependentUpon>ReflectionTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SystemUtil\ProcessUtilTest.resx">
+      <DependentUpon>ProcessUtilTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SystemUtil\NetWorkUtilTest.resx">
+      <DependentUpon>NetWorkUtilTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SystemUtil\UserUtilTest.resx">
+      <DependentUpon>UserUtilTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SystemUtil\WmiTest.resx">
+      <DependentUpon>WmiTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Util\DateUtilTest.resx">
+      <DependentUpon>DateUtilTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Util\ConvertUtilTest.resx">
+      <DependentUpon>ConvertUtilTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Util\ControlUtilTest.resx">
+      <DependentUpon>ControlUtilTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Util\DataUtilTest.resx">
+      <DependentUpon>DataUtilTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Util\DataUtilTest2.resx">
+      <DependentUpon>DataUtilTest2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Util\FormUtilTest.resx">
+      <DependentUpon>FormUtilTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Util\StringInformationTest.resx">
+      <DependentUpon>StringInformationTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Util\ListCompareTest.resx">
+      <DependentUpon>ListCompareTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Util\MathUtilTest.resx">
+      <DependentUpon>MathUtilTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Util\String\ExtractTest.resx">
+      <DependentUpon>ExtractTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Util\String\ConversionTest.resx">
+      <DependentUpon>ConversionTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Util\String\CountTest.resx">
+      <DependentUpon>CountTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Util\String\TransferTest.resx">
+      <DependentUpon>TransferTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Util\String\RepetitionTest.resx">
+      <DependentUpon>RepetitionTest.vb</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="My Project\app.manifest" />
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\KLib\KLib.vbproj">
+      <Project>{20B9FA96-35E0-4C27-845E-A8EC5BD05E97}</Project>
+      <Name>KLib</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Control\UserControl\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

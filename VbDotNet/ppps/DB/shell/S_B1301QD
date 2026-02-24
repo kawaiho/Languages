@@ -1,0 +1,64 @@
+#!/bin/bash
+##########################################################################
+#
+# タイプ　：バッチジョブ
+# 機能　　：pro4バッチ起動用共通スクリプト
+# 概要　　：pro4で作成されたバッチ処理を起動する。
+# 名前    ：C_B1301UX
+# 履歴　　：
+#   2010-05-10 FJCL)Kinoshita   新規作成
+#   2014-03-22 CR)Shiraishi     S_X9401QDの呼出しを追加
+#   2017-06-19 FJ)Shige         修正 gloviaG2移行
+#   2018-04-25 CR)Tatami        修正 S_X9401QDの呼び出しを削除
+#
+# 備考：（使用方法）
+#
+# 第１引数　pro4処理名   C_B1301U　
+# 第２引数　CCN　　　　　PEVE
+#
+##########################################################################
+
+#システム標準環境変数の設定
+export SHELL_DIR=`dirname $0`
+source $SHELL_DIR/USERENV
+
+#PID5桁で採取
+DM_PID=`echo $$|awk '{printf "%05s",$0}'`
+
+#日付をYYYYMMDDHHMISSで採取
+DM_DATESTR=`date '+%Y%m%d%H%M%S'`
+
+#PROIV処理名
+DM_TASK_NAME=TK_C_B1301
+DM_PRO4_NAME=C_B1301U
+#CCN
+DM_CCN=$1
+
+#PRO4バッチ起動
+#echo $DM_PROIV $DM_PRO4_NAME $DM_PID $DM_DATESTR $DETAIL_LOGDIR $DM_CCN
+#$DM_PROIV $DM_PRO4_NAME $DM_PID $DM_DATESTR $DETAIL_LOGDIR $DM_CCN
+echo $DM_TASK $HOSTNAME $DM_TASK_NAME $DM_CCN $DM_PID $DM_DATESTR $DETAIL_LOGDIR
+$DM_TASK /task:$HOSTNAME:5435:$DM_TASK_NAME "/params:CCN=$DM_CCN,MAS_LOC=,ITEM=,REVISION=,RP_SCHED=,Q_SFRPCM_SEQ=,JOB_CODE=$DM_PID,EXECUTE_DATETIME=$DM_DATESTR,LOG_DIR=$DETAIL_LOGDIR" /user:$MANAGE_USER:$MANAGE_PASS /oper:TSK:TSK /codiv:GLO /env:$GLM_ENVIRONMENT
+
+#詳細ログファイルのファイル名
+DM_DETAIL_LOGFILE=`echo $DM_DATESTR"_"$DM_PRO4_NAME"_"$DM_PID".log"`
+
+#日次ログファイルに記録（エラーがあったときのみ記録される。）
+export LANG=ja_JP.PCK
+awk -f $SHELL_DIR/log_recode.awk $DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE >> $MANAGE_LOGDIR/$MANAGE_LOGFILE
+
+#詳細ログのエラーチェック(shellのエラーコードに結果を反映）
+RT=`awk -f $SHELL_DIR/log_check.awk $DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE`
+
+#日次ログファイルに詳細ログファイルを記載
+if [ $RT = 0 ]
+then
+   echo "-----> "$DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE >> $MANAGE_LOGDIR/$MANAGE_LOGFILE
+else
+   echo "-----> "$DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE >> $ERROR_LOGDIR/$ERROR_LOGFILE
+fi
+
+##PL/SQLワークテーブル削除バッチ起動（起動先でエラーが発生しても拾わない）
+#$SHELL_DIR/S_X9401QD PEVE
+
+exit $RT

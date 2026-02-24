@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NodeTest Runner</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="mocha.css" />
+</head>
+<body>
+	<div id="mocha"></div>
+	<script>
+		window.addEventListener("error", function(e) {
+			console.log(e);
+			window.status = e.message;
+			alert(e.message);
+		}, false);
+	</script>
+	<script src="mocha.js"></script>
+	<script src="chai.js"></script>
+	<script>
+		mocha.setup('bdd');
+		var assert = chai.assert;
+		var expect = chai.expect;
+		chai.Should();
+	</script>
+  	<script src="NodeTest.js"></script>
+  	<script>
+		mocha.run();
+	</script>
+</body>
+</html>

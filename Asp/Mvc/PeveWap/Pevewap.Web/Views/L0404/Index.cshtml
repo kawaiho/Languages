@@ -1,0 +1,151 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Models;
+
+@model Pevewap.Web.Models.L0404Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+    const string UP = "U";
+    const string DOWN = "D";
+    string msgQ0075 = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0075].GetDisplayMessage());
+    string msgW0080 = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.W0080].GetDisplayMessage());
+    string msgW1135 = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1135].GetDisplayMessage(), "EXCELファイル（*.xlsx）");
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+@* 条件部 *@
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+</div>
+@* 一覧操作部 *@
+@Html.EditorFor(x => x.Query, "Pager")
+@* 一覧部 *@
+<div id="list-container" class="list-container" style="height: 220px;">
+    @Html.EditorFor(x => x.Result, "SimpleGrid")
+</div>
+<script type="text/javascript">
+    //入力項目活性化
+    enableInputItem = function (id) {
+        $('#' + id).removeClass('theme-readonly');
+        $('#' + id).removeClass('wap-bind-namebox');
+        $('#' + id).removeAttr('readOnly');
+        $('#' + id).addClass('theme-default');
+    }
+    //入力項目非活性化
+    disableInputItem = function (id) {
+        $('#' + id).removeClass('theme-default');
+        $('#' + id).addClass('theme-readonly');
+        $('#' + id).addClass('wap-bind-namebox');
+        $('#' + id).attr('readOnly', 'readOnly');
+    }
+    // ボタン活性化
+    enableButton = function (id) {
+        $('#' + id).removeAttr('disabled');
+        $('#' + id).removeClass('button-theme-disabled');
+        $('#' + id).addClass('button-theme-query');
+    }
+    // ボタン非活性化
+    disableButton = function (id) {
+        $('#' + id).attr('disabled', 'disabled');
+        $('#' + id).removeClass('button-theme-query');
+        $('#' + id).addClass('button-theme-disabled');
+    }
+    //明細の選択された行数を返す
+    selectedCount = function () {
+        return $("input[name=SelectedKeys]:checked").length;
+    }
+    //初期化処理
+    wap.bind.initialize(function () {
+        $("#TopMenuButton_Execute").click(function () {
+            var val = $("#Query_UPDOWN_VALUE").val();
+            var cnt = $("#Query_RESULT_COUNT").val();
+            if (cnt == 0) {
+                return;
+            }
+            if (val == "@UP") {
+                wap.ui.confirm("確認", "@msgQ0075", "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call("Execute");
+                    }
+                });
+            } else {
+                wap.ui.call("Execute");
+                //ファイルダウンロード完了の場合もインジケータを消す
+                function checkReadystate() {
+                    if (document.readyState == "complete") {
+                        wap.ui.indicator(false);
+                    } else {
+                        setTimeout(checkReadystate, 150);
+                    }
+                }
+                checkReadystate();
+            }
+        });
+        $("#TopMenuButton_OutputError").click(function () {
+            wap.ui.call("OutputError");
+            //ファイルダウンロード完了の場合もインジケータを消す
+            function checkReadystate() {
+                if (document.readyState == "complete") {
+                    wap.ui.indicator(false);
+                } else {
+                    setTimeout(checkReadystate, 150);
+                }
+            }
+            checkReadystate();
+        });
+        // クリア
+        $("#btn_clear").click(function () {
+            wap.ui.call("Clear");
+        });
+        //検索
+        $("#btn_search").click(function () {
+            wap.ui.search(1, true);
+        });
+        //表示
+        $("#btn_show").click(function () {
+            var fileName = $("#HiddenAttachedFile").val();
+            var extension = wap.ui.getExtension(fileName);
+            if (fileName == "") {
+                wap.ui.alert("エラー", "@msgW0080", "@(MsgType.W.ToString())");
+                return;
+            }
+            if (extension != "xlsx") {
+                wap.ui.alert("エラー", "@msgW1135", "@(MsgType.W.ToString())");
+                return;
+            }
+            // 登録ボタンの属性を追加
+            $("#Query_RESULT_COUNT").val("0");
+            $("#Query_IS_EXCEL_ERR").val("false");
+            document.forms[0].setAttribute("enctype", "multipart/form-data");
+            wap.ui.call("ShowExcelData");
+        });
+        //ページングボタン初期化
+        wap.bind.grid();
+        //ページングボタン初期化
+        wap.bind.pagerbtn();
+        // 固定資産番号リンク
+        wap.bind.gridlink("ASSETS_NO_LINK", function (key) {
+            // 固定資産メンテナンス画面を表示する。
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0403)");
+            $("#Query_ASSETS_NO").val(key.substr(0, 6));
+            $("#Query_REVISION").val(key.substr(6));
+            wap.ui.call('Redirect');
+        });
+        // ファイル選択
+        $("#AttachedFileButton").click(function () {
+            $("#HiddenAttachedFile").click();
+            var filePath = $("#HiddenAttachedFile").val();
+            if (filePath != null && 0 < filePath.length) {
+                //ファイル名のみ切り出して表示する
+                var array = filePath.split(/\\|\\/);
+                $("#Query_UPLOAD_FILE").val(array[array.length - 1]);
+            }
+        });
+        // ダウンロード/アップロードの活性・非活性
+        if ($("#UPLOAD_RADIO").prop('checked')) {
+            changeEnable("@UP");
+        } else {
+            changeEnable("@DOWN");
+        }
+    });
+</script>

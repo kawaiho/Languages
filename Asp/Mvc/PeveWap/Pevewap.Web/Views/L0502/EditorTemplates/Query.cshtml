@@ -1,0 +1,191 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0502Model.L0502Query
+@{
+    //コードマスタ
+    var masterStatus = ViewData.GetCodeMaster(SystemConst.DIV_NO.STATUS);
+    var masterProjectType = ViewData.GetCodeMaster(SystemConst.DIV_NO.BUSINESS_PLAN_TYPE);
+    var businessPlanNo = ViewData.GetCodeMaster(SystemConst.DIV_NO.BUSINESS_PLAN_NO);
+    var projectName = ViewData.GetCodeMaster(SystemConst.DIV_NO.PROJECT_CODE);
+}
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:10%" />
+        <col style="width:20%;" />
+        <col style="width:10%" />
+        <col style="width:10%;" />
+        <col style="width:15%" />
+        <col style="width:10%;" />
+        <col style="width:10%" />
+        <col style="width:10%;" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td>予算単位の適用終了日</td>
+        <td colspan="2">
+            @Html.TextBoxFor(x => x.PERIOD_END, new { @class = "theme-default wap-bind-namebox", size = 10, maxlength = 10 })
+            以前
+        </td>
+        <td colspan="5">
+            @Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+            @Html.HiddenFor(x => x.REDIRECT_PARAM)
+            @Html.HiddenFor(x => x.PerPage)
+            @Html.HiddenFor(x => x.CurrentPage)
+            @Html.HiddenFor(x => x.TotalCount)
+        </td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td>予算単位</td>
+        <td colspan="2">
+            @Html.TextBoxGeneralFor(x => x.BUDGET_UM, HtmlFormHelper.Width.SHORT, 8, style: "text-align:center;")
+            @Html.ButtonOpenWin("OpenModal_BUDGET_UM")
+            @Html.TextBoxReadOnlyFor(x => x.BUDGET_NAME, 280)
+        </td>
+        <td colspan="5"></td>
+    </tr>
+    <tr>
+        <!--3行目-->
+        <td>事業計画番号</td>
+        <td colspan="2">
+            @Html.TextBoxGeneralFor(x => x.BUSINESS_PLAN_NO, HtmlFormHelper.Width.DEFAULT, 20, style: "text-align:center;", listid: "List_BUSINESS_PLAN_NO")
+            @Html.DataListFor("List_BUSINESS_PLAN_NO", businessPlanNo.ToKeyList(), businessPlanNo.ToNameBoxList())
+            @Html.ButtonOpenWin("OpenModal_BUSINESS_PLAN_NO")
+            @Html.TextBoxReadOnlyFor(x => x.PLAN_NAME, 200)
+        </td>
+    </tr>
+    <tr>
+        <!--4行目-->
+        <td>事業計画種別</td>
+        <td colspan="2">
+            @Html.TextBoxGeneralFor(x => x.PROJECT_KB, HtmlFormHelper.Width.SHORT, 1, style: "text-align: center;", listid: "List_PROJECT_KB")
+            @Html.DataListFor("List_PROJECT_KB", masterProjectType.ToKeyList(), masterProjectType.ToNameBoxList())
+            @Html.NameBox("Query_PROJECT_KB", masterProjectType.ToNameList("すべて"), HtmlFormHelper.Width.SHORT)
+        </td>
+    </tr>
+    <tr>
+        <!--5行目-->
+        <td>プロジェクトコード</td>
+        <td colspan="2">
+            @Html.TextBoxGeneralFor(x => x.PROJECT_CODE, HtmlFormHelper.Width.SHORT, 20, style: "text-align:center;")
+            @Html.ButtonOpenWin("OpenModal_PROJECT_CODE")
+            @Html.NameBox("Query_PROJECT_CODE", projectName.ToNameList(), HtmlFormHelper.Width.DEFAULT)
+        </td>
+    </tr>
+    <tr>
+        <!--5行目-->
+        <td>ステータス</td>
+        <td colspan="2">
+            @Html.TextBoxGeneralFor(x => x.STATUS, HtmlFormHelper.Width.SHORT, 2, style: "text-align: center;", listid: "List_STATUS")
+            @Html.DataListFor("List_STATUS", masterStatus.ToKeyList(), masterStatus.ToNameBoxList())
+            @Html.NameBox("Query_STATUS", masterStatus.ToNameList("すべて"), HtmlFormHelper.Width.DEFAULT)
+        </td>
+    </tr>
+</table>
+<div class="query-action-continer">
+    @Html.ButtonQuery("btn_search", "検索")
+    @Html.ButtonQuery("btn_clear", "クリア")
+</div>
+<script type="text/javascript">
+    $(function () {
+        //DatePicker
+        $("#Query_PERIOD_END").datepicker({
+            dateFormat: "yy/mm/dd",
+            changeYear: true,
+            changeMonth: true,
+            buttonImage: wap.ui.getImageUrl("calendar-icon.png"),
+            buttonText: "",
+            buttonImageOnly: true,
+            showOn: "button"
+        });
+        //予算単位の検索ボタン
+        $("#OpenModal_BUDGET_UM").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0902)");
+            $("#Query_BUDGET_CHANGED_FLG").val(false);
+            wap.ui.call('RedirectDraftBudget');
+        });
+        //事業計画番号の検索ボタン
+        $("#OpenModal_BUSINESS_PLAN_NO").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0901)");
+            wap.ui.call('Redirect');
+        });
+        //プロジェクトコードの検索ボタン
+        $("#OpenModal_PROJECT_CODE").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0903)");
+            wap.ui.call('Redirect');
+        });
+        //予算単位テキストボックスの値変更時に
+        //予算単位名と事業計画番号コンボボックスのリストを更新する。
+        $("#Query_BUDGET_UM").change(function () {
+            var budget = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetBusinessPlanNoList"),
+                data: { budget: budget },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    //予算単位名を設定
+                    $("#Query_BUDGET_NAME").val(data.name);
+                    //事業計画番号のリストを設定
+                    var items = "<option value=''></option>";
+                    $.each(data.list, function (i, number) {
+                        items += "<option value='" + number.Value + "'>" + number.Text + "</option>";
+                    });
+                    $('#List_BUSINESS_PLAN_NO').html(items);
+                }
+            });
+        });
+        //事業計画番号コンボボックスの値変更時に
+        //計画名称を更新する。
+        $("#Query_BUSINESS_PLAN_NO").change(function () {
+            var bpno = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetPlanName"),
+                data: { businessPlanNo: bpno },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    var planName = "";
+                    $.each(data, function (i, listItem) {
+                        planName = listItem.Text;
+                    });
+                    $("#Query_PLAN_NAME").val(planName);
+                }
+            });
+        });
+        //プロジェクト名称を取得する。
+        $("#Query_PROJECT_CODE").change(function () {
+            var planNo = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetProjectName"),
+                data: { planNo: planNo },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    $("#Query_PROJECT_NAME").val(data.name);
+                }
+            });
+        });
+        //比較対象事業計画の最大長：6文字
+        $("#Query_COMP_PERIOD").maxLength(6);
+        //対象期間（開始）の最大長：7文字
+        $("#Query_PERIOD_FROM_DISPLAY").maxLength(7);
+        //対象期間（終了）の最大長：7文字
+        $("#Query_PERIOD_TO_DISPLAY").maxLength(7);
+        //投資目的その他の最大長：50文字
+        $("#Query_PURPOSE_OTHER").maxLength(50);
+        //任意入力欄１の最大長：20文字
+        $("#Query_FREE_NOTE1").maxLength(20);
+        //任意入力欄２の最大長：20文字
+        $("#Query_FREE_NOTE2").maxLength(20);
+        //changeイベントを発砲する。
+        $("#Query_BUSINESS_PLAN_NO").change();
+        $("#Query_BUDGET_UM").change();
+        $("#Query_PROJECT_CODE").change();
+    });
+</script>

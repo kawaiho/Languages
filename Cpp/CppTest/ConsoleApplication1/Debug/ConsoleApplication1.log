@@ -1,0 +1,18 @@
+﻿C:\Program Files (x86)\MSBuild\Microsoft.Cpp\v4.0\V140\Microsoft.CppBuild.targets(392,5): warning MSB8028: The intermediate directory (Debug\) contains files shared from another project (C++TestConsoleApplication.vcxproj, ConsoleApplication1.vcxproj).  This can lead to incorrect clean and rebuild behavior.
+  stdafx.cpp
+  AssemblyInfo.cpp
+  Main.cpp
+Main.cpp(110): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+  C:\Program Files (x86)\Windows Kits\10\Include\10.0.10240.0\ucrt\string.h(119): note: 'strcpy' の宣言を確認してください
+Main.cpp(278): warning C4018: '<': signed と unsigned の数値を比較しようとしました。
+Main.cpp(299): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+  C:\Program Files (x86)\Windows Kits\10\Include\10.0.10240.0\ucrt\stdio.h(1769): note: 'sprintf' の宣言を確認してください
+Main.cpp(340): warning C4018: '<': signed と unsigned の数値を比較しようとしました。
+  sample.cpp
+  コードを生成中...
+c:\croud\onedrive\language\c++\cpptest\consoleapplication1\main.cpp(539): warning C4700: 初期化されていないローカル変数 'b1' が使用されます
+c:\croud\onedrive\language\c++\cpptest\consoleapplication1\main.cpp(558): warning C4700: 初期化されていないローカル変数 'decA' が使用されます
+  .NETFramework,Version=v4.5.2.AssemblyAttributes.cpp
+  AssemblyInfo.obj : マネージ コードが存在する場合は、/DEBUG:FASTLINK はサポートされません。/DEBUG:FULL でリンクを再開します
+  ConsoleApplication1.vcxproj -> C:\Croud\OneDrive\Language\C++\CppTest\Debug\CppTestConsoleApplication.exe
+  ConsoleApplication1.vcxproj -> C:\Croud\OneDrive\Language\C++\CppTest\Debug\CppTestConsoleApplication.pdb (Partial PDB)

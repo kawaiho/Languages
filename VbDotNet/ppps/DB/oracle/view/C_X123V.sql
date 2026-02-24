@@ -1,0 +1,26 @@
+CREATE OR REPLACE VIEW C_X123V
+    (CCN,MAS_LOC,LOCATION,LOC_DESC,BINS)
+AS
+SELECT
+  loc.CCN                       AS CCN
+ ,loc.MAS_LOC                   AS MAS_LOC
+ ,loc.LOCATION                  AS LOCATION
+ ,loc.DESC_                     AS LOC_DESC
+ ,loc.BINS                      AS BINS
+
+FROM
+  LOC loc
+
+/
+COMMENT ON TABLE C_X123V IS 'ロケーションビュー'
+/
+COMMENT ON COLUMN C_X123V.CCN IS '会社コード'
+/
+COMMENT ON COLUMN C_X123V.MAS_LOC IS 'マスターLOC'
+/
+COMMENT ON COLUMN C_X123V.LOCATION IS 'ロケーション'
+/
+COMMENT ON COLUMN C_X123V.LOC_DESC IS 'ロケーション名'
+/
+COMMENT ON COLUMN C_X123V.BINS IS '棚'
+/

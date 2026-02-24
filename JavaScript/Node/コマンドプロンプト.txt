@@ -1,0 +1,14 @@
+１．コマンドラインでHello World!
+
+C:\Work\Dropbox\Language\JavaScript\Node>node hello.js
+Hello World!
+
+
+２．WebサーバーでHello World!
+
+C:\Work\Dropbox\Language\JavaScript\Node>node server.js
+
+ブラウザで↓にアクセス
+http://localhost:8000/
+
+

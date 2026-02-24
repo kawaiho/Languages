@@ -1,0 +1,699 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@using Pevewap.Web.Controllers;
+@model Pevewap.Web.Models.L0406Model.L0406Query
+@{
+    //コードマスタ
+    var masterOffice = ViewData.GetCodeMaster(SystemConst.DIV_NO.OFFICE);
+    var masterSubsidy = ViewData.GetCodeMaster(SystemConst.DIV_NO.SUBSIDY);
+    var masterLargeClassCode = ViewData.GetCodeMaster(SystemConst.DIV_NO.LARGE_CLASS_CODE);
+    var masterMiddleClassCode = ViewData.GetCodeMaster(SystemConst.DIV_NO.MIDDLE_CLASS_CODE);
+    var masterSmallClassCode = ViewData.GetCodeMaster(SystemConst.DIV_NO.SMALL_CLASS_CODE);
+    var masterAssetsUseDtlCode = ViewData.GetCodeMaster(SystemConst.DIV_NO.ASSETS_USE_DTL_CODE);
+    var vendorList = ViewData.GetCodeMaster("vendor");
+    // メッセージ
+    string msgW1135_L = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1135].GetDisplayMessage(), "先に用途種類大分類");
+    string msgW1135_M = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1135].GetDisplayMessage(), "先に用途種類中分類");
+    string msgW1135_S = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1135].GetDisplayMessage(), "先に用途種類小分類");
+}
+<table class="query-table-nallow">
+    <!--1行目-->
+    <tr>
+        <td width="130">固定資産番号</td>
+        <td>
+            @Html.TextBoxReadOnlyFor(x => x.ASSETS_NO, 60, "text-align: center;")
+            @Html.TextBoxReadOnlyFor(x => x.REVISION, 30, "text-align: center;")
+        </td>
+        <td width="70">ステータス</td>
+        <td>
+            @Html.TextBoxReadOnlyFor(x => x.STATUS_NAME, 200)
+            @Html.HiddenFor(x => x.STATUS)
+        </td>
+    </tr>
+    <!--2行目-->
+    <tr>
+        <td>稟議決裁番号</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.APPROVAL_NO, 60, 7, HtmlFormHelper.RequireKind.REQUIRE_ACCENT, "text-align: center;")
+            @Html.TextBoxGeneralFor(x => x.APPROVAL_BNO, 30, 3, HtmlFormHelper.RequireKind.REQUIRE_ACCENT, "text-align: center;", null, null, HtmlFormHelper.NumericKind.POSITIVE_INTEGER)
+            @Html.ButtonOpenWin("OpenModal_APPROVAL_NO")
+            @Html.TextBoxReadOnlyFor(x => x.SUBJECT_NAME, 200)
+        </td>
+    </tr>
+    <!--3行目-->
+    <tr>
+        <td>固定資産名</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.ASSETS_NAME, 400, 48, HtmlFormHelper.RequireKind.REQUIRE_ACCENT)
+        </td>
+    </tr>
+    <!--4行目-->
+    <tr>
+        <td>固定資産短名</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.ASSETS_SHORT_NAME, 400, 24, HtmlFormHelper.RequireKind.REQUIRE_ACCENT)
+        </td>
+        <td>経費</td>
+        <td>
+            @Html.CheckBoxFor(x => x.EXPENSES_FLAG, 20)
+        </td>
+    </tr>
+    <!--5行目-->
+    <tr>
+        <td>機番</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.MODEL_NUMBER, 200, 12)
+        </td>
+    </tr>
+    <!--6行目-->
+    <tr>
+        <td>計画部門</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.PLAN_BUMON_CODE, 60, 5, HtmlFormHelper.RequireKind.REQUIRE_ACCENT, "text-align: center;")
+            @Html.ButtonOpenWin("OpenModal_PLAN_BUMON_CODE")
+            @Html.TextBoxReadOnlyFor(x => x.PLAN_BUMON_NAME, 200)
+        </td>
+    </tr>
+    <!--7行目-->
+    <tr>
+        <td>管理部門</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.BUMON_CODE, 60, 5, HtmlFormHelper.RequireKind.REQUIRE, "text-align: center;")
+            @Html.ButtonOpenWin("OpenModal_BUMON_CODE")
+            @Html.TextBoxReadOnlyFor(x => x.BUMON_NAME, 200)
+        </td>
+    </tr>
+    <!--8行目-->
+    <tr>
+        <td>事業所</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.OFFICE_CODE, 60, 5, HtmlFormHelper.RequireKind.REQUIRE, "text-align: center;", null, "List_OFFICE_CODE")
+            @Html.DataListFor("List_OFFICE_CODE", masterOffice.ToKeyList(), masterOffice.ToNameBoxList())
+            @Html.NameBox("Query_OFFICE_CODE", masterOffice.ToNameList(), 200)
+            @Html.HiddenFor(x => x.OFFICE_NAME)
+        </td>
+    </tr>
+    <!--9行目-->
+    <tr>
+        <td>金額</td>
+        <td>
+            @Html.TextBoxReadOnlyFor(x => x.AMOUNT, 60, "text-align: right;")
+        </td>
+        <td>補助金区分</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.SUBSIDY_CODE, 60, 8, HtmlFormHelper.RequireKind.ANY, "text-align: center;", null, "List_SUBSIDY_CODE")
+            @Html.DataListFor("List_SUBSIDY_CODE", masterSubsidy.ToKeyList(), masterSubsidy.ToNameBoxList())
+            @Html.NameBox("Query_SUBSIDY_CODE", masterSubsidy.ToNameList(), 200)
+            @Html.HiddenFor(x => x.SUBSIDY_NAME)
+        </td>
+    </tr>
+    <!--10行目-->
+    <tr>
+        <td>備考</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.REMARKS, 400, 50)
+        </td>
+    </tr>
+    <!--11行目-->
+    <tr>
+        <td>償却予定日</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.REPAY_EXPECTED_DATE, 70, 10, HtmlFormHelper.RequireKind.REQUIRE, "text-align: center;")
+        </td>
+        <td>償却開始日</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.REPAY_DATE, 70, 10, HtmlFormHelper.RequireKind.REQUIRE, "text-align: center;")
+        </td>
+    </tr>
+    <!--12行目-->
+    <tr>
+        <td>用途種類　大分類</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.LARGE_CLASS_CODE, 60, 2, HtmlFormHelper.RequireKind.REQUIRE, "text-align: center;", null, "List_LARGE_CLASS_CODE")
+            @Html.DataListFor("List_LARGE_CLASS_CODE", masterLargeClassCode.ToKeyList(), masterLargeClassCode.ToNameBoxList())
+            @Html.NameBox("Query_LARGE_CLASS_CODE", masterLargeClassCode.ToNameList(), 300)
+            @Html.HiddenFor(x => x.LARGE_CLASS_NAME)
+        </td>
+    </tr>
+    <!--13行目-->
+    <tr>
+        <td>　　　　　中分類</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.MIDDLE_CLASS_CODE, 60, 4, HtmlFormHelper.RequireKind.REQUIRE, "text-align: center;", null, "List_MIDDLE_CLASS_CODE")
+            @Html.DataListFor("List_MIDDLE_CLASS_CODE", masterMiddleClassCode.ToKeyList(), masterMiddleClassCode.ToNameBoxList())
+            @Html.TextBoxReadOnlyFor(x => x.MIDDLE_CLASS_NAME, 300)
+        </td>
+    </tr>
+    <!--14行目-->
+    <tr>
+        <td>　　　　　小分類</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.SMALL_CLASS_CODE, 60, 6, HtmlFormHelper.RequireKind.REQUIRE, "text-align: center;", null, "List_SMALL_CLASS_CODE")
+            @Html.DataListFor("List_SMALL_CLASS_CODE", masterSmallClassCode.ToKeyList(), masterSmallClassCode.ToNameBoxList())
+            @Html.TextBoxReadOnlyFor(x => x.SMALL_CLASS_NAME, 300)
+        </td>
+    </tr>
+    <!--15行目-->
+    <tr>
+        <td>用途内訳</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.ASSETS_USE_DTL_CODE, 60, 4, HtmlFormHelper.RequireKind.REQUIRE, "text-align: center;", null, "List_ASSETS_USE_DTL_CODE")
+            @Html.DataListFor("List_ASSETS_USE_DTL_CODE", masterAssetsUseDtlCode.ToKeyList(), masterAssetsUseDtlCode.ToNameBoxList())
+            @Html.TextBoxReadOnlyFor(x => x.ASSETS_USE_DTL_NAME, 300)
+        </td>
+    </tr>
+    <!--16行目-->
+    <tr>
+        <td>固定資産勘定科目</td>
+        <td>
+            @Html.TextBoxReadOnlyFor(x => x.ASSETS_ACCOUNT_CODE, 60, "text-align: center;")
+            @Html.TextBoxReadOnlyFor(x => x.ASSETS_ACCOUNT_NAME, 300)
+        </td>
+    </tr>
+    <!--17行目-->
+    <tr>
+        <td>代表取引先</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.MAIN_VENDOR_CODE, 60, 10, HtmlFormHelper.RequireKind.REQUIRE, "text-align: center;", null, "List_MAIN_VENDOR_CODE")
+            @Html.DataListFor("List_MAIN_VENDOR_CODE", vendorList.ToKeyList(), vendorList.ToNameBoxList())
+            @Html.TextBoxReadOnlyFor(x => x.MAIN_VENDOR_NAME, 300)
+        </td>
+    </tr>
+    <tr><td><br /></td></tr>
+    <!--18行目-->
+    <tr>
+        <td></td>
+        <td><font color="#ff0000">※　太い赤枠：当画面で登録時の必須入力項目</font></td>
+    </tr>
+    <!--19行目-->
+    <tr>
+        <td></td>
+        <td><font color="#ff0000">※　細い赤枠：部門申請時までに必須入力項目</font></td>
+    </tr>
+    <!--20行目-->
+    <tr>
+        @Html.HiddenFor(x => x.FILE_OUT_DATE)
+        @Html.HiddenFor(x => x.REFLECTED)
+        @Html.HiddenFor(x => x.LOAD_LOCK_DATE)
+        @Html.HiddenFor(x => x.LOAD_LOCK_TIME)
+        @Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+        @Html.HiddenFor(x => x.REDIRECT_SRC)
+        @Html.HiddenFor(x => x.LOAD_PLAN_BUMON_CODE)
+        @Html.HiddenFor(x => x.LOAD_PLAN_BUMON_NAME)
+        @Html.HiddenFor(x => x.LOAD_BUMON_CODE)
+        @Html.HiddenFor(x => x.LOAD_BUMON_NAME)
+    </tr>
+    <tr></tr>
+</table>
+<script type="text/javascript">
+    $(function () {
+        //DatePicker
+        $("#Query_REPAY_EXPECTED_DATE").datepicker({
+            dateFormat: "yy/mm/dd",
+            changeYear: true,
+            changeMonth: true,
+            buttonImage: wap.ui.getImageUrl("calendar-icon.png"),
+            buttonText: "",
+            buttonImageOnly: true,
+            showOn: "button"
+        });
+        $("#Query_REPAY_DATE").datepicker({
+            dateFormat: "yy/mm/dd",
+            changeYear: true,
+            changeMonth: true,
+            buttonImage: wap.ui.getImageUrl("calendar-icon.png"),
+            buttonText: "",
+            buttonImageOnly: true,
+            showOn: "button"
+        });
+        // 稟議決裁検索ボタン
+        $("#OpenModal_APPROVAL_NO").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0904)");
+            wap.ui.call('Redirect');
+        });
+        // 稟議決裁番号テキストボックスの値変更時に案件名称を更新する。
+        $("#Query_APPROVAL_NO").change(function () {
+            var aNo = $("#Query_APPROVAL_NO").val();
+            var aBNo = $("#Query_APPROVAL_BNO").val();
+            if (aNo != "" && aBNo != "") {
+                $.ajax({
+                    type: 'POST',
+                    url: wap.ui.getActionUrl("GetSubjectName"),
+                    data: { approval_no: aNo, approval_bno: aBNo },
+                    dataType: 'json',
+                    cache: false,
+                    success: function (data) {
+                        // 案件名称を設定
+                        $("#Query_SUBJECT_NAME").val(data.name);
+                    }
+                });
+            } else {
+                // 案件名称を設定
+                $("#Query_SUBJECT_NAME").val("");
+            }
+        });
+        // 稟議枝番テキストボックスの値変更時に案件名称を更新する。
+        $("#Query_APPROVAL_BNO").focusout(function () {
+            var aNo = $("#Query_APPROVAL_NO").val();
+            var aBNo = $("#Query_APPROVAL_BNO").val();
+            if (aNo != "" && aBNo != "") {
+                $.ajax({
+                    type: 'POST',
+                    url: wap.ui.getActionUrl("GetSubjectName"),
+                    data: { approval_no: aNo, approval_bno: aBNo },
+                    dataType: 'json',
+                    cache: false,
+                    success: function (data) {
+                        // 案件名称を設定
+                        $("#Query_SUBJECT_NAME").val(data.name);
+                    }
+                });
+            } else {
+                // 案件名称を設定
+                $("#Query_SUBJECT_NAME").val("");
+            }
+        });
+        // 計画部門の検索ボタン
+        $("#OpenModal_PLAN_BUMON_CODE").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0902)");
+            $("#Query_REDIRECT_SRC").val("PLAN_BUMON_CODE");
+            wap.ui.call('Redirect');
+        });
+        // 計画部門名を取得する。
+        $("#Query_PLAN_BUMON_CODE").change(function () {
+            var budget = $(this).val();
+            if (budget != "") {
+                $.ajax({
+                    type: 'POST',
+                    url: wap.ui.getActionUrl("GetBudgetName"),
+                    // OT-42
+                    data: { budget: budget, selKb: "@(SystemConst.BUDGET_SELECT_KB.NO_LIMIT)" },
+                    dataType: 'json',
+                    cache: false,
+                    success: function (data) {
+                        //予算単位名を設定
+                        if (data.name != "") {
+                            $("#Query_PLAN_BUMON_NAME").val(data.name);
+                        } else {
+                            if (budget == $("#Query_LOAD_PLAN_BUMON_CODE").val()) {
+                                $("#Query_PLAN_BUMON_NAME").val($("#Query_LOAD_PLAN_BUMON_NAME").val());
+                            } else {
+                                $("#Query_PLAN_BUMON_NAME").val("");
+                            }
+                        }
+                    }
+                });
+            } else {
+                $("#Query_PLAN_BUMON_NAME").val("");
+            }
+        });
+        // 管理部門の検索ボタン
+        $("#OpenModal_BUMON_CODE").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0902)");
+            $("#Query_REDIRECT_SRC").val("BUMON_CODE");
+            wap.ui.call('Redirect');
+        });
+        // 管理部門名を取得する。
+        $("#Query_BUMON_CODE").change(function () {
+            var budget = $(this).val();
+            if (budget != "") {
+                $.ajax({
+                    type: 'POST',
+                    url: wap.ui.getActionUrl("GetBudgetName"),
+                    data: { budget: budget, selKb: "@(SystemConst.BUDGET_SELECT_KB.MAST_CONTRACT)" },
+                    dataType: 'json',
+                    cache: false,
+                    success: function (data) {
+                        //予算単位名を設定
+                        if (data.name != "") {
+                            $("#Query_BUMON_NAME").val(data.name);
+                        } else {
+                            if (budget == $("#Query_LOAD_BUMON_CODE").val()) {
+                                $("#Query_BUMON_NAME").val($("#Query_LOAD_BUMON_NAME").val());
+                            } else {
+                                $("#Query_BUMON_NAME").val("");
+                            }
+                        }
+                    }
+                });
+            } else {
+                $("#Query_BUMON_NAME").val("");
+            }
+        });
+        // 事業所
+        if ("@Model.OFFICE_CODE" != "") {
+            $("#Query_OFFICE_CODE").change();
+        }
+        $("#Query_OFFICE_CODE").change(function () {
+            var code1 = "@SystemConst.DIV_NO.OFFICE";
+            var code2 = $("#Query_OFFICE_CODE").val();
+            if (code2 != "") {
+                $.ajax({
+                    type: 'POST',
+                    url: wap.ui.getActionUrl("GetDivDtlNoName"),
+                    data: { divNo: code1, divDtlNo: code2 },
+                    dataType: 'json',
+                    cache: false,
+                    success: function (data) {
+                        // 名称を設定
+                        $("#Query_OFFICE_NAME").val(data.name);
+                    }
+                });
+            } else {
+                // 名称を設定
+                $("#Query_OFFICE_NAME").val("");
+            }
+        });
+        // 補助金区分
+        if ("@Model.SUBSIDY_CODE" != "") {
+            $("#Query_SUBSIDY_CODE").change();
+        }
+        $("#Query_SUBSIDY_CODE").change(function () {
+            var code1 = "@SystemConst.DIV_NO.SUBSIDY";
+            var code2 = $("#Query_SUBSIDY_CODE").val();
+            if (code2 != "") {
+                $.ajax({
+                    type: 'POST',
+                    url: wap.ui.getActionUrl("GetDivDtlNoName"),
+                    data: { divNo: code1, divDtlNo: code2 },
+                    dataType: 'json',
+                    cache: false,
+                    success: function (data) {
+                        // 名称を設定
+                        $("#Query_SUBSIDY_NAME").val(data.name);
+                    }
+                });
+            } else {
+                // 名称を設定
+                $("#Query_SUBSIDY_NAME").val("");
+            }
+        });
+        //検索画面から値設定された場合はchangeイベントを発砲する。
+        if ("@Model.APPROVAL_NO" != "") {
+            $("#Query_APPROVAL_NO").change();
+        }
+        if ("@Model.PLAN_BUMON_CODE" != "") {
+            $("#Query_PLAN_BUMON_CODE").change();
+        }
+        if ("@Model.BUMON_CODE" != "") {
+            $("#Query_BUMON_CODE").change();
+        }
+        // 用途種類大分類が検索画面から値設定された場合はchangeイベントを発砲する。
+        if ("@Model.LARGE_CLASS_CODE" != "") {
+            $("#Query_LARGE_CLASS_CODE").change();
+        }
+        // 用途種類中分類が検索画面から値設定された場合はchangeイベントを発砲する。
+        if ("@Model.MIDDLE_CLASS_CODE" != "") {
+            $("#Query_MIDDLE_CLASS_CODE").change();
+        }
+        // 用途種類小分類が検索画面から値設定された場合はchangeイベントを発砲する。
+        if ("@Model.SMALL_CLASS_CODE" != "") {
+            $("#Query_SMALL_CLASS_CODE").change();
+        }
+        // 用途内訳が検索画面から値設定された場合はchangeイベントを発砲する。
+        if ("@Model.ASSETS_USE_DTL_CODE" != "") {
+            $("#Query_ASSETS_USE_DTL_CODE").change();
+        }
+        // 用途種類大分類
+        $("#Query_LARGE_CLASS_CODE").change(function () {
+            var lCode = $("#Query_LARGE_CLASS_CODE").val();
+            if (inputCheckClassCode(1)) {
+                return;
+            }
+            var divNo = "@SystemConst.DIV_NO.LARGE_CLASS_CODE";
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetDivDtlNoName"),
+                data: { divNo: divNo, divDtlNo: lCode },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    // 名称を設定
+                    $("#Query_LARGE_CLASS_NAME").val(data.name);
+                }
+            });
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetMiddleClassList"),
+                data: { largeClassCode: lCode },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    //リストを設定
+                    var items = "<option value=''></option>";
+                    var emptyItems = "<option value=''></option>";
+                    $.each(data.list, function (i, number) {
+                        items += "<option value='" + number.Value + "'>" + number.Text + "</option>";
+                    });
+                    $('#List_MIDDLE_CLASS_CODE').html(items);
+                    $('#List_SMALL_CLASS_CODE').html(emptyItems);
+                    $('#List_ASSETS_USE_DTL_CODE').html(emptyItems);
+                }
+            });
+        });
+        // 用途種類中分類
+        $("#Query_MIDDLE_CLASS_CODE").change(function () {
+            var lCode = $("#Query_LARGE_CLASS_CODE").val();
+            var mCode = $("#Query_MIDDLE_CLASS_CODE").val();
+            if (inputCheckClassCode(2)) {
+                return;
+            }
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetMiddleClassName"),
+                data: { largeClassCode: lCode, middleClassCode: mCode },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    $("#Query_MIDDLE_CLASS_NAME").val(data.name);
+                }
+            });
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetAssetsAccount"),
+                data: { largeClassCode: lCode, middleClassCode: mCode },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    $("#Query_ASSETS_ACCOUNT_CODE").val(data.code);
+                    $("#Query_ASSETS_ACCOUNT_NAME").val(data.name);
+                }
+            });
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetSmallClassList"),
+                data: { largeClassCode: lCode, middleClassCode: mCode },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    //リストを設定
+                    var items = "<option value=''></option>";
+                    var emptyItems = "<option value=''></option>";
+                    $.each(data.list, function (i, number) {
+                        items += "<option value='" + number.Value + "'>" + number.Text + "</option>";
+                    });
+                    $('#List_SMALL_CLASS_CODE').html(items);
+                    $('#List_ASSETS_USE_DTL_CODE').html(emptyItems);
+                }
+            });
+        });
+        // 用途種類小分類
+        $("#Query_SMALL_CLASS_CODE").change(function () {
+            var lCode = $("#Query_LARGE_CLASS_CODE").val();
+            var mCode = $("#Query_MIDDLE_CLASS_CODE").val();
+            var sCode = $("#Query_SMALL_CLASS_CODE").val();
+            if (inputCheckClassCode(3)) {
+                return;
+            }
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetSmallClassName"),
+                data: { largeClassCode: lCode, middleClassCode: mCode, smallClassCode: sCode },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    $("#Query_SMALL_CLASS_NAME").val(data.name);
+                }
+            });
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetAssetsUseDtlList"),
+                data: { largeClassCode: lCode, middleClassCode: mCode, smallClassCode: sCode },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    //リストを設定
+                    var items = "<option value=''></option>";
+                    var emptyItems = "<option value=''></option>";
+                    $.each(data.list, function (i, number) {
+                        items += "<option value='" + number.Value + "'>" + number.Text + "</option>";
+                    });
+                    $('#List_ASSETS_USE_DTL_CODE').html(items);
+                }
+            });
+        });
+        // 用途内訳
+        $("#Query_ASSETS_USE_DTL_CODE").change(function () {
+            var lCode = $("#Query_LARGE_CLASS_CODE").val();
+            var mCode = $("#Query_MIDDLE_CLASS_CODE").val();
+            var sCode = $("#Query_SMALL_CLASS_CODE").val();
+            var aCode = $("#Query_ASSETS_USE_DTL_CODE").val();
+            if (inputCheckClassCode(4)) {
+                return;
+            }
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetAssetsUseDtlName"),
+                data: { largeClassCode: lCode, middleClassCode: mCode, smallClassCode: sCode, assetsUseDtlCode: aCode },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    $("#Query_ASSETS_USE_DTL_NAME").val(data.name);
+                }
+            });
+        });
+        // 代表取引先
+        $("#Query_MAIN_VENDOR_CODE").change(function () {
+            var vCode = $("#Query_MAIN_VENDOR_CODE").val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetVendorName"),
+                data: { vendor: vCode },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    $("#Query_MAIN_VENDOR_NAME").val(data.name);
+                }
+            });
+        });
+        // 以下、特殊文字を空文字に置換する処理
+        // 固定資産名
+        $("#Query_ASSETS_NAME").change(function () {
+            $("#Query_ASSETS_NAME").val(wap.ui.replaceInput($("#Query_ASSETS_NAME").val()));
+        });
+        // 固定資産短名
+        $("#Query_ASSETS_SHORT_NAME").change(function () {
+            $("#Query_ASSETS_SHORT_NAME").val(wap.ui.replaceInput($("#Query_ASSETS_SHORT_NAME").val()));
+        });
+        // 機番
+        $("#Query_MODEL_NUMBER").change(function () {
+            $("#Query_MODEL_NUMBER").val(wap.ui.replaceInput($("#Query_MODEL_NUMBER").val()));
+        });
+        // 備考
+        $("#Query_REMARKS").change(function () {
+            $("#Query_REMARKS").val(wap.ui.replaceInput($("#Query_REMARKS").val()));
+        });
+    });
+    /**
+    * 用途種類、用途内訳入力時の入力チェックを実施します。
+    * {Number} checkKb
+    * 1 : 用途種類大分類の入力時のチェック
+    * 2 : 用途種類中分類の入力時のチェック
+    * 3 : 用途種類小分類の入力時のチェック
+    * 4 : 用途内訳の入力時のチェック
+    */
+    function inputCheckClassCode(checkKb) {
+        var err = false;
+        var lCode = $("#Query_LARGE_CLASS_CODE").val();
+        var mCode = $("#Query_MIDDLE_CLASS_CODE").val();
+        var sCode = $("#Query_SMALL_CLASS_CODE").val();
+        var aCode = $("#Query_ASSETS_USE_DTL_CODE").val();
+        var clearKb = 0;
+        switch (checkKb) {
+            case 1:
+                if (lCode == "") {
+                    clearKb = 1;
+                }
+                break;
+            case 2:
+                if (mCode == "") {
+                    clearKb = 2;
+                }
+                break;
+            case 3:
+                if (sCode == "") {
+                    clearKb = 3;
+                }
+                break;
+            case 4:
+                if (aCode == "") {
+                    clearKb = 4;
+                }
+                break;
+        }
+        if (clearKb == 0) {
+            // 入力順序のエラー
+            if (lCode == "" && checkKb >= 2) {
+                wap.ui.alert("警告", "@msgW1135_L", "@(MsgType.W.ToString())");
+                clearKb = 1;
+                err = true;
+            } else if (mCode == "" && checkKb >= 3) {
+                wap.ui.alert("警告", "@msgW1135_M", "@(MsgType.W.ToString())");
+                clearKb = 2;
+                err = true;
+            } else if (sCode == "" && checkKb >= 4) {
+                wap.ui.alert("警告", "@msgW1135_S", "@(MsgType.W.ToString())");
+                clearKb = 3;
+                err = true;
+            }
+            // 変更されたので以降をクリア
+            if (!err) {
+                switch (checkKb) {
+                    case 1:
+                        clearKb = 2;
+                        break;
+                    case 2:
+                        clearKb = 3;
+                        break;
+                    case 3:
+                        clearKb = 4;
+                        break;
+                }
+            }
+        }
+        if (clearKb > 0) {
+            clearClassCode(clearKb)
+        }
+        return err;
+    }
+    /**
+    * 用途種類、用途内訳、固定資産勘定科目の項目値をクリアします。
+    * {Number} clearKb
+    * 1 : 用途種類大分類以降をクリア
+    * 2 : 用途種類中分類以降をクリア
+    * 3 : 用途種類小分類以降をクリア
+    * 4 : 用途内訳をクリア
+    */
+    function clearClassCode(clearKb) {
+        switch (clearKb) {
+            case 1:
+                $("#Query_LARGE_CLASS_CODE").val("");
+                $("#Query_LARGE_CLASS_NAME").val("");
+                $("#Query_MIDDLE_CLASS_CODE").val("");
+                $("#Query_MIDDLE_CLASS_NAME").val("");
+                $("#Query_SMALL_CLASS_CODE").val("");
+                $("#Query_SMALL_CLASS_NAME").val("");
+                $("#Query_ASSETS_ACCOUNT_CODE").val("");
+                $("#Query_ASSETS_ACCOUNT_NAME").val("");
+                break;
+            case 2:
+                $("#Query_MIDDLE_CLASS_CODE").val("");
+                $("#Query_MIDDLE_CLASS_NAME").val("");
+                $("#Query_SMALL_CLASS_CODE").val("");
+                $("#Query_SMALL_CLASS_NAME").val("");
+                $("#Query_ASSETS_ACCOUNT_CODE").val("");
+                $("#Query_ASSETS_ACCOUNT_NAME").val("");
+                break;
+            case 3:
+                $("#Query_SMALL_CLASS_CODE").val("");
+                $("#Query_SMALL_CLASS_NAME").val("");
+                break;
+            case 4:
+                break;
+        }
+        $("#Query_ASSETS_USE_DTL_CODE").val("");
+        $("#Query_ASSETS_USE_DTL_NAME").val("");
+    }
+</script>

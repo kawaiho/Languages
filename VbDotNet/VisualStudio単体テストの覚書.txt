@@ -1,0 +1,219 @@
+'------------------------------------------------------------------------------
+'システム日付の変更について
+'------------------------------------------------------------------------------
+システム日付の変更はVisualStudioを管理者権限で起動して、該当メソッドを実行すると可能。
+
+システム日付の変更処理は以下で可能
+Microsoft.VisualBasic.DateAndTime.Today =
+Microsoft.VisualBasic.DateAndTime.TimeOfDay =
+Microsoft.VisualBasic.DateAndTime.DateString =
+Microsoft.VisualBasic.DateAndTime.TimeString =
+
+システム日付の変更後の戻す処理は正確な日時には不可かもしれない
+ロード時に退避した日付になら戻せる
+
+'------------------------------------------------------------------------------
+'その他
+'------------------------------------------------------------------------------
+<DebuggerHidden()>の属性でデバッグ時にステップしなくなる。
+
+１行でテストデータを作成する方法
+TestRecList.Add(New TestRec With {.Col1 = "a",.Col2 = 999})
+
+
+'------------------------------------------------------------------------------
+'基本
+'------------------------------------------------------------------------------
+属性の<TestMethod()>があるとテスト対象となり、ないと実行されない
+
+
+'------------------------------------------------------------------------------
+'テストデータについて
+'------------------------------------------------------------------------------
+１．テストコードに記述する方法
+<DataRow("001","abc", True)>
+<DataRow("002","abc", False)>
+同メソッドに上記を記述すると、テストが２回実行される。
+
+２．外部ファイルを読み込む方法
+<DataSource("Microsoft.Visualstudio.TestTools.DataSource.CSV","|DataDirectory|\test.csv","test#csv", DataAccessMethod.Sequential)>
+<DeploymentItem("|DataDirectory|\test.csv")>
+
+'------------------------------------------------------------------------------
+'コツ
+'------------------------------------------------------------------------------
+１．テストデータはIDありにしておくとエラー行を特定しやすくなる
+<DataRow("001","abc", True)>
+<DataRow("002","abc", False)>
+
+
+２．例外エラーのロジック
+Pulic Sub No112_TestCalc(CheckId, As String, isExErr As Boolean)
+
+	Dim endFlg As Boolean = False
+
+	Try
+		Assert.AreEqual(～)
+		
+		If isExErr Then
+			'例外エラーなく終わってしまった。
+			Throw New Exception
+		End if
+	Catch ex As Exception
+		If isExErr AndAlso endFlg = False Then
+			'想定内の例外エラー発生
+			Assert.IsTrue(True)
+		ElseIf isExErr
+			'想定外の例外エラー発生
+			Assert.Fail('例外エラーが発生しない想定のテストで例外エラーが発生した')
+		Else
+			'想定外の例外エラー発生なし
+			Assert.Fail('例外エラーが発生する想定のテストで例外エラーが発生しなかった')
+		End if
+
+	End Try
+	
+End Sub
+
+'------------------------------------------------------------------------------
+'テスト用のマスタデータのインポートと戻す処理
+'------------------------------------------------------------------------------
+１．呼び出し側
+	dim dataDIr = "01-19"
+
+	'最初のテストでテスト用のＣＳＶデータを取り込む
+	If BackupUtil.Counter = 1 Then
+		BackupUtil.ImportTestdata(dataDIr)
+	End If
+
+	'テストの実行
+	Assert.AreEqual(～)
+
+	'最後のテストでテスト前の状態に戻す
+	If BackupUtil.Counter = 19 Then
+		BackupUtil.RestoreFromBackup(dataDIr)
+		BackupUtil.Counter = 1
+	Else
+		BackupUtil.Counter += 1
+	End If
+
+２．BackupUtil
+
+Public Shared ImpDataDir as string = "E:git\sendai\TestData"
+Public Shared BackupDataDir as string = ""
+Public Shared Counter as integer = 1
+
+Public Shared Sub ImportTestdata(dataDir as string)
+	'バックアップフォルダを作成
+	BackupDataDir = ImpDataDir & "" & "\Backup"
+	System.IO.Directory.CreateDirectory(BackupDataDir)
+	
+	Dim di as new System.IO.DirectoryInfo(ImpDataDir & "\" & dataDir)
+	Dim files as System.IO.FileInfo() = di.GetFiles("*.csv", system.io.searchoption.alldirectories)
+
+	'取り込みフォルダ内のＣＳＶファイルをテーブルに挿入
+	for each f as System.IO.FileInfo in files
+		dim tableName as string = system.io.path.getfilenamewithoutextension(f.name)
+		BackupToCsv(tableName)
+		DeleteRecords(tableName)
+		BulkInsert(tableName, ImpDataDir & "\" & dataDir & "\" tableName & ".csv")
+	Next
+
+End sub
+
+Public Shared Sub RestoreFromBackup(dataDir as string)
+
+	Dim di as new System.IO.DirectoryInfo(BackupDataDir)
+	Dim files as System.IO.FileInfo() = di.GetFiles("*.csv", system.io.searchoption.alldirectories)
+
+	for each f as System.IO.FileInfo in files
+		dim tableName as string = system.io.path.getfilenamewithoutextension(f.name)
+		BackupToCsv(tableName)
+		DeleteRecords(tableName)
+		BulkInsert(tableName, BackupDataDir & "\" & tableName & ".csv")
+	Next
+	
+	'バックアップファイルを削除
+	system.ido.directory.delete(BackupDataDir, True)
+
+End sub
+
+Public Shared Sub BackupToCsv(tableName as string)
+
+	dim expCmd as new stringbuilder
+	dim p as new system.diagnostics.process()
+	
+	p.startinfo.filename = system.envirement.getenfirenmentvariable("ComSpec")
+	省略
+	
+	expcmd.append("/c sqlcmd -S C900706-0-18\SQLEXPRESS2019 -d THIC -U thicuser -P thicuser -i ")
+	expcmd.append("""").append(envirorment.currentdirectory).append("\My Project\Select.sql").append("""")
+	expcmd.append( -v param=).append(tableName)
+	expcmd.append(" -b -s, -W -h -1 -o")
+	expcmd.append("""").append(BackupDataDir).append("""")
+	expcmd.append(tableName).append(".csv").append("""")
+	
+	p.startinfo.arguments = expCmd.Tostring
+	
+	p.Start()
+	
+	Dim results as string = p.standartOutput.ReadToEnd()
+	
+	p.WaitForExit()
+	p.Close()
+
+
+End sub
+
+Public Shared Sub DeleteRecords(tableName as string)
+
+	dim objAcc as SqlDBAcess = Nothing
+
+	try
+		objAcc = new SqlDBAcess
+		objAcc.DBopen()
+		objAcc.BeginTrans()
+		
+		dim sql as stringBuilder=new stringBuilder
+		sql.append(" DELETE FROM ").append(tableName)
+		
+		objAcc.ExecuteNonQuery(sql.Tostring)
+		objAcc.Commit()
+		
+	Catch ex as exception
+		objAcc.RollBack()
+	Finally
+		'クローズ
+	End Try
+
+End sub
+
+Public Shared Sub BulkInsert(tableName as string, csvFielName)
+
+	dim objAcc as SqlDBAcess = Nothing
+
+	try
+		objAcc = new SqlDBAcess
+		objAcc.DBopen()
+		objAcc.BeginTrans()
+		
+		dim sql as stringBuilder=new stringBuilder
+		sql.append(" BULK INSERT")
+		sql.append(tableName)
+		sql.append(" FROM ")
+		sql.append("'").append(csvFileName).append("'")
+		sql.append(" WITH(FIELDTERMINATOR = ',', ROWTERMINATOR = '\n') ")
+		
+		objAcc.ExecuteNonQuery(sql.Tostring)
+		objAcc.Commit()
+		
+	Catch ex as exception
+		objAcc.RollBack()
+	Finally
+		'クローズ
+	End Try
+	
+	
+End sub
+
+

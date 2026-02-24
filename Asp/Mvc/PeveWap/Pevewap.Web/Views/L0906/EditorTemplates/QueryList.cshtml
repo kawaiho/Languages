@@ -1,0 +1,85 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0906Model
+@{
+    var columns = Model.Result.GetColumnList();
+    System.Data.DataTable mappingStatusTable = Model.Result.Table;
+    string sSetStr = "";
+}
+<table id="list-table-status" class="list-table" border="1">
+    <thead>
+        <tr>
+            <th>KEYCARAM</th>@*キー（ユーザID）*@
+            <th>MBR_CODE</th>@*ユーザコード*@
+        </tr>
+    </thead>
+    <tbody>
+        @*グリッド選択時に対象行の各パラメータをhiddenに出力（name=ROWKEY id=rowIndex指定）
+            グリッドのSelectedKeysからnameセレクタによってアクセスし値を取得する*@
+        @foreach (System.Data.DataRow row in mappingStatusTable.Rows)
+        {
+            <tr>
+                <td>
+                    @ViewUtil.RowToString(row, "ROWKEY")
+                </td>
+                <td>
+                    @{ sSetStr = ViewUtil.RowToString(row, "VM_MBR_UID"); }
+                    @sSetStr
+                    @Html.TextBox(string.Format("msTable[{0}].{1}", row["ROWKEY"].ToString(), "VM_MBR_UID"),
+                        sSetStr,
+                        new
+                        {
+                            id = string.Format("msTable[{0}]_{1}", mappingStatusTable.Rows.IndexOf(row), "VM_MBR_UID"),
+                            type = "hidden"
+                        })
+                </td>
+                <td>
+                    @{ sSetStr = ViewUtil.RowToString(row, "VM_MBR_CODE"); }
+                    @sSetStr
+                    @Html.TextBox(string.Format("msTable[{0}].{1}", row["ROWKEY"].ToString(), "VM_MBR_CODE"),
+                        sSetStr,
+                        new
+                        {
+                            id = string.Format("msTable[{0}]_{1}", mappingStatusTable.Rows.IndexOf(row), "VM_MBR_CODE"),
+                            type = "hidden"
+                        })
+                </td>
+                <td>
+                    @{ sSetStr = ViewUtil.RowToString(row, "VM_MBR_NAME"); }
+                    @sSetStr
+                    @Html.TextBox(string.Format("msTable[{0}].{1}", row["ROWKEY"].ToString(), "VM_MBR_NAME"),
+                        sSetStr,
+                        new
+                        {
+                            id = string.Format("msTable[{0}]_{1}", mappingStatusTable.Rows.IndexOf(row), "VM_MBR_NAME"),
+                            type = "hidden"
+                        })
+                </td>
+                <td>
+                    @{ sSetStr = ViewUtil.RowToString(row, "VD_DEP_CODE"); }
+                    @sSetStr
+                    @Html.TextBox(string.Format("msTable[{0}].{1}", row["ROWKEY"].ToString(), "VD_DEP_CODE"),
+                        sSetStr,
+                        new
+                        {
+                            id = string.Format("msTable[{0}]_{1}", mappingStatusTable.Rows.IndexOf(row), "VD_DEP_CODE"),
+                            type = "hidden"
+                        })
+                </td>
+                <td>
+                    @{ sSetStr = ViewUtil.RowToString(row, "VD_DEP_NAME"); }
+                    @sSetStr
+                    @Html.TextBox(string.Format("msTable[{0}].{1}", row["ROWKEY"].ToString(), "VD_DEP_NAME"),
+                        sSetStr,
+                        new
+                        {
+                            id = string.Format("msTable[{0}]_{1}", mappingStatusTable.Rows.IndexOf(row), "VD_DEP_NAME"),
+                            type = "hidden"
+                        })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

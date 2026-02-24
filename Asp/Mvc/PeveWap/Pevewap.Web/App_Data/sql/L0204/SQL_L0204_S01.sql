@@ -1,0 +1,77 @@
+SELECT      C_L206D.APPROVAL_NO                         AS L206_APPROVAL_NO
+          , C_L206D.APPROVAL_BNO                        AS L206_APPROVAL_BNO
+          , C_L205D.APPROVAL_TYPE                       AS L205_APPROVAL_TYPE
+          , C_A120D_5.DIV_DTL_NO_NAME                   AS A120_APPROVAL_TYPE_NAME
+          , C_L206D.SUBJECT_NAME                        AS L206_SUBJECT_NAME
+          , C_L206D.CONTRACT_BUDGET                     AS L206_CONTRACT_BUDGET
+          , C_L205D.APPROVAL_ITEM                       AS L205_APPROVAL_ITEM
+          , C_A120D_19.DIV_DTL_NO_NAME                  AS A120_APPROVAL_ITEM_NAME
+          , C_L206D.APPROVED_AMT                        AS L206_APPROVED_AMT
+          , C_L206D.ORDERED_AMT                         AS L206_ORDERED_AMT
+          , C_L206D.CHECKED_AMT                         AS L206_CHECKED_AMT
+          , TO_CHAR( C_L205D.PERIOD_BEG, 'yyyy/mm/dd' ) AS L205_PERIOD_BEG
+          , TO_CHAR( C_L205D.PERIOD_END, 'yyyy/mm/dd' ) AS L205_PERIOD_END
+          , C_L205D.EXTEND_FLAG                         AS L205_EXTEND_FLAG
+          , C_A120D_6.DIV_DTL_NO_NAME                   AS A120_EXTEND_FLAG_NAME
+          , C_L205D.COMP_FLAG                           AS L205_COMP_FLAG
+          , C_A120D_3.DIV_DTL_NO_NAME                   AS A120_COMP_FLAG_NAME
+          , C_L206D.PREV_ORDERED_SUM                    AS L206_PREV_ORDERED_SUM
+          , C_L206D.PREV_ORDERED_04M                    AS L206_PREV_ORDERED_04M
+          , C_L206D.PREV_ORDERED_05M                    AS L206_PREV_ORDERED_05M
+          , C_L206D.PREV_ORDERED_06M                    AS L206_PREV_ORDERED_06M
+          , C_L206D.PREV_ORDERED_07M                    AS L206_PREV_ORDERED_07M
+          , C_L206D.PREV_ORDERED_08M                    AS L206_PREV_ORDERED_08M
+          , C_L206D.PREV_ORDERED_09M                    AS L206_PREV_ORDERED_09M
+          , C_L206D.PREV_ORDERED_10M                    AS L206_PREV_ORDERED_10M
+          , C_L206D.PREV_ORDERED_11M                    AS L206_PREV_ORDERED_11M
+          , C_L206D.PREV_ORDERED_12M                    AS L206_PREV_ORDERED_12M
+          , C_L206D.PREV_ORDERED_13M                    AS L206_PREV_ORDERED_13M
+          , C_L206D.PREV_ORDERED_14M                    AS L206_PREV_ORDERED_14M
+          , C_L206D.PREV_ORDERED_15M                    AS L206_PREV_ORDERED_15M
+          , C_L206D.CURR_ORDERED_SUM                    AS L206_CURR_ORDERED_SUM
+          , C_L206D.CURR_ORDERED_04M                    AS L206_CURR_ORDERED_04M
+          , C_L206D.CURR_ORDERED_05M                    AS L206_CURR_ORDERED_05M
+          , C_L206D.CURR_ORDERED_06M                    AS L206_CURR_ORDERED_06M
+          , C_L206D.CURR_ORDERED_07M                    AS L206_CURR_ORDERED_07M
+          , C_L206D.CURR_ORDERED_08M                    AS L206_CURR_ORDERED_08M
+          , C_L206D.CURR_ORDERED_09M                    AS L206_CURR_ORDERED_09M
+          , C_L206D.CURR_ORDERED_10M                    AS L206_CURR_ORDERED_10M
+          , C_L206D.CURR_ORDERED_11M                    AS L206_CURR_ORDERED_11M
+          , C_L206D.CURR_ORDERED_12M                    AS L206_CURR_ORDERED_12M
+          , C_L206D.CURR_ORDERED_13M                    AS L206_CURR_ORDERED_13M
+          , C_L206D.CURR_ORDERED_14M                    AS L206_CURR_ORDERED_14M
+          , C_L206D.CURR_ORDERED_15M                    AS L206_CURR_ORDERED_15M
+          , C_L206D.NEXT_ORDERED_SUM                    AS L206_NEXT_ORDERED_SUM
+          , C_L206D.NEXT_ORDERED_04M                    AS L206_NEXT_ORDERED_04M
+          , C_L206D.NEXT_ORDERED_05M                    AS L206_NEXT_ORDERED_05M
+          , C_L206D.NEXT_ORDERED_06M                    AS L206_NEXT_ORDERED_06M
+          , C_L206D.NEXT_ORDERED_07M                    AS L206_NEXT_ORDERED_07M
+          , C_L206D.NEXT_ORDERED_08M                    AS L206_NEXT_ORDERED_08M
+          , C_L206D.NEXT_ORDERED_09M                    AS L206_NEXT_ORDERED_09M
+          , C_L206D.NEXT_ORDERED_10M                    AS L206_NEXT_ORDERED_10M
+          , C_L206D.NEXT_ORDERED_11M                    AS L206_NEXT_ORDERED_11M
+          , C_L206D.NEXT_ORDERED_12M                    AS L206_NEXT_ORDERED_12M
+          , C_L206D.NEXT_ORDERED_13M                    AS L206_NEXT_ORDERED_13M
+          , C_L206D.NEXT_ORDERED_14M                    AS L206_NEXT_ORDERED_14M
+          , C_L206D.NEXT_ORDERED_15M                    AS L206_NEXT_ORDERED_15M
+          , C_L206D.APPROVAL_NO || C_L206D.APPROVAL_BNO AS L206_ORDERED_AMT_LINK
+FROM        C_L205D
+INNER JOIN  C_L206D
+  ON        C_L205D.CCN           = C_L206D.CCN
+        AND C_L205D.APPROVAL_NO   = C_L206D.APPROVAL_NO
+LEFT JOIN   C_A120D C_A120D_5
+  ON        C_L205D.CCN           = C_A120D_5.CCN
+        AND C_A120D_5.DIV_NO      = 'L00005'
+        AND C_L205D.APPROVAL_TYPE = C_A120D_5.DIV_DTL_NO
+LEFT JOIN   C_A120D C_A120D_6
+  ON        C_L205D.CCN           = C_A120D_6.CCN
+        AND C_A120D_6.DIV_NO      = 'L00006'
+        AND C_L205D.EXTEND_FLAG   = C_A120D_6.DIV_DTL_NO
+LEFT JOIN   C_A120D C_A120D_3
+  ON        C_L205D.CCN           = C_A120D_3.CCN
+        AND C_A120D_3.DIV_NO      = 'L00003'
+        AND C_L205D.COMP_FLAG     = C_A120D_3.DIV_DTL_NO
+LEFT JOIN   C_A120D C_A120D_19
+  ON        C_L205D.CCN           = C_A120D_19.CCN
+        AND C_A120D_19.DIV_NO     = 'L00019'
+        AND C_L205D.APPROVAL_ITEM = C_A120D_19.DIV_DTL_NO

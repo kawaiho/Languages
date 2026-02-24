@@ -1,0 +1,1332 @@
+﻿Exportfile for AOT version 1.0 or later
+Formatversion: 1
+
+***Element: CLS
+
+; Microsoft Dynamics AX Class: YKC_KAWAITEST2 がアンロードされました
+; --------------------------------------------------------------------------------
+  CLSVERSION 1
+  
+  CLASS #YKC_KAWAITEST2
+    PROPERTIES
+      Name                #YKC_KAWAITEST2
+      Origin              #{F7EA3F63-1D6F-41E0-9D64-1FEEE38850F6}
+    ENDPROPERTIES
+    
+    METHODS
+      SOURCE #classDeclaration
+        #class YKC_KAWAITEST2
+        #{
+        #    Map                 invoiceMap;
+        #    str                 errorLog;
+        #    Array               completedAry;
+        #}
+      ENDSOURCE
+      SOURCE #invoiceForPurch
+        #public boolean invoiceForPurch(PurchId _purchId, TransDate _transDate, Num _invoiceId, Price _invoicePrice)
+        #{
+        #
+        #    // 発注書の請求クラス
+        #    PurchFormLetter_Invoice purchFormLetterInvoice;
+        #
+        #    // ワーク？テーブル
+        #    PurchParmTable purchParmTable;
+        #    PurchParmLine purchParmLine;
+        #    VendInvoiceInfo vendInvoiceInfo;
+        #    VendInvoiceInfoLine vendInvoiceInfoLine;
+        #
+        #    // トランザクションテーブル
+        #    PurchTable purchTable;
+        #    PurchLine purchLine;
+        #    VendPackingSlipJour vendPackingSlipJour;
+        #    VendPackingSlipTrans vendPackingSlipTrans;
+        #    VendInvoiceJour vendInvoiceJour;
+        #    VendInvoiceJour maxVendInvoiceJour;
+        #    VendInvoiceTrans vendInvoiceTrans;
+        #
+        #    Counter                 infoLogCounter  =   infolog.num();
+        #    boolean                 ret             =   true;
+        #
+        #    info('invoiceForPurch:start ' + strFmt(_purchId));
+        #
+        #    try
+        #    {
+        #        //請求処理
+        #        ttsBegin;
+        #
+        #        purchFormLetterInvoice  =   PurchFormLetter::construct(DocumentStatus::Invoice);
+        #
+        #info('invoiceForPurch:インボイス番号、インボイス単価を更新');
+        #
+        #        // インボイス番号、インボイス単価を更新
+        #
+        #        // 最大値の取得
+        #        select maxof(RecId) from vendPackingSlipTrans
+        #        group by OrigPurchid
+        #        where vendPackingSlipTrans.OrigPurchid == _purchId
+        #        ;
+        #
+        #        select forUpdate vendPackingSlipTrans where vendPackingSlipTrans.RecId == YKC_KAWAITEST::getRecIdFromVendPackingSlipTran(_purchId, 1);
+        #        //select forUpdate vendPackingSlipTrans where vendPackingSlipTrans.RecId == vendPackingSlipTrans.RecId;
+        #        vendPackingSlipTrans.YKC_InvoiceNo = _invoiceId;
+        #        vendPackingSlipTrans.YKC_InvoicePrice = _invoicePrice;
+        #        vendPackingSlipTrans.update();
+        #
+        #        info('purchProcessInvoice : vendPackingSlipTrans.RecId ' + int642str(vendPackingSlipTrans.RecId));
+        #        info('purchProcessInvoice : vendPackingSlipTrans.YKC_InvoiceNo ' + vendPackingSlipTrans.YKC_InvoiceNo);
+        #        info('purchProcessInvoice : vendPackingSlipTrans.YKC_InvoicePrice ' + int2str(real2int(vendPackingSlipTrans.YKC_InvoicePrice)));
+        #
+        #info('invoiceForPurch:請求処理');
+        #        // 請求処理
+        #        purchFormLetterInvoice.update(
+        #            PurchTable::find(_purchId),
+        #            '00000000000000000001',
+        #            _transDate,
+        #            PurchUpdate::PackingSlip,
+        #            AccountOrder::None,
+        #            NoYes::No,
+        #            NoYes::No
+        #            );
+        #
+        #        // 仕入先の請求仕訳帳の最新のRecIdを取得
+        #        select maxof(RecId) from maxVendInvoiceJour
+        #        group by PurchId
+        #        where maxVendInvoiceJour.PurchId == _purchId
+        #        ;
+        #
+        #        // 請求処理で作成された仕入先の請求仕訳帳のインボイス番号を更新
+        #        select forUpdate vendInvoiceJour where vendInvoiceJour.RecId == maxVendInvoiceJour.RecId;
+        #        vendInvoiceJour.YKT_InvoiceId = _invoiceId;
+        #        vendInvoiceJour.update();
+        #
+        #info('invoiceForPurch:purchFormLetterInvoice.update 処理後');
+        #
+        #select purchLine where purchLine.PurchId == _purchId;
+        #select vendInvoiceJour where vendInvoiceJour.RecId == YKC_KAWAITEST::getRecIdFromVendInvoiceJour(_purchId, 1);
+        #select vendInvoiceTrans where vendInvoiceTrans.RecId == YKC_KAWAITEST::getRecIdFromVendInvoiceTrans(_purchId, 1);
+        #select vendInvoiceInfoLine where vendInvoiceInfoLine.RecId == YKC_KAWAITEST::getRecIdFromVendInvoiceInfoLine(_purchId, 1);
+        #info('purchLineのPurchPrice ' + int2str(real2int(purchLine.PurchPrice)));
+        #info('purchLineのLineAmount ' + int2str(real2int(purchLine.LineAmount)));
+        #info('VendInvoiceJourのInvoiceAmount ' + int2str(real2int(vendInvoiceJour.InvoiceAmount)));
+        #info('VendInvoiceJourのYKT_InvoiceId ' + vendInvoiceJour.YKT_InvoiceId);
+        #info('VendInvoiceTransのPurchPrice ' + int2str(real2int(vendInvoiceTrans.PurchPrice)));
+        #info('VendInvoiceTransのLineAmount ' + int2str(real2int(vendInvoiceTrans.LineAmount)));
+        #info('VendInvoiceInfoLineの単価 ' + int2str(real2int(vendInvoiceInfoLine.PurchPrice)));
+        #info('VendInvoiceInfoLineの金額 ' + int2str(real2int(vendInvoiceInfoLine.LineAmount)));
+        #
+        #        //ttsAbort;
+        #        ttscommit;
+        #    }
+        #    catch (Exception::Error)
+        #    {
+        #        //エラー処理
+        #        errorLog    +=   Info::infoCon2Str(infolog.copy(infoLogCounter + 1,infolog.num()));
+        #    info('Exception:' + errorLog);
+        #
+        #        ret         =   false;
+        #    }
+        #
+        #    info('invoiceForPurch:end');
+        #    return ret;
+        #}
+      ENDSOURCE
+      SOURCE #invoiceForPurchNew
+        #public boolean invoiceForPurchNew(PurchId _purchId, TransDate _transDate, Num _invoiceId, int _invoicePrice)
+        #{
+        #    // 発注書の請求クラス
+        #    PurchFormLetter_Invoice purchFormLetterInvoice;
+        #
+        #    // ワーク？テーブル
+        #    PurchParmTable purchParmTable;
+        #    PurchParmLine purchParmLine;
+        #    VendInvoiceInfo vendInvoiceInfo;
+        #    VendInvoiceInfoLine vendInvoiceInfoLine;
+        #    //PurchLineAllVersions purchLineAllVersions;
+        #    //PurchLineArchivedVersions purchLineArchivedVersions;
+        #
+        #    // トランザクションテーブル
+        #    PurchTable purchTable;
+        #    PurchLine purchLine;
+        #    VendPackingSlipJour vendPackingSlipJour;
+        #    VendPackingSlipTrans vendPackingSlipTrans;
+        #    VendInvoiceJour vendInvoiceJour;
+        #    VendInvoiceTrans vendInvoiceTrans;
+        #    //（最新RecId取得用）
+        #    VendInvoiceJour     maxVendInvoiceJour;
+        #    VendDocumentTableMap  parmHeader;
+        #
+        #    PurchPrice orgPurchPrice;
+        #
+        #    Counter                 infoLogCounter  =   infolog.num();
+        #    boolean                 ret             =   true;
+        #
+        #    info('invoiceForPurch:start ' + strFmt(_purchId));
+        #/*
+        #    try
+        #    {
+        #        //請求処理
+        #        ttsBegin;
+        #
+        #        // 更新する必要のない注文明細行の単価を退避
+        #        select forUpdate purchLine
+        #        where purchLine.PurchId == _purchId;
+        #        orgPurchPrice = purchLine.PurchPrice;
+        #        purchLine.PurchPrice = _invoicePrice;
+        #        purchLine.update();
+        #
+        #        purchFormLetterInvoice  =   PurchFormLetter::construct(DocumentStatus::Invoice);
+        #
+        #        //select forUpdate parmHeader where parmHeader.PurchId == _purchId;
+        #        //parmHeader.Hold = NoYes::Yes;
+        #        //parmHeader.update();
+        #
+        #info('invoiceForPurch:インボイス番号、インボイス単価を更新');
+        #
+        #        // インボイス番号、インボイス単価を更新
+        #
+        #        // 最大値の取得
+        #        select maxof(RecId) from vendPackingSlipTrans
+        #        group by OrigPurchid
+        #        where vendPackingSlipTrans.OrigPurchid == _purchId
+        #        ;
+        #
+        #        select forUpdate vendPackingSlipTrans where vendPackingSlipTrans.RecId == YKC_KAWAITEST::getRecIdFromVendPackingSlipTran(_purchId, 1);
+        #        //select forUpdate vendPackingSlipTrans where vendPackingSlipTrans.RecId == vendPackingSlipTrans.RecId;
+        #        vendPackingSlipTrans.YKC_InvoiceNo = 'Inv_' + _invoiceId;
+        #        //vendPackingSlipTrans.YKC_InvoicePrice = _invoicePrice;
+        #        vendPackingSlipTrans.update();
+        #
+        #        info('purchProcessInvoice : vendPackingSlipTrans.RecId ' + int642str(vendPackingSlipTrans.RecId));
+        #        info('purchProcessInvoice : vendPackingSlipTrans.YKC_InvoiceNo ' + vendPackingSlipTrans.YKC_InvoiceNo);
+        #
+        #
+        #info('invoiceForPurch:請求処理');
+        #        // 請求処理
+        #        purchFormLetterInvoice.update(
+        #            PurchTable::find(_purchId),
+        #            _invoiceId,
+        #            _transDate,
+        #            PurchUpdate::PackingSlip,
+        #            //PurchUpdate::ReceiveNow,
+        #            //PurchUpdate::All,
+        #            AccountOrder::None,
+        #            NoYes::No,
+        #            NoYes::No
+        #            );
+        #
+        #
+        #        // の最新のRecIdを取得
+        #        select maxof(RecId) from maxVendInvoiceJour
+        #        group by PurchId
+        #        where maxVendInvoiceJour.PurchId == _purchId
+        #        ;
+        #        // 請求処理で作成されたのインボイス番号を更新
+        #        select forUpdate vendInvoiceJour where vendInvoiceJour.RecId == maxVendInvoiceJour.RecId;
+        #        vendInvoiceJour.YKT_InvoiceId = _invoiceId;
+        #        vendInvoiceJour.update();
+        #
+        #        // 更新する必要のない注文明細行の単価を戻す更新
+        #        select forUpdate purchLine where purchLine.PurchId == _purchId;
+        #        purchLine.PurchPrice = orgPurchPrice;
+        #        purchLine.update();
+        #
+        #info('invoiceForPurch:purchFormLetterInvoice.update 処理後');
+        #
+        #select vendInvoiceJour where vendInvoiceJour.RecId == YKC_KAWAITEST::getRecIdFromVendInvoiceJour(_purchId, 1);
+        #select vendInvoiceTrans where vendInvoiceTrans.RecId == YKC_KAWAITEST::getRecIdFromVendInvoiceTrans(_purchId, 1);
+        #select vendInvoiceInfoLine where vendInvoiceInfoLine.RecId == YKC_KAWAITEST::getRecIdFromVendInvoiceInfoLine(_purchId, 1);
+        #info('VendInvoiceJourのInvoiceAmount ' + int2str(real2int(vendInvoiceJour.InvoiceAmount)));
+        #info('VendInvoiceTransのPurchPrice ' + int2str(real2int(vendInvoiceTrans.PurchPrice)));
+        #info('VendInvoiceTransのLineAmount ' + int2str(real2int(vendInvoiceTrans.LineAmount)));
+        #info('VendInvoiceInfoLineの単価 ' + int2str(real2int(vendInvoiceInfoLine.PurchPrice)));
+        #info('VendInvoiceInfoLineの金額 ' + int2str(real2int(vendInvoiceInfoLine.LineAmount)));
+        #
+        #        ttsAbort;
+        #        //ttscommit;
+        #    }
+        #    catch (Exception::Error)
+        #    {
+        #        //エラー処理
+        #        errorLog    +=   Info::infoCon2Str(infolog.copy(infoLogCounter + 1,infolog.num()));
+        #    info('Exception:' + errorLog);
+        #
+        #        ret         =   false;
+        #    }
+        #*/
+        #    info('invoiceForPurch:end');
+        #
+        #    return ret;
+        #}
+      ENDSOURCE
+      SOURCE #invoiceForSales
+        #public boolean invoiceForSales(SalesId _salesId, TransDate _transDate, Num _invoiceId, price _invoicePrice)
+        #{
+        #    System.Double netDouble;
+        #
+        #    // 販売注文の請求クラス
+        #    SalesFormLetter_Invoice salesFormLetterInvoice;
+        #
+        #    // ワーク？テーブル
+        #    SalesPurchLine    salesPurchLine;
+        #
+        #    // トランザクションテーブル
+        #    SalesTable          salesTable;
+        #    SalesLine           salesLine;
+        #    CustPackingSlipJour custPackingSlipJour;
+        #    CustPackingSlipTrans custPackingSlipTrans;
+        #    CustPackingSlipTrans maxCustPackingSlipTrans;
+        #    //顧客請求仕訳帳
+        #    CustInvoiceJour     custInvoiceJour;
+        #    //顧客請求仕訳帳（最新RecId取得用）
+        #    CustInvoiceJour     maxCustInvoiceJour;
+        #    CustInvoiceTrans    custInvoiceTrans;
+        #    SalesPrice salesPrice;
+        #    //単価（退避用）
+        #    SalesPrice orgSalesPrice;
+        #    LineAmount orgLineAmount;
+        #
+        #    Counter                 infoLogCounter  =   infolog.num();
+        #    boolean                 ret             =   true;
+        #
+        #    info('invoiceForSales:start ' + strFmt(_salesId));
+        #
+        #    /*
+        #    try
+        #    {
+        #        ttsBegin;
+        #        salesFormLetterInvoice  =   SalesFormLetter::construct(DocumentStatus::Invoice);
+        #
+        #        // 更新する必要のない注文明細行の単価を退避
+        #        select forUpdate salesLine where salesLine.SalesId == _salesId;
+        #        orgSalesPrice = salesLine.SalesPrice;
+        #        orgLineAmount = salesLine.LineAmount;
+        #        salesLine.SalesPrice = _invoicePrice;
+        #        if(_invoicePrice == 0)
+        #        {
+        #            salesLine.lineAmount = 0;
+        #        }
+        #        /*
+        #        select forUpdate salesPurchLine where salesPurchLine.SalesPurchId == _salesId;
+        #info('salesPurchLineのPrice ' + int2str(real2int(salesPurchLine.Price)));
+        #info('salesPurchLineのRecId ' + int642str( salesPurchLine.RecId));
+        #        salesPurchLine.Price = _invoicePrice;
+        #        */
+        #        //salesLine.calcLineAmount();
+        #        salesLine.update();
+        #
+        #info('invoiceForSales:更新前の単価' + int2str(real2int(orgSalesPrice)));
+        #info('salesLineのSalesPrice ' + YKC_KAWAITEST::cnvReal2str(salesLine.SalesPrice));
+        #info('salesLineのLineAmount ' + YKC_KAWAITEST::cnvReal2str(salesLine.LineAmount));
+        #
+        #        // インボイス番号、インボイス単価を更新
+        #info('invoiceForSales:インボイス番号、インボイス単価を更新');
+        #        select maxof(RecId) from maxCustPackingSlipTrans
+        #        group by SalesId
+        #        where maxCustPackingSlipTrans.SalesId == _salesId
+        #        ;
+        #
+        #        // 更新
+        #        select forUpdate custPackingSlipTrans where custPackingSlipTrans.RecId == maxCustPackingSlipTrans.RecId;
+        #        custPackingSlipTrans.YKC_InvoiceNo = _invoiceId;
+        #        custPackingSlipTrans.YKC_InvoicePrice = _invoicePrice;
+        #        custPackingSlipTrans.update();
+        #
+        #info('invoiceForSales : custPackingSlipTrans.RecId ' + int642str(custPackingSlipTrans.RecId));
+        #info('invoiceForSales : custPackingSlipTrans.YKC_InvoiceNo ' + custPackingSlipTrans.YKC_InvoiceNo);
+        #info('invoiceForSales : custPackingSlipTrans.YKC_InvoicePrice ' + YKC_KAWAITEST::cnvReal2str(custPackingSlipTrans.YKC_InvoicePrice));
+        #
+        #info('invoiceForSales:請求処理');
+        #        // 請求処理
+        #        salesFormLetterInvoice.update(
+        #            SalesTable::find(_salesId),
+        #            _transDate,
+        #            SalesUpdate::PackingSlip,
+        #            AccountOrder::None,
+        #            NoYes::No,
+        #            NoYes::No
+        #        );
+        #
+        #        // 顧客請求仕訳帳の最新のRecIdを取得
+        #        select maxof(RecId) from maxCustInvoiceJour
+        #        group by SalesId
+        #        where maxCustInvoiceJour.SalesId == _salesId
+        #        ;
+        #        // 請求処理で作成された顧客請求仕訳帳のインボイス番号を更新
+        #        select forUpdate custInvoiceJour where custInvoiceJour.RecId == maxCustInvoiceJour.RecId;
+        #        custInvoiceJour.YKT_InvoiceId = _invoiceId;
+        #        custInvoiceJour.update();
+        #
+        #        // 更新する必要のない注文明細行の単価を戻す更新
+        #        select forUpdate salesLine where salesLine.SalesId == _salesId;
+        #        salesLine.SalesPrice = orgSalesPrice;
+        #        salesLine.LineAmount = orgLineAmount;
+        #
+        #        salesLine.update();
+        #
+        #info('invoiceForSales:salesFormLetterInvoice.update 処理後');
+        #
+        #select custInvoiceJour where custInvoiceJour.RecId == YKC_KAWAITEST::getRecIdFromCustInvoiceJour(_salesId, 1);
+        #select custInvoiceTrans where custInvoiceTrans.RecId == YKC_KAWAITEST::getRecIdFromCustInvoiceTrans(_salesId, 1);
+        #select salesLine where salesLine.SalesId == _salesId;
+        #
+        #info('salesLineのSalesPrice ' + YKC_KAWAITEST::cnvReal2str(salesLine.SalesPrice));
+        #info('salesLineのLineAmount ' + YKC_KAWAITEST::cnvReal2str(salesLine.LineAmount));
+        #info('custInvoiceJourのInvoiceAmount ' + YKC_KAWAITEST::cnvReal2str(custInvoiceJour.InvoiceAmount));
+        #info('custInvoiceJourのYKT_InvoiceId ' + custInvoiceJour.YKT_InvoiceId);
+        #info('custInvoiceTransのSalesPrice ' + YKC_KAWAITEST::cnvReal2str(custInvoiceTrans.SalesPrice));
+        #info('custInvoiceTransのLineAmount ' + YKC_KAWAITEST::cnvReal2str(custInvoiceTrans.LineAmount));
+        #info('custInvoiceTransのlineAmountInclTax ' + YKC_KAWAITEST::cnvReal2str(custInvoiceTrans.lineAmountInclTax()));
+        #
+        #        ttsAbort;
+        #        //ttscommit;
+        #
+        #    }
+        #    catch (Exception::Error)
+        #    {
+        #        //エラー処理
+        #        errorLog    +=   Info::infoCon2Str(infolog.copy(infoLogCounter + 1,infolog.num()));
+        #    info('Exception:' + errorLog);
+        #
+        #        ret         =   false;
+        #    }
+        #    */
+        #
+        #    info('invoiceForSales:end');
+        #
+        #    return ret;
+        #}
+      ENDSOURCE
+      SOURCE #saveProcess
+        #private void saveProcess()
+        #{
+        #/*
+        #info('■ 請求処理の保留');
+        #
+        #        // 請求処理の保留
+        #        // → VendInvoiceInfoLineが作成される
+        #        purchFormLetterInvoice.updateForSave(
+        #            PurchTable::find(_purchId),
+        #            _invoiceId,
+        #            _transDate,
+        #            PurchUpdate::PackingSlip,
+        #            //PurchUpdate::ReceiveNow,
+        #            //PurchUpdate::All,
+        #            AccountOrder::None,
+        #            NoYes::No,
+        #            NoYes::No
+        #            );
+        #select firstonly vil where vil.OrigPurchId == _purchId;
+        #info('VendInvoiceInfoLine ' + int2str(real2int(vil.PurchPrice)));
+        #
+        #info('■ インボイス番号、インボイス単価を更新');
+        #        // インボイス番号、インボイス単価を更新
+        #        select forUpdate vendIPackingSlipTrans where vendIPackingSlipTrans.OrigPurchid == _purchId;
+        #        vendIPackingSlipTrans.YKC_InvoiceNo = 'Inv_' + _invoiceId;
+        #        vendIPackingSlipTrans.YKC_InvoicePrice = 40;
+        #        vendIPackingSlipTrans.update();
+        #
+        #        // VendInvoiceInfoLineの単価と金額を更新
+        #        select vendPackingSlipTrans where vendPackingSlipTrans.OrigPurchid == _purchId;
+        #        if(vendPackingSlipTrans && vendPackingSlipTrans.YKC_InvoiceNo)
+        #        {
+        #            //ttsBegin;
+        #            select forUpdate vil where vil.OrigPurchId == _purchId;
+        #            //updVendInvoiceInfoLine.PurchPrice = vendIPackingSlipTrans.YKC_InvoicePrice;
+        #            vil.PurchPrice = 0;
+        #            vil.LineAmount = vendIPackingSlipTrans.YKC_InvoicePrice*vendPackingSlipTrans.Qty;
+        #            //updVendInvoiceInfoLine.ParmId = '';
+        #            // これはエラーになる？（転記前の更新不可）
+        #            vil.update();
+        #            //ttsCommit;
+        #            info('VendInvoiceInfoLineの単価と金額を更新');
+        #        }
+        #
+        #
+        #        ttscommit;
+        #
+        #        */
+        #
+        #}
+      ENDSOURCE
+      SOURCE #cnvBoolean2str
+        #public static str cnvBoolean2str(boolean _boolean)
+        #{
+        #    if(_boolean)
+        #    {
+        #        return 'true';
+        #    }
+        #    else
+        #    {
+        #        return 'false';
+        #    }
+        #}
+      ENDSOURCE
+      SOURCE #cnvReal2str
+        #public static str cnvReal2str(real r1)
+        #{
+        #    System.Double netDouble;
+        #    str s1;
+        #
+        #    netDouble = Global::real2double(r1);
+        #    s1 = netDouble.ToString();
+        #
+        #    return s1;
+        #}
+      ENDSOURCE
+      SOURCE #getRecIdFromCustInvoiceJour
+        #public static RecId getRecIdFromCustInvoiceJour(SalesId _salesId, int opt)
+        #{
+        #    RecId recId;
+        #    CustInvoiceJour custInvoiceJour;
+        #
+        #    if (opt==1)
+        #    {
+        #        // 最大値の取得
+        #        select maxOf(RecId) from custInvoiceJour
+        #        group by salesId
+        #        where custInvoiceJour.SalesId == _salesId
+        #        ;
+        #    }
+        #    else
+        #    {
+        #        // 最小値の取得
+        #        select minOf(RecId) from custInvoiceJour
+        #        group by SalesId
+        #        where custInvoiceJour.SalesId == _salesId
+        #        ;
+        #    }
+        #
+        #    return custInvoiceJour.RecId;
+        #}
+        #
+      ENDSOURCE
+      SOURCE #getRecIdFromCustInvoiceTrans
+        #public static RecId getRecIdFromCustInvoiceTrans(SalesId _salesId, int opt)
+        #{
+        #    CustInvoiceTrans custInvoiceTrans;
+        #
+        #    if (opt==1)
+        #    {
+        #        // 最大値の取得
+        #        select maxOf(RecId) from custInvoiceTrans
+        #        group by salesId
+        #        where custInvoiceTrans.SalesId == _salesId
+        #        ;
+        #    }
+        #    else
+        #    {
+        #        // 最小値の取得
+        #        select minOf(RecId) from custInvoiceTrans
+        #        group by SalesId
+        #        where custInvoiceTrans.SalesId == _salesId
+        #        ;
+        #    }
+        #
+        #    return custInvoiceTrans.RecId;
+        #}
+        #
+      ENDSOURCE
+      SOURCE #getRecIdFromCustPackingSlipJour
+        #public static RecId getRecIdFromCustPackingSlipJour(SalesId _salesId, int opt)
+        #{
+        #    RecId recId;
+        #    CustPackingSlipJour custPackingSlipJour;
+        #
+        #    if (opt==1)
+        #    {
+        #        // 最大値の取得
+        #        select maxOf(RecId) from custPackingSlipJour
+        #        group by salesId
+        #        where custPackingSlipJour.SalesId == _salesId
+        #        ;
+        #    }
+        #    else
+        #    {
+        #        // 最小値の取得
+        #        select minOf(RecId) from custPackingSlipJour
+        #        group by SalesId
+        #        where custPackingSlipJour.SalesId == _salesId
+        #        ;
+        #    }
+        #
+        #    return custPackingSlipJour.RecId;
+        #}
+      ENDSOURCE
+      SOURCE #getRecIdFromCustPackingSlipTrans
+        #public static RecId getRecIdFromCustPackingSlipTrans(SalesId _salesId, int opt)
+        #{
+        #    RecId recId;
+        #    CustPackingSlipTrans custPackingSlipTrans;
+        #
+        #    if (opt==1)
+        #    {
+        #        // 最大値の取得
+        #        select maxOf(RecId) from custPackingSlipTrans
+        #        group by salesId
+        #        where custPackingSlipTrans.SalesId == _salesId
+        #        ;
+        #    }
+        #    else
+        #    {
+        #        // 最小値の取得
+        #        select minOf(RecId) from custPackingSlipTrans
+        #        group by SalesId
+        #        where custPackingSlipTrans.SalesId == _salesId
+        #        ;
+        #    }
+        #    //info(int642str(vendPackingSlipTrans.RecId));
+        #
+        #    return custPackingSlipTrans.RecId;
+        #}
+      ENDSOURCE
+      SOURCE #getRecIdFromVendInvoiceInfoLine
+        #public static RecId getRecIdFromVendInvoiceInfoLine(PurchId _purchId, int opt)
+        #{
+        #    VendInvoiceInfoLine vendInvoiceInfoLine;
+        #
+        #    if (opt==1)
+        #    {
+        #        // 最大値の取得
+        #        select maxOf(RecId) from vendInvoiceInfoLine
+        #        group by vendInvoiceInfoLine.OrigPurchId
+        #        where vendInvoiceInfoLine.OrigPurchId == _purchId
+        #        ;
+        #    }
+        #    else
+        #    {
+        #        // 最小値の取得
+        #        select minOf(RecId) from vendInvoiceInfoLine
+        #        group by OrigPurchId
+        #        where vendInvoiceInfoLine.OrigPurchId == _purchId
+        #        ;
+        #    }
+        #    info(int642str(vendInvoiceInfoLine.RecId));
+        #
+        #    return vendInvoiceInfoLine.RecId;
+        #}
+      ENDSOURCE
+      SOURCE #getRecIdFromVendInvoiceJour
+        #public static RecId getRecIdFromVendInvoiceJour(PurchId _purchId, int opt)
+        #{
+        #    RecId recId;
+        #    VendInvoiceJour vendInvoiceJour;
+        #
+        #    if (opt==1)
+        #    {
+        #        // 最大値の取得
+        #        select maxOf(RecId) from vendInvoiceJour
+        #        group by Purchid
+        #        where vendInvoiceJour.Purchid == _purchId
+        #        ;
+        #    }
+        #    else
+        #    {
+        #        // 最小値の取得
+        #        select minOf(RecId) from vendInvoiceJour
+        #        group by Purchid
+        #        where vendInvoiceJour.Purchid == _purchId
+        #        ;
+        #    }
+        #    //info(int642str(vendInvoiceJour.RecId));
+        #
+        #    return vendInvoiceJour.RecId;
+        #}
+      ENDSOURCE
+      SOURCE #getRecIdFromVendInvoiceTrans
+        #public static RecId getRecIdFromVendInvoiceTrans(PurchId _purchId, int opt)
+        #{
+        #    RecId recId;
+        #    VendInvoiceTrans vendInvoiceTrans;
+        #
+        #    if (opt==1)
+        #    {
+        #        // 最大値の取得
+        #        select maxOf(RecId) from vendInvoiceTrans
+        #        group by Purchid
+        #        where vendInvoiceTrans.Purchid == _purchId
+        #        ;
+        #    }
+        #    else
+        #    {
+        #        // 最小値の取得
+        #        select minOf(RecId) from vendInvoiceTrans
+        #        group by Purchid
+        #        where vendInvoiceTrans.Purchid == _purchId
+        #        ;
+        #    }
+        #    //info(int642str(vendInvoiceTrans.RecId));
+        #
+        #    return vendInvoiceTrans.RecId;
+        #}
+      ENDSOURCE
+      SOURCE #getRecIdFromVendPackingSlipJour
+        #public static RecId getRecIdFromVendPackingSlipJour(PurchId _purchId, int opt)
+        #{
+        #    RecId recId;
+        #    VendPackingSlipJour vendPackingSlipJour;
+        #
+        #    if (opt==1)
+        #    {
+        #        // 最大値の取得
+        #        select maxOf(RecId) from vendPackingSlipJour
+        #        group by Purchid
+        #        where vendPackingSlipJour.Purchid == _purchId
+        #        ;
+        #    }
+        #    else
+        #    {
+        #        // 最小値の取得
+        #        select minOf(RecId) from vendPackingSlipJour
+        #        group by Purchid
+        #        where vendPackingSlipJour.Purchid == _purchId
+        #        ;
+        #    }
+        #    //info(int642str(vendPackingSlipJour.RecId));
+        #
+        #    return vendPackingSlipJour.RecId;
+        #}
+      ENDSOURCE
+      SOURCE #getRecIdFromVendPackingSlipTran
+        #public static RecId getRecIdFromVendPackingSlipTran(PurchId _purchId, int opt)
+        #{
+        #    VendPackingSlipTrans vendPackingSlipTrans;
+        #
+        #    if (opt==1)
+        #    {
+        #        // 最大値の取得
+        #        select maxOf(RecId) from vendPackingSlipTrans
+        #        group by OrigPurchid
+        #        where vendPackingSlipTrans.OrigPurchid == _purchId
+        #        ;
+        #    }
+        #    else
+        #    {
+        #        // 最小値の取得
+        #        select minOf(RecId) from vendPackingSlipTrans
+        #        group by OrigPurchid
+        #        where vendPackingSlipTrans.OrigPurchid == _purchId
+        #        ;
+        #    }
+        #    //info(int642str(vendPackingSlipTrans.RecId));
+        #
+        #    return vendPackingSlipTrans.RecId;
+        #}
+      ENDSOURCE
+      SOURCE #invoiceTest
+        #public Static void invoiceTest()
+        #{
+        #    boolean    ret;
+        #    InvoiceId  processInvoiceId;
+        #    SalesId    salesId;
+        #    PurchId purchId;
+        #    TransDate transDate; // 入出荷日、請求日
+        #    price price; // 単価
+        #    Num invoiceId; // 請求ID
+        #    YKC_KAWAITEST test;
+        #
+        #    info('invoiceTest start');
+        #
+        #    try
+        #    {
+        #        test = new YKC_KAWAITEST();
+        #
+        #        /*
+        #        // 販売注文の請求処理
+        #        salesId ='S000021343';
+        #        transDate = str2Date('2017/05/01', 321); // 出荷日、請求日
+        #        invoiceId = 'Inv_' + salesId + '01'; // 請求ID
+        #        //invoiceId = ''; // 請求ID
+        #        price = -1.5; // インボイス単価
+        #        ret = test.invoiceForSales(salesId, transDate, invoiceId, price);
+        #        */
+        #
+        #        // 発注書の請求処理
+        #        purchId ='9000009219'; // 発注書
+        #        transDate = str2Date('2017/05/08', 321); // 入荷日、請求日
+        #        invoiceId = 'Inv_' + purchId + '02'; // 請求ID
+        #        //invoiceId = ''; // 請求ID
+        #        price = 500; // インボイス単価
+        #        ret = test.InvoiceForPurch(purchId, transDate, invoiceId, price);
+        #
+        #        /*
+        #        purchId ='9000009060'; // 発注書
+        #        transDate = str2Date('2017/04/25', 321); // 入荷日、請求日
+        #        invoiceId = purchId + '01'; // 請求ID
+        #        price = 2000; // インボイス単価
+        #
+        #        ret = test.invoiceForPurchNew(purchId, transDate, invoiceId, price);
+        #        */
+        #
+        #    }
+        #    catch (Exception::Error)
+        #    {
+        #        info('invoiceTest Exception');
+        #    }
+        #
+        #}
+      ENDSOURCE
+      SOURCE #LoopTest
+        #public static void LoopTest()
+        #{
+        #    int i, cnt, insCnt;
+        #
+        #    //---------------------------------
+        #    // Example 1: The while Loop
+        #    //---------------------------------
+        #    /*
+        #    int nLoops = 1;
+        #    while (nLoops <= 7)
+        #    {
+        #        print nLoops;
+        #        pause;
+        #        // The X++ modulo operator is mod.
+        #        if ((nLoops mod 4) == 0)
+        #        {
+        #            break;
+        #        }
+        #        ++ nLoops;
+        #    }
+        #    beep(); // Function.
+        #    pause; // X++ keyword.
+        #
+        #    */
+        #
+        #    //---------------------------------
+        #    // Example 2: The for Loop
+        #    //---------------------------------
+        #    /*
+        #    int ii; // The counter.
+        #    for (ii=1; ii < 5; ii++)
+        #    {
+        #        print ii;
+        #        pause;
+        #        // You must click the OK button to proceed
+        #        // beyond a pause statement.
+        #
+        #        // ii is always less than 99.
+        #        if (ii < 99)
+        #        {
+        #            continue;
+        #        }
+        #        print "This message never appears.";
+        #    }
+        #    pause; // X++ keyword.
+        #    */
+        #
+        #
+        #
+        #    //---------------------------------
+        #    // 帳票の空行の件数をカウント
+        #    //---------------------------------
+        #    cnt = 71;
+        #
+        #    if (cnt < 18)
+        #    {
+        #        insCnt = 18 - cnt;
+        #    }
+        #    else if(cnt > 18)
+        #    {
+        #        insCnt = 27 - ((cnt-18) mod 27);
+        #        if ((insCnt mod 27) == 0)
+        #        {
+        #            insCnt = 0;
+        #        }
+        #    }
+        #
+        #    for (i=0; i < insCnt; i++)
+        #    {
+        #        print i+1;
+        #    }
+        #
+        #}
+      ENDSOURCE
+      SOURCE #main
+        #public static void main()
+        #{
+        #    // 一時テスト
+        #    //YKC_KAWAITEST::TempTest();
+        #
+        #    // 自作メソッドのテスト
+        #    //YKC_KAWAITEST::myMethodTest();
+        #
+        #    // インボイス対応
+        #    //YKC_KAWAITEST::invoiceTest();
+        #
+        #    // 在庫マイスター受信のテスト
+        #    //YKC_KAWAITEST::YKTZaikoMaisterInputTest();
+        #
+        #    // SQLテスト
+        #    YKC_KAWAITEST::sqlTest();
+        #
+        #    // 文字列系テスト
+        #    //YKC_KAWAITEST::stringTest();
+        #
+        #    // 出力テスト
+        #    //YKC_KAWAITEST::OutputTest();
+        #
+        #    // ループテスト
+        #    //YKC_KAWAITEST::LoopTest();
+        #}
+        #
+      ENDSOURCE
+      SOURCE #myMethodTest
+        #public Static void myMethodTest()
+        #{
+        #    boolean bool;
+        #    container cont;
+        #    PurchId purchId;
+        #
+        #    /*
+        #    YKC_KAWAITEST::getRecIdFromVendPackingSlipJour(purchId, 1);
+        #    YKC_KAWAITEST::getRecIdFromVendPackingSlipJour(purchId, 2);
+        #    YKC_KAWAITEST::getRecIdFromVendPackingSlipTran(purchId, 1);
+        #    YKC_KAWAITEST::getRecIdFromVendPackingSlipTran(purchId, 2);
+        #    YKC_KAWAITEST::getRecIdFromVendInvoiceJour(purchId, 1);
+        #    YKC_KAWAITEST::getRecIdFromVendInvoiceJour(purchId, 2);
+        #    YKC_KAWAITEST::getRecIdFromVendInvoiceTrans(purchId, 1);
+        #    YKC_KAWAITEST::getRecIdFromVendInvoiceTrans(purchId, 2);
+        #    */
+        #
+        #    // インボイス単価で計算するべきかどうかの判定
+        #    purchId = '9000009219';
+        #    cont = YKC_KAWAITEST::shouldCalcByInvoicePrice(purchId);
+        #    info(YKC_KAWAITEST::cnvBoolean2str(conPeek(cont, 1)));
+        #    info(YKC_KAWAITEST::cnvReal2str(conPeek(cont, 2)));
+        #
+        #
+        #}
+      ENDSOURCE
+      SOURCE #OutputContainerToFile
+        #public static void OutputContainerToFile(container con)
+        #{
+        #    TextIo file;
+        #    FileName fileName = @"e:\Work\log.txt";
+        #    FileIoPermission permission;
+        #    #File
+        #    ;
+        #
+        #    try {
+        #        permission = new FileIoPermission(fileName, #io_write);
+        #        permission.assert();
+        #        file = new TextIo(fileName, #io_write);
+        #        if (!file) { throw Exception::Error; }
+        #        file.outRecordDelimiter(#delimiterCRLF);
+        #        file.outFieldDelimiter(";");
+        #
+        #        file.writeExp(con);
+        #
+        #    } catch (Exception::Error) { error("you can't access to file.");}
+        #    CodeAccessPermission::revertAssert();
+        #
+        #}
+        #
+        #
+      ENDSOURCE
+      SOURCE #OutputStrToFile
+        #public static void OutputStrToFile(str outStr)
+        #{
+        #    TextIo file;
+        #    FileName fileName = @"e:\Work\log.txt";
+        #    container con;
+        #    FileIoPermission permission;
+        #    #File
+        #    ;
+        #
+        #    try {
+        #        permission = new FileIoPermission(fileName, #io_write);
+        #        permission.assert();
+        #        file = new TextIo(fileName, #io_write);
+        #        if (!file) { throw Exception::Error; }
+        #
+        #        con = conins(con, 1, outStr);
+        #        file.writeExp(con);
+        #
+        #    } catch (Exception::Error) { error("you can't access to file.");}
+        #    CodeAccessPermission::revertAssert();
+        #
+        #}
+        #
+        #
+      ENDSOURCE
+      SOURCE #OutputTableToFile
+        #public static void OutputTableToFile()
+        #{
+        #    TextIo file;
+        #    FileName fileName = @"e:\Work\log.txt";
+        #    BOMVersion bomv;
+        #    container con;
+        #    FileIoPermission permission;
+        #    #File
+        #    int i;
+        #    ;
+        #
+        #    try {
+        #        permission = new FileIoPermission(fileName, #io_write);
+        #        permission.assert();
+        #        file = new TextIo(fileName, #io_write);
+        #        if (!file) { throw Exception::Error; }
+        #        file.outRecordDelimiter(#delimiterCRLF);
+        #        file.outFieldDelimiter(";");
+        #
+        #        while select bomv {
+        #            con = connull();
+        #            con = conins(con, 1, bomv.ItemId);
+        #            con = conins(con, 2, bomv.BOMId);
+        #            file.writeExp(con);
+        #        }
+        #
+        #    } catch (Exception::Error) { error("you can't access to file.");}
+        #    CodeAccessPermission::revertAssert();
+        #}
+      ENDSOURCE
+      SOURCE #OutputTest
+        #Static void OutputTest()
+        #{
+        #
+        #    container con;
+        #
+        #    /*
+        #    con = connull();
+        #    con = conins(con, 1, 'A' + int2str(1));
+        #    con = conins(con, 2, 'B' + int2str(1));
+        #
+        #    //---------------------------------
+        #    // ファイル出力
+        #    //---------------------------------
+        #    YKC_KAWAITEST::OutputContainerToFile(con);
+        #
+        #    YKC_KAWAITEST::OutputStrToFile('テスト');
+        #
+        #    YKC_KAWAITEST::OutputTableToFile();
+        #
+        #
+        #    //---------------------------------
+        #    // infoで値の確認
+        #    //---------------------------------
+        #    info('test1');
+        #    */
+        #
+        #    //---------------------------------
+        #    // Printで値の確認
+        #    //---------------------------------
+        #    // シンプル
+        #    //print('test2');
+        #    str s1 = "Hello";
+        #    int n2 = 42;
+        #    utcDateTime udt3 = DateTimeUtil::utcNow();
+        #    Dialog dlog4 = new Dialog();
+        #
+        #    window 55,4 at 22,3;
+        #
+        #    // 色々な型の出力
+        #    print "The print statement automatically converts data types to strings.";
+        #    print s1, " -- ", n2, " -- ", udt3, " -- ", dlog4;
+        #
+        #    pause;
+        #
+        #    Global::info("User clicked 'Yes' to continue to this call to info.");
+        #    info(int2Str(n2)); // int2Str converter is needed.
+        #
+        #    //---------------------------------
+        #    // メッセージタイプ別の出力
+        #    //---------------------------------
+        #    /*
+        #    Global::info("Hello World, 1.");
+        #    info('Hello World, 2.');
+        #    warning('test2');
+        #    error('test3');
+        #    */
+        #
+        #}
+      ENDSOURCE
+      SOURCE #shouldCalcByInvoicePrice
+        #public static container shouldCalcByInvoicePrice(PurchId purchId)
+        #{
+        #    container ans;
+        #
+        #    VendPackingSlipTrans maxVendPackingSlipTrans;
+        #    VendPackingSlipTrans vendPackingSlipTrans;
+        #    //VendPackingSlipTrans sumVendPackingSlipTrans;
+        #    //VendInvoiceTrans sumVendInvoiceTrans;
+        #
+        #    VendPackingSlipJour vendPackingSlipJour;
+        #    VendInvoiceInfoSubLine vendInvoiceInfoSubLine;
+        #
+        #    Qty packQty;
+        #    Qty invoiceQty;
+        #
+        #    ans = [false, 0];
+        #
+        #    select maxof(RecId) from maxVendPackingSlipTrans
+        #    group by OrigPurchid
+        #    where maxVendPackingSlipTrans.OrigPurchid == purchId
+        #    ;
+        #
+        #    select vendPackingSlipTrans where vendPackingSlipTrans.RecId == maxVendPackingSlipTrans.RecId;
+        #/*
+        #info('shouldCalcByInvoicePrice start:' + purchId);
+        #info(int642str(maxVendPackingSlipTrans.RecId));
+        #info(vendPackingSlipTrans.OrigPurchid);
+        #info(int642str(vendPackingSlipTrans.RecId));
+        #info(strFmt( vendPackingSlipTrans.YKC_InvoiceNo));
+        #info(YKC_KAWAITEST::cnvReal2str(vendPackingSlipTrans.YKC_InvoicePrice));
+        #info(vendPackingSlipTrans.PackingSlipId);
+        #info(vendPackingSlipTrans.InventTransId);
+        #*/
+        #    if(maxVendPackingSlipTrans.RecId && vendPackingSlipTrans.YKC_InvoiceNo)
+        #    {
+        #        /*
+        #info('shouldCalcByInvoicePrice start:' + purchId);
+        #        select sum(Qty) from sumVendPackingSlipTrans
+        #        group by OrigPurchid
+        #        where sumVendPackingSlipTrans.OrigPurchid == purchId
+        #        ;
+        #        select sum(Qty) from sumVendInvoiceTrans
+        #        group by OrigPurchid
+        #        where sumVendInvoiceTrans.OrigPurchid == purchId
+        #        ;
+        #
+        #        if(sumVendPackingSlipTrans.Qty > sumVendInvoiceTrans.Qty)
+        #        {
+        #info('shouldCalcByInvoicePrice invoicePrice:' + int2str(real2int(vendPackingSlipTrans.YKC_InvoicePrice)));
+        #            ans = [true, vendPackingSlipTrans.YKC_InvoicePrice];
+        #        }
+        #        */
+        #
+        #//info(YKC_KAWAITEST::cnvReal2str(sumVendPackingSlipTrans.Qty));
+        #//info(YKC_KAWAITEST::cnvReal2str(sumVendInvoiceTrans.Qty));
+        #
+        #        select vendPackingSlipJour where vendPackingSlipJour.RecId == vendPackingSlipTrans.VendPackingSlipJour;
+        #        if (vendPackingSlipJour)
+        #        {
+        #            select vendInvoiceInfoSubLine where vendInvoiceInfoSubLine.DocumentId == vendPackingSlipJour.PackingSlipId;
+        #
+        #            // 請求がまだ
+        #            if(!vendInvoiceInfoSubLine)
+        #            {
+        #                ans = [true, vendPackingSlipTrans.YKC_InvoicePrice];
+        #            }
+        #        }
+        #
+        #//info('shouldCalcByInvoicePrice ' + vendInvoiceInfoSubLine.DocumentId);
+        #//info('shouldCalcByInvoicePrice ' + int642str(vendInvoiceInfoSubLine.RecId));
+        #
+        #    }
+        #
+        #    return ans;
+        #}
+      ENDSOURCE
+      SOURCE #sqlTest
+        #public Static void sqlTest()
+        #{
+        #    // 定義
+        #    VendPackingSlipTrans vendPackingSlipTrans;
+        #    VendPackingSlipJour vendPackingSlipJour;
+        #    YkcErrorMessageTmp ykcErrorMessageTmp;
+        #    CustTable tCustTable;
+        #    int i, cnt, insCnt;
+        #    container cont;
+        #
+        #    RecId maxRecId;
+        #    ;
+        #
+        #
+        #    /*
+        #    //---------------------------------
+        #    //
+        #    //---------------------------------
+        #    while select RecordData from ykcErrorMessageTmp
+        #    {
+        #        cont=ykcErrorMessageTmp.RecordData;
+        #        info(conPeek(cont, 6) + ',' + conPeek(cont, 8));
+        #    }
+        #    */
+        #
+        #    /*
+        #    //---------------------------------
+        #    // 最大値の取得
+        #    //---------------------------------
+        #    while select RecId from vendPackingSlipTrans
+        #        where vendPackingSlipTrans.OrigPurchid == '9000009043'
+        #    {
+        #        if(maxRecId < vendPackingSlipTrans.RecId)
+        #        {
+        #            maxRecId = vendPackingSlipTrans.RecId;
+        #        }
+        #    }
+        #    info(int642str(maxRecId));
+        #    */
+        #
+        #    /*
+        #    //---------------------------------
+        #    // 最大値の取得
+        #    //---------------------------------
+        #    select OrigPurchid, maxof(RecId) from vendPackingSlipTrans
+        #    group by OrigPurchid
+        #    where vendPackingSlipTrans.OrigPurchid == '9000009043'
+        #    ;
+        #    info(int642str(vendPackingSlipTrans.RecId));
+        #    */
+        #
+        #    /*
+        #    //---------------------------------
+        #    // 存在チェック
+        #    //---------------------------------
+        #    select vendPackingSlipJour where vendPackingSlipJour.RecId == 5637235332;
+        #    if (vendPackingSlipJour)
+        #    {
+        #        info('あり');
+        #    }
+        #    else
+        #    {
+        #        info('なし');
+        #    }
+        #    if (!vendPackingSlipJour)
+        #    {
+        #        info('なし');
+        #    }
+        #    else
+        #    {
+        #        info('あり');
+        #    }
+        #
+        #    if (vendPackingSlipJour.RecId>0)
+        #    {
+        #        info('あり');
+        #    }
+        #    else
+        #    {
+        #        info('なし');
+        #    }
+        #    */
+        #
+        #    /*
+        #    //---------------------------------
+        #    // Single Table Select
+        #    // ワイルドカード
+        #    //---------------------------------
+        #    while
+        #    SELECT * from tCustTable
+        #        order by tCustTable.AccountNum desc
+        #        where (tCustTable.BankAccount like '*Z*' || tCustTable.BankAccount like '*X*')
+        #    {
+        #        cnt++;
+        #        info(tCustTable.AccountNum + " , " + tCustTable.BankAccount);
+        #    }
+        #
+        #    info(int2str(cnt));
+        #    */
+        #
+        #    //---------------------------------
+        #    // レコード件数取得
+        #    //---------------------------------
+        #    select count(RecId) from tCustTable;
+        #    info(strFmt("tCustTable has %1 records.", tCustTable.RecId));
+        #
+        #
+        #
+        #}
+      ENDSOURCE
+      SOURCE #stringTest
+        #public Static void stringTest()
+        #{
+        #    str invoiceId;
+        #    str value;
+        #    container strList;
+        #    int cnt, i, j;
+        #    List list;
+        #    container c1 = ["item1", "item2", "item3"];
+        #    container c2;
+        #    container c3 = ["Hello world", 1, 3.14];
+        #
+        #    void conPrint(container c)
+        #    {
+        #        for (i = 1 ; i <= conLen(c) ; i++)
+        #        {
+        #            print conPeek(c, i);
+        #        }
+        #    }
+        #    ;
+        #
+        #
+        #
+        #    /*
+        #    //---------------------------------
+        #    // 前ゼロ埋め
+        #    //---------------------------------
+        #    cnt = 15;
+        #    invoiceId = strRFix(int642str(cnt) , 8 , "0");
+        #    info(invoiceId);
+        #
+        #    //---------------------------------
+        #    // split
+        #    //---------------------------------
+        #    value = '003#$004#$001';
+        #    strList = str2con_RU(value, "#$");
+        #
+        #    for(cnt = 1; cnt <= conLen(strList); cnt++)
+        #    {
+        #        info(conPeek(strList, cnt));
+        #    }
+        #
+        #    //---------------------------------
+        #    // conPoke
+        #    // 　置き換え
+        #    //---------------------------------
+        #    conPrint(c1);
+        #    c2 = conPoke(c1, 2, "PokedItem");
+        #    print "";
+        #    conPrint(c2);
+        #    //pause;
+        #
+        #    //---------------------------------
+        #    // conDel
+        #    // 　削除
+        #    //---------------------------------
+        #    conPrint(c3);
+        #    print "";
+        #    // Deletes the first two items from the container.
+        #    // 1要素目開始で2要素削除
+        #    c3 = conDel(c3, 1, 2);
+        #    conPrint(c3);
+        #    */
+        #
+        #    //---------------------------------
+        #    // conFind
+        #    // 　検索
+        #    //---------------------------------
+        #    i = conFind(c1, "item2");
+        #    j = conFind(c1, "item4");
+        #    print "Position of 'item2' in container is " + int2Str(i);
+        #    print "Position of 'item4' in container is " + int2Str(j);
+        #
+        #}
+      ENDSOURCE
+      SOURCE #TempTest
+        #public static void TempTest()
+        #{
+        #    int intCnt, i, j;
+        #    str qty;
+        #    //単価の小数点以下桁数
+        #    int64 recPriceDecimalPlaces;
+        #    real re;
+        #    int64 long;
+        #    int figure, zeroFigure;
+        #    str zero;
+        #    container con;
+        #
+        #
+        #
+        #}
+      ENDSOURCE
+      SOURCE #YKTZaikoMaisterInputTest
+        #public static void YKTZaikoMaisterInputTest()
+        #{
+        #    YKTZaikoMaisterInput c1 = new YKTZaikoMaisterInput();
+        #    c1.run();
+        #}
+      ENDSOURCE
+    ENDMETHODS
+  ENDCLASS
+
+***Element: END

@@ -1,0 +1,31 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Models;
+@using Pevewap.Core.Const;
+@model Pevewap.Core.Models.QueryModel
+@{
+    var pcalc = new Pevewap.Core.Util.PageCalculator(Model);
+}
+<div id="paging-container" class="paging-container">
+    <table>
+        <tr>
+            <td class="displaying">
+                @{
+                    if (Model.VisibleSelectAll)
+                    {
+                        <input type="checkbox" id="Query_SelectAll" value=@(SystemConst.FLAG.YES) onchange="$('[name=SelectedKeys]').prop('checked', $(this).prop('checked'));" />@:&nbsp;<label for="Query_SelectAll">全て</label>&nbsp;
+                    }
+                }
+                <b>@pcalc.TotalCount</b>&nbsp;件中&nbsp;<b>@(pcalc.TopRow)</b>～<b>@(pcalc.BottomRow)</b>&nbsp;件を表示
+            </td>
+            <td class="paging">
+                <div class="link">
+                    @Html.Pager(pcalc)
+                </div>
+            </td>
+        </tr>
+    </table>
+</div>
+@Html.HiddenFor(x => x.CurrentPage)
+@Html.HiddenFor(x => x.PerPage)
+@Html.HiddenFor(x => x.SortType)
+@Html.HiddenFor(x => x.SortKey)

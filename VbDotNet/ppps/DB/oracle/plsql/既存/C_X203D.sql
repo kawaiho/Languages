@@ -1,0 +1,19 @@
+CREATE TABLE C_X203D
+(
+    LOG_DATE                       DATE,
+    LOG_TIME                       VARCHAR2(18),
+    THREAD                         VARCHAR2(255),
+    LOGGER                         VARCHAR2(30),
+    LOG_LEVEL                      VARCHAR2(10),
+    MESSAGE                        VARCHAR2(4000),
+    STACKTRACE                     VARCHAR2(4000)
+)
+PCTFREE 10
+MAXTRANS 255
+TABLESPACE USERS
+STORAGE(INITIAL 64K MINEXTENTS 1 MAXEXTENTS 2147483645 BUFFER_POOL DEFAULT)
+NOCACHE
+LOGGING
+/
+COMMENT ON TABLE C_X203D IS 'C_SYSTEM_LOG'
+/

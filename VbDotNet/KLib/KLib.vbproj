@@ -1,0 +1,350 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>
+    </SchemaVersion>
+    <ProjectGuid>{20B9FA96-35E0-4C27-845E-A8EC5BD05E97}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>KLib</RootNamespace>
+    <AssemblyName>KLib</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>Windows</MyType>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>KLib.xml</DocumentationFile>
+    <NoWarn>
+    </NoWarn>
+    <WarningsAsErrors>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036</WarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>KLib.xml</DocumentationFile>
+    <NoWarn>
+    </NoWarn>
+    <WarningsAsErrors>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036</WarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>On</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=12.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>C:\Windows\assembly\GAC\Microsoft.Office.Interop.Excel\12.0.0.0__71e9bce111e9429c\Microsoft.Office.Interop.Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.OracleClient" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Messaging" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Text" />
+    <Import Include="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App\AppException.vb" />
+    <Compile Include="App\AppUtil.vb" />
+    <Compile Include="App\EnumClass.vb" />
+    <Compile Include="App\FormsCollection.vb" />
+    <Compile Include="App\DrawUtil\Image.vb" />
+    <Compile Include="App\DrawUtil\Trimming\PictureBoxTrimming.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="App\DrawUtil\Trimming\PictureBoxTrimming2.Designer.vb">
+      <DependentUpon>PictureBoxTrimming2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="App\DrawUtil\Trimming\PictureBoxTrimming2.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="App\DrawUtil\Trimming\TrimCursor.vb" />
+    <Compile Include="App\DrawUtil\Trimming\TrimHiritsu.vb" />
+    <Compile Include="App\DrawUtil\Trimming\TrimmingIni.vb" />
+    <Compile Include="App\DrawUtil\Trimming\TrimMode.vb" />
+    <Compile Include="App\Logging\ExceptionData.vb" />
+    <Compile Include="App\Logging\Log.vb" />
+    <Compile Include="Control\KDialog\dlgPassword_PT1.designer.vb">
+      <DependentUpon>dlgPassword_PT1.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KDialog\dlgPassword_PT1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\KDialog\dlgPassword_PT2.designer.vb">
+      <DependentUpon>dlgPassword_PT2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KDialog\dlgPassword_PT2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\KDialog\ListSelect.designer.vb">
+      <DependentUpon>ListSelect.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KDialog\ListSelect.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\KDialog\MultiThreadForm.designer.vb">
+      <DependentUpon>MultiThreadForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KDialog\MultiThreadForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\KDialog\OkOnlyDialog.designer.vb">
+      <DependentUpon>OkOnlyDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KDialog\OkOnlyDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\KDialog\ProgressDialog.designer.vb">
+      <DependentUpon>ProgressDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KDialog\ProgressDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Meta\MetaInfo.vb" />
+    <Compile Include="DB\DataAccessBasicClass.vb" />
+    <Compile Include="Control\KForm\InformationForm.Designer.vb">
+      <DependentUpon>InformationForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KForm\InformationForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BaseButton.Designer.vb">
+      <DependentUpon>BaseButton.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BaseButton.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Util\listCompare.vb" />
+    <Compile Include="Util\FormUtil.vb" />
+    <Compile Include="Control\KForm\ChangePasswordForm.Designer.vb">
+      <DependentUpon>ChangePasswordForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KForm\ChangePasswordForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\KForm\LoginForm.Designer.vb">
+      <DependentUpon>LoginForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KForm\LoginForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SystemUtil\NetWorkUtil.vb" />
+    <Compile Include="Util\DataUtil.vb" />
+    <Compile Include="Util\MessageUtil.vb" />
+    <Compile Include="SystemUtil\UserUtil.vb" />
+    <Compile Include="SystemUtil\Wmi.vb" />
+    <Compile Include="Control\CustomControl\CurrencyTextBox.designer.vb">
+      <DependentUpon>CurrencyTextBox.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\CustomControl\CurrencyTextBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Control\CustomControl\DateTextBox.designer.vb">
+      <DependentUpon>DateTextBox.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\CustomControl\DateTextBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Control\CustomControl\GraphicLabelCtrl.Designer.vb">
+      <DependentUpon>GraphicLabelCtrl.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\CustomControl\GraphicLabelCtrl.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Control\CustomControl\MyTextBox.designer.vb">
+      <DependentUpon>MyTextBox.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\CustomControl\MyTextBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Control\CustomControl\NumTextBoxCtrl.designer.vb">
+      <DependentUpon>NumTextBoxCtrl.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\CustomControl\NumTextBoxCtrl.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Control\CustomControl\TimeTextBox.designer.vb">
+      <DependentUpon>TimeTextBox.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\CustomControl\TimeTextBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Control\KDialog\procWaitMsg.designer.vb">
+      <DependentUpon>procWaitMsg.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\KDialog\procWaitMsg.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Control\UserControl\GraphicalButtonCtrl.designer.vb">
+      <DependentUpon>GraphicalButtonCtrl.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Control\UserControl\GraphicalButtonCtrl.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DB\OracleUtil.vb" />
+    <Compile Include="DB\SQLSeverUtil.vb" />
+    <Compile Include="FileUtil\CsvFromFile.vb" />
+    <Compile Include="FileUtil\CsvToFile.vb" />
+    <Compile Include="SystemUtil\ProcessUtil.vb" />
+    <Compile Include="Meta\DAデータベース情報.vb" />
+    <Compile Include="FileUtil\DefFileOutputSimple.vb" />
+    <Compile Include="FileUtil\Directory.vb" />
+    <Compile Include="FileUtil\Drive.vb" />
+    <Compile Include="FileUtil\FileIO.vb" />
+    <Compile Include="FileUtil\FileOpenDialog.vb" />
+    <Compile Include="FileUtil\FileMethod.vb" />
+    <Compile Include="FileUtil\FormPosition.vb" />
+    <Compile Include="FileUtil\ImportColumn.vb" />
+    <Compile Include="FileUtil\ImportCsv.vb" />
+    <Compile Include="FileUtil\ImportErrorItem.vb" />
+    <Compile Include="FileUtil\ImportExcel.vb" />
+    <Compile Include="FileUtil\Serialize.vb" />
+    <Compile Include="Meta\SQLServerStoredInfo.vb" />
+    <Compile Include="FileUtil\UserFormat.vb" />
+    <Compile Include="InputCheck\TextBoxInputCheck.vb" />
+    <Compile Include="KConst\Encode.vb" />
+    <Compile Include="KConst\Message.vb" />
+    <Compile Include="KConst\Regex.vb" />
+    <Compile Include="Meta\DefMember.vb" />
+    <Compile Include="Meta\DefMethod.vb" />
+    <Compile Include="Meta\DefObject.vb" />
+    <Compile Include="Meta\Reflection.vb" />
+    <Compile Include="App\Control\ComboClass.vb" />
+    <Compile Include="App\Control\ComboData.vb" />
+    <Compile Include="Util\DisplayUtil.vb" />
+    <Compile Include="App\EventClass.vb" />
+    <Compile Include="Util\ControlUtil.vb" />
+    <Compile Include="InputCheck\CustomErrorProvider.vb" />
+    <Compile Include="Util\DateUtil.vb" />
+    <Compile Include="App\Ime.vb" />
+    <Compile Include="Util\ConvertUtil.vb" />
+    <Compile Include="Util\String\Conversion.vb" />
+    <Compile Include="Util\String\Extract.vb" />
+    <Compile Include="Util\MathUtil.vb" />
+    <Compile Include="DebugUtil\Dw.vb" />
+    <Compile Include="DebugUtil\MakeData.vb" />
+    <Compile Include="DebugUtil\MyStopWatch.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Util\String\Repetition.vb" />
+    <Compile Include="Util\StringInformation.vb" />
+    <Compile Include="Util\String\Count.vb" />
+    <Compile Include="Util\String\TransferData.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Control\KDialog\dlgPassword_PT1.resx">
+      <DependentUpon>dlgPassword_PT1.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KDialog\dlgPassword_PT2.resx">
+      <DependentUpon>dlgPassword_PT2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KDialog\MultiThreadForm.resx">
+      <DependentUpon>MultiThreadForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KDialog\procWaitMsg.resx">
+      <DependentUpon>procWaitMsg.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KDialog\ProgressDialog.resx">
+      <DependentUpon>ProgressDialog.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\UserControl\GraphicalButtonCtrl.resx">
+      <DependentUpon>GraphicalButtonCtrl.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KDialog\ListSelect.resx">
+      <DependentUpon>ListSelect.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KDialog\OkOnlyDialog.resx">
+      <DependentUpon>OkOnlyDialog.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KForm\InformationForm.resx">
+      <DependentUpon>InformationForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KForm\ChangePasswordForm.resx">
+      <DependentUpon>ChangePasswordForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Control\KForm\LoginForm.resx">
+      <DependentUpon>LoginForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BaseButton.resx">
+      <DependentUpon>BaseButton.vb</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

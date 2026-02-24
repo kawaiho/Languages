@@ -1,0 +1,117 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0405Model.L0405Query
+@{
+    //コードマスタ
+    var masterQuoter = ViewData.GetCodeMaster(SystemConst.DIV_NO.QUARTER_STRING);
+}
+<table class="query-table-nallow">
+    <tr>
+        <!--1行目-->
+        <td>固定資産追加件数</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.ADD_COUNT, 30, 2, HtmlFormHelper.RequireKind.REQUIRE, "text-align: right;", null, null, HtmlFormHelper.NumericKind.POSITIVE_INTEGER)
+        </td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td>固定資産名</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.ASSETS_NAME, 300, 48, HtmlFormHelper.RequireKind.REQUIRE)
+            （仮設定）
+        </td>
+    </tr>
+    <tr>
+        <!--3行目-->
+        <td>備考</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.REMARKS, 300, 50)
+            （仮設定）
+        </td>
+    </tr>
+    <tr>
+        <!--4行目-->
+        <td>稟議決裁番号</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.APPROVAL_NO, 60, 7, HtmlFormHelper.RequireKind.REQUIRE, "text-align: center;")
+            @Html.TextBoxGeneralFor(x => x.APPROVAL_BNO, 30, 3, HtmlFormHelper.RequireKind.REQUIRE, "text-align: center;", null, null, HtmlFormHelper.NumericKind.POSITIVE_INTEGER)
+            @Html.ButtonOpenWin("OpenModal_APPROVAL_NO")
+            @Html.TextBoxReadOnlyFor(x => x.SUBJECT_NAME, 200)
+        </td>
+    </tr>
+    <tr>
+        <!--5行目-->
+        <td>経費</td>
+        <td>
+            @Html.CheckBoxFor(x => x.EXPENSES_FLAG, new { @Id = "EXPENSES_FLAG_CHECK" })
+            @Html.LabelFor(x => x.EXPENSES_FLAG, "※ 経費案件を追加する場合はチェックしてください", new { @for = "EXPENSES_FLAG_CHECK" })
+        </td>
+    </tr>
+    <tr>
+        @Html.HiddenFor(x => x.INSERT_DTM)
+        @Html.HiddenFor(x => x.INSERT_ID)
+        @Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+        @Html.HiddenFor(x => x.ASSETS_NO)
+        @Html.HiddenFor(x => x.REVISION)
+        @Html.HiddenFor(x => x.TotalCount)
+        @Html.HiddenFor(x => x.CurrentPage)
+        @Html.HiddenFor(x => x.PerPage)
+    </tr>
+</table>
+<div class="query-action-continer">
+    @Html.ButtonQuery("btn_add", "追加")
+    @Html.ButtonQuery("btn_clear", "クリア")
+</div>
+<script type="text/javascript">
+    $(function () {
+        // 稟議決裁検索ボタン
+        $("#OpenModal_APPROVAL_NO").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0904)");
+            wap.ui.call('Redirect');
+        });
+        // 稟議決裁番号テキストボックスの値変更時に案件名称を更新する。
+        $("#Query_APPROVAL_NO").change(function () {
+            var aNo = $("#Query_APPROVAL_NO").val();
+            var aBNo = $("#Query_APPROVAL_BNO").val();
+            if (aNo != "" && aBNo != "") {
+                $.ajax({
+                    type: 'POST',
+                    url: wap.ui.getActionUrl("GetSubjectName"),
+                    data: { approval_no: aNo, approval_bno: aBNo },
+                    dataType: 'json',
+                    cache: false,
+                    success: function (data) {
+                        // 案件名称を設定
+                        $("#Query_SUBJECT_NAME").val(data.name);
+                    }
+                });
+            } else {
+                // 案件名称を設定
+                $("#Query_SUBJECT_NAME").val("");
+            }
+        });
+        // 稟議枝番テキストボックスの値変更時に案件名称を更新する。
+        $("#Query_APPROVAL_BNO").focusout(function () {
+            var aNo = $("#Query_APPROVAL_NO").val();
+            var aBNo = $("#Query_APPROVAL_BNO").val();
+            if (aNo != "" && aBNo != "") {
+                $.ajax({
+                    type: 'POST',
+                    url: wap.ui.getActionUrl("GetSubjectName"),
+                    data: { approval_no: aNo, approval_bno: aBNo },
+                    dataType: 'json',
+                    cache: false,
+                    success: function (data) {
+                        // 案件名称を設定
+                        $("#Query_SUBJECT_NAME").val(data.name);
+                    }
+                });
+            } else {
+                // 案件名称を設定
+                $("#Query_SUBJECT_NAME").val("");
+            }
+        });
+    });
+</script>

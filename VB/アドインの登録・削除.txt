@@ -1,0 +1,4 @@
+--“o˜^
+regsvr32 C:\kawai\MyFile\VB\AddIn\addlinenumbers141\VB6IDEAddLineNumbersAddin.dll
+--íœ
+regsvr32 C:\kawai\MyFile\VB\AddIn\addlinenumbers141\VB6IDEAddLineNumbersAddin.dll /u

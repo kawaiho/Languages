@@ -1,0 +1,52 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Util;
+@model Pevewap.Web.Models.SetupModel
+@{
+    var screenId = Model.TargetScreenId;
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+}
+@Html.PageTitle(Session.GetMenuTitle(screenId), "title-project")
+<div id="query-container" class=" form-container container-theme-query">
+    <table class="query-table">
+        <tr>
+            <td align="left" class="td_bottom" style="width:32%;" colspan="6">
+                <div id="btn_checkall_on" class="button-check-on"></div>
+                <div id="btn_checkall_off" class="button-check-off"></div>
+            </td>
+        </tr>
+    </table>
+    <ul class="setup-container">
+        @if (Model.editColumns != null)
+        {
+            foreach (var column in Model.editColumns)
+            {
+                if (column.VisibleForSetUp)
+                {
+                    <li>
+                        <label>
+                            @(column.Title)
+                            <input name="@(screenId).@(column.Name).Visible" type="checkbox" value="true" id="@(screenId)_@(column.Name)_Visible" @(column.Visible ? " checked='checked'" : "") />
+                            <input name="@(screenId).@(column.Name).Visible" type="hidden" value="false" />
+                        </label>
+                    </li>
+                }
+            }
+        }
+    </ul>
+    <div style="clear:both"></div>
+</div>
+@Html.HiddenFor(x => x.TargetScreenId)
+<script type="text/javascript">
+    //初期化処理
+    wap.bind.initialize(function () {
+        $("#btn_checkall_on").click(function () {
+            $("#query-container").find("input[type='checkbox']").prop( 'checked', true );
+        });
+        $("#btn_checkall_off").click(function () {
+            $("#query-container").find("input[type='checkbox']").prop('checked', false );
+        });
+        $("#TopMenuButton_Save").click(function () {
+            wap.ui.call("Save");
+        });
+    });
+</script>

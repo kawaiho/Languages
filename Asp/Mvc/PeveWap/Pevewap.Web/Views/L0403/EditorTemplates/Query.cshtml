@@ -1,0 +1,79 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0403Model.L0403Query
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:12%" />
+        <col style="width:15%" />
+        <col style="width:12%" />
+        <col style="width:12%" />
+        <col style="width:12%" />
+        <col style="width:10%" />
+        <col style="width:16%" />
+        <col style="width:11%" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td>固定資産番号</td>
+        <td colspan="2">
+            @Html.TextBoxReadOnlyFor(x => x.ASSETS_NO, style: "text-align:center; width:80px;")
+            @Html.TextBoxReadOnlyFor(x => x.REVISION, style: "text-align:center; width:40px;")
+        </td>
+        <td>
+            経費
+            @Html.CheckBoxFor(x => x.EXPENSES_FLAG, new { @class = "theme-readonly", disabled = "disabled" })
+        </td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td>固定資産名</td>
+        <td colspan="7">
+            @Html.TextBoxReadOnlyFor(x => x.ASSETS_NAME, style: "text-align:left; width:400px;")
+        </td>
+    </tr>
+    <tr>
+        <!--3行目-->
+        <td>備考</td>
+        <td colspan="7">
+            @Html.TextBoxReadOnlyFor(x => x.REMARKS, style: "text-align:left; width:400px;")
+        </td>
+    </tr>
+    <tr>
+        <!--4行目-->
+        <td>金額</td>
+        <td colspan="2">
+            @Html.TextBoxReadOnlyFor(x => x.AMOUNT, style: "text-align:right; width:80px")
+        </td>
+        <td>償却開始日</td>
+        <td colspan="2">
+            @Html.TextBoxReadOnlyFor(x => x.REPAY_DATE, style: "text-align:center; width:80px")
+        </td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <!--5行目-->
+        <td>機番</td>
+        <td colspan="2">
+            @Html.TextBoxReadOnlyFor(x => x.MODEL_NUMBER, style: "text-align:center; width:150px;")
+        </td>
+        <td>管理部門</td>
+        <td colspan="4">
+            @Html.TextBoxReadOnlyFor(x => x.BUMON_CODE, style: "text-align:center; width:80px;")
+            @Html.TextBoxReadOnlyFor(x => x.BUMON_NAME, style: "text-align:left; width:370px;")
+        </td>
+        <td>
+            @Html.HiddenFor(x => x.TotalCount)
+        </td>
+        <td>
+            @Html.HiddenFor(x => x.HEADER_COUNT)
+        </td>
+    </tr>
+    <tr></tr>
+</table>

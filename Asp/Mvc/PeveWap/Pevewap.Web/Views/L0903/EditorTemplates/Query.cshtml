@@ -1,0 +1,57 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0903Model.L0903Query
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:10%;" />
+        <col style="width:20%;" />
+        <col style="width:10%;" />
+        <col style="width:10%;" />
+        <col style="width:15%;" />
+        <col style="width:10%;" />
+        <col style="width:10%;" />
+        <col style="width:15%;" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td>プロジェクトコード</td>
+        <td colspan="4">
+            @Html.TextBoxGeneralFor(x => x.PROJECT_CODE, HtmlFormHelper.Width.SHORT, 6, style: "text-align: center;")
+            @Html.RadioButtonFor(x => x.PROJECT_CODE_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "PROJECT_CODE_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.PROJECT_CODE_SRCH_METHOD, "前方一致", new { @for = "PROJECT_CODE_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.PROJECT_CODE_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "PROJECT_CODE_PARTIAL_MATCH" }) @Html.LabelFor(x => x.PROJECT_CODE_SRCH_METHOD, "部分一致", new { @for = "PROJECT_CODE_PARTIAL_MATCH" })
+        </td>
+        <td colspan="3"></td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td>プロジェクト名称</td>
+        <td colspan="4">
+            @Html.TextBoxGeneralFor(x => x.PROJECT_NAME, HtmlFormHelper.Width.LONG, 80)
+            @Html.RadioButtonFor(x => x.PROJECT_NAME_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "PROJECT_NAME_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.PROJECT_NAME_SRCH_METHOD, "前方一致", new { @for = "PROJECT_NAME_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.PROJECT_NAME_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "PROJECT_NAME_PARTIAL_MATCH" }) @Html.LabelFor(x => x.PROJECT_NAME_SRCH_METHOD, "部分一致", new { @for = "PROJECT_NAME_PARTIAL_MATCH" })
+        </td>
+        <td colspan="3"></td>
+    </tr>
+    <tr>
+        <td colspan="8">&nbsp;</td>
+    </tr>
+    <tr>
+        <td colspan="8">&nbsp;</td>
+    </tr>
+    <tr>
+        <td colspan="8">
+            @Html.HiddenFor(x => x.PerPage)
+            @Html.HiddenFor(x => x.CurrentPage)
+            @Html.HiddenFor(x => x.TotalCount)
+            @Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+            @Html.HiddenFor(x => x.REDIRECT_SRC)
+            @Html.HiddenFor(x => x.VALUE)
+        </td>
+    </tr>
+</table>
+<div class="query-action-continer">
+    @Html.ButtonQuery("btn_search", "検索")
+    @Html.ButtonQuery("btn_clear", "クリア")
+</div>

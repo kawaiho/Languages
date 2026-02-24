@@ -1,0 +1,163 @@
+## 使用する開発環境以外をコメントアウトする ##
+
+#######################
+##    開発環境 IT    ##
+#######################
+# --Oracle接続情報
+ORA_USER="g2it"                               # オラクルユーザ
+ORA_PASSWD="g2it"                             # オラクルパスワード
+ORA_CONN="msmst1"                             # オラクル接続先
+
+ --Glovia APサーバ接続用
+GLOVIA_AP_USER="g2it"
+GLOVIA_AP_PASS="gloviag2"
+GLOVIA_AP_HOST="XSV16069"
+
+# --ログファイル情報
+LOG_DIR="/data1/glovia_it/appllogs/"
+PLSQL_LOG_DIR="/data1/glovia_it/appllogs"     # ログディレィトリ
+
+# --監視ログファイル情報
+SYSLOG_DIR_INFO="/data1/glovia_it/monitorLogs/setting"     # 監視ログリストのディレクトリ
+SYSLOG_DIR="/data1/glovia_it/monitorLogs"     # 監視ログディレクトリ
+
+#システム関連
+OS_USERNAME=g2it
+
+#バッチ処理関連
+DETAIL_LOGDIR=/data1/glovia_it/appllogs
+ERROR_LOGDIR=/data1/glovia_it/appllogs
+ERROR_LOGFILE=`/bin/date '+%Y%m%d'msmst1.log`
+MANAGE_LOGDIR=/data1/glovia_it/appllogs
+MANAGE_LOGFILE=`/bin/date '+%Y%m%d'msmst1.log`
+
+# --TOPICSサーバフォルダ名
+TOPICS_RECV_DIR=/data1/glovia_it/trans/recv/                # 受信フォルダ名
+TOPICS_RECV_BACK_DIR=/data1/glovia_it/trans/recv/backup/    # 受信バックアップフォルダ名
+TOPICS_RECV_ERR_DIR=/data1/glovia_it/trans/recv/error/      # 受信エラーフォルダ名
+
+#######################
+##    開発環境 ST    ##
+#######################
+# --Oracle接続情報
+ORA_USER="g2st"                               # オラクルユーザ
+ORA_PASSWD="g2st"                             # オラクルパスワード
+ORA_CONN="msmst1"                             # オラクル接続先
+
+ --Glovia APサーバ接続用
+GLOVIA_AP_USER="g2st"
+GLOVIA_AP_PASS="gloviag2"
+GLOVIA_AP_HOST="XSV16069"
+
+# --ログファイル情報
+LOG_DIR="/data1/glovia_st/appllogs/"
+PLSQL_LOG_DIR="/data1/glovia_st/appllogs"     # ログディレィトリ
+
+# --監視ログファイル情報
+SYSLOG_DIR_INFO="/data1/glovia_st/monitorLogs/setting"     # 監視ログリストのディレクトリ
+SYSLOG_DIR="/data1/glovia_st/monitorLogs"     # 監視ログディレクトリ
+
+#システム関連
+OS_USERNAME=g2st
+
+#バッチ処理関連
+DETAIL_LOGDIR=/data1/glovia_st/appllogs
+ERROR_LOGDIR=/data1/glovia_st/appllogs
+ERROR_LOGFILE=`/bin/date '+%Y%m%d'msmst1.log`
+MANAGE_LOGDIR=/data1/glovia_st/appllogs
+MANAGE_LOGFILE=`/bin/date '+%Y%m%d'msmst1.log`
+
+# --TOPICSサーバフォルダ名
+TOPICS_RECV_DIR=/data1/glovia_st/trans/recv/                # 受信フォルダ名
+TOPICS_RECV_BACK_DIR=/data1/glovia_st/trans/recv/backup/    # 受信バックアップフォルダ名
+TOPICS_RECV_ERR_DIR=/data1/glovia_st/trans/recv/error/      # 受信エラーフォルダ名
+
+#######################
+##    開発環境 OT    ##
+#######################
+# --Oracle接続情報
+ORA_USER="g2ot"                               # オラクルユーザ
+ORA_PASSWD="g2ot"                             # オラクルパスワード
+ORA_CONN="msmst1"                             # オラクル接続先
+
+# --Glovia APサーバ接続用
+GLOVIA_AP_USER="g2ot"
+GLOVIA_AP_PASS="gloviag2"
+GLOVIA_AP_HOST="XSV16069"
+
+# --ログファイル情報
+LOG_DIR="/data1/glovia_ot/appllogs/"
+PLSQL_LOG_DIR="/data1/glovia_ot/appllogs"     # ログディレィトリ
+
+# --監視ログファイル情報
+SYSLOG_DIR_INFO="/data1/glovia_ot/monitorLogs/setting"     # 監視ログリストのディレクトリ
+SYSLOG_DIR="/data1/glovia_ot/monitorLogs"     # 監視ログディレクトリ
+
+# --システム関連
+OS_USERNAME=g2ot
+
+# --バッチ処理関連
+DETAIL_LOGDIR=/data1/glovia_ot/appllogs
+ERROR_LOGDIR=/data1/glovia_ot/appllogs
+ERROR_LOGFILE=`/bin/date '+%Y%m%d'msmst1.log`
+MANAGE_LOGDIR=/data1/glovia_ot/appllogs
+MANAGE_LOGFILE=`/bin/date '+%Y%m%d'msmst1.log`
+
+# --TOPICSサーバフォルダ名
+TOPICS_RECV_DIR=/data1/glovia_ot/trans/recv/                # 受信フォルダ名
+TOPICS_RECV_BACK_DIR=/data1/glovia_ot/trans/recv/backup/    # 受信バックアップフォルダ名
+TOPICS_RECV_ERR_DIR=/data1/glovia_ot/trans/recv/error/      # 受信エラーフォルダ名
+
+############################
+## テストと本番で違う定数 ##
+############################
+# --バッチ処理関連
+MANAGE_USER=peve_opman_sa
+MANAGE_PASS=pEvE567#
+
+# --Oracle関連
+CONNECT_STR=msmst1
+
+############################
+##  環境に依存しない定数  ##
+############################
+# --監視ログファイル情報
+WARNING_FILE_NAME="Warn.log"                  # 監視ログファイル名
+ERROR_FILE_NAME="Error.log"
+
+WARNING_TARGET_NAME="warn.log.+@"             # 監視ログ対象ファイルを記録しているログ名称
+ERROR_TARGET_NAME="error.log.+@"
+
+LOGTYPE_DEBUG="DEBUG"                         # ログ種別 ( デバッグ ) なし
+LOGTYPE_INFO="INFO"                           #          ( 情    報 ) なし
+LOGTYPE_WARNING="WARN"                        #          ( 警    告 ) メール通知, パトライト( 黄 )
+LOGTYPE_ERROR="ERROR"                         #          ( エ ラ ー ) メール通知, パトライト( 赤 )
+LOGTYPE_FATAL="FATAL"                         #          ( 想 定 外 ) メール通知, パトライト( 赤 )
+
+HEAD_MSG='ログレベル\t日時\tシステム区分\tサーバ名\tジョブネット名\t業務機能名\tプログラム名\tユーザID\tセッションID\tエラーコード\tエラー詳細コード\tメッセージ内容\t対処方法'
+
+# --PROIVバッチ用
+DM_PROIV="${GLOVIA_PRO} BAT GLO PRODEF= "
+DM_TASK="$GLOVIA_HOME/pro4bin/p4bus/p4task "
+NAGOK=N
+
+# --処理結果コード
+RT_NORMAL=0                        # バッチの実行結果（正常）
+RT_WARNING=1                       # バッチの実行結果（警告）
+RT_ERROR=100                       # バッチの実行結果（異常）
+
+# --TOPICS環境識別番号
+declare -a TOPICS_KEYS=()
+declare -a TOPICS_KEYS=("B" "C" "D")
+
+# --工場(マスタロケーション先頭２桁)
+declare -a FACTORY_CDS=()
+declare -a FACTORY_CDS=("om" "my" "sk")
+
+# --ログ出力用の共通メッセージID
+readonly MSG_START_ID="X001I"      # 処理開始
+readonly MSG_END_ID="X002I"        # 正常終了
+readonly MSG_ERR_ID="X009E"        # 異常終了
+readonly MSG_SYSERR_ID="X999E"     # システムエラー
+readonly MSG_FREE_ID="X000I"       # フリーメッセージ用
+readonly MSG_WARNING_ID="X008W"    # 警告終了

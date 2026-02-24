@@ -1,0 +1,117 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Models;
+@model Pevewap.Web.Models.L0103Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+    // 行未選択メッセージの定義
+    MessageModel NoSelectMsgmdl = Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1100];
+    string KaijoErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "部門承認の解除");
+    string KKaijoErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "経理承認の解除");
+    string KApproveErrorMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "経理承認");
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+@* 条件部 *@
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+    @Html.HiddenFor(x => x.Query.TimeStamp)
+</div>
+<br />
+<div style="text-align:right" class="form-container">
+    事業計画総合計 @Html.TextBoxFor(x => x.Query.BusinessPlanTotal, new { @class = "theme-readonly", @style = "text-align: right", @readonly = "readonly" })
+    内経費 @Html.TextBoxFor(x => x.Query.InternalExpenses, new { @class = "theme-readonly", @style = "text-align: right", @readonly = "readonly" })
+    当年度合計(表示金額) @Html.TextBoxFor(x => x.Query.CurrTotal, new { @class = "theme-readonly", @style = "text-align: right", @readonly = "readonly" })
+</div>
+@* 一覧操作部 *@
+@Html.EditorFor(x => x.Query, "Pager")
+<div id="list-container" class="list-container" style="height: 325px;">
+    @Html.EditorFor(x => x.Result, "CheckedGrid")
+</div>
+<script type="text/javascript">
+    //入力項目活性化
+    enableInputItem = function (id) {
+        $('#' + id).removeClass('theme-readonly');
+        $('#' + id).removeClass('wap-bind-namebox');
+        $('#' + id).removeAttr('readOnly');
+        $('#' + id).addClass('theme-default');
+    }
+    //入力項目非活性化
+    disableInputItem = function (id) {
+        $('#' + id).removeClass('theme-default');
+        $('#' + id).addClass('theme-readonly');
+        $('#' + id).addClass('wap-bind-namebox');
+        $('#' + id).attr('readOnly', 'readOnly');
+    }
+    //明細の選択された行数を返す
+    selectedCount = function () {
+        return $("input[name=SelectedKeys]:checked").length;
+    }
+    //初期化処理
+    wap.bind.initialize(function () {
+        //検索
+        $("#btn_search").click(function () {
+            // OT-57：未入力時は計画金額を表示する
+            if ($("#Query_DISPLAY_AMT").val() == "") {
+                $("#Query_DISPLAY_AMT").val("1");
+            }
+            wap.ui.search(1, true);
+        });
+        //条件部のクリア
+        $("#btn_clear").click(function () {
+            wap.ui.call("Clear");
+        });
+        //グリッド初期化
+        wap.bind.grid({ fixedCols: 2 }, null);
+        //ページングボタン初期化
+        wap.bind.pagerbtn();
+        //名前変換テキストボックス初期化
+        wap.bind.namebox();
+        //経理承認(全社)アクション
+        $("#TopKeiriButton_KApproveAll").click(function () {
+            var action = $(this).data("action");
+            var message = wap.ui.getConfirmMessage("経理承認");
+            wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                if (res) {
+                    wap.ui.call(action);
+                }
+            });
+        });
+        //経理承認アクション
+        $("#TopKeiriButton_KApprove").click(function () {
+            if (selectedCount() == 0) {
+                var errMessage = "@KApproveErrorMsg"
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                var action = $(this).data("action");
+                var message = wap.ui.getConfirmMessage("経理承認");
+                wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call(action);
+                    }
+                });
+            }
+        });
+        //経理承認解除アクション
+        $("#TopKeiriButton_KKaijo").click(function () {
+            if (selectedCount() == 0) {
+                var errMessage = "@KKaijoErrorMsg"
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                var action = $(this).data("action");
+                var message = wap.ui.getConfirmMessage("経理承認の解除");
+                wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call(action);
+                    }
+                });
+            }
+        });
+        //予算単位リンク
+        wap.bind.gridlink("ROWKEY", function (key) {
+            var param = "@(SystemConst.QUERYSTRING_KEY.BUDGET_UM)=" + key;
+            //事業計画一覧画面に遷移する。
+            wap.ui.submit("@(SystemConst.SCREEN_ID.L0101)", "Load", param);
+        });
+    });
+</script>

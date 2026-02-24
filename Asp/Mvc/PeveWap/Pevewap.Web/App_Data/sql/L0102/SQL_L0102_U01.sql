@@ -1,0 +1,25 @@
+﻿UPDATE    C_L201D 
+SET       BUDGET              = :budget
+        , BUDGET_NAME         = :budgetName
+        , PROJECT_CODE        = :projectCode
+        , BUSINESS_PLAN_TYPE  = :businessPlanType
+        , PLAN_NAME           = :PlanName
+        , PERIOD_BEG          = :periodBeg
+        , PERIOD_END          = :periodEnd
+        , EXTEND_FLAG         = :extendFlag
+        , EXTRA_FLAG          = :extraFlag
+        , PURPOSE_L_CLASS     = :purposeLClass
+        , PURPOSE_S_CLASS     = :purposeSClass
+        , PURPOSE_OTHER       = :purposeOther
+        , FREE_NOTE1          = :freeNote1
+        , FREE_NOTE2          = :freeNote2
+        , BUDGET_TYPE         = :budgetType
+        , LOCK_DATE           = TO_DATE(:lockDate, 'YYYY.MM.DD')
+        , LOCK_TIME           = :lockTime
+        , UPDATE_DTM          = :updateDtm
+        , UPDATE_PROGRAM      = :updateProgram
+        , UPDATE_ID           = :updateId
+WHERE     CCN                 = :ccn
+      AND BUSINESS_PLAN_NO    = :businessPlanNo
+      AND LOCK_DATE           = TO_DATE( :load_lock_date, 'YYYY.MM.DD' )
+      AND LOCK_TIME           = :load_lock_time

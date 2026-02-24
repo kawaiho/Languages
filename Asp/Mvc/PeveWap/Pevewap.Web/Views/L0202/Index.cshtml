@@ -1,0 +1,79 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@model Pevewap.Web.Models.L0202Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+@* 条件部 *@
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+    @Html.HiddenFor(x => x.Query.TimeStamp)
+</div>
+@* 一覧操作部 *@
+@Html.EditorFor(x => x.Query, "Pager")
+@* 一覧部 *@
+<div id="list-container" class="list-container" style="height: 270px;">
+    @Html.EditorFor(x => x.Result, "SimpleGrid")
+</div>
+<script type="text/javascript">
+    //入力項目活性化
+    enableInputItem = function (id) {
+        $('#' + id).removeClass('theme-readonly');
+        $('#' + id).removeClass('wap-bind-namebox');
+        $('#' + id).removeAttr('readOnly');
+        $('#' + id).addClass('theme-default');
+    }
+    //入力項目非活性化
+    disableInputItem = function (id) {
+        $('#' + id).removeClass('theme-default');
+        $('#' + id).addClass('theme-readonly');
+        $('#' + id).addClass('wap-bind-namebox');
+        $('#' + id).attr('readOnly', 'readOnly');
+    }
+    //明細の選択された行数を返す
+    selectedCount = function () {
+        return $("input[name=SelectedKeys]:checked").length;
+    }
+    //初期化処理
+    wap.bind.initialize(function () {
+        @Html.Import("sidL0202", SystemConst.SCREEN_ID.L0202)
+        //検索
+        $("#btn_search").click(function () {
+            wap.ui.search(1, true);
+            $("#Query_BUSINESS_PLAN_NO").change();
+        });
+        //条件部のクリア
+        $("#btn_clear").click(function () {
+            wap.ui.call("Clear");
+        });
+        //ページングボタン初期化
+        wap.bind.grid();
+        //ページングボタン初期化
+        wap.bind.pagerbtn();
+        //名前変換テキストボックス初期化
+        wap.bind.namebox();
+        //稟議決裁番号リンク
+        wap.bind.gridlink("L205_APPROVAL_NO", function (key) {
+            // 稟議決裁一覧画面へ遷移する。
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0204)");
+            $("#Query_LINK_VALUE").val(key);
+            wap.ui.call('Redirect');
+        });
+        //稟議決裁金額リンク
+        wap.bind.gridlink("L205_APPROVED_AMT_LINK", function (key) {
+            // 稟議決裁分割画面へ遷移する。
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0203)");
+            $("#Query_LINK_VALUE").val(key);
+            wap.ui.call('Redirect');
+        });
+        //事業計画番号リンク
+        wap.bind.gridlink("L205_BUSINESS_PLAN_NO", function (key) {
+            // 事業計画一覧画面へ遷移する。
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0101)");
+            $("#Query_LINK_VALUE").val(key);
+            wap.ui.call('Redirect');
+        });
+    });
+</script>

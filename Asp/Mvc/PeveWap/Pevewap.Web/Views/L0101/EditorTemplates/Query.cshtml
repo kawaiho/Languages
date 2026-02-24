@@ -1,0 +1,248 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0101Model.L0101Query
+@{
+    //コードマスタ
+    var masterQuoter = ViewData.GetCodeMaster(SystemConst.DIV_NO.QUARTER_STRING);
+    var masterBudgetType = ViewData.GetCodeMaster(SystemConst.DIV_NO.BUDGET_TYPE);
+    var masterStatus = ViewData.GetCodeMaster(SystemConst.DIV_NO.STATUS);
+    var masterProjectType = ViewData.GetCodeMaster(SystemConst.DIV_NO.BUSINESS_PLAN_TYPE);
+    var masterCompFlg = ViewData.GetCodeMaster(SystemConst.DIV_NO.COMP_FLAG);
+    var masterExtendFlg = ViewData.GetCodeMaster(SystemConst.DIV_NO.EXTEND_FLAG);
+    var masterExtraFlg = ViewData.GetCodeMaster(SystemConst.DIV_NO.EXTRA_FLAG);
+    var masterPurposeLarge = ViewData.GetCodeMaster(SystemConst.DIV_NO.INVEST_PURPOSE_L);
+    var masterPurposeSmall = ViewData.GetCodeMaster(SystemConst.DIV_NO.INVEST_PURPOSE_S);
+    var masterPeriod = ViewData.GetCodeMaster(SystemConst.DIV_NO.BUSINESS_PLAN_YM);
+    var masterDisplayAmt = ViewData.GetCodeMaster(SystemConst.DIV_NO.DISPLAY_AMT);
+    var businessPlanNo = ViewData.GetCodeMaster(SystemConst.DIV_NO.BUSINESS_PLAN_NO);
+    var projectName = ViewData.GetCodeMaster(SystemConst.DIV_NO.PROJECT_CODE);
+}
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:13%" />
+        <col style="width:40%;" />
+        <col style="width:10%" />
+        <col style="width:37%;" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td>履歴</td>
+        <td colspan="3">
+            @Html.RadioButtonFor(x => x.PERIOD_SPECIFIED, @SystemConst.FLAG.NO, new { @id = "CURRENT_PERIOD", @name = "PERIOD_SELECT", @checked = "checked" }) @Html.LabelFor(x => x.PERIOD_SPECIFIED, "現在", new { @for = "CURRENT_PERIOD" })
+            @Html.RadioButtonFor(x => x.PERIOD_SPECIFIED, @SystemConst.FLAG.YES, new { @id = "PERIOD_SPECIFIED", @name = "PERIOD_SELECT" }) @Html.LabelFor(x => x.PERIOD_SPECIFIED, "指定", new { @for = "PERIOD_SPECIFIED" })
+            @Html.TextBoxReadOnlyFor(x => x.PERIOD_FROM_DISPLAY, HtmlFormHelper.Width.SHORT, style: "text-align: center;")
+            ～
+            @Html.TextBoxReadOnlyFor(x => x.PERIOD_TO_DISPLAY, HtmlFormHelper.Width.SHORT, style: "text-align: center;")
+        </td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td>予算単位</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.BUDGET_UM, HtmlFormHelper.Width.SHORT, 8, style: "text-align: center;")
+            @Html.ButtonOpenWin("OpenModal_BUDGET_UM")
+            @Html.TextBoxReadOnlyFor(x => x.BUDGET_NAME, 200)
+        </td>
+        <td>予算種別</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.BUDGET_TYPE, HtmlFormHelper.Width.SHORT, 1, style: "text-align: center;", listid: "List_BUDGET_TYPE")
+            @Html.DataListFor("List_BUDGET_TYPE", masterBudgetType.ToKeyList(), masterBudgetType.ToNameBoxList())
+            @Html.NameBox("Query_BUDGET_TYPE", masterBudgetType.ToNameList("すべて"), HtmlFormHelper.Width.SHORT)
+        </td>
+    </tr>
+    <tr>
+        <!--3行目-->
+        <td>事業計画番号</td>
+        <td colspan="3">
+            @Html.TextBoxGeneralFor(x => x.BUSINESS_PLAN_NO, 110, 20, style: "text-align: center;", listid: "List_BUSINESS_PLAN_NO")
+            @Html.DataListFor("List_BUSINESS_PLAN_NO", businessPlanNo.ToKeyList(), businessPlanNo.ToNameBoxList())
+            @Html.TextBoxReadOnlyFor(x => x.PLAN_NAME, 300)
+        </td>
+    </tr>
+    <tr>
+        <!--4行目-->
+        <td>プロジェクトコード</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.PROJECT_CODE, HtmlFormHelper.Width.SHORT, 10, style: "text-align: center;")
+            @Html.ButtonOpenWin("OpenModal_PROJECT_CODE")
+            @Html.NameBox("Query_PROJECT_CODE", projectName.ToNameList(), HtmlFormHelper.Width.DEFAULT)
+        </td>
+        <td>事業計画種別</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.PROJECT_KB, HtmlFormHelper.Width.SHORT, 1, style: "text-align: center;", listid: "List_PROJECT_KB")
+            @Html.DataListFor("List_PROJECT_KB", masterProjectType.ToKeyList(), masterProjectType.ToNameBoxList())
+            @Html.NameBox("Query_PROJECT_KB", masterProjectType.ToNameList("すべて"), HtmlFormHelper.Width.SHORT)
+        </td>
+    </tr>
+    <tr>
+        <!--5行目-->
+        <td>ステータス</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.STATUS, HtmlFormHelper.Width.SHORT, 2, style: "text-align: center;", listid: "List_STATUS")
+            @Html.DataListFor("List_STATUS", masterStatus.ToKeyList(), masterStatus.ToNameBoxList())
+            @Html.NameBox("Query_STATUS", masterStatus.ToNameList("すべて"), HtmlFormHelper.Width.DEFAULT)
+        </td>
+        <td>完了フラグ</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.COMP_FLAG, HtmlFormHelper.Width.SHORT, 1, style: "text-align: center;", listid: "List_COMP_FLAG")
+            @Html.DataListFor("List_COMP_FLAG", masterCompFlg.ToKeyList(), masterCompFlg.ToNameBoxList())
+            @Html.NameBox("Query_COMP_FLAG", masterCompFlg.ToNameList("すべて"), HtmlFormHelper.Width.SHORT)
+        </td>
+    </tr>
+    <tr>
+        <!--6行目-->
+        <td>期間延長有無</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.EXTEND_FLAG, HtmlFormHelper.Width.SHORT, 1, style: "text-align: center;", listid: "List_EXTEND_FLAG")
+            @Html.DataListFor("List_EXTEND_FLAG", masterExtendFlg.ToKeyList(), masterExtendFlg.ToNameBoxList())
+            @Html.NameBox("Query_EXTEND_FLAG", masterExtendFlg.ToNameList("すべて"), HtmlFormHelper.Width.SHORT)
+        </td>
+        <td>臨時作成フラグ</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.EXTRA_FLAG, HtmlFormHelper.Width.SHORT, 1, style: "text-align: center;", listid: "List_EXTRA_FLAG")
+            @Html.DataListFor("List_EXTRA_FLAG", masterExtraFlg.ToKeyList(), masterExtraFlg.ToNameBoxList())
+            @Html.NameBox("Query_EXTRA_FLAG", masterExtraFlg.ToNameList("すべて"), HtmlFormHelper.Width.SHORT)
+        </td>
+    </tr>
+    <tr>
+        <!--7行目-->
+        <td>投資目的大分類</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.PURPOSE_L_CLASS, HtmlFormHelper.Width.SHORT, 8, style: "text-align: center;", listid: "List_PURPOSE_L_CLASS")
+            @Html.DataListFor("List_PURPOSE_L_CLASS", masterPurposeLarge.ToKeyList(), masterPurposeLarge.ToNameBoxList())
+            @Html.NameBox("Query_PURPOSE_L_CLASS", masterPurposeLarge.ToNameList("すべて"), HtmlFormHelper.Width.DEFAULT)
+        </td>
+        <td>投資目的小分類</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.PURPOSE_S_CLASS, HtmlFormHelper.Width.SHORT, 8, style: "text-align: center;", listid: "List_PURPOSE_S_CLASS")
+            @Html.DataListFor("List_PURPOSE_S_CLASS", masterPurposeSmall.ToKeyList(), masterPurposeSmall.ToNameBoxList())
+            @Html.NameBox("Query_PURPOSE_S_CLASS", masterPurposeSmall.ToNameList("すべて"), HtmlFormHelper.Width.DEFAULT)
+        </td>
+    </tr>
+    <tr>
+        <!--8行目-->
+        <td>投資目的その他</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.PURPOSE_OTHER, HtmlFormHelper.Width.DEFAULT, 50)
+            @Html.RadioButtonFor(x => x.PURPOSE_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "PURPOSE_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.PURPOSE_SRCH_METHOD, "前方一致", new { @for = "PURPOSE_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.PURPOSE_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "PURPOSE_PARTIAL_MATCH" }) @Html.LabelFor(x => x.PURPOSE_SRCH_METHOD, "部分一致", new { @for = "PURPOSE_PARTIAL_MATCH" })
+        </td>
+        <td colspan="2">
+            @Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+            @Html.HiddenFor(x => x.REDIRECT_PARAM)
+            @Html.HiddenFor(x => x.PerPage)
+            @Html.HiddenFor(x => x.CurrentPage)
+            @Html.HiddenFor(x => x.TotalCount)
+        </td>
+    </tr>
+    <tr>
+        <!--9行目-->
+        <td>任意入力欄１</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.FREE_NOTE1, HtmlFormHelper.Width.DEFAULT, 20)
+            @Html.RadioButtonFor(x => x.FREE_NOTE1_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "FREE_NOTE1_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.FREE_NOTE1_SRCH_METHOD, "前方一致", new { @for = "FREE_NOTE1_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.FREE_NOTE1_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "FREE_NOTE1_PARTIAL_MATCH" }) @Html.LabelFor(x => x.FREE_NOTE1_SRCH_METHOD, "部分一致", new { @for = "FREE_NOTE1_PARTIAL_MATCH" })
+        </td>
+        <td>任意入力欄２</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.FREE_NOTE2, HtmlFormHelper.Width.DEFAULT, 20)
+            @Html.RadioButtonFor(x => x.FREE_NOTE2_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "FREE_NOTE2_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.FREE_NOTE2_SRCH_METHOD, "前方一致", new { @for = "FREE_NOTE2_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.FREE_NOTE2_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "FREE_NOTE2_PARTIAL_MATCH" }) @Html.LabelFor(x => x.FREE_NOTE2_SRCH_METHOD, "部分一致", new { @for = "FREE_NOTE2_PARTIAL_MATCH" })
+        </td>
+    </tr>
+    <tr>
+        <!--10行目-->
+        <td>表示金額（月別）</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.DISPLAY_AMT, HtmlFormHelper.Width.SHORT, 2, style: "text-align: center;", listid: "List_DISPLAY_AMT")
+            @Html.DataListFor("List_DISPLAY_AMT", masterDisplayAmt.ToKeyList(), masterDisplayAmt.ToNameBoxList())
+            @Html.NameBox("Query_DISPLAY_AMT", masterDisplayAmt.ToNameList(), 100)
+        </td>
+        <td colspan="2"></td>
+    </tr>
+    <tr>
+        <td colspan="4">&nbsp;</td>
+    </tr>
+</table>
+<hr style="border-top: 2px dotted #ff9d9d; width: 100%; color:#dff;">
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:25%" />
+        <col style="width:70%;" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td>比較対象事業計画(メンテ画面で表示)</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.COMP_PERIOD, HtmlFormHelper.Width.SHORT, 7, style: "text-align: center;", listid: "List_COMP_PERIOD")
+            @Html.DataListFor("List_COMP_PERIOD", masterPeriod.ToNameList(""), masterPeriod.ToNameList(""))
+            &nbsp;
+            @Html.LabelFor(x => x.ARRANGE_FLAG, "年度位置をそろえる", new { @for = "ARRANGE_FLAG_CHECK" }) @Html.CheckBoxFor(x => x.ARRANGE_FLAG, new { @Id = "ARRANGE_FLAG_CHECK" })
+        </td>
+    </tr>
+</table>
+<div class="query-action-continer" style="bottom: 50px; ">
+    @Html.ButtonQuery("btn_search", "検索")
+    @Html.ButtonQuery("btn_clear", "クリア")
+</div>
+<script type="text/javascript">
+    $(function () {
+        //予算単位の検索ボタン
+        $("#OpenModal_BUDGET_UM").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0902)");
+            wap.ui.call('Redirect');
+        });
+        //プロジェクトコードの検索ボタン
+        $("#OpenModal_PROJECT_CODE").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0903)");
+            wap.ui.call('Redirect');
+        });
+        //予算単位テキストボックスの値変更時に
+        //予算単位名と事業計画番号コンボボックスのリストを更新する。
+        $("#Query_BUDGET_UM").change(function () {
+            var budget = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetBusinessPlanNoList"),
+                data: { budget: budget },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    //予算単位名を設定
+                    $("#Query_BUDGET_NAME").val(data.name);
+                    //事業計画番号のリストを設定
+                    var items = "<option value=''></option>";
+                    $.each(data.list, function (i, number) {
+                        items += "<option value='" + number.Value + "'>" + number.Text + "</option>";
+                    });
+                    $('#List_BUSINESS_PLAN_NO').html(items);
+                }
+            });
+        });
+        //事業計画番号コンボボックスの値変更時に
+        //計画名称を更新する。
+        $("#Query_BUSINESS_PLAN_NO").change(function () {
+            var bpno = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetPlanName"),
+                data: { businessPlanNo: bpno },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    var planName = "";
+                    $.each(data, function (i, listItem) {
+                        planName = listItem.Text;
+                    });
+                    $("#Query_PLAN_NAME").val(planName);
+                }
+            });
+        });
+        //changeイベントを発砲する。
+        $("#Query_BUDGET_UM").change();
+        $("#Query_PROJECT_CODE").change();
+        $("#Query_BUSINESS_PLAN_NO").change();
+    });
+</script>

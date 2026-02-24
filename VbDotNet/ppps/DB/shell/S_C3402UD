@@ -1,0 +1,128 @@
+#!/bin/bash
+##########################################################################
+#
+# タイプ  ：バッチジョブ
+# 機能    ：振替依頼データ変換実行
+# 概要    ：振替依頼データ変換(C_C3402U)を呼出し、
+#           [振替依頼情報IF]から仕掛品の入庫・出庫・移動を行う。
+#           また、[振替依頼情報IF]から材料について
+#           [材料受入・出庫・移動TKIF]を作成し、 バッチ入庫・出庫・移動
+#           (C_V0401U)に制御を渡し、材料の入庫・出庫・移動を行う。
+# 名前    ：S_C3402UD
+# 履歴    ：
+#   2015-02-03 FW)ISHIGURO   新規作成
+#   2015-03-25 FW)ISHIGURO   修正
+#    － PRO/IVバッチ呼出し時の応答データを空行1行のヒアドキュメントから
+#       enter_9999.dataファイル（9999行の空行）に変更する。
+#   2017-06-29 TW)Okada      修正 gloviaG2移行
+#   2018-05-07 FJ)Shige      修正 DM_DETAIL_LOGPATHを追加
+#
+# 備考：（使用方法）
+#
+# 第１引数  CCN          PEVE
+##########################################################################
+#システム標準環境変数の設定（環境ごとに変更）
+export SHELL_DIR=`dirname $0`
+source $SHELL_DIR/USERENV
+
+#コマンド名
+CMDNAME=`/bin/basename $0`
+
+#処理結果コード（初期値を異常終了=100とする）
+RT=100
+
+#本プロシジャが存在するディレクトリ（環境変数）
+echo $0 | /bin/grep "^/" > /dev/null
+if [ $? -ne 0 ]
+then
+    echo "$CMDNAME: フルパスで実行されなかった場合は、即異常終了する。"
+    goto LABEL_EXIT
+fi
+
+#共通スクリプトの存在確認
+if [ ! -f $SHELL_DIR/USERENV ]
+then
+    echo "$CMDNAME: システム標準環境変数設定cshスクリプトが存在しない場合は、即異常終了する。"
+    goto LABEL_EXIT
+fi
+
+if [ ! -f $SHELL_DIR/log_recode.awk ]
+then
+    echo "$CMDNAME: 日次ログ出力awkスクリプトが存在しない場合は、即異常終了する。"
+    goto LABEL_EXIT
+fi
+
+if [ ! -f ${SHELL_DIR}/log_check.awk ]
+then
+    echo "$CMDNAME: 詳細ログエラーチェックawkスクリプトが存在しない場合は、即異常終了する。"
+    goto LABEL_EXIT
+fi
+
+#--要確認Ｓ----------------------------------------------------------------------------------------------
+#if ( ! ( -f ${SHELL_DIR}/enter_9999.data ) ) then
+#    echo "${CMDNAME}: 空行9999ファイルが存在しない場合は、即異常終了する。"
+#    goto LABEL_EXIT
+#endif
+#--要確認Ｅ----------------------------------------------------------------------------------------------
+
+#PID5桁で採取
+DM_PID=`echo $$|awk '{printf "%05s",$0}'`
+
+#日付をYYYYMMDDHHMISSで採取
+DM_DATESTR=`date '+%Y%m%d%H%M%S'`
+
+#PROIV処理名を設定
+DM_TASK_NAME=TK_C_C3402
+DM_PRO4_NAME="C_C3402U"
+
+#CCN
+DM_CCN=$1
+
+if [ "$DM_CCN" == "" ]
+then
+    echo "$CMDNAME: CCN（第１引数）が空の場合は、即異常終了する。"
+    goto LABEL_EXIT
+fi
+
+#PROIVバッチを起動（異常時対応の空行のヒアドキュメントを指定）
+#echo ${DM_PROIV} ${DM_PRO4_NAME} ${DM_PID} ${DM_DATESTR} ${DETAIL_LOGDIR} ${DM_CCN}
+#${DM_PROIV} ${DM_PRO4_NAME} ${DM_PID} ${DM_DATESTR} ${DETAIL_LOGDIR} ${DM_CCN} <${SHELL_DIR}/enter_9999.data
+echo $DM_TASK $HOSTNAME $DM_TASK_NAME $DM_CCN $DM_PID $DM_DATESTR $DETAIL_LOGDIR
+$DM_TASK /task:$HOSTNAME:5435:$DM_TASK_NAME "/params:CCN=$DM_CCN,JOB_CODE=$DM_PID,EXECUTE_DATETIME=$DM_DATESTR,LOG_DIR=$DETAIL_LOGDIR" /user:$MANAGE_USER:$MANAGE_PASS /oper:TSK:TSK /codiv:GLO /env:$GLM_ENVIRONMENT
+
+#詳細ログファイルのファイル名
+DM_DETAIL_LOGFILE=`echo $DM_DATESTR"_"$DM_PRO4_NAME"_"$DM_PID".log"`
+DM_DETAIL_LOGPATH=`echo $DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE`
+
+if [ ! -f $DM_DETAIL_LOGPATH ]
+then
+    echo "$CMDNAME: 詳細ログファイルが存在しない場合は、即異常終了する。"
+    goto LABEL_EXIT
+fi
+echo "DM_DETAIL_LOGPATH: $DM_DETAIL_LOGPATH"
+
+#日次ログファイルに記録（エラーがあったときのみ記録される。）
+export LANG=ja_JP.PCK
+awk -f $SHELL_DIR/log_recode.awk $DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE >> $MANAGE_LOGDIR/$MANAGE_LOGFILE
+
+#詳細ログのエラーチェック(shellのエラーコードに結果を反映）
+RT=`awk -f $SHELL_DIR/log_check.awk $DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE`
+
+if [ $RT -ge 1 ]
+then
+    set RT=100
+fi
+echo "RT: $RT"
+
+#日次ログファイルに詳細ログファイルを記載
+if [ $RT -eq 0 ]
+then
+   echo "-----> "$DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE >> $MANAGE_LOGDIR/$MANAGE_LOGFILE
+else
+   echo "-----> "$DETAIL_LOGDIR/$DM_CCN/$DM_DETAIL_LOGFILE >> $ERROR_LOGDIR/$ERROR_LOGFILE
+fi
+
+#ログパス設定以前のエラー検出時の分岐先
+: LABEL_EXIT
+
+exit $RT

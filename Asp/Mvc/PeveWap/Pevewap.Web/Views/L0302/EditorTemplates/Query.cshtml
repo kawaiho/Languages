@@ -1,0 +1,62 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0302Model.L0302Query
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:12%" />
+        <col style="width:12%" />
+        <col style="width:12%" />
+        <col style="width:12%" />
+        <col style="width:12%" />
+        <col style="width:10%" />
+        <col style="width:16%" />
+        <col style="width:14%" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td>伝票番号</td>
+        <td colspan="2">
+            @Html.TextBoxReadOnlyFor(x => x.ORDER_NUM_DISP, style: "text-align:center; width:120px;")
+            @Html.TextBoxReadOnlyFor(x => x.ITEM_NUM, style: "text-align:center; width:40px;")
+        </td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td>品名／備考</td>
+        <td colspan="7">
+            @Html.TextBoxReadOnlyFor(x => x.ITEM_DESCRIPTION, style: "text-align:left; width:380px;")
+        </td>
+    </tr>
+    <tr>
+        <!--3行目-->
+        <td>伝票金額</td>
+        <td colspan="7">
+            @Html.TextBoxReadOnlyFor(x => x.ORD_AMT, style: "text-align:right; width:80px;")
+        </td>
+    </tr>
+    <tr>
+        <!--4行目-->
+        <td>検収状況</td>
+        <td>
+            @Html.TextBoxReadOnlyFor(x => x.CHECKED_FLAG_NAME, style: "text-align:center; width:60px")
+        </td>
+        <td>検収済金額</td>
+        <td>
+            @Html.TextBoxReadOnlyFor(x => x.CHECKED_AMT_SUM, style: "text-align:right; width:80px")
+        </td>
+        <td>
+            @Html.HiddenFor(x => x.TotalCount)
+        </td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr></tr>
+</table>

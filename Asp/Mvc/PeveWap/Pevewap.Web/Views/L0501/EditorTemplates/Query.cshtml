@@ -1,0 +1,85 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0501Model.L0501Query
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:12%" />
+        <col style="width:6%" />
+        <col style="width:12%" />
+        <col style="width:10%" />
+        <col style="width:10%" />
+        <col style="width:10%" />
+        <col style="width:20%" />
+        <col style="width:20%" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td>ユーザ</td>
+        <td colspan="4">
+            @Html.TextBoxGeneralFor(x => x.MBR_CODE, 80, 7, HtmlFormHelper.RequireKind.ANY, style: "text-align:center;")
+            @Html.ButtonOpenWin("OpenModal_USER_ID")
+            @Html.TextBoxReadOnlyFor(x => x.USER_NAME, HtmlFormHelper.Width.DEFAULT)
+            @Html.HiddenFor(x => x.MBR_UID)
+            @Html.HiddenFor(x => x.SEARCHED_USER_ID)
+            @Html.HiddenFor(x => x.SYSTEM_DATE)
+            @Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+            @Html.HiddenFor(x => x.SELECT_ROWNUM)
+            @Html.HiddenFor(x => x.SELECT_ROWIDX)
+            @Html.HiddenFor(x => x.RESULT_COUNT)
+            @Html.HiddenFor(x => x.TotalCount)
+            @Html.HiddenFor(x => x.CurrentPage)
+            @Html.HiddenFor(x => x.PerPage)
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td align="left">@Html.LabelFor(x => x.VALID, "有効期限内のみ", new { @for = "VALID_CHECK" })</td>
+        <td>@Html.CheckBoxFor(x => x.VALID, new { @Id = "VALID_CHECK" })</td>
+        <td align="left">@Html.LabelFor(x => x.INVALID, "有効期限切れのみ", new { @for = "INVALID_CHECK" })</td>
+        <td>@Html.CheckBoxFor(x => x.INVALID, new { @Id = "INVALID_CHECK" })</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr><td colspan="8">&nbsp;</td></tr>
+    <tr><td colspan="8">&nbsp;</td></tr>
+</table>
+<div class="query-action-continer">
+    @Html.ButtonQuery("btn_search", "検索")
+    @Html.ButtonQuery("btn_clear", "クリア")
+</div>
+<script type="text/javascript">
+    $(function () {
+        //ユーザ名称を取得する。
+        $("#Query_MBR_CODE").change(function () {
+            var mbrCode = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetUserName"),
+                data: { mbrCode: mbrCode },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    //ユーザ名を設定
+                    $("#Query_MBR_UID").val(data.id);
+                    $("#Query_USER_NAME").val(data.name);
+                }
+            });
+        });
+        //ユーザコードの検索ボタン
+        $("#OpenModal_USER_ID").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0906)");
+            $("#Query_SELECT_ROWNUM").val("-1");
+            $("#Query_SELECT_ROWIDX").val("-1");
+            wap.ui.call('Redirect');
+        });
+        if ("@Model.MBR_CODE" != "") {
+            $("#Query_MBR_CODE").change();
+        }
+    });
+</script>

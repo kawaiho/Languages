@@ -1,0 +1,2546 @@
+﻿Exportfile for AOT version 1.0 or later
+Formatversion: 1
+
+***Element: FRM
+
+; Microsoft Dynamics AX Forms unloaded
+; --------------------------------------------------------------------------------
+FRMVERSION 12
+
+FORM #NTT_ForeCastIntegratinTable
+  PROPERTIES
+    Name                #NTT_ForeCastIntegratinTable
+    Origin              #{7CB21733-9039-4776-A261-89DD94C8FBEA}
+  ENDPROPERTIES
+  
+  METHODS
+    SOURCE #classDeclaration
+      #public class FormRun extends ObjectRun
+      #{
+      #    ImageListAppl_LedgerJournal         imageListAppl;
+      #    NTT_TmpForeCastIntegratinTable      tmpDataTable,flagTable;  // Table name and decleration
+      #
+      #    QueryBuildRange                     dataQBR;
+      #    int                                 countRecord;
+      #
+      #    CurrencyCode                        currencyUpload;
+      #    ForecastModelHeadId                 modelId;
+      #    str                                 activeUpload, allocateMethodUpload, amountUpload, costPriceUpload, keyIdUpload;
+      #    NoYes                               active;
+      #    ProjActivityNumber                  activityNumber;
+      #    BudgetAllocateMethod                allocateMethod;
+      #    Amount                              amount, costPrice;
+      #    Name                                comments;
+      #    str                                 config,    color, size, style, site, warehouse, location, palletid, serialnumber;
+      #
+      #    InventDim                           inventDimUpload;
+      #    InventDimId                         inventDimId;
+      #    NTT_ForeCastIntegrations            foreCastIntegrations;
+      #
+      #    #define.ResourceId_ErrorIcon(928)
+      #    #define.ResourceId_ValidIcon(2510)
+      #
+      #
+      #    Filename                        filepath;
+      #    Filename                        filename,exceptionfile;
+      #    Filename                        fileExt;
+      #
+      #    dialogField                         dialogFilename;
+      #     Dialog                          dialog;
+      #
+      #
+      #    WorkCalendarDate                    workCalendarDate, workCalendarDateHoliday;
+      #    WorkCalendarDate                    WorkCalendarForMonthEndHoliday;
+      #
+      #    NTT_CustInventOyakTable             oyakTable;
+      #    Name                                oyakItemName, oyakCustName;
+      #
+      #    #Excel
+      #
+      #
+      #
+      #}
+    ENDSOURCE
+    SOURCE #close
+      #public void close()
+      #{
+      #    super();
+      #
+      #    delete_from NTT_TmpForeCastIntegratinTable
+      #    where NTT_TmpForeCastIntegratinTable.UserId == curUserId();
+      #
+      #
+      #}
+    ENDSOURCE
+    SOURCE #FJ_DownloadToExcel
+      #public void FJ_DownloadToExcel()
+      #{
+      #    FJ_ForecastSalesBackUp forecastSalesBackUp, forecastSalesBackUpRecVer;
+      #    SysExcelApplication excelApp;
+      #    SysExcelWorkSheet excelWorksheet;
+      #    SysExcelRange excelRange;
+      #    SysExcelCells excelCells;
+      #    SysExcelCell excelCell;
+      #    ComVariant cellValue;
+      #
+      #    Int i=1;
+      #
+      #    excelApp = SysExcelApplication::construct();
+      #    cellValue = new ComVariant() ;
+      #    excelApp.workbooks().add();
+      #    excelWorksheet = excelApp.worksheets().itemFromNum(1);
+      #    excelCells = excelWorksheet.cells();
+      #
+      #    excelCells.item(1,1).value("ITEMID");
+      #    excelCells.item(1,2).value("STARTDATE");
+      #    excelCells.item(1,3).value("ENDDATE");
+      #    excelCells.item(1,4).value("COMMENT");
+      #    excelCells.item(1,5).value("CUSTGROUPID");
+      #    excelCells.item(1,6).value("ITEMGROUPID");
+      #    excelCells.item(1,7).value("CUSTACCOUNTID");
+      #    excelCells.item(1,8).value("SALESQTY");
+      #    excelCells.item(1,9).value("SALESUNITID");
+      #    excelCells.item(1,10).value("CUSTITEMID");
+      #    excelCells.item(1,11).value("MODIFIEDBY");
+      #    excelCells.item(1,12).value("VERSIONNUM");
+      #    excelCells.item(1,13).value("CREATEDDATETIME");
+      #
+      #    // 顧客内示 & ALL
+      #    if(downloadRadioBtn.selection() == FJ_ForecastDataType::Customer && targetRadioBtn.selection() == FJ_ForecastTargetType::ALL)
+      #    {
+      #        while select * from forecastSalesBackUp
+      #            order by CustAccountId, CustItemId, ITEMID, VersionNum desc, StartDate
+      #            where (DateFrom.DateValue() <= forecastSalesBackUp.StartDate)
+      #            &&    (DateTo.DateValue()   >= forecastSalesBackUp.EndDate)
+      #            &&    (forecastSalesBackUp.CustAccountId != '')
+      #            &&    (SearchCustAccountId.text() == '' || forecastSalesBackUp.CustAccountId == SearchCustAccountId.text())
+      #            &&    (SearchCustItemId.text()    == '' || forecastSalesBackUp.CustItemId    like (SearchCustItemId.text()))
+      #            &&    (SearchItemId.text()        == '' || forecastSalesBackUp.ITEMID        like (SearchItemId.text()))
+      #        {
+      #            excelCells.item(i+1,1).value(cellValue.bStr(forecastSalesBackUp.ITEMID));
+      #            excelCells.item(i+1,2).value(date2str(forecastSalesBackUp.StartDate,123,DateDay::Digits2,DateSeparator::Slash,DateMonth::Digits2,DateSeparator::Slash,DateYear::Digits4));
+      #            excelCells.item(i+1,3).value(date2str(forecastSalesBackUp.EndDate,123,DateDay::Digits2,DateSeparator::Slash,DateMonth::Digits2,DateSeparator::Slash,DateYear::Digits4));
+      #            excelCells.item(i+1,4).value(cellValue.bStr(forecastSalesBackUp.Comment));
+      #            excelCells.item(i+1,5).value(cellValue.bStr(forecastSalesBackUp.CustGroupId));
+      #            excelCells.item(i+1,6).value(cellValue.bStr(forecastSalesBackUp.ItemGroupId));
+      #            excelCells.item(i+1,7).value(cellValue.bStr(forecastSalesBackUp.CustAccountId));
+      #            excelCells.item(i+1,8).value(cellValue.decimal(forecastSalesBackUp.SalesQty));
+      #            excelCells.item(i+1,9).value(cellValue.bStr(forecastSalesBackUp.SalesUnitId));
+      #            excelCells.item(i+1,10).value(cellValue.bStr(forecastSalesBackUp.CustItemId));
+      #            excelCells.item(i+1,11).value(cellValue.bStr(forecastSalesBackUp.modifiedBy));
+      #            excelCells.item(i+1,12).value(cellValue.longLong(forecastSalesBackUp.VersionNum));
+      #            //excelCells.item(i+1,13).value(datetime2str(forecastSalesBackUp.createdDateTime));
+      #            excelCells.item(i+1,13).value(datetime2str(DateTimeUtil::removeTimeZoneOffset(forecastSalesBackUp.createdDateTime, DateTimeUtil::getUserPreferredTimeZone())));
+      #            i++;
+      #        }
+      #    }
+      #    // 生産内示 & ALL
+      #    else if(downloadRadioBtn.selection() == FJ_ForecastDataType::Product && targetRadioBtn.selection() == FJ_ForecastTargetType::ALL)
+      #    {
+      #        while select * from forecastSalesBackUp
+      #            order by CustAccountId, CustItemId, ITEMID, VersionNum desc, StartDate
+      #            where (DateFrom.DateValue() <= forecastSalesBackUp.StartDate)
+      #            &&    (DateTo.DateValue()   >= forecastSalesBackUp.EndDate)
+      #            &&    (forecastSalesBackUp.CustAccountId == '')
+      #            &&    (SearchItemId.text() == '' || forecastSalesBackUp.ITEMID like (SearchItemId.text()))
+      #        {
+      #            excelCells.item(i+1,1).value(cellValue.bStr(forecastSalesBackUp.ITEMID));
+      #            excelCells.item(i+1,2).value(date2str(forecastSalesBackUp.StartDate,123,DateDay::Digits2,DateSeparator::Slash,DateMonth::Digits2,DateSeparator::Slash,DateYear::Digits4));
+      #            excelCells.item(i+1,3).value(date2str(forecastSalesBackUp.EndDate,123,DateDay::Digits2,DateSeparator::Slash,DateMonth::Digits2,DateSeparator::Slash,DateYear::Digits4));
+      #            excelCells.item(i+1,4).value(cellValue.bStr(forecastSalesBackUp.Comment));
+      #            excelCells.item(i+1,5).value(cellValue.bStr(forecastSalesBackUp.CustGroupId));
+      #            excelCells.item(i+1,6).value(cellValue.bStr(forecastSalesBackUp.ItemGroupId));
+      #            excelCells.item(i+1,7).value(cellValue.bStr(forecastSalesBackUp.CustAccountId));
+      #            excelCells.item(i+1,8).value(cellValue.decimal(forecastSalesBackUp.SalesQty));
+      #            excelCells.item(i+1,9).value(cellValue.bStr(forecastSalesBackUp.SalesUnitId));
+      #            excelCells.item(i+1,10).value(cellValue.bStr(forecastSalesBackUp.CustItemId));
+      #            excelCells.item(i+1,11).value(cellValue.bStr(forecastSalesBackUp.modifiedBy));
+      #            excelCells.item(i+1,12).value(cellValue.longLong(forecastSalesBackUp.VersionNum));
+      #            //excelCells.item(i+1,13).value(datetime2str(forecastSalesBackUp.createdDateTime));
+      #            excelCells.item(i+1,13).value(datetime2str(DateTimeUtil::removeTimeZoneOffset(forecastSalesBackUp.createdDateTime, DateTimeUtil::getUserPreferredTimeZone())));
+      #            i++;
+      #        }
+      #    }
+      #    // 顧客内示 & New
+      #    else if(downloadRadioBtn.selection() == FJ_ForecastDataType::Customer && targetRadioBtn.selection() == FJ_ForecastTargetType::New)
+      #    {
+      #        while select CustAccountId, CustItemId, ITEMID, StartDate, maxOf(VersionNum) from forecastSalesBackUpRecVer
+      #            group by CustAccountId, CustItemId, ITEMID, StartDate
+      #            order by CustAccountId, CustItemId, ITEMID, StartDate
+      #            where forecastSalesBackUpRecVer.StartDate >= DateFrom.DateValue()
+      #            &&    forecastSalesBackUpRecVer.EndDate   <= DateTo.DateValue()
+      #        {
+      #            while select * from forecastSalesBackUp
+      #                where (forecastSalesBackUp.ITEMID        == forecastSalesBackUpRecVer.ITEMID)
+      #                &&    (forecastSalesBackUp.StartDate     == forecastSalesBackUpRecVer.StartDate)
+      #                &&    (forecastSalesBackUp.CustAccountId == forecastSalesBackUpRecVer.CustAccountId)
+      #                &&    (forecastSalesBackUp.CustItemId    == forecastSalesBackUpRecVer.CustItemId)
+      #                &&    (forecastSalesBackUp.VersionNum    == forecastSalesBackUpRecVer.VersionNum)
+      #                &&    (forecastSalesBackUp.CustAccountId != '')
+      #                &&    (SearchCustAccountId.text() == '' || forecastSalesBackUp.CustAccountId == SearchCustAccountId.text())
+      #                &&    (SearchCustItemId.text()    == '' || forecastSalesBackUp.CustItemId    like (SearchCustItemId.text()))
+      #                &&    (SearchItemId.text()        == '' || forecastSalesBackUp.ITEMID        like (SearchItemId.text()))
+      #            {
+      #                excelCells.item(i+1,1).value(cellValue.bStr(forecastSalesBackUp.ITEMID));
+      #                excelCells.item(i+1,2).value(date2str(forecastSalesBackUp.StartDate,123,DateDay::Digits2,DateSeparator::Slash,DateMonth::Digits2,DateSeparator::Slash,DateYear::Digits4));
+      #                excelCells.item(i+1,3).value(date2str(forecastSalesBackUp.EndDate,123,DateDay::Digits2,DateSeparator::Slash,DateMonth::Digits2,DateSeparator::Slash,DateYear::Digits4));
+      #                excelCells.item(i+1,4).value(cellValue.bStr(forecastSalesBackUp.Comment));
+      #                excelCells.item(i+1,5).value(cellValue.bStr(forecastSalesBackUp.CustGroupId));
+      #                excelCells.item(i+1,6).value(cellValue.bStr(forecastSalesBackUp.ItemGroupId));
+      #                excelCells.item(i+1,7).value(cellValue.bStr(forecastSalesBackUp.CustAccountId));
+      #                excelCells.item(i+1,8).value(cellValue.decimal(forecastSalesBackUp.SalesQty));
+      #                excelCells.item(i+1,9).value(cellValue.bStr(forecastSalesBackUp.SalesUnitId));
+      #                excelCells.item(i+1,10).value(cellValue.bStr(forecastSalesBackUp.CustItemId));
+      #                excelCells.item(i+1,11).value(cellValue.bStr(forecastSalesBackUp.modifiedBy));
+      #                excelCells.item(i+1,12).value(cellValue.longLong(forecastSalesBackUp.VersionNum));
+      #                //excelCells.item(i+1,13).value(datetime2str(forecastSalesBackUp.createdDateTime));
+      #                excelCells.item(i+1,13).value(datetime2str(DateTimeUtil::removeTimeZoneOffset(forecastSalesBackUp.createdDateTime, DateTimeUtil::getUserPreferredTimeZone())));
+      #                i++;
+      #            }
+      #        }
+      #    }
+      #    // 生産内示 & New
+      #    else if(downloadRadioBtn.selection() == FJ_ForecastDataType::Product && targetRadioBtn.selection() == FJ_ForecastTargetType::New)
+      #    {
+      #        while select ITEMID, StartDate, CustAccountId, CustItemId, maxOf(VersionNum) from forecastSalesBackUpRecVer
+      #            group by CustAccountId, CustItemId, ITEMID, StartDate
+      #            order by CustAccountId, CustItemId, ITEMID, StartDate
+      #            where forecastSalesBackUpRecVer.StartDate >= DateFrom.DateValue()
+      #            &&    forecastSalesBackUpRecVer.EndDate   <= DateTo.DateValue()
+      #        {
+      #            while select * from forecastSalesBackUp
+      #                where (forecastSalesBackUp.ITEMID        == forecastSalesBackUpRecVer.ITEMID)
+      #                &&    (forecastSalesBackUp.StartDate     == forecastSalesBackUpRecVer.StartDate)
+      #                &&    (forecastSalesBackUp.CustAccountId == forecastSalesBackUpRecVer.CustAccountId)
+      #                &&    (forecastSalesBackUp.CustItemId    == forecastSalesBackUpRecVer.CustItemId)
+      #                &&    (forecastSalesBackUp.VersionNum    == forecastSalesBackUpRecVer.VersionNum)
+      #                &&    (forecastSalesBackUp.CustAccountId == '')
+      #                &&    (SearchItemId.text() == '' || forecastSalesBackUp.ITEMID like (SearchItemId.text()))
+      #            {
+      #                excelCells.item(i+1,1).value(cellValue.bStr(forecastSalesBackUp.ITEMID));
+      #                excelCells.item(i+1,2).value(date2str(forecastSalesBackUp.StartDate,123,DateDay::Digits2,DateSeparator::Slash,DateMonth::Digits2,DateSeparator::Slash,DateYear::Digits4));
+      #                excelCells.item(i+1,3).value(date2str(forecastSalesBackUp.EndDate,123,DateDay::Digits2,DateSeparator::Slash,DateMonth::Digits2,DateSeparator::Slash,DateYear::Digits4));
+      #                excelCells.item(i+1,4).value(cellValue.bStr(forecastSalesBackUp.Comment));
+      #                excelCells.item(i+1,5).value(cellValue.bStr(forecastSalesBackUp.CustGroupId));
+      #                excelCells.item(i+1,6).value(cellValue.bStr(forecastSalesBackUp.ItemGroupId));
+      #                excelCells.item(i+1,7).value(cellValue.bStr(forecastSalesBackUp.CustAccountId));
+      #                excelCells.item(i+1,8).value(cellValue.decimal(forecastSalesBackUp.SalesQty));
+      #                excelCells.item(i+1,9).value(cellValue.bStr(forecastSalesBackUp.SalesUnitId));
+      #                excelCells.item(i+1,10).value(cellValue.bStr(forecastSalesBackUp.CustItemId));
+      #                excelCells.item(i+1,11).value(cellValue.bStr(forecastSalesBackUp.modifiedBy));
+      #                excelCells.item(i+1,12).value(cellValue.longLong(forecastSalesBackUp.VersionNum));
+      #                //excelCells.item(i+1,13).value(datetime2str(forecastSalesBackUp.createdDateTime));
+      #                excelCells.item(i+1,13).value(datetime2str(DateTimeUtil::removeTimeZoneOffset(forecastSalesBackUp.createdDateTime, DateTimeUtil::getUserPreferredTimeZone())));
+      #                i++;
+      #            }
+      #        }
+      #    }
+      #
+      #    excelApp.visible(true);
+      #}
+    ENDSOURCE
+    SOURCE #FJ_initSearchConditions
+      #private void FJ_initSearchConditions()
+      #{
+      #    //検索条件:期間(Transfer)
+      #    TargetYear.text(int2str(year(systemDateGet())));
+      #    TargetMonth.text(int2str(mthOfYr(systemDateGet()) + 1));
+      #    TargetTerm.text("5");
+      #    element.FJ_ReSetTransferRange();
+      #
+      #}
+    ENDSOURCE
+    SOURCE #FJ_readImportFile_Piolax
+      #public void FJ_readImportFile_Piolax()
+      #{
+      #    SysExcelApplication             application;
+      #    SysExcelWorkbooks               workbooks;
+      #    SysExcelWorkbook                workbook;
+      #    SysExcelWorksheets              worksheets;
+      #    SysExcelWorksheet               worksheet;
+      #    SysExcelCells                   cells;
+      #    COMVariantType                  type;
+      #
+      #    str                             tgtYear, tgtMonth, itemId, unitId;
+      #    str                             tgtDate;
+      #    int                             row = 0, range = 0, counter;
+      #    real                            salesQty, salesQty1, salesQty2, salesQty3, salesQty4, salesQty5;
+      #    real                            qty, perDayQty, remainQty, addQty;
+      #    CalendarId                      calendarId;
+      #    boolean                         inserted;
+      #    Date                            tgtDateValue, currentDateValue, startDateValue, endDateValue;
+      #    boolean                         remainFlg = false;
+      #    boolean                         formatFlg = false;
+      #    str                             allValidateResult;
+      #
+      #    NTT_TmpForeCastIntegratinTable  tmpDataTableUpdate,tmpDataTableCheck;
+      #
+      #    itemId                          wkItemId;
+      #    str                             validateResult;
+      #    NoYes                           validateCheckFlg;
+      #    LogText                         errorLogtxt;
+      #
+      #    InventTableModule               inventTableModule;
+      #
+      #    #AviFiles
+      #
+      #    #define.OK("OK")
+      #    #define.NG("NG")
+      #
+      #    str COMVariant2Str(COMVariant _cv,
+      #                       int _decimals = 1,
+      #                       int _characters = 0,
+      #                       int _separator1 = 0,
+      #                       int _separator2 = 0)
+      #    {
+      #        switch(_cv.variantType())
+      #        {
+      #            case COMVariantType::VT_BSTR:
+      #                return _cv.bStr();
+      #
+      #            case COMVariantType::VT_R4:
+      #                return num2str(_cv.float(),
+      #                                _characters,
+      #                                _decimals,
+      #                                _separator1,
+      #                                _separator2);
+      #
+      #            case COMVariantType::VT_R8:
+      #                return num2str(_cv.double(),
+      #                                _characters,
+      #                                _decimals,
+      #                                _separator1,
+      #                                _separator2);
+      #
+      #            case COMVariantType::VT_DECIMAL:
+      #                return num2str(_cv.decimal(),
+      #                                _characters,
+      #                                _decimals,
+      #                                _separator1,
+      #                                _separator2);
+      #
+      #            case COMVariantType::VT_DATE:
+      #                return date2str(_cv.date(), 123, 2, 1, 2, 1, 4);
+      #
+      #            case COMVariantType::VT_EMPTY:
+      #                return "";
+      #
+      #            default:
+      #                throw error(strfmt("@SYS26908",
+      #                                    _cv.variantType()));
+      #
+      #        }
+      #
+      #        return "";
+      #    }
+      #    ;
+      #
+      #    dialog = new Dialog("@NTT107");
+      #    dialogFilename = dialog.addField(extendedTypeStr(FilenameOpen));
+      #    dialog.filenameLookupFilter(["@SYS28576",#XLS, "@SYS28576",#XLSX]);
+      #    dialog.filenameLookupTitle(strFmt("@NTT108"));
+      #    dialog.caption("@NTT107");
+      #    dialogFilename.value(filename);
+      #    if(!dialog.run())
+      #    return;
+      #    filename            =   dialogFilename.value();
+      #
+      #    //filename = dialogFilename.value();
+      #    application = SysExcelApplication::construct();
+      #    application.displayAlerts(false);
+      #    workbooks = application.workbooks();
+      #    inserted = false;
+      #
+      #    //20170717 v1.1 add start FJ緒方
+      #    delete_from NTT_TmpForeCastIntegratinTable
+      #            where NTT_TmpForeCastIntegratinTable.UserId == curUserId();
+      #    //20170717 v1.1 add end   FJ緒方
+      #
+      #    try
+      #    {
+      #        workbooks.open(filename);
+      #    }
+      #
+      #    catch (Exception::Error)
+      #    {
+      #        TransferToForecast.enabled(false);
+      #        NTT_TmpForeCastIntegratinTable_ds.refresh();
+      #        NTT_TmpForeCastIntegratinTable_ds.research();
+      #        throw error("@SYS19358");
+      #    }
+      #
+      #    workbook    = workbooks.item(1);
+      #    worksheets  = workbook.worksheets();
+      #    worksheet   = worksheets.itemFromNum(1);
+      #    cells       = worksheet.cells();
+      #
+      #    if(formatFlg == false && COMVariant2Str(cells.item(6,1).value()) != "@FJL276") { formatFlg = true; }
+      #    if(formatFlg == false && COMVariant2Str(cells.item(6,2).value()) != "@FJL277") { formatFlg = true; }
+      #    if(formatFlg == false && COMVariant2Str(cells.item(6,3).value()) != "@FJL278") { formatFlg = true; }
+      #    if(formatFlg == false && COMVariant2Str(cells.item(6,4).value()) != "@FJL279") { formatFlg = true; }
+      #    if(formatFlg == false && COMVariant2Str(cells.item(6,5).value()) != "@FJL280") { formatFlg = true; }
+      #    if(formatFlg == false && COMVariant2Str(cells.item(6,6).value()) != "@FJL281") { formatFlg = true; }
+      #
+      #    if(formatFlg == true)
+      #    {
+      #        workbooks.close();
+      #        TransferToForecast.enabled(false);
+      #        NTT_TmpForeCastIntegratinTable_ds.refresh();
+      #        NTT_TmpForeCastIntegratinTable_ds.research();
+      #        throw error("@FJL268");
+      #    }
+      #
+      #    tgtYear     = COMVariant2Str(cells.item(3,3).value(),0,0,0,0);
+      #    tgtMonth    = COMVariant2Str(cells.item(4,3).value(),0,0,0,0);
+      #
+      #    tgtDate      = tgtYear + "/" + tgtMonth + "/1";
+      #    tgtDateValue = str2Date(tgtDate, 321);
+      #    if(!tgtDateValue)
+      #    {
+      #        workbooks.close();
+      #        TransferToForecast.enabled(false);
+      #        NTT_TmpForeCastIntegratinTable_ds.refresh();
+      #        NTT_TmpForeCastIntegratinTable_ds.research();
+      #        throw error("@FJL282");
+      #    }
+      #
+      #    row = 6;
+      #
+      #    do
+      #    {
+      #        try
+      #        {
+      #            row++;
+      #
+      #            // Getting Date value form Excel Row wise and assigning as str
+      #            itemId = "";
+      #            unitId = "";
+      #            errorLogtxt = "";
+      #
+      #            itemId = COMVariant2Str(cells.item(row,1).value());
+      #            wkItemId = itemId;
+      #
+      #            // ValidateCheck
+      #            validateResult = #OK;
+      #            if(!InventTable::exist(itemId))
+      #            {
+      #                validateResult = #NG;
+      #                errorLogtxt = strFmt("@FJL285", itemId);
+      #                infolog.add(Exception::Warning, errorLogtxt);
+      #                infolog.add(Exception::Warning, strfmt("@NTT53", row));
+      #            }
+      #            else
+      #            {
+      #                unitId = inventTableModule::find(itemId, ModuleInventPurchSales::Sales).UnitId;
+      #                if(unitId == "")
+      #                {
+      #                    validateResult = #NG;
+      #                    errorLogtxt = strFmt("@FJL286", itemId);
+      #                    infolog.add(Exception::Warning, errorLogtxt);
+      #                    infolog.add(Exception::Warning, strfmt("@NTT53", row));
+      #                }
+      #            }
+      #            if (validateResult == #NG)
+      #            {
+      #                allValidateResult = #NG;
+      #            }
+      #        }
+      #        catch
+      #        {
+      #            Error(strfmt("@NTT53", row));
+      #        }
+      #
+      #        type = cells.item(row + 1, 1).value().variantType();
+      #
+      #    } while (type!= COMVariantType::VT_EMPTY);
+      #
+      #    if (allValidateResult != #NG)
+      #    {
+      #
+      #        row = 6;
+      #
+      #        do
+      #        {
+      #            try
+      #            {
+      #                row++;
+      #
+      #                // Getting Date value form Excel Row wise and assigning as str
+      #                itemId = "";
+      #                unitId = "";
+      #
+      #                itemId = COMVariant2Str(cells.item(row,1).value());
+      #                wkItemId = itemId;
+      #
+      #                unitId = inventTableModule::find(itemId, ModuleInventPurchSales::Sales).UnitId;
+      #
+      #                currentDateValue = tgtDateValue;
+      #
+      #                for(range = 1; range<=5; range+=1)
+      #                {
+      #                    currentDateValue = nextMth(currentDateValue);
+      #                    startDateValue = currentDateValue;
+      #                    endDatevalue = endmth(startDateValue);
+      #                    salesQty = str2num(COMVariant2Str(cells.item(row, 1 + range).value()));
+      #
+      #                    qty  = salesQty;
+      #                    addQty = 0;
+      #                    remainQty = 0;
+      #                    calendarId = CustParameters::find().NTT_CalendarId;
+      #                    select count(RecId) from workCalendarDate where workCalendarDate.CalendarId == calendarId
+      #                                    && workCalendarDate.ClosedForPickup == NoYes::No
+      #                                    && workCalendarDate.WorkTimeControl == WorkTimeControl::Open
+      #                                    && workCalendarDate.TransDate >= startDatevalue
+      #                                    && workCalendarDate.TransDate <= endDateValue;
+      #                    counter = int642int(workCalendarDate.RecId);
+      #
+      #                    if(counter != 0)
+      #                    {
+      #                        if(qty > 0)
+      #                        {
+      #                            remainQty = (qty - (RoundDown(qty / counter, 1) * counter));
+      #                        }
+      #                        else
+      #                        {
+      #                            remainQty = (qty - (RoundUp(qty / counter, 1) * counter));
+      #                        }
+      #                    }
+      #                    remainFlg = false;
+      #
+      #                    while(startDatevalue <= endDatevalue)
+      #                    {
+      #                        select workCalendarDateHoliday where workCalendarDateHoliday.CalendarId == calendarId
+      #                                && workCalendarDateHoliday.ClosedForPickup == NoYes::No
+      #                                && workCalendarDateHoliday.WorkTimeControl == WorkTimeControl::Open
+      #                                && workCalendarDateHoliday.TransDate == startDatevalue;
+      #                        oyakItemName = "";
+      #                        oyakCustName = "";
+      #                        select validTimeState(startDatevalue, endDatevalue) oyakTable
+      #                        where oyakTable.CustItemId == oyakItemName
+      #                        && oyakTable.CustAccount == oyakCustName;
+      #
+      #                        if(workCalendarDateHoliday)
+      #                        {
+      #                            if(qty > 0)
+      #                            {
+      #                                perDayQty = RoundDown(qty/counter, 1);
+      #                            }
+      #                            else
+      #                            {
+      #                                perDayQty = RoundUp(qty/counter, 1);
+      #                            }
+      #                            //perDayQty                           = RoundDown(qty/counter, 1);
+      #                            //addQty                             += round(perDayQty,1);
+      #                            //remainQty                           = qty - addQty;
+      #                            if(remainFlg == false)
+      #                            {
+      #                                tmpDataTable.StartDate              = startDatevalue;
+      #                                tmpDataTable.CustAccountId          = "";
+      #                                tmpDataTable.CustItemCode           = "";
+      #                                tmpDataTable.CustItemDescription    = "";
+      #                                tmpDataTable.ItemId                 = wkItemId;
+      #                                tmpDataTable.EndDate                = startDatevalue;
+      #                                tmpDataTable.SalesQty               = round(perDayQty,1) + remainQty;
+      #                                tmpDataTable.SalesUnitId            = unitId;
+      #
+      #                                tmpDataTable.UserId                 = curUserId();
+      #                                tmpDataTable.UserSessionId          = sessionId();
+      #                                tmpDataTable.insert();
+      #                                inserted = true;
+      #                                remainFlg = true;
+      #                            }
+      #                            else
+      #                            {
+      #                                tmpDataTable.StartDate              = startDatevalue;
+      #                                tmpDataTable.CustAccountId          = "";
+      #                                tmpDataTable.CustItemCode           = "";
+      #                                tmpDataTable.CustItemDescription    = "";
+      #                                tmpDataTable.ItemId                 = wkItemId;
+      #                                tmpDataTable.EndDate                = startDatevalue;
+      #                                tmpDataTable.SalesQty               = round(perDayQty,1);
+      #                                tmpDataTable.SalesUnitId            = unitId;
+      #
+      #                                tmpDataTable.UserId                 = curUserId();
+      #                                tmpDataTable.UserSessionId          = sessionId();
+      #                                tmpDataTable.insert();
+      #                                inserted = true;
+      #                            }
+      #                        }
+      #                        startDatevalue++;
+      #                    }
+      #
+      #                    ttsBegin;
+      #                    while select forUpdate tmpDataTableUpdate
+      #                        where tmpDataTableUpdate.ItemId        == wkItemId
+      #                        &&    tmpDataTableUpdate.CustAccountId == ''
+      #                        &&    tmpDataTableUpdate.CustItemCode  == ''
+      #                        &&    tmpDataTableUpdate.UserId == curUserId()
+      #                        &&    tmpDataTableUpdate.UserSessionId == sessionId()
+      #                    {
+      #                        //tmpDataTableUpdate.Error      = validateResult;
+      #                        tmpDataTableUpdate.IsValidate = NoYes::Yes;
+      #                        //tmpDataTableUpdate.Log        = errorLogtxt;
+      #                        tmpDataTableUpdate.update();
+      #                    }
+      #                    ttsCommit;
+      #                }
+      #            }
+      #            catch
+      #            {
+      #                Error(strfmt("@NTT53", row));
+      #                allValidateResult = #NG;
+      #            }
+      #
+      #            type = cells.item(row + 1, 1).value().variantType();
+      #
+      #        } while (type!= COMVariantType::VT_EMPTY);
+      #    }
+      #
+      #    if(inserted)
+      #        info(strfmt("@NTT52"));
+      #    NTT_TmpForeCastIntegratinTable_ds.refresh();
+      #    NTT_TmpForeCastIntegratinTable_ds.research();
+      #    select tmpDataTableCheck;
+      #
+      #    if (tmpDataTableCheck.RecId && allValidateResult != #NG)
+      #    {
+      #        TransferToForecast.enabled(true);
+      #    }
+      #    else
+      #    {
+      #        TransferToForecast.enabled(false);
+      #    }
+      #
+      #    workbooks.close();
+      #}
+    ENDSOURCE
+    SOURCE #FJ_ReSetTransferRange
+      #public void FJ_ReSetTransferRange()
+      #{
+      #    str  startDate, endDate;
+      #    Date startDateValue, endDateValue;
+      #
+      #    if(!isInteger(targetYear.text()) || strLen(targetYear.text()) != 4)
+      #    {
+      #        TargetRange.text("@FJL264");
+      #        //TransferBtn.enabled(false);
+      #        return;
+      #    }
+      #    else if(!isInteger(TargetMonth.text()) || (str2int(TargetMonth.text()) > 12 || str2int(TargetMonth.text()) <= 0))
+      #    {
+      #        TargetRange.text("@FJL264");
+      #        //TransferBtn.enabled(false);
+      #        return;
+      #    }
+      #    else if(!isInteger(TargetTerm.text()))
+      #    {
+      #        TargetRange.text("@FJL264");
+      #        //TransferBtn.enabled(false);
+      #        return;
+      #    }
+      #    else
+      #    {
+      #        startDate = targetYear.text() + "/" + TargetMonth.text() + "/1";
+      #        startDateValue = str2Date(startDate, 321);
+      #
+      #        endDatevalue = endmth(dateMthFwd(startDateValue, str2int(TargetTerm.text())));
+      #
+      #        TargetRange.text(date2str(startDateValue, 123, 2, DateSeparator::Slash, 2, DateSeparator::Slash, 4) + "～" + date2str(endDatevalue, 123, 2, DateSeparator::Slash, 2, DateSeparator::Slash, 4));
+      #
+      #        //TransferBtn.enabled(true);
+      #    }
+      #}
+    ENDSOURCE
+    SOURCE #FJ_TransferToForecastSales
+      #public void FJ_TransferToForecastSales()
+      #{
+      #    ForecastSales           castSales;
+      #    FJ_ForecastSalesBackUp  castSalesBackUp, castSalesBackUpRecVer;
+      #
+      #    str  fromDate;
+      #    Date fromDateValue, toDateValue;
+      #
+      #    fromDate = targetYear.text() + "/" + TargetMonth.text() + "/1";
+      #    fromDateValue = str2Date(fromDate, 321);
+      #    toDateValue = endmth(dateMthFwd(fromDateValue, str2int(TargetTerm.text())));
+      #
+      #    delete_from castSales;
+      #
+      #    while select ITEMID, StartDate, CustAccountId, CustItemId, maxOf(VersionNum) from castSalesBackUpRecVer
+      #            group by ITEMID, StartDate, CustAccountId, CustItemId
+      #            where castSalesBackUpRecVer.StartDate >= fromDateValue
+      #            &&    castSalesBackUpRecVer.EndDate   <= toDateValue
+      #    {
+      #        while select castSalesBackUp
+      #                where castSalesBackUp.ITEMID        == castSalesBackUpRecVer.ITEMID
+      #                &&    castSalesBackUp.StartDate     == castSalesBackUpRecVer.StartDate
+      #                &&    castSalesBackUp.CustAccountId == castSalesBackUpRecVer.CustAccountId
+      #                &&    castSalesBackUp.CustItemId    == castSalesBackUpRecVer.CustItemId
+      #                &&    castSalesBackUp.VersionNum    == castSalesBackUpRecVer.VersionNum
+      #        {
+      #            castSales.ITEMID = castSalesBackUp.ITEMID;
+      #            castSales.STARTDATE = castSalesBackUp.StartDate;
+      #            castSales.ENDDATE = castSalesBackUp.EndDate;
+      #            castSales.FREQCODE = castSalesBackUp.FreqCode;
+      #            castSales.ACTIVE = castSalesBackUp.Active;
+      #            castSales.INVENTQTY = castSalesBackUp.InventQty;
+      #            castSales.SALESPRICE = castSalesBackUp.SalesPrice;
+      #            castSales.DISCPERCENT = castSalesBackUp.DiscPercent;
+      #            castSales.COMMENT = castSalesBackUp.Comment;
+      #            castSales.CUSTGROUPID = castSalesBackUp.CustGroupId;
+      #            castSales.ITEMGROUPID = castSalesBackUp.ItemGroupId;
+      #            castSales.CUSTACCOUNTID = castSalesBackUp.CustAccountId;
+      #            castSales.KEYID = castSalesBackUp.KeyId;
+      #            castSales.CURRENCY = castSalesBackUp.Currency;
+      #            castSales.EXPANDID = castSalesBackUp.ExpandId;
+      #            castSales.REPORT = castSalesBackUp.Report;
+      #            castSales.SALESQTY = castSalesBackUp.SalesQty;
+      #            castSales.SALESUNITID = castSalesBackUp.SalesUnitId;
+      #            castSales.SALESMARKUP = castSalesBackUp.SalesMarkup;
+      #            castSales.DISCAMOUNT = castSalesBackUp.DiscAmount;
+      #            castSales.PRICEUNIT = castSalesBackUp.PriceUnit;
+      #            castSales.COSTPRICE = castSalesBackUp.CostPrice;
+      #            castSales.TAXITEMGROUPID = castSalesBackUp.TaxItemGroupId;
+      #            castSales.COV = castSalesBackUp.Cov;
+      #            castSales.COVSTATUS = castSalesBackUp.CovStatus;
+      #            castSales.ITEMALLOCATEID = castSalesBackUp.ItemAllocateId;
+      #            castSales.TAXGROUPID = castSalesBackUp.TaxGroupId;
+      #            castSales.FREQ = castSalesBackUp.Freq;
+      #            castSales.AMOUNT = castSalesBackUp.Amount;
+      #            castSales.MODELID = castSalesBackUp.ModelId;
+      #            castSales.ALLOCATEMETHOD = castSalesBackUp.AllocateMethod;
+      #            castSales.ITEMBOMID = castSalesBackUp.ItemBOMId;
+      #            castSales.ITEMROUTEID = castSalesBackUp.ItemRouteId;
+      #            castSales.DEFAULTDIMENSION = castSalesBackUp.DefaultDimension;
+      #            castSales.PROJID = castSalesBackUp.ProjId;
+      #            castSales.PROJCATEGORYID = castSalesBackUp.ProjCategoryId;
+      #            castSales.PROJLINEPROPERTYID = castSalesBackUp.ProjLinePropertyId;
+      #            castSales.INVENTDIMID = castSalesBackUp.InventDimId;
+      #            castSales.PROJTRANSID = castSalesBackUp.ProjTransId;
+      #            castSales.PROJFORECASTSALESPAYMDATE = castSalesBackUp.ProjForecastSalesPaymDate;
+      #            castSales.PROJFORECASTCOSTPAYMDATE = castSalesBackUp.ProjForecastCostPaymDate;
+      #            castSales.PROJFORECASTINVOICEDATE = castSalesBackUp.ProjForecastInvoiceDate;
+      #            castSales.PROJFORECASTELIMINATIONDATE = castSalesBackUp.ProjForecastEliminationDate;
+      #            castSales.ACTIVITYNUMBER = castSalesBackUp.ActivityNumber;
+      #            castSales.PROJFORECASTBUDGETTYPE = castSalesBackUp.ProjForecastBudgetType;
+      #            castSales.PROJFUNDINGSOURCE = castSalesBackUp.ProjFundingSource;
+      #            castSales.PSAREFPURCHLINE = castSalesBackUp.PSARefPurchLine;
+      #            castSales.PDSCWQTY = castSalesBackUp.PdsCWQty;
+      #            castSales.PDSCWUNITID = castSalesBackUp.PdsCWUnitId;
+      #            castSales.NTT_SALESSIMULATIONID = castSalesBackUp.NTT_SalesSimulationId;
+      #            castSales.CUSTITEMID = castSalesBackUp.CustItemId;
+      #            //castSales.MODIFIEDBY = castSalesBackUp.modifiedBy;
+      #
+      #            castSales.insert();
+      #        }
+      #    }
+      #}
+    ENDSOURCE
+    SOURCE #init
+      #public void init()
+      #{
+      #;
+      #    //if (!element.args().caller())
+      #   //     throw error(strfmt("@SYS25516", element.name()));
+      #
+      #   // foreCastIntegrations =  element.args().caller().runbase();
+      #
+      #    super();
+      #
+      #    //20170711 v1.1 add start FJ緒方
+      #    //一時テーブルの初期化
+      #    delete_from NTT_TmpForeCastIntegratinTable
+      #        where NTT_TmpForeCastIntegratinTable.UserId == curUserId();
+      #
+      #    //検索条件の初期設定
+      #    this.FJ_initSearchConditions();
+      #
+      #    //メニューの初期設定
+      #    NewRecord.visible(false);
+      #    DeleteRecord.visible(false);
+      #    RefreshList.visible(false);
+      #    RecordValidation.visible(false);
+      #    TransferToForecast.visible(true);
+      #    TransferToForecast.enabled(false);
+      #
+      #    //ボタン制御
+      #    UploadBtn.enabled(true);
+      #    //20170711 v1.1 add end   FJ緒方
+      #}
+    ENDSOURCE
+    SOURCE #readImportFile
+      #public void readImportFile()
+      #{
+      #    SysExcelApplication             application;
+      #    SysExcelWorkbooks               workbooks;
+      #    SysExcelWorkbook                workbook;
+      #    SysExcelWorksheets              worksheets;
+      #    SysExcelWorksheet               worksheet;
+      #    SysExcelCells                   cells;
+      #    COMVariantType                  type;
+      #
+      #    str                             custId, custItemId, custItemName, itemId, salesQty, salesUnit;
+      #    str                             startDate, endDate;
+      #    int                             row = 0, counter;
+      #    real                            qty, perDayQty, remainQty, addQty;
+      #    CalendarId                      calendarId;
+      #    boolean                         inserted;
+      #    Date                            startDateValue, endDateValue;
+      #    //20170711 v1.1 add start FJ緒方
+      #    boolean                         remainFlg = false;
+      #    boolean                         formatFlg = false;
+      #    str                             allValidateResult;
+      #
+      #    str                             validateResult;
+      #    LogText                         errorLogtxt;
+      #
+      #    CustAccount                     wkCustId;
+      #    Name                            wkCustItemId;
+      #
+      #    boolean                         retCust = true, retItem = true, retCustItem = true, retCustName = true, retUOM = true;
+      #
+      #    #define.OK("OK")
+      #    #define.NG("NG")
+      #
+      #    NTT_TmpForeCastIntegratinTable  tmpDataTableUpdate,tmpDataTableCheck;
+      #
+      #    //20170711 v1.1 add end   FJ緒方
+      #
+      #    #AviFiles
+      #
+      #    str COMVariant2Str(COMVariant _cv,
+      #                       int _decimals = 1,
+      #                       int _characters = 0,
+      #                       int _separator1 = 0,
+      #                       int _separator2 = 0)
+      #    {
+      #        switch(_cv.variantType())
+      #        {
+      #            case COMVariantType::VT_BSTR:
+      #                return _cv.bStr();
+      #
+      #            case COMVariantType::VT_R4:
+      #                return num2str(_cv.float(),
+      #                                _characters,
+      #                                _decimals,
+      #                                _separator1,
+      #                                _separator2);
+      #
+      #            case COMVariantType::VT_R8:
+      #                return num2str(_cv.double(),
+      #                                _characters,
+      #                                _decimals,
+      #                                _separator1,
+      #                                _separator2);
+      #
+      #            case COMVariantType::VT_DECIMAL:
+      #                return num2str(_cv.decimal(),
+      #                                _characters,
+      #                                _decimals,
+      #                                _separator1,
+      #                                _separator2);
+      #
+      #            case COMVariantType::VT_DATE:
+      #                return date2str(_cv.date(), 123, 2, 1, 2, 1, 4);
+      #
+      #            case COMVariantType::VT_EMPTY:
+      #                return "";
+      #
+      #            default:
+      #                throw error(strfmt("@SYS26908",
+      #                                    _cv.variantType()));
+      #
+      #        }
+      #
+      #        return "";
+      #    }
+      #    ;
+      #
+      #    dialog = new Dialog("@NTT107");
+      #    dialogFilename = dialog.addField(extendedTypeStr(FilenameOpen));
+      #    dialog.filenameLookupFilter(["@SYS28576",#XLS, "@SYS28576",#XLSX]);
+      #    dialog.filenameLookupTitle(strFmt("@NTT108"));
+      #    dialog.caption("@NTT107");
+      #    dialogFilename.value(filename);
+      #    if(!dialog.run())
+      #    return;
+      #    filename            =   dialogFilename.value();
+      #
+      #
+      #    //filename = dialogFilename.value();
+      #    application = SysExcelApplication::construct();
+      #    workbooks = application.workbooks();
+      #    inserted = false;
+      #
+      #    //20170717 v1.1 add start FJ緒方
+      #    delete_from NTT_TmpForeCastIntegratinTable
+      #            where NTT_TmpForeCastIntegratinTable.UserId == curUserId();
+      #    //20170717 v1.1 add end   FJ緒方
+      #
+      #    try
+      #    {
+      #        workbooks.open(filename);
+      #    }
+      #
+      #    catch (Exception::Error)
+      #    {
+      #        TransferToForecast.enabled(false);
+      #        NTT_TmpForeCastIntegratinTable_ds.refresh();
+      #        NTT_TmpForeCastIntegratinTable_ds.research();
+      #        throw error("@SYS19358");
+      #    }
+      #
+      #    workbook    = workbooks.item(1);
+      #    worksheets  = workbook.worksheets();
+      #    worksheet   = worksheets.itemFromNum(1);
+      #    cells       = worksheet.cells();
+      #
+      #    //20170713 v1.1 add start FJ緒方
+      #    if(formatFlg == false && COMVariant2Str(cells.item(1,1).value()) != "@FJL269") { formatFlg = true; }
+      #    if(formatFlg == false && COMVariant2Str(cells.item(1,2).value()) != "@FJL270") { formatFlg = true; }
+      #    if(formatFlg == false && COMVariant2Str(cells.item(1,3).value()) != "@FJL271") { formatFlg = true; }
+      #    if(formatFlg == false && COMVariant2Str(cells.item(1,4).value()) != "@FJL272") { formatFlg = true; }
+      #    if(formatFlg == false && COMVariant2Str(cells.item(1,5).value()) != "@FJL273") { formatFlg = true; }
+      #    if(formatFlg == false && COMVariant2Str(cells.item(1,6).value()) != "@FJL274") { formatFlg = true; }
+      #    if(formatFlg == false && COMVariant2Str(cells.item(1,7).value()) != "@FJL275") { formatFlg = true; }
+      #
+      #    if(formatFlg == true)
+      #    {
+      #        workbooks.close();
+      #        TransferToForecast.enabled(false);
+      #        NTT_TmpForeCastIntegratinTable_ds.refresh();
+      #        NTT_TmpForeCastIntegratinTable_ds.research();
+      #        throw error("@FJL267");
+      #    }
+      #    //20170713 v1.1 add end   FJ緒方
+      #
+      #   // ttsBegin;
+      #    do
+      #    {
+      #        try
+      #        {
+      #            row++;
+      #
+      #            // Getting Date value form Excel Row wise and assigning as str
+      #
+      #            startDate = COMVariant2Str(cells.item(row,1).value());
+      #            //  Converting String to Date
+      #            startDatevalue = str2Date(startDate,123);
+      #            custId          = COMVariant2Str(cells.item(row,2).value());
+      #            custItemId      = COMVariant2Str(cells.item(row,3).value());
+      #            custItemName    = COMVariant2Str(cells.item(row,4).value());
+      #            endDate         = COMVariant2Str(cells.item(row,5).value());
+      #            salesQty        = COMVariant2Str(cells.item(row,6).value());
+      #            salesUnit       = COMVariant2Str(cells.item(row,7).value());
+      #
+      #            endDatevalue = str2Date(endDate,123);
+      #            qty  = str2num(salesQty);
+      #            addQty = 0;
+      #            remainQty = 0;
+      #            calendarId = CustParameters::find().NTT_CalendarId;
+      #            select count(RecId) from workCalendarDate where workCalendarDate.CalendarId == calendarId
+      #                            && workCalendarDate.ClosedForPickup == NoYes::No
+      #                            && workCalendarDate.WorkTimeControl == WorkTimeControl::Open
+      #                            && workCalendarDate.TransDate >= startDatevalue
+      #                            && workCalendarDate.TransDate <= endDateValue;
+      #            counter = int642int(workCalendarDate.RecId);
+      #
+      #            //20170711 v1.1 add start FJ緒方
+      #            if(counter != 0)
+      #            {
+      #                if(qty > 0)
+      #                {
+      #                    remainQty = (qty - (RoundDown(qty / counter, 1) * counter));
+      #                }
+      #                else
+      #                {
+      #                    remainQty = (qty - (RoundUp(qty / counter, 1) * counter));
+      #                }
+      #            }
+      #            remainFlg = false;
+      #            //20170711 v1.1 add end   FJ緒方
+      #
+      #            if (row > 1)
+      #            {
+      #
+      #                //20170714 v1.1 add start FJ緒方
+      #                validateResult = #OK;
+      #                errorLogtxt = "";
+      #
+      #                if(startDatevalue > endDatevalue)
+      #                {
+      #                    validateResult = #NG;
+      #                    if(errorLogtxt == "")
+      #                    {
+      #                        errorLogtxt = strfmt("Start date is greater than end date");
+      #                        infolog.add(Exception::Warning, errorLogtxt);
+      #                        infolog.add(Exception::Warning, strfmt("@NTT53", row));
+      #                    }
+      #                }
+      #                else
+      #                {
+      #                    if(!CustTable::exist(custId))
+      #                    {
+      #                        retCust = retCust & checkFailed(strFmt("@NTT57", custId));
+      #                        if(errorLogtxt == "") { errorLogtxt = strFmt("@NTT57", custId); }
+      #                    }
+      #                    if(!NTT_CustInventOyakTable::existUOM(custId, custItemId, startDatevalue, endDatevalue, salesUnit))
+      #                    {
+      #                        retUOM = retUOM & checkFailed(strFmt("@NTT1008", salesUnit, custId, custItemId));
+      #                        if(errorLogtxt == "") { errorLogtxt = strFmt("@NTT1008", salesUnit, custId, custItemId); }
+      #                    }
+      #                    if(!NTT_CustInventOyakTable::exist(custId, custItemId, startDatevalue, endDatevalue))
+      #                    {
+      #                        retCustItem = retCustItem & checkFailed(strFmt("@NTT58", custItemId, custId));
+      #                        if(errorLogtxt == "") { errorLogtxt = strFmt("@NTT58", custItemId, custId); }
+      #                    }
+      #                    if(!NTT_CustInventOyakTable::exist(custId, custItemId, startDatevalue, endDatevalue))
+      #                    {
+      #                        retCustItem = retCustItem & checkFailed(strFmt("@NTT991", custId, custItemId));
+      #                        if(errorLogtxt == "") { errorLogtxt = strFmt("@NTT991", custId, custItemId); }
+      #                    }
+      #                    if(retCust && retItem && retCustItem && retUOM)
+      #                    {
+      #                        validateResult = #OK;
+      #                    }
+      #                    else
+      #                    {
+      #                        infolog.add(Exception::Warning, strfmt("@NTT53", row));
+      #                        validateResult = #NG;
+      #                    }
+      #                }
+      #                if (validateResult == #NG)
+      #                {
+      #                    allValidateResult = #NG;
+      #                }
+      #                retCust     = true;
+      #                retItem     = true;
+      #                retCustItem = true;
+      #                retCustName = true;
+      #                retUOM      = true;
+      #            }
+      #        }
+      #        catch
+      #        {
+      #            Error(strfmt("@NTT53", row));
+      #        }
+      #
+      #        type = cells.item(row + 1, 1).value().variantType();
+      #
+      #    } while (type!= COMVariantType::VT_EMPTY);
+      #    if (allValidateResult != #NG)
+      #    {
+      #        row = 0;
+      #        do
+      #        {
+      #            try
+      #            {
+      #                row++;
+      #
+      #                // Getting Date value form Excel Row wise and assigning as str
+      #
+      #                startDate = COMVariant2Str(cells.item(row,1).value());
+      #                //  Converting String to Date
+      #                startDatevalue = str2Date(startDate,123);
+      #                custId          = COMVariant2Str(cells.item(row,2).value());
+      #                custItemId      = COMVariant2Str(cells.item(row,3).value());
+      #                custItemName    = COMVariant2Str(cells.item(row,4).value());
+      #                endDate         = COMVariant2Str(cells.item(row,5).value());
+      #                salesQty        = COMVariant2Str(cells.item(row,6).value());
+      #                salesUnit       = COMVariant2Str(cells.item(row,7).value());
+      #
+      #                endDatevalue = str2Date(endDate,123);
+      #                qty  = str2num(salesQty);
+      #                addQty = 0;
+      #                remainQty = 0;
+      #                calendarId = CustParameters::find().NTT_CalendarId;
+      #                select count(RecId) from workCalendarDate where workCalendarDate.CalendarId == calendarId
+      #                                && workCalendarDate.ClosedForPickup == NoYes::No
+      #                                && workCalendarDate.WorkTimeControl == WorkTimeControl::Open
+      #                                && workCalendarDate.TransDate >= startDatevalue
+      #                                && workCalendarDate.TransDate <= endDateValue;
+      #                counter = int642int(workCalendarDate.RecId);
+      #
+      #                //20170711 v1.1 add start FJ緒方
+      #                if(counter != 0)
+      #                {
+      #                    if(qty > 0)
+      #                    {
+      #                        remainQty = (qty - (RoundDown(qty / counter, 1) * counter));
+      #                    }
+      #                    else
+      #                    {
+      #                        remainQty = (qty - (RoundUp(qty / counter, 1) * counter));
+      #                    }
+      #                }
+      #                remainFlg = false;
+      #                //20170714 v1.1 add end   FJ緒方
+      #
+      #                if (row > 1)
+      #                {
+      #
+      #                    while(startDatevalue <= endDatevalue)
+      #                    {
+      #                        select workCalendarDateHoliday where workCalendarDateHoliday.CalendarId == calendarId
+      #                                && workCalendarDateHoliday.ClosedForPickup == NoYes::No
+      #                                && workCalendarDateHoliday.WorkTimeControl == WorkTimeControl::Open
+      #                                && workCalendarDateHoliday.TransDate == startDatevalue;
+      #                        oyakItemName = custItemId;
+      #                        oyakCustName = custId;
+      #                        select validTimeState(startDatevalue, endDatevalue) oyakTable
+      #                        where oyakTable.CustItemId == oyakItemName
+      #                        && oyakTable.CustAccount == oyakCustName;
+      #
+      #                        if(workCalendarDateHoliday)
+      #                        {
+      #                            //20170711 v1.1 del start FJ緒方
+      #                            //perDayQty                           = RoundDown(qty/counter, 1);
+      #                            if(qty > 0)
+      #                            {
+      #                                perDayQty = RoundDown(qty/counter, 1);
+      #                            }
+      #                            else
+      #                            {
+      #                                perDayQty = RoundUp(qty/counter, 1);
+      #                            }
+      #
+      #                            //addQty                             += round(perDayQty,1);
+      #                            //remainQty                           = qty - addQty;
+      #                            //if(startDatevalue == endDatevalue)
+      #                            //{
+      #                            //20170711 v1.1 del end   FJ緒方
+      #                            if(remainFlg == false)
+      #                            {
+      #                                tmpDataTable.StartDate              = startDatevalue;
+      #                                tmpDataTable.CustAccountId          = custId;
+      #                                tmpDataTable.CustItemCode           = custItemId;
+      #                                //20170708 v1.1 add start FJ緒方
+      #                                //tmpDataTable.CustItemDescription    = custItemName;
+      #                                tmpDataTable.CustItemDescription    = oyakTable.CustItemName;
+      #                                tmpDataTable.ItemId                 = oyakTable.ItemId;
+      #                                //20170708 v1.1 add end   FJ緒方
+      #                                tmpDataTable.EndDate                = startDatevalue;
+      #                                tmpDataTable.SalesQty               = round(perDayQty,1) + remainQty;
+      #                                tmpDataTable.SalesUnitId            = oyakTable.SalesUnit;
+      #
+      #                                tmpDataTable.UserId                 = curUserId();
+      #                                tmpDataTable.UserSessionId          = sessionId();
+      #                                tmpDataTable.insert();
+      #                                inserted = true;
+      #                                //20170711 v1.1 add start FJ緒方
+      #                                remainFlg = true;
+      #                                //20170711 v1.1 add end   FJ緒方
+      #                            }
+      #                            else
+      #                            {
+      #                                tmpDataTable.StartDate              = startDatevalue;
+      #                                tmpDataTable.CustAccountId          = custId;
+      #                                tmpDataTable.CustItemCode           = custItemId;
+      #                                //20170708 v1.1 add start FJ緒方
+      #                                //tmpDataTable.CustItemDescription    = custItemName;
+      #                                tmpDataTable.CustItemDescription    = oyakTable.CustItemName;
+      #                                tmpDataTable.ItemId                 = oyakTable.ItemId;
+      #                                //20170708 v1.1 add end   FJ緒方
+      #                                tmpDataTable.EndDate                = startDatevalue;
+      #                                tmpDataTable.SalesQty               = round(perDayQty,1);
+      #                                tmpDataTable.SalesUnitId            = oyakTable.SalesUnit;
+      #
+      #                                tmpDataTable.UserId                 = curUserId();
+      #                                tmpDataTable.UserSessionId          = sessionId();
+      #                                tmpDataTable.insert();
+      #                                inserted = true;
+      #                            }
+      #                        }
+      #                        //20170331 v1.1 del start FJ緒方
+      #                        //select WorkCalendarForMonthEndHoliday where WorkCalendarForMonthEndHoliday.CalendarId == calendarId
+      #                        //        && WorkCalendarForMonthEndHoliday.ClosedForPickup == NoYes::Yes
+      #                        //        && WorkCalendarForMonthEndHoliday.WorkTimeControl == WorkTimeControl::Closed
+      #                        //        && WorkCalendarForMonthEndHoliday.TransDate == startDatevalue;
+      #                        //if(WorkCalendarForMonthEndHoliday && startDatevalue == endDatevalue)
+      #                        //20170331 v1.1 del end FJ緒方
+      #                        //20170711 v1.1 del start FJ緒方
+      #                        /*
+      #                        if(startDatevalue == endDatevalue)
+      #                        {
+      #                            select WorkCalendarForMonthEndHoliday where WorkCalendarForMonthEndHoliday.CalendarId == calendarId
+      #                                && WorkCalendarForMonthEndHoliday.ClosedForPickup == NoYes::Yes
+      #                                && WorkCalendarForMonthEndHoliday.WorkTimeControl == WorkTimeControl::Closed
+      #                                && WorkCalendarForMonthEndHoliday.TransDate == startDatevalue;
+      #                            if(WorkCalendarForMonthEndHoliday)
+      #                            {
+      #                                select forUpdate firstOnly reverse flagTable;
+      #                                ttsBegin;
+      #                                flagTable.SalesQty += remainQty;
+      #                                flagTable.update();
+      #                                ttsCommit;
+      #                            }
+      #                        }
+      #                        */
+      #                        //20170711 v1.1 del end FJ緒方
+      #                        startDatevalue++;
+      #                    }
+      #
+      #                    //20170714 v1.1 add start FJ緒方
+      #                    wkCustId = custId;
+      #                    wkCustItemId = custItemId;
+      #                    ttsBegin;
+      #                    while select forUpdate tmpDataTableUpdate
+      #                        where tmpDataTableUpdate.CustAccountId == wkCustId
+      #                        &&    tmpDataTableUpdate.CustItemCode  == wkCustItemId
+      #                        &&    tmpDataTableUpdate.UserId == curUserId()
+      #                        &&    tmpDataTableUpdate.UserSessionId == sessionId()
+      #                    {
+      #                        //tmpDataTableUpdate.Error      = validateResult;
+      #                        tmpDataTableUpdate.IsValidate = NoYes::Yes;
+      #                        //tmpDataTableUpdate.Log        = errorLogtxt;
+      #                        tmpDataTableUpdate.update();
+      #                    }
+      #                    ttsCommit;
+      #                    //20170714 v1.1 add end   FJ緒方
+      #                }
+      #            }
+      #            catch
+      #            {
+      #                Error(strfmt("@NTT53", row));
+      #                allValidateResult = #NG;
+      #            }
+      #
+      #            type = cells.item(row + 1, 1).value().variantType();
+      #
+      #        } while (type!= COMVariantType::VT_EMPTY);
+      #    }
+      #
+      #   // ttscommit;
+      #    if(inserted)
+      #        info(strfmt("@NTT52"));
+      # //   application.quit();
+      #    NTT_TmpForeCastIntegratinTable_ds.refresh();
+      #    NTT_TmpForeCastIntegratinTable_ds.research();
+      #
+      #    //20170714 v1.1 add start FJ緒方
+      #    select tmpDataTableCheck;
+      #
+      #    if (tmpDataTableCheck.RecId && allValidateResult != #NG)
+      #    {
+      #        TransferToForecast.enabled(true);
+      #    }
+      #    else
+      #    {
+      #        TransferToForecast.enabled(false);
+      #    }
+      #    //20170714 v1.1 add end   FJ緒方
+      #
+      #    //20170708 v1.1 add start FJ緒方
+      #    workbooks.close();
+      #    //20170708 v1.1 add end   FJ緒方
+      #}
+    ENDSOURCE
+    SOURCE #run
+      #public void run()
+      #{
+      #    Imagelist list = new Imagelist( Imagelist::smallIconWidth(), Imagelist::smallIconHeight());
+      #    ;
+      #
+      #    list.add( new Image(1030));
+      #    //list.add( new Image(1031));
+      #    ErrorExist.imageList( list );
+      #
+      #    super();
+      #}
+    ENDSOURCE
+  ENDMETHODS
+  OBJECTBANK
+    PROPERTIES
+    ENDPROPERTIES
+    
+    DATASOURCE
+      OBJECTPOOL
+        PROPERTIES
+          Name                #NTT_TmpForeCastIntegratinTable
+          Table               #NTT_TmpForeCastIntegratinTable
+          AllowEdit           #No
+          AllowCreate         #No
+          AllowDelete         #No
+          InsertIfEmpty       #No
+        ENDPROPERTIES
+        
+        FIELDLIST
+          DATAFIELD CustItemCode
+            PROPERTIES
+            ENDPROPERTIES
+            
+            METHODS
+              SOURCE #modified
+                #public void modified()
+                #{
+                #    NTT_CustInventOyakTable     oyakoTable;
+                #    FromDate                    fromdate;
+                #    ToDate                      todate;
+                #
+                #    fromdate = NTT_TmpForeCastIntegratinTable.StartDate;
+                #    todate = NTT_TmpForeCastIntegratinTable.EndDate;
+                #    select validTimeState(fromdate) oyakoTable
+                #    where oyakoTable.CustAccount == NTT_TmpForeCastIntegratinTable.CustAccountId
+                #    && oyakoTable.CustItemId == NTT_TmpForeCastIntegratinTable.CustItemCode;
+                #
+                #    NTT_TmpForeCastIntegratinTable.SalesUnitId = oyakoTable.SalesUnit;
+                #    NTT_TmpForeCastIntegratinTable.CustItemDescription = oyakoTable.CustItemName;
+                #
+                #
+                #    super();
+                #
+                #}
+              ENDSOURCE
+            ENDMETHODS
+          ENDDATAFIELD
+          
+          DATAFIELD EndDate
+            PROPERTIES
+              Mandatory           #Yes
+            ENDPROPERTIES
+            
+            METHODS
+            ENDMETHODS
+          ENDDATAFIELD
+          
+          DATAFIELD SalesQty
+            PROPERTIES
+              Mandatory           #Yes
+            ENDPROPERTIES
+            
+            METHODS
+            ENDMETHODS
+          ENDDATAFIELD
+          
+          DATAFIELD SalesUnitId
+            PROPERTIES
+              Mandatory           #Yes
+            ENDPROPERTIES
+            
+            METHODS
+            ENDMETHODS
+          ENDDATAFIELD
+          
+          DATAFIELD StartDate
+            PROPERTIES
+              Mandatory           #Yes
+            ENDPROPERTIES
+            
+            METHODS
+            ENDMETHODS
+          ENDDATAFIELD
+          
+        ENDFIELDLIST
+      ENDOBJECTPOOL
+      METHODS
+        SOURCE #validateWrite
+          #public boolean validateWrite()
+          #{
+          #    boolean ret;
+          #
+          #    ret = super();
+          #    if(NTT_TmpForeCastIntegratinTable.StartDate > NTT_TmpForeCastIntegratinTable.EndDate)
+          #    {
+          #            ret = ret & checkFailed(strfmt("Start date is greater than end date"));
+          #    }
+          #    return ret;
+          #}
+        ENDSOURCE
+        SOURCE #active
+          #public int active()
+          #{
+          #    int ret;
+          #
+          #    ret = super();
+          #    if(NTT_TmpForeCastIntegratinTable.IsValidate ==  NoYes::Yes && NTT_TmpForeCastIntegratinTable.FlagCheck == NoYes::No)
+          #    {
+          #        NTT_TmpForeCastIntegratinTable_StartDate.enabled(false);
+          #        NTT_TmpForeCastIntegratinTable_CustAccountId.enabled(false);
+          #        NTT_TmpForeCastIntegratinTable_CustItemCode.enabled(false);
+          #        NTT_TmpForeCastIntegratinTable_CustItemDescription.enabled(false);
+          #        NTT_TmpForeCastIntegratinTable_EndDate.enabled(false);
+          #        NTT_TmpForeCastIntegratinTable_SalesQty.enabled(false);
+          #        NTT_TmpForeCastIntegratinTable_SalesUnitId.enabled(false);
+          #    }
+          #    else
+          #    {
+          #        NTT_TmpForeCastIntegratinTable_StartDate.enabled(true);
+          #        NTT_TmpForeCastIntegratinTable_CustAccountId.enabled(true);
+          #        NTT_TmpForeCastIntegratinTable_CustItemCode.enabled(true);
+          #        NTT_TmpForeCastIntegratinTable_CustItemDescription.enabled(true);
+          #        NTT_TmpForeCastIntegratinTable_EndDate.enabled(true);
+          #        NTT_TmpForeCastIntegratinTable_SalesQty.enabled(true);
+          #        NTT_TmpForeCastIntegratinTable_SalesUnitId.enabled(true);
+          #    }
+          #
+          #    return ret;
+          #}
+        ENDSOURCE
+        SOURCE #executeQuery
+          #public void executeQuery()
+          #{
+          #    dataQBR = this.query().dataSourceName('NTT_TmpForeCastIntegratinTable').addRange(fieldnum(NTT_TmpForeCastIntegratinTable,UserId));
+          #    dataQBR.value(queryvalue(curUserId()));
+          #    super();
+          #}
+        ENDSOURCE
+        SOURCE #errorExist
+          #//BP Deviation Documented
+          #display ImageRes errorExist(NTT_TmpForeCastIntegratinTable foreCastIntegratinTable)
+          #{
+          #
+          #    ImageRes    res         =   #ResourceId_ErrorIcon;
+          #    ImageRes    resValid    =   #ResourceId_ValidIcon;
+          #
+          #    #resAppl;
+          #
+          #    if (foreCastIntegratinTable.FlagCheck == NoYes::No)
+          #    {
+          #        return resValid;
+          #    }
+          #    else
+          #    {
+          #        return res ;
+          #    }
+          #}
+        ENDSOURCE
+      ENDMETHODS
+    ENDDATASOURCE
+  ENDOBJECTBANK
+  
+  REFERENCEDATASOURCES
+  ENDREFERENCEDATASOURCES
+  
+  JOINS
+  ENDJOINS
+  
+  PARTREFERENCES
+  ENDPARTREFERENCES
+  
+  DESIGN
+    PROPERTIES
+      Caption             #@NTT19
+      DataSource          #NTT_TmpForeCastIntegratinTable
+      Style               #DetailsFormMaster
+      ViewEditMode        #View
+    ENDPROPERTIES
+    
+    CONTAINER
+      CONTROL ACTIONPANE
+        PROPERTIES
+          Name                #ActionPane
+          ElementPosition     #894784852
+          Style               #Strip
+          DataSource          #NTT_TmpForeCastIntegratinTable
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL ACTIONPANETAB
+        PROPERTIES
+          Name                #ActionPaneTab
+          ElementPosition     #1431655764
+          HierarchyParent     #ActionPane
+          DataSource          #NTT_TmpForeCastIntegratinTable
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL BUTTONGROUP
+        PROPERTIES
+          Name                #ImportData
+          ElementPosition     #1861152492
+          HierarchyParent     #ActionPaneTab
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL BUTTONGROUP
+        PROPERTIES
+          Name                #ListGroup
+          ElementPosition     #1717986916
+          HierarchyParent     #ActionPaneTab
+          Caption             #@SYS6188
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL BUTTONGROUP
+        PROPERTIES
+          Name                #NewDeleteGroup
+          ElementPosition     #1431655764
+          HierarchyParent     #ActionPaneTab
+          DataSource          #NTT_TmpForeCastIntegratinTable
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL BUTTONGROUP
+        PROPERTIES
+          Name                #Transfer
+          ElementPosition     #2075900857
+          HierarchyParent     #ActionPaneTab
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL BUTTONGROUP
+        PROPERTIES
+          Name                #ValidateRecords
+          ElementPosition     #2004318068
+          HierarchyParent     #ActionPaneTab
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL GRID
+        PROPERTIES
+          Name                #Overview
+          AllowEdit           #No
+          Width               #Column width
+          Height              #Column height
+          ElementPosition     #1610612733
+          HierarchyParent     #TabPageDetails
+          DataSource          #NTT_TmpForeCastIntegratinTable
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL GROUP
+        PROPERTIES
+          Name                #DateGroup
+          AutoDeclaration     #Yes
+          ElementPosition     #715827882
+          HierarchyParent     #SearchCondGroup
+          Columns             #3
+          ArrangeGuide        
+            ARRAY INDEX Columns 
+              #0
+              #0
+              #0
+            ENDARRAY
+          ViewEditMode        #Edit
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL GROUP
+        PROPERTIES
+          Name                #DownloadBtnGroup
+          Width               #Column width
+          ElementPosition     #1717986916
+          HierarchyParent     #ForecastDownload
+          TopMargin           #10
+          BottomMargin        #10
+          LeftMargin          #10
+          RightMargin         #10
+          Columns             #5
+          ArrangeGuide        
+            ARRAY INDEX Columns 
+              #0
+              #0
+              #0
+              #0
+              #0
+            ENDARRAY
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL GROUP
+        PROPERTIES
+          Name                #OutputBtnGroup
+          AutoDeclaration     #Yes
+          Left                #10
+          Top                 #10
+          ElementPosition     #858993458
+          HierarchyParent     #ForecastDownload
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL GROUP
+        PROPERTIES
+          Name                #SearchCondGroup
+          AutoDeclaration     #Yes
+          Left                #200
+          Top                 #10
+          ElementPosition     #1288490187
+          HierarchyParent     #ForecastDownload
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL GROUP
+        PROPERTIES
+          Name                #TargetGroup
+          Left                #10
+          Top                 #10
+          ElementPosition     #858993458
+          HierarchyParent     #ForecastTransfer
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL GROUP
+        PROPERTIES
+          Name                #TermGroup
+          Left                #170
+          Top                 #10
+          ElementPosition     #1288490187
+          HierarchyParent     #ForecastTransfer
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL GROUP
+        PROPERTIES
+          Name                #TransferBtnGroup
+          Width               #Column width
+          ElementPosition     #1717986916
+          HierarchyParent     #ForecastTransfer
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL GROUP
+        PROPERTIES
+          Name                #UploadBtnGroup
+          Width               #Column width
+          ElementPosition     #1207959549
+          HierarchyParent     #TabPageDetails
+          TopMargin           #10
+          BottomMargin        #10
+          LeftMargin          #10
+          RightMargin         #10
+          Columns             #5
+          ArrangeGuide        
+            ARRAY INDEX Columns 
+              #0
+              #0
+              #0
+              #0
+              #0
+            ENDARRAY
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL GROUP
+        PROPERTIES
+          Name                #UploadRadioGroup
+          Left                #10
+          Top                 #10
+          ElementPosition     #805306366
+          HierarchyParent     #TabPageDetails
+          Columns             #2
+          ArrangeGuide        
+            ARRAY INDEX Columns 
+              #0
+              #0
+            ENDARRAY
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL TAB
+        PROPERTIES
+          Name                #MainTab
+          AutoDeclaration     #Yes
+          Width               #Column width
+          Height              #Column height
+          ElementPosition     #1521134249
+          DataSource          #NTT_TmpForeCastIntegratinTable
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL TABPAGE
+        PROPERTIES
+          Name                #ForecastDownload
+          Width               #Column width
+          Height              #Column height
+          ElementPosition     #1288490187
+          HierarchyParent     #MainTab
+          Caption             #@FJL247
+          Style               #DetailsFormGrid
+          PanelStyle          #Details
+        ENDPROPERTIES
+        
+        METHODS
+          SOURCE #pageActivated
+            #public void pageActivated()
+            #{
+            #    super();
+            #    NewRecord.visible(false);
+            #    DeleteRecord.visible(false);
+            #    RefreshList.visible(false);
+            #    RecordValidation.visible(false);
+            #    TransferToForecast.visible(false);
+            #}
+          ENDSOURCE
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL TABPAGE
+        PROPERTIES
+          Name                #ForecastTransfer
+          Width               #Column width
+          Height              #Column height
+          ElementPosition     #1717986916
+          HierarchyParent     #MainTab
+          Caption             #@FJL248
+          Columns             #2
+          ArrangeGuide        
+            ARRAY INDEX Columns 
+              #0
+              #0
+            ENDARRAY
+          Style               #DetailsFormGrid
+          PanelStyle          #Details
+        ENDPROPERTIES
+        
+        METHODS
+          SOURCE #pageActivated
+            #public void pageActivated()
+            #{
+            #    super();
+            #    NewRecord.visible(false);
+            #    DeleteRecord.visible(false);
+            #    RefreshList.visible(false);
+            #    RecordValidation.visible(false);
+            #    TransferToForecast.visible(false);
+            #}
+          ENDSOURCE
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL TABPAGE
+        PROPERTIES
+          Name                #TabPageDetails
+          Width               #Column width
+          Height              #Column height
+          ElementPosition     #858993458
+          HierarchyParent     #MainTab
+          Caption             #@FJL246
+          DataSource          #NTT_TmpForeCastIntegratinTable
+          Style               #DetailsFormGrid
+          PanelStyle          #Details
+        ENDPROPERTIES
+        
+        METHODS
+          SOURCE #pageActivated
+            #public void pageActivated()
+            #{
+            #    super();
+            #    NewRecord.visible(false);
+            #    DeleteRecord.visible(false);
+            #    RefreshList.visible(false);
+            #    RecordValidation.visible(false);
+            #    TransferToForecast.visible(true);
+            #}
+          ENDSOURCE
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL BUTTON
+        PROPERTIES
+          Name                #DownloadBtn
+          AutoDeclaration     #Yes
+          Left                #Right edge
+          ElementPosition     #1431655764
+          HierarchyParent     #DownloadBtnGroup
+          Text                #@FJL247
+        ENDPROPERTIES
+        
+        METHODS
+          SOURCE #clicked
+            #void clicked()
+            #{
+            #    super();
+            #
+            #    //20170708 v1.1 add start FJ緒方
+            #    if(DateFrom.DateValue() != dateNull() && DateTo.DateValue() != dateNull())
+            #    {
+            #        element.FJ_DownloadToExcel();
+            #    }
+            #    else
+            #    {
+            #        info("@FJL266");
+            #    }
+            #    //20170708 v1.1 add end   FJ緒方
+            #}
+          ENDSOURCE
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL BUTTON
+        PROPERTIES
+          Name                #RecordValidation
+          AutoDeclaration     #Yes
+          HelpText            #@NTT104
+          ElementPosition     #1431655764
+          HierarchyParent     #ValidateRecords
+          Text                #@NTT20
+          MultiSelect         #Yes
+        ENDPROPERTIES
+        
+        METHODS
+          SOURCE #clicked
+            #void clicked()
+            #{
+            #    boolean ret = true;
+            #
+            #    super();
+            #
+            #    NTT_TmpForeCastIntegratinTable.validationOnRecords();
+            #    NTT_TmpForeCastIntegratinTable_ds.research();
+            #    NTT_TmpForeCastIntegratinTable_ds.refresh();
+            #}
+          ENDSOURCE
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL BUTTON
+        PROPERTIES
+          Name                #TransferBtn
+          AutoDeclaration     #Yes
+          Left                #Right edge
+          ElementPosition     #1431655764
+          HierarchyParent     #TransferBtnGroup
+          Text                #@FJL248
+        ENDPROPERTIES
+        
+        METHODS
+          SOURCE #clicked
+            #//20170712 v1.1 add start FJ緒方
+            #void clicked()
+            #{
+            #    super();
+            #
+            #    if(TargetRange.text() == "@FJL264")
+            #    {
+            #        return;
+            #    }
+            #
+            #    element.FJ_TransferToForecastSales();
+            #
+            #    info("@FJL287");
+            #}
+            #//20170712 v1.1 add end   FJ緒方
+          ENDSOURCE
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL COMMANDBUTTON
+        PROPERTIES
+          Name                #DeleteRecord
+          AutoDeclaration     #Yes
+          ElementPosition     #1610612733
+          HierarchyParent     #NewDeleteGroup
+          Text                #@sys14425
+          ButtonDisplay       #Text & Image left
+          NormalImage         #10121
+          ImageLocation       #EmbeddedResource
+          SaveRecord          #No
+          Primary             #Yes
+          Command             #2832
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL COMMANDBUTTON
+        PROPERTIES
+          Name                #ExportToExcelList
+          Visible             #No
+          ElementPosition     #1610612734
+          HierarchyParent     #ListGroup
+          ButtonDisplay       #Text & Image left
+          NormalImage         #10156
+          ImageLocation       #EmbeddedResource
+          ShowShortCut        #No
+          MultiSelect         #Yes
+          Big                 #Yes
+          Command             #4436
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL COMMANDBUTTON
+        PROPERTIES
+          Name                #ImportFromExcelList
+          AutoDeclaration     #Yes
+          Visible             #No
+          ElementPosition     #1431655764
+          HierarchyParent     #ImportData
+          Text                #@SYS71636
+          ButtonDisplay       #Text & Image left
+          NormalImage         #10156
+          ImageLocation       #EmbeddedResource
+          ShowShortCut        #No
+        ENDPROPERTIES
+        
+        METHODS
+          SOURCE #clicked
+            #void clicked()
+            #{
+            #    super();
+            #}
+          ENDSOURCE
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL COMMANDBUTTON
+        PROPERTIES
+          Name                #NewRecord
+          AutoDeclaration     #Yes
+          ElementPosition     #1073741822
+          HierarchyParent     #NewDeleteGroup
+          ButtonDisplay       #Text & Image left
+          NormalImage         #11045
+          ImageLocation       #EmbeddedResource
+          Primary             #Yes
+          Command             #260
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL COMMANDBUTTON
+        PROPERTIES
+          Name                #RefreshList
+          AutoDeclaration     #Yes
+          HelpText            #@SYS315818
+          ElementPosition     #1073741822
+          HierarchyParent     #ListGroup
+          ButtonDisplay       #Text & Image left
+          NormalImage         #11437
+          ImageLocation       #EmbeddedResource
+          ShowShortCut        #No
+          MultiSelect         #Yes
+          Big                 #Yes
+          Command             #2875
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL COMMANDBUTTON
+        PROPERTIES
+          Name                #UploadBtn
+          AutoDeclaration     #Yes
+          Left                #Right edge
+          ElementPosition     #1431655764
+          HierarchyParent     #UploadBtnGroup
+          Text                #@FJL250
+        ENDPROPERTIES
+        
+        METHODS
+          SOURCE #clicked
+            #void clicked()
+            #{
+            #    super();
+            #
+            #    //20170708 v1.1 add start FJ緒方
+            #    //element.readImportFile();
+            #    if(UploadRadioBtn.selection() == FJ_ForecastDataType::Customer)
+            #    {
+            #        element.readImportFile();
+            #    }
+            #    else
+            #    {
+            #        element.FJ_readImportFile_Piolax();
+            #    }
+            #
+            #    //ボタン制御
+            #    //this.command(2875);
+            #    /*
+            #    if(NTT_TmpForeCastIntegratinTable_ds.totalNumberOfRows() != 0)
+            #    {
+            #        UploadBtn.enabled(false);
+            #    }
+            #    */
+            #    //20170708 v1.1 add end   FJ緒方
+            #}
+          ENDSOURCE
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL DATEEDIT
+        PROPERTIES
+          Name                #DateFrom
+          AutoDeclaration     #Yes
+          Width               #110
+          ElementPosition     #858993458
+          HierarchyParent     #DateGroup
+          Label               #@FJL262
+          Mandatory           #Yes
+          ExtendedDataType    
+            ARRAY 
+              #TransDate
+              #
+            ENDARRAY
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL DATEEDIT
+        PROPERTIES
+          Name                #DateTo
+          AutoDeclaration     #Yes
+          Width               #110
+          ElementPosition     #1717986916
+          HierarchyParent     #DateGroup
+          ShowLabel           #No
+          Mandatory           #Yes
+          ExtendedDataType    
+            ARRAY 
+              #TransDate
+              #
+            ENDARRAY
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL DATEEDIT
+        PROPERTIES
+          Name                #NTT_TmpForeCastIntegratinTable_EndDate
+          AutoDeclaration     #Yes
+          Enabled             #No
+          HelpText            #@NTT105
+          ElementPosition     #1486719441
+          HierarchyParent     #Overview
+          DataSource          #NTT_TmpForeCastIntegratinTable
+          DataField           #EndDate
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL DATEEDIT
+        PROPERTIES
+          Name                #NTT_TmpForeCastIntegratinTable_StartDate
+          AutoDeclaration     #Yes
+          Enabled             #No
+          HelpText            #@NTT106
+          ElementPosition     #660764196
+          HierarchyParent     #Overview
+          DataSource          #NTT_TmpForeCastIntegratinTable
+          DataField           #StartDate
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL MENUITEMBUTTON
+        PROPERTIES
+          Name                #TransferToForecast
+          AutoDeclaration     #Yes
+          HelpText            #@NTT103
+          ElementPosition     #1431655764
+          HierarchyParent     #Transfer
+          Text                #@FJL249
+          MenuItemType        #Action
+          MenuItemName        #NTT_ForeCastIntegration
+        ENDPROPERTIES
+        
+        METHODS
+          SOURCE #clicked
+            #void clicked()
+            #{
+            #     Dialogbutton db;
+            #
+            #    if(NTT_TmpForeCastIntegratinTable.IsValidate == NoYes::No)
+            #    {
+            #        db = box::yesNo("Records are not validated, Do you want to validate?", dialogButton::Yes, "@NTT749");
+            #        if (db == dialogButton::Yes)
+            #        {
+            #            NTT_TmpForeCastIntegratinTable.validationOnRecords();
+            #            NTT_TmpForeCastIntegratinTable_ds.research();
+            #            NTT_TmpForeCastIntegratinTable_ds.refresh();
+            #        }
+            #        else if (db == dialogButton::No)
+            #        {
+            #            info("@NTT56");
+            #        }
+            #    }
+            #    else
+            #    {
+            #        super();
+            #        //20170712 v1.1 add start FJ緒方
+            #        //element.close();
+            #
+            #        delete_from NTT_TmpForeCastIntegratinTable
+            #            where NTT_TmpForeCastIntegratinTable.UserId == curUserId();
+            #
+            #        NTT_TmpForeCastIntegratinTable_ds.research();
+            #        NTT_TmpForeCastIntegratinTable_ds.refresh();
+            #
+            #        TransferToForecast.enabled(false);
+            #        //20170712 v1.1 add end   FJ緒方
+            #    }
+            #}
+          ENDSOURCE
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL RADIOBUTTON
+        PROPERTIES
+          Name                #DownloadRadioBtn
+          AutoDeclaration     #Yes
+          Left                #10
+          Top                 #10
+          ElementPosition     #1073741822
+          HierarchyParent     #OutputBtnGroup
+          EnumType            #FJ_ForecastDataType
+          ViewEditMode        #Edit
+          Caption             #@FJL255
+          Columns             #2
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL RADIOBUTTON
+        PROPERTIES
+          Name                #TargetRadioBtn
+          AutoDeclaration     #Yes
+          Left                #10
+          Top                 #50
+          ElementPosition     #1610612733
+          HierarchyParent     #OutputBtnGroup
+          EnumType            #FJ_ForecastTargetType
+          ViewEditMode        #Edit
+          Caption             #@FJL265
+          Columns             #2
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL RADIOBUTTON
+        PROPERTIES
+          Name                #UploadRadioBtn
+          AutoDeclaration     #Yes
+          ElementPosition     #1431655764
+          HierarchyParent     #UploadRadioGroup
+          EnumType            #FJ_ForecastDataType
+          ViewEditMode        #Edit
+          Caption             #@FJL255
+          Columns             #2
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL REALEDIT
+        PROPERTIES
+          Name                #NTT_TmpForeCastIntegratinTable_SalesQty
+          AutoDeclaration     #Yes
+          Width               #150
+          Enabled             #No
+          ElementPosition     #1651910490
+          HierarchyParent     #Overview
+          DataSource          #NTT_TmpForeCastIntegratinTable
+          DataField           #SalesQty
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL STATICTEXT
+        PROPERTIES
+          Name                #StaticText
+          ElementPosition     #1288490187
+          HierarchyParent     #DateGroup
+          Text                #～
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL STRINGEDIT
+        PROPERTIES
+          Name                #NTT_TmpForeCastIntegratinTable_CustAccountId
+          AutoDeclaration     #Yes
+          Enabled             #No
+          ElementPosition     #825955245
+          HierarchyParent     #Overview
+          DataSource          #NTT_TmpForeCastIntegratinTable
+          DataField           #CustAccountId
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL STRINGEDIT
+        PROPERTIES
+          Name                #NTT_TmpForeCastIntegratinTable_CustItemCode
+          AutoDeclaration     #Yes
+          Enabled             #No
+          ElementPosition     #991146294
+          HierarchyParent     #Overview
+          DataSource          #NTT_TmpForeCastIntegratinTable
+          DataField           #CustItemCode
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL STRINGEDIT
+        PROPERTIES
+          Name                #NTT_TmpForeCastIntegratinTable_CustItemDescription
+          AutoDeclaration     #Yes
+          Enabled             #No
+          ElementPosition     #1156337343
+          HierarchyParent     #Overview
+          DataSource          #NTT_TmpForeCastIntegratinTable
+          DataField           #CustItemDescription
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL STRINGEDIT
+        PROPERTIES
+          Name                #NTT_TmpForeCastIntegratinTable_ItemId
+          Enabled             #No
+          ElementPosition     #1321528392
+          HierarchyParent     #Overview
+          DataSource          #NTT_TmpForeCastIntegratinTable
+          DataField           #ItemId
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL STRINGEDIT
+        PROPERTIES
+          Name                #NTT_TmpForeCastIntegratinTable_SalesUnitId
+          AutoDeclaration     #Yes
+          Enabled             #No
+          ElementPosition     #1817101539
+          HierarchyParent     #Overview
+          DataSource          #NTT_TmpForeCastIntegratinTable
+          DataField           #SalesUnitId
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL STRINGEDIT
+        PROPERTIES
+          Name                #SearchCustAccountId
+          AutoDeclaration     #Yes
+          ElementPosition     #1073741823
+          HierarchyParent     #SearchCondGroup
+          LookupButton        #Always
+          LimitText           #20
+          Label               #@FJL259
+          ViewEditMode        #Edit
+        ENDPROPERTIES
+        
+        METHODS
+          SOURCE #lookup
+            #public void lookup()
+            #{
+            #    CustTable::lookupCustomer(this);
+            #}
+          ENDSOURCE
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL STRINGEDIT
+        PROPERTIES
+          Name                #SearchCustItemId
+          AutoDeclaration     #Yes
+          ElementPosition     #1431655764
+          HierarchyParent     #SearchCondGroup
+          LimitText           #60
+          Label               #@FJL260
+          ViewEditMode        #Edit
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL STRINGEDIT
+        PROPERTIES
+          Name                #SearchItemId
+          AutoDeclaration     #Yes
+          ElementPosition     #1789569705
+          HierarchyParent     #SearchCondGroup
+          LimitText           #20
+          Label               #@FJL261
+          ViewEditMode        #Edit
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL STRINGEDIT
+        PROPERTIES
+          Name                #TargetMonth
+          AutoDeclaration     #Yes
+          Width               #60
+          ElementPosition     #1610612733
+          HierarchyParent     #TargetGroup
+          LimitText           #2
+          DisplayLength       #2
+          Alignment           #Right
+          Label               #@FJL253
+          Mandatory           #Yes
+          ViewEditMode        #Edit
+        ENDPROPERTIES
+        
+        METHODS
+          SOURCE #lostFocus
+            #public void lostFocus()
+            #{
+            #    super();
+            #
+            #    element.FJ_ReSetTransferRange();
+            #}
+          ENDSOURCE
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL STRINGEDIT
+        PROPERTIES
+          Name                #TargetRange
+          AutoDeclaration     #Yes
+          Left                #115
+          Top                 #30
+          Width               #150
+          ElementPosition     #1610612734
+          HierarchyParent     #TermGroup
+          Label               #@FJL263
+          ViewEditMode        #View
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL STRINGEDIT
+        PROPERTIES
+          Name                #TargetTerm
+          AutoDeclaration     #Yes
+          Width               #60
+          ElementPosition     #1073741822
+          HierarchyParent     #TermGroup
+          LimitText           #2
+          DisplayLength       #2
+          Alignment           #Right
+          Label               #@FJL258
+          Mandatory           #Yes
+          ViewEditMode        #Edit
+        ENDPROPERTIES
+        
+        METHODS
+          SOURCE #lostFocus
+            #public void lostFocus()
+            #{
+            #    super();
+            #
+            #    element.FJ_ReSetTransferRange();
+            #}
+          ENDSOURCE
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL STRINGEDIT
+        PROPERTIES
+          Name                #TargetYear
+          AutoDeclaration     #Yes
+          Width               #60
+          ElementPosition     #1073741822
+          HierarchyParent     #TargetGroup
+          LimitText           #4
+          DisplayLength       #4
+          Alignment           #Right
+          Label               #@FJL252
+          Mandatory           #Yes
+          ViewEditMode        #Edit
+        ENDPROPERTIES
+        
+        METHODS
+          SOURCE #lostFocus
+            #public void lostFocus()
+            #{
+            #    super();
+            #
+            #    element.FJ_ReSetTransferRange();
+            #}
+          ENDSOURCE
+        ENDMETHODS
+      ENDCONTROL 
+      
+      CONTROL WINDOW
+        PROPERTIES
+          Name                #ErrorExist
+          AutoDeclaration     #Yes
+          Visible             #No
+          Width               #14
+          Height              #14
+          Enabled             #No
+          Skip                #Yes
+          AlignControl        #No
+          ElementPosition     #330382098
+          HierarchyParent     #Overview
+          Imagemode           #Size to fit
+          Label               #@SYS41362
+          DataSource          #NTT_TmpForeCastIntegratinTable
+          DataMethod          #errorExist
+        ENDPROPERTIES
+        
+        METHODS
+        ENDMETHODS
+      ENDCONTROL 
+      
+    ENDCONTAINER
+    
+  ENDDESIGN
+  
+  PERMISSIONS #Permissions
+    PROPERTIES
+    ENDPROPERTIES
+    
+    PERMISSIONSET #Read
+      PROPERTIES
+      ENDPROPERTIES
+      
+      FORM #Controls
+      ENDFORM
+      
+    TABLES #Tables
+    ENDTABLES
+    
+  SERVERMETHODS #Server Methods
+  ENDSERVERMETHODS
+  
+ASSOCIATEDFORMS #Associated Forms
+ENDASSOCIATEDFORMS
+
+ENDPERMISSIONSET
+
+PERMISSIONSET #Update
+  PROPERTIES
+  ENDPROPERTIES
+  
+  FORM #Controls
+  ENDFORM
+  
+TABLES #Tables
+ENDTABLES
+
+SERVERMETHODS #Server Methods
+ENDSERVERMETHODS
+
+ASSOCIATEDFORMS #Associated Forms
+ENDASSOCIATEDFORMS
+
+ENDPERMISSIONSET
+
+PERMISSIONSET #Create
+  PROPERTIES
+  ENDPROPERTIES
+  
+  FORM #Controls
+  ENDFORM
+  
+TABLES #Tables
+ENDTABLES
+
+SERVERMETHODS #Server Methods
+ENDSERVERMETHODS
+
+ASSOCIATEDFORMS #Associated Forms
+ENDASSOCIATEDFORMS
+
+ENDPERMISSIONSET
+
+PERMISSIONSET #Delete
+  PROPERTIES
+  ENDPROPERTIES
+  
+  FORM #Controls
+  ENDFORM
+  
+TABLES #Tables
+ENDTABLES
+
+SERVERMETHODS #Server Methods
+ENDSERVERMETHODS
+
+ASSOCIATEDFORMS #Associated Forms
+ENDASSOCIATEDFORMS
+
+ENDPERMISSIONSET
+
+ENDPERMISSIONS
+
+ENDFORM
+
+
+***Element: END

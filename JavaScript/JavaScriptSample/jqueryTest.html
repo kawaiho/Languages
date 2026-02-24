@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>jQueryのテスト</title>
+<script src="lib/jquery-1.11.1.js"></script>
+<script type="text/javascript" src="jqueryTest.js"></script>
+<script src="http://code.jquery.com/jquery-migrate-1.2.1.js"></script>
+<script type="text/javascript">
+(function($) {
+    if ($.browser.msie) {
+        $.fn.disableTextSelect = function() {
+            return this.each(function() {
+                $(this).bind('selectstart', function() {
+                    return false;
+                });
+            });
+        };
+    } else {
+        $.fn.disableTextSelect = function() {
+            return this.each(function() {
+                $(this).mousedown(function() {
+                    return false;
+                });
+            });
+        };
+    }
+})(jQuery);
+
+$(function() {
+        $('.disableSelection').disableTextSelect();
+    });
+</script>
+</head>
+<body>
+<form>
+<div id="color_div1">ここのDIVの枠線をjQueryで変更します</div>
+<div id="color_div2">ここのDIVの枠線をjQueryで変更します</div>
+<div id="color_div3">ここのDIVの枠線をjQueryで変更します</div>
+
+<hr width="100%" size="4" color="#00b7b7">
+<ul>
+  <li><span>太郎</span></li>
+  <li><span>次郎</span></li>
+  <li><span>花子</span></li>
+</ul>
+<input type="button" value="取得" id="get_htmltext">
+<br>
+<ul>
+  <li id="taro">太郎</li>
+  <li id="jiro">次郎</li>
+  <li>花子</li>
+</ul>
+<input type="button" value="設定" id="set_htmltext">
+<hr width="100%" size="4" color="#00b7b7">
+
+<input type="text" id="name">
+<br>
+<textarea id="naiyo" rows="5"></textarea>
+<br>
+
+<select id="select_one" >
+  <option value="">下から選択して下さい</option>
+  <option value="aa">ああ</option>
+  <option value="bb">いい</option>
+  <option value="cc">うう</option>
+</select>
+<br>
+
+<select id="select_multi" multiple="multiple">
+  <option value="">下から選択して下さい</option>
+  <option value="xx">かか</option>
+  <option value="yy">きき</option>
+  <option value="zz">くく</option>
+</select>
+<br>
+<input type="radio" name="rdo" value="あ">あ
+<input type="radio" name="rdo" value="い">い
+<input type="radio" name="rdo" value="う">う
+<br>
+<input type="checkbox" name="chk" value="か">か
+<input type="checkbox" name="chk" value="き">き
+<input type="checkbox" name="chk" value="く">く
+<br>
+<input type="button" value="取得" id="get_check">
+<input type="button" value="設定" id="set_check">
+<hr width="100%" size="4" color="#00b7b7">
+
+  <select id="myselect" >
+    <option value="">下から選択して下さい</option>
+    <option value="taro">太郎</option>
+    <option value="jiro">次郎</option>
+    <option value="hanako">花子</option>
+  </select>
+
+  <input type="button" value="valueを取得" id="get_val">
+  <input type="button" value="textを取得" id="get_text">
+
+<hr width="100%" size="4" color="#00b7b7">
+<ul>
+  <li class="apple">りんご</li>
+  <li class="banana">バナナ</li>
+  <li class="grape">グレープ</li>
+</ul>
+<input type="button" value="削除" id="del">
+<input type="button" value="中身削除" id="empty">
+<input type="button" value="クローン" id="clone">
+
+<div>
+<p class="disableSelection">選択できない場所はここ</p>
+<p>ここは選択可能</p>
+<p class="disableSelection">ここも選択できない</p>
+</div>
+
+</form></body>
+</html>

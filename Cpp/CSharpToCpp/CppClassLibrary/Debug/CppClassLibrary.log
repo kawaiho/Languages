@@ -1,0 +1,10 @@
+﻿C:\Program Files (x86)\MSBuild\Microsoft.Cpp\v4.0\V140\Microsoft.CppBuild.targets(392,5): warning MSB8028: The intermediate directory (Debug\) contains files shared from another project (WrapperClassLibrary.vcxproj).  This can lead to incorrect clean and rebuild behavior.
+  Stdafx.cpp
+  AssemblyInfo.cpp
+  CppClassLibrary.cpp
+  コードを生成中...
+  .NETFramework,Version=v4.5.2.AssemblyAttributes.cpp
+  AssemblyInfo.obj : マネージ コードが存在する場合は、/DEBUG:FASTLINK はサポートされません。/DEBUG:FULL でリンクを再開します
+     ライブラリ C:\Croud\OneDrive\Language\Cpp\CSharpToCpp\Debug\CppClassLibrary.lib とオブジェクト C:\Croud\OneDrive\Language\Cpp\CSharpToCpp\Debug\CppClassLibrary.exp を作成中
+  CppClassLibrary.vcxproj -> C:\Croud\OneDrive\Language\Cpp\CSharpToCpp\Debug\CppClassLibrary.dll
+  CppClassLibrary.vcxproj -> C:\Croud\OneDrive\Language\Cpp\CSharpToCpp\Debug\CppClassLibrary.pdb (Partial PDB)

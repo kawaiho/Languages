@@ -1,0 +1,164 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Models;
+@model Pevewap.Web.Models.L0401Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+    // 削除行未選択メッセージの定義
+    MessageModel NoSelectMsgmdl = Session.GetMessageMap()[SystemConst.MESSAGE_ID.W0166];
+    string NoSelectMsg = NoSelectMsgmdl.GetDisplayMessage();
+    // 確認メッセージの定義
+    MessageModel ConfirmMsgmdl = Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0072];
+    string RegistConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "振分情報の登録");
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+@* 条件部 *@
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+</div>
+<div id="query-container" class="form-container" style="border:none; background-color:#ffffff;">
+    <table class="query-table-nallow">
+        <colgroup>
+            <col style="width: 800px" />
+            <col style="width: 100px" />
+            <col style="width: 100px" />
+        </colgroup>
+        <tr>
+            <td rowspan="2" valign="bottom">
+                <div class="page-title">固定資産</div>
+            </td>
+            <td style="text-align:right;">
+                振分金額計&nbsp;
+            </td>
+            <td>
+                @Html.TextBoxReadOnlyFor(x => x.Query.DIVIDED_AMT_SUM, style: "text-align:right", format: "{0:#,0}")
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align:right;">
+                残金額&nbsp;
+            </td>
+            <td>
+                @Html.TextBoxReadOnlyFor(x => x.Query.LEFT_AMT, style: "text-align:right", format: "{0:#,0}")
+            </td>
+        </tr>
+    </table>
+</div>
+@* 一覧部 *@
+<div id="list-container" class="list-container" style="height: 215px;">
+    @Html.EditorFor(x => x.Result, "CheckedGrid")
+</div>
+<div>
+    @Html.ButtonQuery("btn_add", SystemConst.HEADER_BUTTON.ADD)
+    @Html.ButtonQuery("btn_delete", SystemConst.HEADER_BUTTON.DELETE)
+</div>
+<div>
+    &nbsp;
+</div>
+<script type="text/javascript">
+    //明細の選択された行数を返す
+    selectedCount = function () {
+        return $("input[name=SelectedKeys]:checked").length;
+    }
+    //数値をカンマ編集した値を返す
+    addComma = function (num) {
+        var editNum = "" + num;
+        var intNum = parseInt(editNum, 10);
+        if (isNaN(intNum)) {
+            return "0";
+        } else {
+            var retValue = "" + intNum;
+            while (retValue != (retValue = retValue.replace(/^(-?\d+)(\d{3})/, "$1,$2")));
+            return retValue;
+        }
+    }
+    //カンマ編集した値をカンマを削除した数値で返す
+    removeComma = function (commaNum) {
+        var num = parseInt(commaNum.replace(/,/g, ""), 10);
+        if (isNaN(num)) {
+            return 0;
+        } else {
+            return num;
+        }
+    }
+    //グリッド列の幅を設定する
+    setColumnWidth = function (colIndex, size) {
+        $(".g_Cl" + colIndex).each(function () {
+            $(this).css('width', size);
+        });
+    }
+    //初期化処理
+    wap.bind.initialize(function () {
+        //グリッド初期化
+        wap.bind.grid();
+        //
+        // ヘッダーボタンのイベントハンドラ
+        //
+        //登録アクション
+        $("#TopMenuButton_Regist").click(function () {
+            var action = $(this).data("action");
+            var message = "@RegistConfirmMsg";
+            wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                if (res) {
+                    wap.ui.call(action);
+                }
+            });
+        });
+        //
+        // 編集部のイベントハンドラ
+        //
+        //固定資産金額リンク
+        wap.bind.gridlink("AMOUNT_LINK", function (key) {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0403)");
+            $("#Query_REDIRECT_PARAM").val(key);
+            wap.ui.call('Redirect');
+        });
+        //追加アクション
+        $("#btn_add").click(function () {
+            wap.ui.call('Add');
+        });
+        //削除アクション
+        $("#btn_delete").click(function () {
+            if (selectedCount() == 0) {
+                var errMessage = "@NoSelectMsg"
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                wap.ui.call('Delete');
+            }
+        });
+        //固定資産番号検索ボタン
+        $(document).on("click", ".ASSETS_NO_SRC_BUTTON", function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0905)");
+            $("#Query_REDIRECT_PARAM").val($(this).data("value"));
+            $("#Query_TARGET").val($(this).data("target"));
+            wap.ui.call('Redirect');
+        });
+        //振分金額のチェンジイベント
+        $(document).on("change", "[name$='DIVIDED_AMT']", function () {
+            var sumValue = 0;
+            $("[name$='].DIVIDED_AMT']").each(function () {
+                if ($(this).val().length > 0) {
+                    sumValue += removeComma($(this).val());
+                }
+            });
+            //カンマを付与して振分金額計を表示する。
+            $("#Query_DIVIDED_AMT_SUM").val(addComma(sumValue));
+            //残金額を表示する。
+            var ordAmt = removeComma($("#Query_ORD_AMT").val());
+            var leftAmt = ordAmt - sumValue;
+            $("#Query_LEFT_AMT").val(addComma(leftAmt));
+        });
+        //グリッド列のサイズ調整
+        setColumnWidth(1, 90);      //固定資産番号
+        setColumnWidth(2, 40);      //版数
+        setColumnWidth(3, 42);      //固定資産検索ボタン
+        setColumnWidth(4, 310);     //固定資産名
+        setColumnWidth(5, 160);     //機番
+        setColumnWidth(7, 90);      //稟議決裁番号
+        setColumnWidth(8, 40);      //稟議枝番
+        setColumnWidth(10, 330);    //振分備考
+        $("#TopMenuButton_Setting").prop("disabled", true);
+        $("#TopMenuButton_Setting").addClass("button-theme-disabled");
+    });
+</script>

@@ -1,0 +1,1836 @@
+﻿Exportfile for AOT version 1.0 or later
+Formatversion: 1
+
+***Element: CLS
+
+; Microsoft Dynamics AX Class: FJ_ForecastSummary unloaded
+; --------------------------------------------------------------------------------
+  CLSVERSION 1
+  
+  CLASS #FJ_ForecastSummary
+    PROPERTIES
+      Name                #FJ_ForecastSummary
+      Extends             #RunBaseBatch
+      RunOn               #Server
+      Origin              #{7F723071-0177-4E11-9F3B-CEBE7356810B}
+    ENDPROPERTIES
+    
+    METHODS
+      SOURCE #classDeclaration
+        #class FJ_ForecastSummary extends RunBaseBatch
+        #{
+        #
+        #    FJ_ForecastActiveSummary fas;
+        #
+        #    str 6 ym_hon;
+        #    str 6 ym_pre;
+        #    str 6 ym_nxt;
+        #    int zero;
+        #
+        #    str ym4MonthsAgo;
+        #    str ym3MonthsAgo;
+        #    str ym2MonthsAgo;
+        #    str ym1MonthsAgo;
+        #    str ymThisMonth;
+        #    str ymAfter1Months;
+        #    str ymAfter2Months;
+        #    str ymAfter3Months;
+        #    str ymAfter4Months;
+        #    str ymAfter5Months;
+        #    str ymAfter6Months;
+        #
+        #    TransDate fromTargetDate;
+        #    TransDate toTargetDate;
+        #
+        #    List infoList;
+        #}
+        #
+      ENDSOURCE
+      SOURCE #finish
+        #private void finish()
+        #{
+        #    //---------------------------------
+        #    // 定義
+        #    //---------------------------------
+        #    ;
+        #
+        #    //---------------------------------
+        #    // 実行処理
+        #    //---------------------------------
+        #    infoList.addEnd(FJ_ForecastSummary::getNowString() + ',' + 'STOP');
+        #}
+      ENDSOURCE
+      SOURCE #getBatchInfo
+        #public Batch getBatchInfo()
+        #{
+        #    Batch batch;
+        #    select batch where batch.ClassNumber == classnum(FJ_ForecastSummaryLinkJob);
+        #    return batch;
+        #}
+      ENDSOURCE
+      SOURCE #insertEmptyRow
+        #private void insertEmptyRow()
+        #{
+        #    //---------------------------------
+        #    // 定義
+        #    //---------------------------------
+        #    // テーブル
+        #    FJ_ForecastActiveSummary insSum02;
+        #    FJ_ForecastActiveSummary insSum03;
+        #    FJ_ForecastActiveSummary insSum04;
+        #    FJ_ForecastActiveSummary insSum06;
+        #    FJ_ForecastActiveSummary insSum08;
+        #    FJ_ForecastActiveSummary insSum09;
+        #    FJ_ForecastActiveSummary insSum11;
+        #    FJ_ForecastActiveSummary insSum12;
+        #    FJ_ForecastActiveSummary selSum02;
+        #    FJ_ForecastActiveSummary selSum03;
+        #    FJ_ForecastActiveSummary selSum04;
+        #    FJ_ForecastActiveSummary selSum06;
+        #    FJ_ForecastActiveSummary selSum08;
+        #    FJ_ForecastActiveSummary selSum09;
+        #    FJ_ForecastActiveSummary selSum11;
+        #    FJ_ForecastActiveSummary selSum12;
+        #    InventSum inventSum;
+        #    InventItemGroupItem inventItemGroupItem;
+        #
+        #    // 数値
+        #    int64 cnt, i;
+        #
+        #    ;
+        #
+        #    //---------------------------------
+        #    // 実行処理
+        #    //---------------------------------
+        #    insSum02.clear();
+        #    insSum02.initValue();
+        #    insSum02.ExecDate = ym_hon;
+        #    insSum02.BaseDate = ym_hon;
+        #    insSum02.DataKb = '02';
+        #    insSum02.DataTypeName = 'Forecast Customer';
+        #    insSum02.AccountNum = 'Total Customer';
+        #
+        #    insSum03.clear();
+        #    insSum03.initValue();
+        #    insSum03.ExecDate = ym_hon;
+        #    insSum03.BaseDate = ym_hon;
+        #    insSum03.DataKb = '03';
+        #    insSum03.DataTypeName = 'Forecast Piolax Thailand';
+        #
+        #    insSum04.clear();
+        #    insSum04.initValue();
+        #    insSum04.ExecDate = ym_hon;
+        #    insSum04.BaseDate = ym_hon;
+        #    insSum04.DataKb = '04';
+        #    insSum04.DataTypeName = 'Total All';
+        #
+        #    insSum06.clear();
+        #    insSum06.initValue();
+        #    insSum06.ExecDate = ym_hon;
+        #    insSum06.BaseDate = ym_hon;
+        #    insSum06.DataKb = '06';
+        #    insSum06.DataTypeName = 'Stock Now';
+        #    insSum06.AccountNum = 'Total Stock Now';
+        #
+        #    insSum08.clear();
+        #    insSum08.initValue();
+        #    insSum08.ExecDate = ym_hon;
+        #    insSum08.BaseDate = ym_hon;
+        #    insSum08.DataKb = '08';
+        #    insSum08.DataTypeName = 'P.O. (Not Comp.) Delivery date';
+        #    insSum08.AccountNum = 'Total Vendor';
+        #
+        #    insSum09.clear();
+        #    insSum09.initValue();
+        #    insSum09.ExecDate = ym_hon;
+        #    insSum09.BaseDate = ym_hon;
+        #    insSum09.DataKb = '09';
+        #    insSum09.DataTypeName = 'Stock balance';
+        #
+        #    insSum11.clear();
+        #    insSum11.initValue();
+        #    insSum11.ExecDate = ym_hon;
+        #    insSum11.BaseDate = ym_hon;
+        #    insSum11.DataKb = '11';
+        #    insSum11.DataTypeName = 'S.O.';
+        #    insSum11.AccountNum = 'Total S.O.';
+        #
+        #    insSum12.clear();
+        #    insSum12.initValue();
+        #    insSum12.ExecDate = ym_hon;
+        #    insSum12.BaseDate = ym_hon;
+        #    insSum12.DataKb = '12';
+        #    insSum12.DataTypeName = 'Forecast & S.O. Balance';
+        #
+        #    while
+        #    select
+        #         inventSum
+        #    join inventItemGroupItem
+        #    where
+        #       inventSum.ItemId == inventItemGroupItem.ItemId
+        #    && inventSum.DataAreaId == inventItemGroupItem.ItemDataAreaId
+        #    && inventSum.Closed == NoYes::No
+        #    // 品番で絞り込み
+        #    && (
+        #       inventSum.ItemId like '*'
+        #    )
+        #    {
+        #        // 02
+        #        select selSum02
+        #        where
+        #           selSum02.DataKb == '02'
+        #        && selSum02.BaseDate == ym_hon
+        #        && selSum02.ItemId == inventSum.ItemId
+        #        && selSum02.ItemGroupId == inventItemGroupItem.ItemGroupId
+        #        ;
+        #
+        #        if (!selSum02)
+        #        {
+        #            insSum02.ItemId = inventSum.ItemId;
+        #            insSum02.ItemGroupId = inventItemGroupItem.ItemGroupId;
+        #            insSum02.BaseDate = ym_hon;
+        #            insSum02.insert();
+        #            insSum02.BaseDate = ym_pre;
+        #            insSum02.insert();
+        #            insSum02.BaseDate = ym_nxt;
+        #            insSum02.insert();
+        #
+        #            selSum02 = null;
+        #        }
+        #
+        #        // 03
+        #        select selSum03
+        #        where
+        #           selSum03.DataKb == '03'
+        #        && selSum03.BaseDate == ym_hon
+        #        && selSum03.ItemId == inventSum.ItemId
+        #        && selSum03.ItemGroupId == inventItemGroupItem.ItemGroupId
+        #        ;
+        #
+        #        if (!selSum03)
+        #        {
+        #            insSum03.ItemId = inventSum.ItemId;
+        #            insSum03.ItemGroupId = inventItemGroupItem.ItemGroupId;
+        #            insSum03.BaseDate = ym_hon;
+        #            insSum03.insert();
+        #            insSum03.BaseDate = ym_pre;
+        #            insSum03.insert();
+        #            insSum03.BaseDate = ym_nxt;
+        #            insSum03.insert();
+        #
+        #            selSum03 = null;
+        #        }
+        #
+        #        // 04
+        #        select selSum04
+        #        where
+        #           selSum04.DataKb == '04'
+        #        && selSum04.BaseDate == ym_hon
+        #        && selSum04.ItemId == inventSum.ItemId
+        #        && selSum04.ItemGroupId == inventItemGroupItem.ItemGroupId
+        #        ;
+        #
+        #        if (!selSum04)
+        #        {
+        #            insSum04.ItemId = inventSum.ItemId;
+        #            insSum04.ItemGroupId = inventItemGroupItem.ItemGroupId;
+        #            insSum04.BaseDate = ym_hon;
+        #            insSum04.insert();
+        #            insSum04.BaseDate = ym_pre;
+        #            insSum04.insert();
+        #            insSum04.BaseDate = ym_nxt;
+        #            insSum04.insert();
+        #
+        #            selSum04 = null;
+        #        }
+        #
+        #        // 06
+        #        select selSum06
+        #        where
+        #           selSum06.DataKb == '06'
+        #        && selSum06.BaseDate == ym_hon
+        #        && selSum06.ItemId == inventSum.ItemId
+        #        && selSum06.ItemGroupId == inventItemGroupItem.ItemGroupId
+        #        ;
+        #
+        #        if (!selSum06)
+        #        {
+        #            insSum06.ItemId = inventSum.ItemId;
+        #            insSum06.ItemGroupId = inventItemGroupItem.ItemGroupId;
+        #            insSum06.BaseDate = ym_hon;
+        #            insSum06.insert();
+        #            insSum06.BaseDate = ym_pre;
+        #            insSum06.insert();
+        #            insSum06.BaseDate = ym_nxt;
+        #            insSum06.insert();
+        #
+        #            selSum06 = null;
+        #        }
+        #
+        #        // 08
+        #        select selSum08
+        #        where
+        #           selSum08.DataKb == '08'
+        #        && selSum08.BaseDate == ym_hon
+        #        && selSum08.ItemId == inventSum.ItemId
+        #        && selSum08.ItemGroupId == inventItemGroupItem.ItemGroupId
+        #        ;
+        #
+        #        if (!selSum08)
+        #        {
+        #            insSum08.ItemId = inventSum.ItemId;
+        #            insSum08.ItemGroupId = inventItemGroupItem.ItemGroupId;
+        #            insSum08.BaseDate = ym_hon;
+        #            insSum08.insert();
+        #            insSum08.BaseDate = ym_pre;
+        #            insSum08.insert();
+        #            insSum08.BaseDate = ym_nxt;
+        #            insSum08.insert();
+        #
+        #            selSum08 = null;
+        #        }
+        #
+        #        // 09
+        #        select selSum09
+        #        where
+        #           selSum09.DataKb == '09'
+        #        && selSum09.BaseDate == ym_hon
+        #        && selSum09.ItemId == inventSum.ItemId
+        #        && selSum09.ItemGroupId == inventItemGroupItem.ItemGroupId
+        #        ;
+        #
+        #        if (!selSum09)
+        #        {
+        #            insSum09.ItemId = inventSum.ItemId;
+        #            insSum09.ItemGroupId = inventItemGroupItem.ItemGroupId;
+        #            insSum09.BaseDate = ym_hon;
+        #            insSum09.insert();
+        #            insSum09.BaseDate = ym_pre;
+        #            insSum09.insert();
+        #            insSum09.BaseDate = ym_nxt;
+        #            insSum09.insert();
+        #
+        #            selSum09 = null;
+        #        }
+        #
+        #        // 11
+        #        select selSum11
+        #        where
+        #           selSum11.DataKb == '11'
+        #        && selSum11.BaseDate == ym_hon
+        #        && selSum11.ItemId == inventSum.ItemId
+        #        && selSum11.ItemGroupId == inventItemGroupItem.ItemGroupId
+        #        ;
+        #
+        #        if (!selSum11)
+        #        {
+        #            insSum11.ItemId = inventSum.ItemId;
+        #            insSum11.ItemGroupId = inventItemGroupItem.ItemGroupId;
+        #            insSum11.BaseDate = ym_hon;
+        #            insSum11.insert();
+        #            insSum11.BaseDate = ym_pre;
+        #            insSum11.insert();
+        #            insSum11.BaseDate = ym_nxt;
+        #            insSum11.insert();
+        #
+        #            selSum11 = null;
+        #        }
+        #
+        #        // 12
+        #        select selSum12
+        #        where
+        #           selSum12.DataKb == '12'
+        #        && selSum12.BaseDate == ym_hon
+        #        && selSum12.ItemId == inventSum.ItemId
+        #        && selSum12.ItemGroupId == inventItemGroupItem.ItemGroupId
+        #        ;
+        #
+        #        if (!selSum12)
+        #        {
+        #            insSum12.ItemId = inventSum.ItemId;
+        #            insSum12.ItemGroupId = inventItemGroupItem.ItemGroupId;
+        #            insSum12.BaseDate = ym_hon;
+        #            insSum12.insert();
+        #            insSum12.BaseDate = ym_pre;
+        #            insSum12.insert();
+        #            insSum12.BaseDate = ym_nxt;
+        #            insSum12.insert();
+        #
+        #            selSum12 = null;
+        #        }
+        #
+        #    }
+        #
+        #    infoList.addEnd(FJ_ForecastSummary::getNowString() + ',' + 'insertEmptyRow');
+        #}
+      ENDSOURCE
+      SOURCE #insertForecastCustomer
+        #// 01:得意先内示
+        #private void insertForecastCustomer()
+        #{
+        #    //---------------------------------
+        #    // 定義
+        #    //---------------------------------
+        #    FJ_ForecastSummary    fj_ForecastSummary;
+        #
+        #    // テーブル
+        #    FJ_ForecastActiveSummary insFas;
+        #    FJ_ForecastSalesBackUp forecastSales;
+        #    FJ_ForecastSalesBackUp forecastSalesLatest;
+        #    CustTable custTable;
+        #    DirPartyView dirPartyView;
+        #    DirPartyTable dirPartyTable;
+        #
+        #    // 数値
+        #    int64 cnt;
+        #
+        #    // 文字列
+        #    str ymStart;
+        #    str preLoopKey;
+        #    str nowLoopKey;
+        #    ;
+        #
+        #    //---------------------------------
+        #    // 実行処理
+        #    //---------------------------------
+        #    fj_ForecastSummary = FJ_ForecastSummary::construct();
+        #
+        #    insFas.clear();
+        #    insFas.initValue();
+        #
+        #    while
+        #    select
+        #    maxof(VersionNum)
+        #    from forecastSalesLatest
+        #    group by
+        #         forecastSalesLatest.ItemId
+        #        ,forecastSalesLatest.ItemGroupId
+        #        ,forecastSalesLatest.CustAccountId
+        #        ,forecastSalesLatest.CustItemId
+        #        ,forecastSalesLatest.StartDate
+        #    order by
+        #         forecastSalesLatest.ItemId
+        #        ,forecastSalesLatest.ItemGroupId
+        #        ,forecastSalesLatest.CustAccountId
+        #        ,forecastSalesLatest.CustItemId
+        #        ,forecastSalesLatest.StartDate
+        #    where
+        #    // ■抽出条件
+        #       forecastSalesLatest.DataAreaId == 'pt'
+        #    // 得意先内示
+        #    && forecastSalesLatest.CustAccountId != ''
+        #    {
+        #
+        #        while
+        #        select
+        #            forecastSales
+        #        order by
+        #             forecastSales.ItemId
+        #            ,forecastSales.ItemGroupId
+        #            ,forecastSales.CustAccountId
+        #            ,forecastSales.CustItemId
+        #            ,forecastSales.StartDate
+        #        where
+        #        // ■結合
+        #        // 最新バージョンと結合
+        #        　　forecastSalesLatest.ItemId == forecastSales.ItemId
+        #        && forecastSalesLatest.ItemGroupId == forecastSales.ItemGroupId
+        #        && forecastSalesLatest.StartDate == forecastSales.StartDate
+        #        && forecastSalesLatest.CustAccountId == forecastSales.CustAccountId
+        #        && forecastSalesLatest.CustItemId == forecastSales.CustItemId
+        #        && forecastSalesLatest.VersionNum == forecastSales.VersionNum
+        #        // 得意先内示
+        #        && forecastSales.CustAccountId != ''
+        #        join dirPartyView
+        #        where dirPartyView.AccountNum == forecastSales.CustAccountId
+        #        join dirPartyTable
+        #        where dirPartyTable.RecId == dirPartyView.Party
+        #        {
+        #            cnt+=1;
+        #
+        #            ymStart = System.Convert::ToDateTime(forecastSales.StartDate).ToString("yyyyMM");
+        #            nowLoopKey = forecastSales.ItemId + forecastSales.ItemGroupId + forecastSales.CustAccountId + forecastSales.CustItemId;
+        #
+        #            // キーが変わった
+        #            if(nowLoopKey != preLoopKey && cnt > 1)
+        #            {
+        #                insFas.insert();
+        #
+        #                insFas.clear();
+        #                insFas.initValue();
+        #            }
+        #
+        #            preLoopKey = nowLoopKey;
+        #
+        #            insFas.ExecDate = ym_hon;
+        #            insFas.BaseDate = ym_hon;
+        #            insFas.DataKb = '01';
+        #            insFas.DataTypeName = 'Forecast Customer';
+        #            insFas.ItemId = forecastSales.ItemId;
+        #            insFas.ItemGroupId = forecastSales.ItemGroupId;
+        #            insFas.AccountNum = forecastSales.CustAccountId;
+        #            insFas.AccountName = dirPartyTable.Name;
+        #            insFas.CustItemId = forecastSales.CustItemId;
+        #
+        #            switch(ymStart)
+        #            {
+        #                case ym4MonthsAgo : insFas.Qty4MonthsAgo += forecastSales.SalesQty;
+        #                    break;
+        #                case ym3MonthsAgo : insFas.Qty3MonthsAgo += forecastSales.SalesQty;
+        #                    break;
+        #                case ym2MonthsAgo : insFas.Qty2MonthsAgo += forecastSales.SalesQty;
+        #                    break;
+        #                case ym1MonthsAgo : insFas.Qty1MonthsAgo += forecastSales.SalesQty;
+        #                    break;
+        #                case ymThisMonth : insFas.QtyThisMonth += forecastSales.SalesQty;
+        #                    break;
+        #                case ymAfter1Months : insFas.QtyAfter1Months+= forecastSales.SalesQty;
+        #                    break;
+        #                case ymAfter2Months : insFas.QtyAfter2Months+= forecastSales.SalesQty;
+        #                    break;
+        #                case ymAfter3Months : insFas.QtyAfter3Months+= forecastSales.SalesQty;
+        #                    break;
+        #                case ymAfter4Months : insFas.QtyAfter4Months+= forecastSales.SalesQty;
+        #                    break;
+        #                case ymAfter5Months : insFas.QtyAfter5Months+= forecastSales.SalesQty;
+        #                    break;
+        #                case ymAfter6Months : insFas.QtyAfter6Months+= forecastSales.SalesQty;
+        #                    break;
+        #            }
+        #
+        #        }
+        #
+        #    }
+        #
+        #    // ループの最後のレコード用の挿入
+        #    if(cnt > 0)
+        #    {
+        #        insFas.insert();
+        #    }
+        #
+        #    infoList.addEnd(FJ_ForecastSummary::getNowString() + ',' + '01:ForecastCustomer inputCount:' + int642str(cnt));
+        #}
+      ENDSOURCE
+      SOURCE #insertForecastPiolaxThailand
+        #// 03:生産内示
+        #private void insertForecastPiolaxThailand()
+        #{
+        #    //---------------------------------
+        #    // 定義
+        #    //---------------------------------
+        #    FJ_ForecastSummary    fj_ForecastSummary;
+        #
+        #    // テーブル
+        #    FJ_ForecastActiveSummary insFas;
+        #    FJ_ForecastSalesBackUp forecastSales;
+        #    FJ_ForecastSalesBackUp forecastSalesLatest;
+        #    InventTable inventTable;
+        #    InventItemGroupItem inventItemGroupItem;
+        #
+        #    // 数値
+        #    int64 cnt;
+        #
+        #    // 文字列
+        #    str ymStart;
+        #    str preLoopKey;
+        #    str nowLoopKey;
+        #    ;
+        #
+        #    //---------------------------------
+        #    // 実行処理
+        #    //---------------------------------
+        #    fj_ForecastSummary = FJ_ForecastSummary::construct();
+        #
+        #    insFas.clear();
+        #    insFas.initValue();
+        #
+        #    while
+        #    select
+        #    maxof(VersionNum)
+        #    from forecastSalesLatest
+        #    group by
+        #         forecastSalesLatest.ItemId
+        #        ,forecastSalesLatest.ItemGroupId
+        #        ,forecastSalesLatest.StartDate
+        #    order by
+        #         forecastSalesLatest.ItemId
+        #        ,forecastSalesLatest.ItemGroupId
+        #        ,forecastSalesLatest.StartDate
+        #    where
+        #    // ■抽出条件
+        #       forecastSalesLatest.DataAreaId == 'pt'
+        #    // 生産内示
+        #    && forecastSalesLatest.CustAccountId == ''
+        #    {
+        #        while
+        #        select
+        #            forecastSales
+        #        order by
+        #             forecastSales.ItemId
+        #            ,forecastSales.ItemGroupId
+        #            ,forecastSales.StartDate
+        #        where
+        #        // ■結合
+        #        // 最新バージョンと結合
+        #        　　forecastSalesLatest.ItemId == forecastSales.ItemId
+        #        && forecastSalesLatest.ItemGroupId == forecastSales.ItemGroupId
+        #        && forecastSalesLatest.StartDate == forecastSales.StartDate
+        #        && forecastSalesLatest.VersionNum == forecastSales.VersionNum
+        #        // 生産内示
+        #        && forecastSales.CustAccountId == ''
+        #        {
+        #            cnt+=1;
+        #
+        #            ymStart = System.Convert::ToDateTime(forecastSales.StartDate).ToString("yyyyMM");
+        #            nowLoopKey = forecastSales.ItemId + forecastSales.ItemGroupId;
+        #
+        #            // キーが変わった
+        #            if(nowLoopKey != preLoopKey && cnt > 1)
+        #            {
+        #                insFas.insert();
+        #
+        #                insFas.clear();
+        #                insFas.initValue();
+        #            }
+        #
+        #            preLoopKey = nowLoopKey;
+        #
+        #            insFas.ExecDate = ym_hon;
+        #            insFas.BaseDate = ym_hon;
+        #            insFas.DataKb = '03';
+        #            insFas.DataTypeName = 'Forecast Piolax Thailand';
+        #            insFas.ItemId = forecastSales.ItemId;
+        #            insFas.ItemGroupId = forecastSales.ItemGroupId;
+        #
+        #            switch(ymStart)
+        #            {
+        #                case ym4MonthsAgo : insFas.Qty4MonthsAgo += forecastSales.SalesQty;
+        #                    break;
+        #                case ym3MonthsAgo : insFas.Qty3MonthsAgo += forecastSales.SalesQty;
+        #                    break;
+        #                case ym2MonthsAgo : insFas.Qty2MonthsAgo += forecastSales.SalesQty;
+        #                    break;
+        #                case ym1MonthsAgo : insFas.Qty1MonthsAgo += forecastSales.SalesQty;
+        #                    break;
+        #                case ymThisMonth : insFas.QtyThisMonth += forecastSales.SalesQty;
+        #                    break;
+        #                case ymAfter1Months : insFas.QtyAfter1Months+= forecastSales.SalesQty;
+        #                    break;
+        #                case ymAfter2Months : insFas.QtyAfter2Months+= forecastSales.SalesQty;
+        #                    break;
+        #                case ymAfter3Months : insFas.QtyAfter3Months+= forecastSales.SalesQty;
+        #                    break;
+        #                case ymAfter4Months : insFas.QtyAfter4Months+= forecastSales.SalesQty;
+        #                    break;
+        #                case ymAfter5Months : insFas.QtyAfter5Months+= forecastSales.SalesQty;
+        #                    break;
+        #                case ymAfter6Months : insFas.QtyAfter6Months+= forecastSales.SalesQty;
+        #                    break;
+        #            }
+        #
+        #        }
+        #
+        #    }
+        #
+        #    // ループの最後のレコード用の挿入
+        #    if(cnt > 0)
+        #    {
+        #        insFas.insert();
+        #    }
+        #
+        #    infoList.addEnd(FJ_ForecastSummary::getNowString() + ',' + '03:ForecastPiolaxThailand inputCount:' + int642str(cnt));
+        #}
+      ENDSOURCE
+      SOURCE #insertForecastSoBalance
+        #// 12:販売残数
+        #private void insertForecastSoBalance()
+        #{
+        #    //---------------------------------
+        #    // 定義
+        #    //---------------------------------
+        #    // テーブル
+        #    FJ_ForecastActiveSummary insFas;
+        #    FJ_ForecastActiveSummary updFas;
+        #    FJ_ForecastActiveSummary fas04;
+        #    FJ_ForecastActiveSummary fas11;
+        #
+        #    // 数値
+        #    int64 cnt;
+        #
+        #    // 文字列
+        #    str preLoopKey;
+        #    str nowLoopKey;
+        #
+        #    //---------------------------------
+        #    // 実行処理
+        #    //---------------------------------
+        #    // ３ヶ月前数量      ＝ 同月の「04:内示集計」 － 同月の「11:販売注文集計」
+        #    // ２ヶ月前以降の数量 ＝ 前月の「12:販売残数」 ＋ 同月の「04:内示集計」 － 同月の「11:販売注文集計」
+        #
+        #    while
+        #    select
+        #        maxOf(Qty4MonthsAgo)
+        #       ,maxOf(Qty3MonthsAgo)
+        #       ,maxOf(Qty2MonthsAgo)
+        #       ,maxOf(Qty1MonthsAgo)
+        #       ,maxOf(QtyThisMonth)
+        #       ,maxOf(QtyAfter1Months)
+        #       ,maxOf(QtyAfter2Months)
+        #       ,maxOf(QtyAfter3Months)
+        #       ,maxOf(QtyAfter4Months)
+        #       ,maxOf(QtyAfter5Months)
+        #       ,maxOf(QtyAfter6Months)
+        #    from
+        #        fas
+        #    group by fas.BaseDate, fas.ItemId, fas.ItemGroupId, fas.DataKb
+        #    order by fas.BaseDate, fas.ItemId, fas.ItemGroupId, fas.DataKb
+        #    where (
+        #    fas.DataKb == '04' ||
+        #    fas.DataKb == '11'
+        #    )
+        #    {
+        #        cnt+=1;
+        #
+        #        nowLoopKey = fas.BaseDate + fas.ItemId + fas.ItemGroupId;
+        #
+        #        // キーが変わった
+        #        if(nowLoopKey != preLoopKey && cnt > 1)
+        #        {
+        #            if(fas04 == null)
+        #            {
+        #                fas04.clear();
+        #                fas04.initValue();
+        #            }
+        #            if(fas11 == null)
+        #            {
+        #                fas11.clear();
+        #                fas11.initValue();
+        #            }
+        #
+        #            insFas.Qty3MonthsAgo = fas04.Qty3MonthsAgo - fas11.Qty3MonthsAgo;
+        #            insFas.Qty2MonthsAgo = insFas.Qty3MonthsAgo + fas04.Qty2MonthsAgo - fas11.Qty2MonthsAgo;
+        #            insFas.Qty1MonthsAgo = insFas.Qty2MonthsAgo + fas04.Qty1MonthsAgo - fas11.Qty1MonthsAgo;
+        #            insFas.QtyThisMonth = insFas.Qty1MonthsAgo + fas04.QtyThisMonth - fas11.QtyThisMonth;
+        #            insFas.QtyAfter1Months = insFas.QtyThisMonth + fas04.QtyAfter1Months - fas11.QtyAfter1Months;
+        #            insFas.QtyAfter2Months = insFas.QtyAfter1Months + fas04.QtyAfter2Months - fas11.QtyAfter2Months;
+        #            insFas.QtyAfter3Months = insFas.QtyAfter2Months + fas04.QtyAfter3Months - fas11.QtyAfter3Months;
+        #            insFas.QtyAfter4Months = insFas.QtyAfter3Months + fas04.QtyAfter4Months - fas11.QtyAfter4Months;
+        #            insFas.QtyAfter5Months = insFas.QtyAfter4Months + fas04.QtyAfter5Months - fas11.QtyAfter5Months;
+        #            insFas.QtyAfter6Months = insFas.QtyAfter5Months + fas04.QtyAfter6Months - fas11.QtyAfter6Months;
+        #
+        #            insFas.insert();
+        #
+        #            insFas.clear();
+        #            insFas.initValue();
+        #            fas11 = null;
+        #            fas04 = null;
+        #        }
+        #
+        #        preLoopKey = nowLoopKey;
+        #
+        #        if(fas.DataKb == '11')
+        #        {
+        #            fas11 = fas.data();
+        #        }
+        #        else if (fas.DataKb == '04')
+        #        {
+        #            fas04 = fas.data();
+        #        }
+        #
+        #        // 「04:内示集計」か「11:販売注文集計」が存在する場合に作成する
+        #        insFas.ExecDate = ym_hon;
+        #        insFas.BaseDate = fas.BaseDate;
+        #        insFas.ItemId = fas.ItemId;
+        #        insFas.ItemGroupId = fas.ItemGroupId;
+        #        insFas.DataKb = '12';
+        #        insFas.DataTypeName = 'Forecast & S.O. Balance';
+        #    }
+        #
+        #    // ループの最後のレコード用の挿入
+        #    if(cnt > 0)
+        #    {
+        #        if(fas04 == null)
+        #        {
+        #            fas04.clear();
+        #            fas04.initValue();
+        #        }
+        #        if(fas11 == null)
+        #        {
+        #            fas11.clear();
+        #            fas11.initValue();
+        #        }
+        #
+        #        insFas.Qty3MonthsAgo = fas04.Qty3MonthsAgo - fas11.Qty3MonthsAgo;
+        #        insFas.Qty2MonthsAgo = insFas.Qty3MonthsAgo + fas04.Qty2MonthsAgo - fas11.Qty2MonthsAgo;
+        #        insFas.Qty1MonthsAgo = insFas.Qty2MonthsAgo + fas04.Qty1MonthsAgo - fas11.Qty1MonthsAgo;
+        #        insFas.QtyThisMonth = insFas.Qty1MonthsAgo + fas04.QtyThisMonth - fas11.QtyThisMonth;
+        #        insFas.QtyAfter1Months = insFas.QtyThisMonth + fas04.QtyAfter1Months - fas11.QtyAfter1Months;
+        #        insFas.QtyAfter2Months = insFas.QtyAfter1Months + fas04.QtyAfter2Months - fas11.QtyAfter2Months;
+        #        insFas.QtyAfter3Months = insFas.QtyAfter2Months + fas04.QtyAfter3Months - fas11.QtyAfter3Months;
+        #        insFas.QtyAfter4Months = insFas.QtyAfter3Months + fas04.QtyAfter4Months - fas11.QtyAfter4Months;
+        #        insFas.QtyAfter5Months = insFas.QtyAfter4Months + fas04.QtyAfter5Months - fas11.QtyAfter5Months;
+        #        insFas.QtyAfter6Months = insFas.QtyAfter5Months + fas04.QtyAfter6Months - fas11.QtyAfter6Months;
+        #
+        #        insFas.insert();
+        #    }
+        #
+        #    infoList.addEnd(FJ_ForecastSummary::getNowString() + ',' + '12:Forecast & S.O. Balance');
+        #}
+      ENDSOURCE
+      SOURCE #insertForecastTotalAll
+        #// 04:内示集計
+        #private void insertForecastTotalAll()
+        #{
+        #    //---------------------------------
+        #    // 定義
+        #    //---------------------------------
+        #    FJ_ForecastActiveSummary insFas;
+        #    int64 qtySum = 0;
+        #
+        #    // 数値
+        #    int64 cnt;
+        #
+        #    //---------------------------------
+        #    // 実行処理
+        #    //---------------------------------
+        #    // 計算式 ＝ 同月の「02:得意先内示集計」＋同月の「03:生産内示」
+        #    while
+        #    select
+        #        sum(Qty4MonthsAgo)
+        #       ,sum(Qty3MonthsAgo)
+        #       ,sum(Qty2MonthsAgo)
+        #       ,sum(Qty1MonthsAgo)
+        #       ,sum(QtyThisMonth)
+        #       ,sum(QtyAfter1Months)
+        #       ,sum(QtyAfter2Months)
+        #       ,sum(QtyAfter3Months)
+        #       ,sum(QtyAfter4Months)
+        #       ,sum(QtyAfter5Months)
+        #       ,sum(QtyAfter6Months)
+        #    from fas
+        #    group by fas.BaseDate, fas.ItemId, fas.ItemGroupId
+        #    where (
+        #    fas.DataKb == '02' ||
+        #    fas.DataKb == '03'
+        #    )
+        #    {
+        #        cnt+=1;
+        #
+        #        insFas.clear();
+        #        insFas.initValue();
+        #
+        #        insFas.ExecDate = ym_hon;
+        #        insFas.BaseDate = fas.BaseDate;
+        #        insFas.ItemId = fas.ItemId;
+        #        insFas.ItemGroupId = fas.ItemGroupId;
+        #        insFas.Qty4MonthsAgo = fas.Qty4MonthsAgo;
+        #        insFas.Qty3MonthsAgo = fas.Qty3MonthsAgo;
+        #        insFas.Qty2MonthsAgo = fas.Qty2MonthsAgo;
+        #        insFas.Qty1MonthsAgo = fas.Qty1MonthsAgo;
+        #        insFas.QtyThisMonth = fas.QtyThisMonth;
+        #        insFas.QtyAfter1Months = fas.QtyAfter1Months;
+        #        insFas.QtyAfter2Months = fas.QtyAfter2Months;
+        #        insFas.QtyAfter3Months = fas.QtyAfter3Months;
+        #        insFas.QtyAfter4Months = fas.QtyAfter4Months;
+        #        insFas.QtyAfter5Months = fas.QtyAfter5Months;
+        #        insFas.QtyAfter6Months = fas.QtyAfter6Months;
+        #        insFas.DataKb = '04';
+        #        insFas.DataTypeName = 'Total All';
+        #
+        #        insFas.insert();
+        #    }
+        #
+        #    infoList.addEnd(FJ_ForecastSummary::getNowString() + ',' + '04:Total All inputCount:' + int642str(cnt));
+        #}
+      ENDSOURCE
+      SOURCE #insertPo
+        #// 07:発注書
+        #private void insertPo()
+        #{
+        #    //---------------------------------
+        #    // 定義
+        #    //---------------------------------
+        #    // テーブル
+        #    FJ_ForecastActiveSummary insFas;
+        #    InventTransOrigin inventTransOrigin;
+        #    InventTrans inventTrans;
+        #    InventItemGroupItem inventItemGroupItem;
+        #    DirPartyView dirPartyView;
+        #    DirPartyTable dirPartyTable;
+        #    NTT_CustInventOyakTable custInventOyakTable;
+        #
+        #    // 数値
+        #    int64 cnt;
+        #
+        #    // 文字列
+        #    str preLoopKey;
+        #    str nowLoopKey;
+        #    str ymPhysical; // 現物日付（実績日）
+        #    str ymExpected; // 予定日
+        #    str ymTarget;   // 評価対象年月
+        #
+        #    ;
+        #
+        #    //---------------------------------
+        #    // 実行処理
+        #    //---------------------------------
+        #    while
+        #    select
+        #         inventTransOrigin
+        #    join inventTrans
+        #    join inventItemGroupItem
+        #    join dirPartyView
+        #    join dirPartyTable
+        #    order by
+        #     InventTransOrigin.ItemId
+        #    ,inventItemGroupItem.ItemGroupId
+        #    ,dirPartyView.AccountNum
+        #    ,dirPartyTable.Name
+        #    where
+        #    // ■結合
+        #       inventTrans.InventTransOrigin == InventTransOrigin.RecId
+        #    && inventTrans.DataAreaId == InventTransOrigin.DataAreaId
+        #
+        #    && inventTrans.ItemId == inventItemGroupItem.ItemId
+        #    && inventTrans.DataAreaId == inventItemGroupItem.ItemGroupDataAreaId
+        #
+        #    && InventTransOrigin.Party == dirPartyView.Party
+        #    && dirPartyView.Party == dirPartyTable.RecId
+        #
+        #    // ■抽出条件
+        #    && InventTransOrigin.DataAreaId == 'pt'
+        #    && InventTransOrigin.ReferenceCategory == InventTransType::Purch
+        #    // 期間で絞り込み
+        #    && (
+        #        // 実績日が４か月前の月初～６か月後の月末
+        #        (
+        #            inventTrans.DatePhysical >= fromTargetDate
+        #        && inventTrans.DatePhysical <= toTargetDate
+        #        )
+        #        ||
+        #        // 予定日が４か月前の月初～６か月後の月末
+        #        (
+        #            inventTrans.DateExpected >= fromTargetDate
+        #        && inventTrans.DateExpected <= toTargetDate
+        #        )
+        #    )
+        #    // 品番で絞り込み
+        #    && (
+        #       inventTrans.ItemId like '*'
+        #    )
+        #    {
+        #        cnt+=1;
+        #
+        #        nowLoopKey = inventTrans.ItemId + inventItemGroupItem.ItemGroupId + dirPartyView.AccountNum;
+        #
+        #        // キーが変わった
+        #        if(nowLoopKey != preLoopKey && cnt > 1)
+        #        {
+        #            insFas.insert();
+        #
+        #            insFas.clear();
+        #            insFas.initValue();
+        #        }
+        #
+        #        preLoopKey = nowLoopKey;
+        #
+        #        insFas.ExecDate = ym_hon;
+        #        insFas.BaseDate = ym_hon;
+        #
+        #        insFas.DataKb = '07';
+        #        insFas.DataTypeName = 'P.O. (Not Comp.) Delivery date';
+        #        insFas.ItemId = inventTrans.ItemId;
+        #        insFas.ItemGroupId = inventItemGroupItem.ItemGroupId;
+        #        insFas.AccountNum = dirPartyView.AccountNum;
+        #        insFas.AccountName = dirPartyTable.Name;
+        #
+        #        ymPhysical = System.Convert::ToDateTime(inventTrans.DatePhysical).ToString("yyyyMM");
+        #        ymExpected = System.Convert::ToDateTime(inventTrans.DateExpected).ToString("yyyyMM");
+        #
+        #        // 実績がない場合
+        #        if(ymPhysical == '190001')
+        #        {
+        #            // 予定日で集計
+        #            ymTarget=ymExpected;
+        #        }
+        #        // 実績がある場合
+        #        else
+        #        {
+        #            // 実績日で集計
+        #            ymTarget=ymPhysical;
+        #        }
+        #
+        #        switch(ymTarget)
+        #        {
+        #            case ym4MonthsAgo : insFas.Qty4MonthsAgo += inventTrans.Qty;
+        #                break;
+        #            case ym3MonthsAgo : insFas.Qty3MonthsAgo += inventTrans.Qty;
+        #                break;
+        #            case ym2MonthsAgo : insFas.Qty2MonthsAgo += inventTrans.Qty;
+        #                break;
+        #            case ym1MonthsAgo : insFas.Qty1MonthsAgo += inventTrans.Qty;
+        #                break;
+        #            case ymThisMonth : insFas.QtyThisMonth += inventTrans.Qty;
+        #                break;
+        #            case ymAfter1Months : insFas.QtyAfter1Months+= inventTrans.Qty;
+        #                break;
+        #            case ymAfter2Months : insFas.QtyAfter2Months+= inventTrans.Qty;
+        #                break;
+        #            case ymAfter3Months : insFas.QtyAfter3Months+= inventTrans.Qty;
+        #                break;
+        #            case ymAfter4Months : insFas.QtyAfter4Months+= inventTrans.Qty;
+        #                break;
+        #            case ymAfter5Months : insFas.QtyAfter5Months+= inventTrans.Qty;
+        #                break;
+        #            case ymAfter6Months : insFas.QtyAfter6Months+= inventTrans.Qty;
+        #                break;
+        #            default:
+        #                break;
+        #        }
+        #
+        #        //info(inventTrans.ItemId + ',' + int642str(inventTrans.RecId) + ',' + ymTarget + ',' +int2str(real2int(inventTrans.Qty)));
+        #    }
+        #
+        #    if(cnt > 0)
+        #    {
+        #        insFas.insert();
+        #    }
+        #
+        #    infoList.addEnd(FJ_ForecastSummary::getNowString() + ',' + '07:P.O. inputCount:' + int642str(cnt));
+        #}
+      ENDSOURCE
+      SOURCE #insertSo
+        #// 10:販売注文
+        #private void insertSo()
+        #{
+        #    //---------------------------------
+        #    // 定義
+        #    //---------------------------------
+        #    // テーブル
+        #    FJ_ForecastActiveSummary insFas;
+        #    InventTransOrigin inventTransOrigin;
+        #    InventTrans inventTrans;
+        #    InventItemGroupItem inventItemGroupItem;
+        #    DirPartyView dirPartyView;
+        #    DirPartyTable dirPartyTable;
+        #    NTT_CustInventOyakTable custInventOyakTable;
+        #
+        #    // 数値
+        #    int64 cnt;
+        #
+        #    // 文字列
+        #    str preLoopKey;
+        #    str nowLoopKey;
+        #    str ymPhysical; // 現物日付（実績日）
+        #    str ymExpected; // 予定日
+        #    str ymTarget;   // 評価対象年月
+        #
+        #    ;
+        #
+        #    //---------------------------------
+        #    // 実行処理
+        #    //---------------------------------
+        #    while
+        #    select
+        #         inventTransOrigin
+        #    join inventTrans
+        #    join inventItemGroupItem
+        #    join dirPartyView
+        #    join dirPartyTable
+        #    join custInventOyakTable
+        #    order by
+        #     InventTransOrigin.ItemId
+        #    ,inventItemGroupItem.ItemGroupId
+        #    ,dirPartyView.AccountNum
+        #    ,dirPartyTable.Name
+        #    where
+        #    // ■結合
+        #       inventTrans.InventTransOrigin == InventTransOrigin.RecId
+        #    && inventTrans.DataAreaId == InventTransOrigin.DataAreaId
+        #
+        #    && inventTrans.ItemId == inventItemGroupItem.ItemId
+        #    && inventTrans.DataAreaId == inventItemGroupItem.ItemGroupDataAreaId
+        #
+        #    && InventTransOrigin.Party == dirPartyView.Party
+        #    && dirPartyView.Party == dirPartyTable.RecId
+        #    && dirPartyView.AccountNum == custInventOyakTable.CustAccount
+        #    && InventTransOrigin.ItemId == custInventOyakTable.ItemId
+        #
+        #    // ■抽出条件
+        #    && InventTransOrigin.DataAreaId == 'pt'
+        #    && InventTransOrigin.ReferenceCategory == InventTransType::Sales
+        #    // 期間で絞り込み
+        #    && (
+        #        // 実績日が４か月前の月初～６か月後の月末
+        #        (
+        #            inventTrans.DatePhysical >= fromTargetDate
+        #        && inventTrans.DatePhysical <= toTargetDate
+        #        )
+        #        ||
+        #        // 予定日が４か月前の月初～６か月後の月末
+        #        (
+        #            inventTrans.DateExpected >= fromTargetDate
+        #        && inventTrans.DateExpected <= toTargetDate
+        #        )
+        #    )
+        #    // 品番で絞り込み
+        #    && (
+        #       inventTrans.ItemId like '*'
+        #    )
+        #    {
+        #        cnt+=1;
+        #
+        #        nowLoopKey = inventTrans.ItemId + inventItemGroupItem.ItemGroupId + dirPartyView.AccountNum + custInventOyakTable.CustItemId;
+        #
+        #        // キーが変わった
+        #        if(nowLoopKey != preLoopKey && cnt > 1)
+        #        {
+        #            insFas.insert();
+        #
+        #            insFas.clear();
+        #            insFas.initValue();
+        #        }
+        #
+        #        preLoopKey = nowLoopKey;
+        #
+        #        insFas.ExecDate = ym_hon;
+        #        insFas.BaseDate = ym_hon;
+        #
+        #        insFas.DataKb = '10';
+        #        insFas.DataTypeName = 'S.O.';
+        #        insFas.ItemId = inventTrans.ItemId;
+        #        insFas.ItemGroupId = inventItemGroupItem.ItemGroupId;
+        #        insFas.AccountNum = dirPartyView.Accountnum;
+        #        insFas.AccountName = dirPartyTable.Name;
+        #        insFas.CustItemId = custInventOyakTable.CustItemId;
+        #
+        #        ymPhysical = System.Convert::ToDateTime(inventTrans.DatePhysical).ToString("yyyyMM");
+        #        ymExpected = System.Convert::ToDateTime(inventTrans.DateExpected).ToString("yyyyMM");
+        #
+        #        // 実績がない場合
+        #        if(ymPhysical == '190001')
+        #        {
+        #            // 予定日で集計
+        #            ymTarget=ymExpected;
+        #        }
+        #        // 実績がある場合
+        #        else
+        #        {
+        #            // 実績日で集計
+        #            ymTarget=ymPhysical;
+        #        }
+        #
+        #        switch(ymTarget)
+        #        {
+        #            case ym4MonthsAgo : insFas.Qty4MonthsAgo += inventTrans.Qty;
+        #                break;
+        #            case ym3MonthsAgo : insFas.Qty3MonthsAgo += inventTrans.Qty;
+        #                break;
+        #            case ym2MonthsAgo : insFas.Qty2MonthsAgo += inventTrans.Qty;
+        #                break;
+        #            case ym1MonthsAgo : insFas.Qty1MonthsAgo += inventTrans.Qty;
+        #                break;
+        #            case ymThisMonth : insFas.QtyThisMonth += inventTrans.Qty;
+        #                break;
+        #            case ymAfter1Months : insFas.QtyAfter1Months+= inventTrans.Qty;
+        #                break;
+        #            case ymAfter2Months : insFas.QtyAfter2Months+= inventTrans.Qty;
+        #                break;
+        #            case ymAfter3Months : insFas.QtyAfter3Months+= inventTrans.Qty;
+        #                break;
+        #            case ymAfter4Months : insFas.QtyAfter4Months+= inventTrans.Qty;
+        #                break;
+        #            case ymAfter5Months : insFas.QtyAfter5Months+= inventTrans.Qty;
+        #                break;
+        #            case ymAfter6Months : insFas.QtyAfter6Months+= inventTrans.Qty;
+        #                break;
+        #            default:
+        #                break;
+        #        }
+        #
+        #        //info(inventTrans.ItemId + ',' + int642str(inventTrans.RecId) + ',' + ymTarget + ',' +int2str(real2int(inventTrans.Qty)));
+        #    }
+        #
+        #    if(cnt > 0)
+        #    {
+        #        insFas.insert();
+        #    }
+        #
+        #    infoList.addEnd(FJ_ForecastSummary::getNowString() + ',' + '10:S.O. inputCount:' + int642str(cnt));
+        #}
+        #
+      ENDSOURCE
+      SOURCE #insertStockBalance
+        #// 09:在庫残数
+        #private void insertStockBalance()
+        #{
+        #    //---------------------------------
+        #    // 定義
+        #    //---------------------------------
+        #    FJ_ForecastActiveSummary insFas;
+        #    FJ_ForecastActiveSummary updFas;
+        #    FJ_ForecastActiveSummary fas04;
+        #    FJ_ForecastActiveSummary fas06;
+        #    FJ_ForecastActiveSummary fas08;
+        #
+        #    // 数値
+        #    int64 cnt;
+        #
+        #    // 文字列
+        #    str preLoopKey;
+        #    str nowLoopKey;
+        #
+        #    //---------------------------------
+        #    // 実行処理
+        #    //---------------------------------
+        #    // 当月数量 　　　　　　＝ 同月の「06:在庫集計」＋同月の「08:発注書集計」
+        #    // １か月以降の数量 ＝ 前月の「09:在庫残数」＋同月の「08:発注書集計」－同月の「04:内示集計」
+        #    while
+        #    select
+        #        maxOf(Qty4MonthsAgo)
+        #       ,maxOf(Qty3MonthsAgo)
+        #       ,maxOf(Qty2MonthsAgo)
+        #       ,maxOf(Qty1MonthsAgo)
+        #       ,maxOf(QtyThisMonth)
+        #       ,maxOf(QtyAfter1Months)
+        #       ,maxOf(QtyAfter2Months)
+        #       ,maxOf(QtyAfter3Months)
+        #       ,maxOf(QtyAfter4Months)
+        #       ,maxOf(QtyAfter5Months)
+        #       ,maxOf(QtyAfter6Months)
+        #    from fas
+        #    group by fas.BaseDate, fas.ItemId, fas.ItemGroupId, fas.DataKb
+        #    order by fas.BaseDate, fas.ItemId, fas.ItemGroupId, fas.DataKb
+        #    where (
+        #    fas.DataKb == '04' ||
+        #    fas.DataKb == '06' ||
+        #    fas.DataKb == '08'
+        #    )
+        #    {
+        #        cnt+=1;
+        #
+        #        nowLoopKey = fas.BaseDate + fas.ItemId + fas.ItemGroupId;
+        #
+        #        // キーが変わった
+        #        if((nowLoopKey != preLoopKey && cnt > 1))
+        #        {
+        #            // 「04:内示集計」か「06:在庫集計」か「08:発注書集計」が存在する場合に作成する
+        #            if(fas04 == null)
+        #            {
+        #                fas04.clear();
+        #                fas04.initValue();
+        #            }
+        #            if(fas06 == null)
+        #            {
+        #                fas06.clear();
+        #                fas06.initValue();
+        #            }
+        #            if(fas08 == null)
+        #            {
+        #                fas08.clear();
+        #                fas08.initValue();
+        #            }
+        #
+        #            insFas.QtyThisMonth = fas06.QtyThisMonth + fas08.QtyThisMonth;
+        #            insFas.QtyAfter1Months = insFas.QtyThisMonth + fas08.QtyAfter1Months - fas04.QtyAfter1Months;
+        #            insFas.QtyAfter2Months = insFas.QtyAfter1Months + fas08.QtyAfter2Months - fas04.QtyAfter2Months;
+        #            insFas.QtyAfter3Months = insFas.QtyAfter2Months + fas08.QtyAfter3Months - fas04.QtyAfter3Months;
+        #            insFas.QtyAfter4Months = insFas.QtyAfter3Months + fas08.QtyAfter4Months - fas04.QtyAfter4Months;
+        #            insFas.QtyAfter5Months = insFas.QtyAfter4Months + fas08.QtyAfter5Months - fas04.QtyAfter5Months;
+        #            insFas.QtyAfter6Months = insFas.QtyAfter5Months + fas08.QtyAfter6Months - fas04.QtyAfter6Months;
+        #
+        #            insFas.insert();
+        #
+        #            insFas.clear();
+        #            insFas.initValue();
+        #            fas04 = null;
+        #            fas06 = null;
+        #            fas08 = null;
+        #        }
+        #
+        #        preLoopKey = nowLoopKey;
+        #
+        #        if(fas.DataKb == '04')
+        #        {
+        #            fas04 = fas.data();
+        #        }
+        #        else if (fas.DataKb == '06')
+        #        {
+        #            fas06 = fas.data();
+        #        }
+        #        else if (fas.DataKb == '08')
+        #        {
+        #            fas08 = fas.data();
+        #        }
+        #
+        #        insFas.ExecDate = ym_hon;
+        #        insFas.BaseDate = fas.BaseDate;
+        #        insFas.ItemId = fas.ItemId;
+        #        insFas.ItemGroupId = fas.ItemGroupId;
+        #        insFas.DataKb = '09';
+        #        insFas.DataTypeName = 'Stock balance';
+        #    }
+        #
+        #    // ループの最後のレコード用の挿入
+        #    if(cnt > 0)
+        #    {
+        #        // 「04:内示集計」か「06:在庫集計」か「08:発注書集計」が存在する場合に作成する
+        #        if(fas04 == null)
+        #        {
+        #            fas04.clear();
+        #            fas04.initValue();
+        #        }
+        #        if(fas06 == null)
+        #        {
+        #            fas06.clear();
+        #            fas06.initValue();
+        #        }
+        #        if(fas08 == null)
+        #        {
+        #            fas08.clear();
+        #            fas08.initValue();
+        #        }
+        #
+        #        insFas.QtyThisMonth = fas06.QtyThisMonth + fas08.QtyThisMonth;
+        #        insFas.QtyAfter1Months = insFas.QtyThisMonth + fas08.QtyAfter1Months - fas04.QtyAfter1Months;
+        #        insFas.QtyAfter2Months = insFas.QtyAfter1Months + fas08.QtyAfter2Months - fas04.QtyAfter2Months;
+        #        insFas.QtyAfter3Months = insFas.QtyAfter2Months + fas08.QtyAfter3Months - fas04.QtyAfter3Months;
+        #        insFas.QtyAfter4Months = insFas.QtyAfter3Months + fas08.QtyAfter4Months - fas04.QtyAfter4Months;
+        #        insFas.QtyAfter5Months = insFas.QtyAfter4Months + fas08.QtyAfter5Months - fas04.QtyAfter5Months;
+        #        insFas.QtyAfter6Months = insFas.QtyAfter5Months + fas08.QtyAfter6Months - fas04.QtyAfter6Months;
+        #
+        #        insFas.insert();
+        #    }
+        #
+        #    infoList.addEnd(FJ_ForecastSummary::getNowString() + ',' + '09:Stock balance');
+        #}
+      ENDSOURCE
+      SOURCE #insertStockNow
+        #// 05:在庫
+        #private void insertStockNow()
+        #{
+        #    //---------------------------------
+        #    // 定義
+        #    //---------------------------------
+        #    // テーブル
+        #    FJ_ForecastActiveSummary insFas;
+        #    InventTable inventTable;
+        #    InventItemGroupItem inventItemGroupItem;
+        #    InventSum inventSum;
+        #    InventDim inventDim;
+        #    InventTrans inventTrans;
+        #    InventTransOrigin InventTransOrigin;
+        #    SalesTable salesTable;
+        #    PurchTable purchTable;
+        #
+        #    // 数値
+        #    int64 cnt;
+        #    Qty stockNowQty;
+        #
+        #    // 文字列
+        #    str ymStart;
+        #    str preLoopKey;
+        #    str nowLoopKey;
+        #
+        #    // 日付
+        #    TransDate fromDatePhysical;
+        #
+        #    ;
+        #
+        #    //---------------------------------
+        #    // 実行処理
+        #    //---------------------------------
+        #    fromDatePhysical = systemDateGet();
+        #
+        #    while
+        #    select
+        #        maxof(PostedQty)
+        #       ,maxof(Received)
+        #       ,maxof(Deducted)
+        #       ,maxof(Registered)
+        #       ,maxof(Picked)
+        #    from
+        #         inventSum
+        #    group by
+        #     inventSum.itemId
+        #    ,inventSum.dataAreaId
+        #    ,inventSum.InventDimId
+        #    where
+        #       inventSum.Closed == NoYes::No
+        #    // 品番で絞り込み
+        #    && (
+        #       inventSum.ItemId like '*'
+        #    )
+        #    {
+        #        while
+        #        select
+        #             inventDim
+        #        join inventItemGroupItem
+        #        group by
+        #         inventItemGroupItem.ItemGroupId
+        #        ,inventDim.InventLocationId
+        #        where
+        #        // ■結合
+        #           inventSum.InventDimId == inventDim.InventDimId
+        #        && inventSum.DataAreaId == inventDim.DataAreaId
+        #        && inventSum.itemId == inventItemGroupItem.itemId
+        #        // ■条件
+        #        && inventDim.InventLocationId != ''
+        #        {
+        #            cnt+=1;
+        #
+        #            stockNowQty =
+        #              inventSum.PostedQty
+        #            + inventSum.Received
+        #            - inventSum.Deducted
+        #            + inventSum.Registered
+        #            - inventSum.Picked;
+        #
+        #            insFas.clear();
+        #            insFas.initValue();
+        #
+        #            insFas.ExecDate = ym_hon;
+        #            insFas.BaseDate = ym_hon;
+        #            insFas.DataKb = '05';
+        #            insFas.DataTypeName = 'Stock Now';
+        #            insFas.ItemId = inventSum.ItemId;
+        #            insFas.ItemGroupId = inventItemGroupItem.ItemGroupId;
+        #            insFas.AccountNum = inventDim.InventLocationId;
+        #            insFas.Qty1MonthsAgo = real2int(stockNowQty);
+        #            insFas.QtyThisMonth = real2int(stockNowQty);
+        #            insFas.QtyAfter1Months = real2int(stockNowQty);
+        #
+        #            insFas.insert();
+        #        }
+        #    }
+        #
+        #    infoList.addEnd(FJ_ForecastSummary::getNowString() + ',' + '05:Stock inputCount:' + int642str(cnt));
+        #}
+      ENDSOURCE
+      SOURCE #insertToNext
+        #// 基準年月が１ヶ月後のレコードを作成
+        #private void insertToNext()
+        #{
+        #    //---------------------------------
+        #    // 定義
+        #    //---------------------------------
+        #    FJ_ForecastActiveSummary insFas;
+        #    ;
+        #
+        #    //---------------------------------
+        #    // 実行処理
+        #    //---------------------------------
+        #    insert_recordset insFas (
+        #        ExecDate
+        #       ,BaseDate
+        #       ,DataKb
+        #       ,DataTypeName
+        #       ,ItemId
+        #       ,ItemGroupId
+        #       ,AccountNum
+        #       ,AccountName
+        #       ,CustItemId
+        #       ,Qty4MonthsAgo
+        #       ,Qty3MonthsAgo
+        #       ,Qty2MonthsAgo
+        #       ,Qty1MonthsAgo
+        #       ,QtyThisMonth
+        #       ,QtyAfter1Months
+        #       ,QtyAfter2Months
+        #       ,QtyAfter3Months
+        #       ,QtyAfter4Months
+        #       ,QtyAfter5Months
+        #       ,QtyAfter6Months
+        #    )
+        #    select
+        #        ym_hon
+        #       ,ym_nxt
+        #       ,DataKb
+        #       ,DataTypeName
+        #       ,ItemId
+        #       ,ItemGroupId
+        #       ,AccountNum
+        #       ,AccountName
+        #       ,CustItemId
+        #       ,Qty3MonthsAgo
+        #       ,Qty2MonthsAgo
+        #       ,Qty1MonthsAgo
+        #       ,QtyThisMonth
+        #       ,QtyAfter1Months
+        #       ,QtyAfter2Months
+        #       ,QtyAfter3Months
+        #       ,QtyAfter4Months
+        #       ,QtyAfter5Months
+        #       ,QtyAfter6Months
+        #       ,zero
+        #    from fas
+        #    where
+        #        fas.BaseDate == ym_hon
+        #    && (
+        #        fas.DataKb =='01' ||
+        #        fas.DataKb =='03' ||
+        #        fas.DataKb =='05' ||
+        #        fas.DataKb =='07' ||
+        #        fas.DataKb =='10'
+        #    )
+        #    ;
+        #
+        #    infoList.addEnd(FJ_ForecastSummary::getNowString() + ',' + 'insertToNext');
+        #}
+      ENDSOURCE
+      SOURCE #insertToPrev
+        #// 基準年月が１ヶ月前のレコードを作成
+        #private void insertToPrev()
+        #{
+        #    //---------------------------------
+        #    // 定義
+        #    //---------------------------------
+        #    FJ_ForecastActiveSummary insFas;
+        #    ;
+        #
+        #    //---------------------------------
+        #    // 実行処理
+        #    //---------------------------------
+        #    insert_recordset insFas (
+        #        ExecDate
+        #       ,BaseDate
+        #       ,DataKb
+        #       ,DataTypeName
+        #       ,ItemId
+        #       ,ItemGroupId
+        #       ,AccountNum
+        #       ,AccountName
+        #       ,CustItemId
+        #       ,Qty4MonthsAgo
+        #       ,Qty3MonthsAgo
+        #       ,Qty2MonthsAgo
+        #       ,Qty1MonthsAgo
+        #       ,QtyThisMonth
+        #       ,QtyAfter1Months
+        #       ,QtyAfter2Months
+        #       ,QtyAfter3Months
+        #       ,QtyAfter4Months
+        #       ,QtyAfter5Months
+        #       ,QtyAfter6Months
+        #    )
+        #    select
+        #        ym_hon
+        #       ,ym_pre
+        #       ,DataKb
+        #       ,DataTypeName
+        #       ,ItemId
+        #       ,ItemGroupId
+        #       ,AccountNum
+        #       ,AccountName
+        #       ,CustItemId
+        #       ,zero
+        #       ,Qty4MonthsAgo
+        #       ,Qty3MonthsAgo
+        #       ,Qty2MonthsAgo
+        #       ,Qty1MonthsAgo
+        #       ,QtyThisMonth
+        #       ,QtyAfter1Months
+        #       ,QtyAfter2Months
+        #       ,QtyAfter3Months
+        #       ,QtyAfter4Months
+        #       ,QtyAfter5Months
+        #    from fas
+        #    where
+        #        fas.BaseDate == ym_hon
+        #    && (
+        #        fas.DataKb =='01' ||
+        #        fas.DataKb =='03' ||
+        #        fas.DataKb =='05' ||
+        #        fas.DataKb =='07' ||
+        #        fas.DataKb =='10'
+        #    )
+        #    ;
+        #
+        #    infoList.addEnd(FJ_ForecastSummary::getNowString() + ',' + 'insertToPrev');
+        #}
+      ENDSOURCE
+      SOURCE #insertTotalRow
+        #// 02:得意先内示集計
+        #// 06:在庫集計
+        #// 08:発注書集計
+        #// 11:販売注文集計
+        #private void insertTotalRow()
+        #{
+        #    //---------------------------------
+        #    // 定義
+        #    //---------------------------------
+        #    FJ_ForecastActiveSummary insFas;
+        #    FJ_ForecastActiveSummary updFas;
+        #
+        #    //---------------------------------
+        #    // 実行処理
+        #    //---------------------------------
+        #    while
+        #    select
+        #        sum(Qty4MonthsAgo)
+        #       ,sum(Qty3MonthsAgo)
+        #       ,sum(Qty2MonthsAgo)
+        #       ,sum(Qty1MonthsAgo)
+        #       ,sum(QtyThisMonth)
+        #       ,sum(QtyAfter1Months)
+        #       ,sum(QtyAfter2Months)
+        #       ,sum(QtyAfter3Months)
+        #       ,sum(QtyAfter4Months)
+        #       ,sum(QtyAfter5Months)
+        #       ,sum(QtyAfter6Months)
+        #       ,maxof(DataTypeName)
+        #    from fas
+        #    group by fas.BaseDate, fas.ItemId, fas.DataKb, fas.ItemGroupId
+        #    where (
+        #    fas.DataKb == '01' ||
+        #    fas.DataKb == '05' ||
+        #    fas.DataKb == '07' ||
+        #    fas.DataKb == '10'
+        #    )
+        #    {
+        #        insFas.clear();
+        #        insFas.initValue();
+        #
+        #        insFas.ExecDate = ym_hon;
+        #        insFas.BaseDate = fas.BaseDate;
+        #        insFas.ItemId = fas.ItemId;
+        #        insFas.ItemGroupId = fas.ItemGroupId;
+        #        insFas.Qty4MonthsAgo = fas.Qty4MonthsAgo;
+        #        insFas.Qty3MonthsAgo = fas.Qty3MonthsAgo;
+        #        insFas.Qty2MonthsAgo = fas.Qty2MonthsAgo;
+        #        insFas.Qty1MonthsAgo = fas.Qty1MonthsAgo;
+        #        insFas.QtyThisMonth = fas.QtyThisMonth;
+        #        insFas.QtyAfter1Months = fas.QtyAfter1Months;
+        #        insFas.QtyAfter2Months = fas.QtyAfter2Months;
+        #        insFas.QtyAfter3Months = fas.QtyAfter3Months;
+        #        insFas.QtyAfter4Months = fas.QtyAfter4Months;
+        #        insFas.QtyAfter5Months = fas.QtyAfter5Months;
+        #        insFas.QtyAfter6Months = fas.QtyAfter6Months;
+        #        insFas.DataTypeName = fas.DataTypeName;
+        #        switch(fas.DataKb)
+        #        {
+        #            case '01' :
+        #                insFas.DataKb = '02';
+        #                insFas.AccountNum = 'Total Customer';
+        #                break;
+        #            case '05' :
+        #                insFas.DataKb = '06';
+        #                insFas.AccountNum = 'Total Stock Now';
+        #                break;
+        #            case '07' :
+        #                insFas.DataKb = '08';
+        #                insFas.AccountNum = 'Total Vendor';
+        #                break;
+        #            case '10' :
+        #                insFas.DataKb = '11';
+        #                insFas.AccountNum = 'Total S.O.';
+        #                break;
+        #        }
+        #        insFas.insert();
+        #    }
+        #
+        #    infoList.addEnd(FJ_ForecastSummary::getNowString() + ',' + 'insertTotalRow');
+        #}
+      ENDSOURCE
+      SOURCE #outputInfoToFile
+        #private void outputInfoToFile()
+        #{
+        #    TextIo file;
+        #    FileName fileName = @"c:\Work\log.txt";
+        #    FileIoPermission permission;
+        #    container con;
+        #    ListIterator it;
+        #    str dateFileName;
+        #
+        #    #File
+        #    ;
+        #
+        #    try {
+        #        dateFileName =  System.Convert::ToDateTime(DateTimeUtil::getSystemDateTime()).ToString("yyyyMMddHHmm");
+        #        fileName = @"c:\Work\" + dateFileName + "_FJ_ForecastSummary_log.txt";
+        #
+        #        permission = new FileIoPermission(fileName, #io_write);
+        #        permission.assert();
+        #        file = new TextIo(fileName, #io_write);
+        #        if (!file) { throw Exception::Error; }
+        #        file.outRecordDelimiter(#delimiterCRLF);
+        #        file.outFieldDelimiter(";");
+        #
+        #        it = new ListIterator (infoList);
+        #
+        #        while (it.more())
+        #        {
+        #            con = connull();
+        #            con = conins(con, 1, it.value());
+        #            file.writeExp(con);
+        #
+        #            it.next();
+        #        }
+        #
+        #    } catch (Exception::Error) { error("you can't access to file.");}
+        #    CodeAccessPermission::revertAssert();
+        #
+        #}
+        #
+        #
+      ENDSOURCE
+      SOURCE #prepare
+        #private void prepare()
+        #{
+        #    //---------------------------------
+        #    // 定義
+        #    //---------------------------------
+        #
+        #    // 基準年月を取得する
+        #    System.DateTime sdtHon = systemDateGet();
+        #    System.DateTime sdtNxt = sdtHon.AddMonths(1);
+        #    System.DateTime sdtPre = sdtHon.AddMonths(-1);
+        #    TransDate tmpFromTransDate = sdtHon.AddMonths(-4);
+        #    TransDate tmpToTransDate = sdtHon.AddMonths(6);
+        #
+        #    ;
+        #
+        #    //---------------------------------
+        #    // 実行処理
+        #    //---------------------------------
+        #    sdtNxt = sdtHon.AddMonths(1);
+        #
+        #    infoList = new List(types::String);
+        #    infoList.addEnd(FJ_ForecastSummary::getNowString() + ',' + 'START');
+        #
+        #    zero = 0;
+        #
+        #    // 当月、翌月、前月
+        #    ym_hon = sdtHon.ToString("yyyyMM");
+        #    ym_nxt = sdtNxt.ToString("yyyyMM");
+        #    ym_pre = sdtPre.ToString("yyyyMM");
+        #
+        #    // ４か月前～６か月後までの年月を取得する
+        #    ym4MonthsAgo =  System.Convert::ToDateTime(sdtHon.AddMonths(-4)).ToString("yyyyMM");
+        #    ym3MonthsAgo =  System.Convert::ToDateTime(sdtHon.AddMonths(-3)).ToString("yyyyMM");
+        #    ym2MonthsAgo =  System.Convert::ToDateTime(sdtHon.AddMonths(-2)).ToString("yyyyMM");
+        #    ym1MonthsAgo =  System.Convert::ToDateTime(sdtHon.AddMonths(-1)).ToString("yyyyMM");
+        #    ymThisMonth =  System.Convert::ToDateTime(sdtHon).ToString("yyyyMM");
+        #    ymAfter1Months =  System.Convert::ToDateTime(sdtHon.AddMonths(1)).ToString("yyyyMM");
+        #    ymAfter2Months =  System.Convert::ToDateTime(sdtHon.AddMonths(2)).ToString("yyyyMM");
+        #    ymAfter3Months =  System.Convert::ToDateTime(sdtHon.AddMonths(3)).ToString("yyyyMM");
+        #    ymAfter4Months =  System.Convert::ToDateTime(sdtHon.AddMonths(4)).ToString("yyyyMM");
+        #    ymAfter5Months =  System.Convert::ToDateTime(sdtHon.AddMonths(5)).ToString("yyyyMM");
+        #    ymAfter6Months =  System.Convert::ToDateTime(sdtHon.AddMonths(6)).ToString("yyyyMM");
+        #
+        #    // データ抽出範囲
+        #    fromTargetDate = DateStartMth(tmpFromTransDate);
+        #    toTargetDate = endmth(tmpToTransDate);
+        #
+        #    // 全件削除する
+        #    delete_from fas;
+        #}
+      ENDSOURCE
+      SOURCE #construct
+        #server static FJ_ForecastSummary construct()
+        #{
+        #    return new FJ_ForecastSummary();
+        #}
+      ENDSOURCE
+      SOURCE #getNowString
+        #private static str getNowString()
+        #{
+        #    str ymd;
+        #    ymd = System.Convert::ToDateTime(DateTimeUtil::getSystemDateTime()).ToString('yyyyMMddHHmmss');
+        #    return ymd;
+        #}
+      ENDSOURCE
+      SOURCE #main
+        #public static void main(Args args)
+        #{
+        #    //---------------------------------
+        #    // 定義
+        #    //---------------------------------
+        #    FJ_ForecastSummary    fj_ForecastSummary;
+        #    CustTable tCustTable;
+        #    Qty qty;
+        #    InventQty iqty;
+        #
+        #    ;
+        #
+        #    //---------------------------------
+        #    // 実行処理
+        #    //---------------------------------
+        #    fj_ForecastSummary = FJ_ForecastSummary::construct();
+        #
+        #    try
+        #    {
+        #        ttsBegin;
+        #
+        #        // 準備処理
+        #        fj_ForecastSummary.prepare();
+        #
+        #        // 01:得意先内示（基準月が当月）
+        #        fj_ForecastSummary.insertForecastCustomer();
+        #
+        #        // 03:生産内示（基準月が当月）
+        #        fj_ForecastSummary.insertForecastPiolaxThailand();
+        #
+        #        // 05:在庫（基準月が当月）
+        #        fj_ForecastSummary.insertStockNow();
+        #
+        #        // 07:発注書（基準月が当月）
+        #        fj_ForecastSummary.insertPo();
+        #
+        #        // 10:販売注文（基準月が当月）
+        #        fj_ForecastSummary.insertSo();
+        #
+        #        // 基準月が前月のデータを作成（01,03,05,07,10）
+        #        fj_ForecastSummary.insertToPrev();
+        #
+        #        // 基準月が翌月のデータを作成（01,03,05,07,10）
+        #        fj_ForecastSummary.insertToNext();
+        #
+        #        // 集計行の作成
+        #        //  02:得意先内示集計
+        #        //  06:在庫集計
+        #        //  08:発注書集計
+        #        //  11:販売注文集計
+        #        fj_ForecastSummary.insertTotalRow();
+        #
+        #        // 04:内示集計
+        #        fj_ForecastSummary.insertForecastTotalAll();
+        #
+        #        // 09:在庫残数
+        #        fj_ForecastSummary.insertStockBalance();
+        #
+        #        // 12:販売残数
+        #        fj_ForecastSummary.insertForecastSoBalance();
+        #
+        #        // 02,03,04,06,08,09,11,12:空行の作成
+        #        fj_ForecastSummary.insertEmptyRow();
+        #
+        #        ttsCommit;
+        #
+        #    }
+        #    catch(Exception::Error)
+        #    {
+        #        ttsAbort;
+        #        // エラーの場合
+        #        error(strFmt('@FJL284'));
+        #        return ;
+        #    }
+        #
+        #    //---------------------------------
+        #    // 終了処理
+        #    //---------------------------------
+        #    fj_ForecastSummary.finish();
+        #
+        #    // テスト用
+        #    //fj_ForecastSummary.OutputInfoToFile();
+        #
+        #    info(strFmt('@FJL283'));
+        #
+        #    return ;
+        #}
+        #
+      ENDSOURCE
+    ENDMETHODS
+  ENDCLASS
+
+***Element: END

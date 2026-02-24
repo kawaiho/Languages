@@ -1,0 +1,6 @@
+NET
+jobnetname,jobnetcomment,starttime,jobschprintr,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,holidaycalendar,holidayshift,execattr,job
+"JNSD0010","監視用ファイル初期化","0103","2018,00000000,00000000,00000000,00000000,7FFFFFF9,3FFFFFFF,7FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,7FFFFFFF,0FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,7FFFFFFF,1FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF","1;SUN;MON;TUE;WED;THU;FRI;SAT","2;SUN;MON;TUE;WED;THU;FRI;SAT","3;SUN;MON;TUE;WED;THU;FRI;SAT","4;SUN;MON;TUE;WED;THU;FRI;SAT","5;SUN;MON;TUE;WED;THU;FRI;SAT","6;SUN;MON;TUE;WED;THU;FRI;SAT","7;SUN;MON;TUE;WED;THU;FRI;SAT","8;SUN;MON;TUE;WED;THU;FRI;SAT","9;SUN;MON;TUE;WED;THU;FRI;SAT","10;SUN;MON;TUE;WED;THU;FRI;SAT","11;SUN;MON;TUE;WED;THU;FRI;SAT","12;SUN;MON;TUE;WED;THU;FRI;SAT","SYSTEM_CALENDAR","IGN","JES","1"
+JOB
+jobname,jobnumber,jobname_jes,jobcomment,directory,nooutput,normallimit,execuser,iconposition
+"S_X9902QX","1","監視ログファイルの初期化","Centric Agent用のログファイル初期化","/glovia/script","ON","99","peve_opman_sa","1;1"

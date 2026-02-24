@@ -1,0 +1,38 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Core.Util;
+@model List<Pevewap.Web.Models.L0102Model.L0102Result>
+
+<table id="list-table-sub" class="list-table-sub">
+    <thead>
+        <tr>
+            <th>全体枠</th>
+            <th>以前</th>
+            <th>前年</th>
+            <th>当年</th>
+            <th>翌年</th>
+            <th>翌々年</th>
+            <th>以降</th>
+            <th style="overflow: hidden;">
+                &nbsp;
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td class="center"> @row.L201_BUSINESS_PLAN_NO </td>@*[事業計画(ヘッダ情報)]事業計画番号*@
+                <td class="center"> @row.L201_BNO </td>@*[事業計画(ヘッダ情報)]枝番*@
+                <td class="center"> @row.L201_BUDGET_UM </td>@*[事業計画(ヘッダ情報)]予算単位*@
+                <td class="center"> @row.L201_PROJECT_CODE </td>@*[事業計画(ヘッダ情報)]プロジェクトコード*@
+                <td class="center"> @row.L201_PROJECT_TYPE </td>@*[汎用マスタ].文字１*@
+                <td class="center"> @row.L201_PLAN_NAME </td>@*[事業計画(ヘッダ情報)]計画名称*@
+                <td class="center"> @row.L201_DATE_ST </td>@*[事業計画(ヘッダ情報)]期間(開始)*@
+                <td style="overflow: hidden;">
+                    &nbsp;
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

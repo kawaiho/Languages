@@ -1,0 +1,6 @@
+﻿SELECT    CODE_KEY2
+FROM      C_X107D
+WHERE     CCN       = :ccn
+      AND MAS_LOC   = 'ALL'
+      AND CODE_KEY1 = 'IBM_ADMIN_DEP_CODE'
+ORDER BY  CODE_KEY2

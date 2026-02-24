@@ -1,0 +1,15 @@
+﻿@model Pevewap.Web.Models.ErrorModel
+@using Pevewap.Web.Models;
+
+@{
+    Layout = "~/Views/Shared/Layout/SimpleLayout.cshtml";
+    }
+
+<div class="bg-error">
+
+    <span class="icon-error"></span>
+    <div style="font-size: 18px; font-weight: bold; color: Red;padding-top:50px;">
+        @Model.ErrorMessage
+    </div>
+    <div style="width:100%;border-top:1px solid #CCC;margin-top:15px;"></div>
+</div>

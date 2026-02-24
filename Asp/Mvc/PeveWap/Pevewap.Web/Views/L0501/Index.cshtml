@@ -1,0 +1,207 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Models;
+@model Pevewap.Web.Models.L0501Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+    // メッセージの定義
+    string msgQ0072 = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0072].GetDisplayMessage(), "ユーザ、予算単位の登録");
+    MessageModel NoSelectMsgmdl = Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1100];
+    string NoSelectMsg = string.Format(NoSelectMsgmdl.GetDisplayMessage(), "削除");
+    string UserErrorMsg = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1104].GetDisplayMessage(), "ユーザコード");
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+@* 条件部 *@
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+</div>
+@* 一覧操作部 *@
+<div id="paging-container" class="paging-container">
+    <table>
+        <tr>
+            <td class="displaying">
+                @{
+                    if (Model.Query.VisibleSelectAll)
+                    {
+                        <input type="checkbox" id="Query_SelectAll" value=@(SystemConst.FLAG.YES) onchange="$('[name=SelectedKeys]').prop('checked', $(this).prop('checked'));" />@:&nbsp;<label for="Query_SelectAll">全て</label>&nbsp;
+                    }
+                }
+            </td>
+        </tr>
+    </table>
+</div>
+@* 一覧部 *@
+<div id="list-container" class="list-container" style="height: 360px;">
+    @Html.EditorFor(x => x.Result, "CheckedGrid")
+</div>
+<div class="query-action-continer" style="padding:0px 0px 10px 0px;">
+    @Html.ButtonQuery("btn_add", "追加")
+    @Html.ButtonQuery("btn_delete", "削除")
+</div>
+<script type="text/javascript">
+    //入力項目活性化
+    enableInputItem = function (id) {
+        $('#' + id).removeClass('theme-readonly');
+        $('#' + id).removeClass('wap-bind-namebox');
+        $('#' + id).removeAttr('readOnly');
+        $('#' + id).addClass('theme-default');
+    }
+    //入力項目非活性化
+    disableInputItem = function (id) {
+        $('#' + id).removeClass('theme-default');
+        $('#' + id).addClass('theme-readonly');
+        $('#' + id).addClass('wap-bind-namebox');
+        $('#' + id).attr('readOnly', 'readOnly');
+    }
+    //明細の選択された行数を返す
+    selectedCount = function () {
+        return $("input[name=SelectedKeys]:checked").length;
+    }
+    //初期化処理
+    wap.bind.initialize(function () {
+        //検索
+        $("#btn_search").click(function () {
+            wap.ui.search(1, true);
+        });
+        //条件部のクリア
+        $("#btn_clear").click(function () {
+            wap.ui.call("Clear");
+        });
+        //追加
+        $("#btn_add").click(function () {
+            wap.ui.call("Add");
+        });
+        //削除
+        $("#btn_delete").click(function () {
+            if (selectedCount() == 0) {
+                var errMessage = "@NoSelectMsg"
+                wap.ui.alert("エラー", errMessage, "@(MsgType.E.ToString())");
+            } else {
+                wap.ui.call('Delete');
+            }
+        });
+        //登録アクション
+        $("#TopMenuButton_Regist").click(function () {
+            if ($("#Query_RESULT_COUNT").val() > 0) {
+                wap.ui.confirm("確認", "@msgQ0072", "@(MsgType.Q.ToString())", function (res) {
+                    if (res) {
+                        wap.ui.call("Regist");
+                    }
+                });
+            }
+        });
+        //グリッド初期化
+        wap.bind.grid({ fixedCols: 2 }, null);
+        //ユーザの検索ボタン
+        $("button[id*=']_ROWIDX_BUTTON']").bind("click", function () {
+            var dataVal = $(this).attr("data-value");
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0906)");
+            $("#Query_SELECT_ROWIDX").val(dataVal);
+            wap.ui.call('Redirect');
+        });
+        // 入力値の他のセルへの連携
+        $("input[id*=']_EFFBEG_DATE']").bind("change", function () {
+            var currentId = $(this).attr("id");
+            var enabledIdname = currentId.replace(/EFFBEG_DATE/g, "ENABLED");
+            if (!isValidDate($(this).val())) {
+                $("input[id='" + enabledIdname + "']").val("");
+                return;
+            }
+            // yyyy/MM/ddに再生成
+            var ymdSepaSlash = reGenerateDateFormat($(this).val());
+            $(this).val(ymdSepaSlash);
+            var currentVal = $(this).val().replace(/\//g, "");
+            var endIdname = currentId.replace(/EFFBEG/g, "EFFEND");
+            var endVal = $("input[id='" + endIdname + "']").val().replace(/\//g, "");
+            var sysdateVal = $("#Query_SYSTEM_DATE").val().replace(/\//g, "");
+            var ret = false;
+            if (sysdateVal < currentVal) {
+                ret = false;
+            } else if (sysdateVal > endVal) {
+                ret = false;
+            } else if ((sysdateVal >= currentVal) && (sysdateVal <= endVal)) {
+                ret = true;
+            } else {
+                ret = false;
+            }
+            if (ret == true) {
+                $("input[id='" + enabledIdname + "']").val("○");
+            } else {
+                $("input[id='" + enabledIdname + "']").val("×");
+            }
+        });
+        // 入力値の他のセルへの連携
+        $("input[id*=']_EFFEND_DATE']").bind("change", function () {
+            var currentId = $(this).attr("id");
+            var enabledIdname = currentId.replace(/EFFEND_DATE/g, "ENABLED");
+            if (!isValidDate($(this).val())) {
+                $("input[id='" + enabledIdname + "']").val("");
+                return;
+            }
+            // yyyy/MM/ddに再生成
+            var ymdSepaSlash = reGenerateDateFormat($(this).val());
+            $(this).val(ymdSepaSlash);
+            var currentVal = $(this).val().replace(/\//g, "");
+            var begIdname = currentId.replace(/EFFEND/g, "EFFBEG");
+            var begVal = $("input[id='" + begIdname + "']").val().replace(/\//g, "");
+            var sysdateVal = $("#Query_SYSTEM_DATE").val().replace(/\//g, "");
+            var ret = false;
+            if (sysdateVal < begVal) {
+                ret = false;
+            } else if (sysdateVal > currentVal) {
+                ret = false;
+            } else if ((sysdateVal >= begVal) && (sysdateVal <= currentVal)) {
+                ret = true;
+            } else {
+                ret = false;
+            }
+            if (ret == true) {
+                $("input[id='" + enabledIdname + "']").val("○");
+            } else {
+                $("input[id='" + enabledIdname + "']").val("×");
+            }
+        });
+        //予算単位の検索ボタン
+        $("button[id*=']_ROWNUM_BUTTON']").bind("click", function () {
+            var dataVal = $(this).attr("data-value");
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0902)");
+            $("#Query_SELECT_ROWNUM").val(dataVal);
+            wap.ui.call('Redirect');
+        });
+        $("input[id*=']_EFFBEG_DATE']").attr("maxLength", "10");
+        $("input[id*=']_EFFEND_DATE']").attr("maxLength", "10");
+        $("input[id*=']_EFFBEG_DATE']").attr("autocomplete", "off");
+        $("input[id*=']_EFFEND_DATE']").attr("autocomplete", "off");
+        $("#TopMenuButton_Setting").prop("disabled", true);
+        $("#TopMenuButton_Setting").addClass("button-theme-disabled");
+        if ($("#Query_RESULT_COUNT").val() == 0) {
+            $("#TopMenuButton_Regist").prop("disabled", true);
+            $("#TopMenuButton_Regist").addClass("button-theme-disabled");
+        }
+    });
+    // 日付チェック
+    function isValidDate(s) {
+        var matches = /^(\d+)\/(\d+)\/(\d+)$/.exec(s);
+        if (!matches) {
+            return false;
+        }
+        var y = parseInt(matches[1]);
+        var m = parseInt(matches[2]);
+        var d = parseInt(matches[3]);
+        if (m < 1 || m > 12 || d < 1 || d > 31) {
+            return false;
+        }
+        var dt = new Date(y, m - 1, d, 0, 0, 0, 0);
+        if (dt.getFullYear() != y || dt.getMonth() != m - 1 || dt.getDate() != d) {
+            return false;
+        }
+        return true;
+    }
+    // 日付のフォーマットを再作成
+    function reGenerateDateFormat(s) {
+        var arrayOfString = s.split("/");
+        var yyyymmdd = arrayOfString[0] + "/" + ("0" + arrayOfString[1]).slice(-2) + "/" + ("0" + arrayOfString[2]).slice(-2);
+        return yyyymmdd;
+    }
+</script>

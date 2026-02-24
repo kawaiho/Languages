@@ -1,0 +1,74 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Models;
+@model Pevewap.Web.Models.L0403Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+    string msgW1103 = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1103].GetDisplayMessage(), "固定資産");
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+<div style="color: black; text-align: left; font-size: 20px; font-weight: bold; padding: 10px 10px 10px 10px;">対象</div>
+@* 条件部 *@
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+</div>
+<div style="color: black; text-align: left; font-size: 20px;font-weight:bold; padding:10px 10px 10px 10px;">金額内訳</div>
+@* 一覧部 *@
+<div id="list-container" class="list-container" style="height: 300px;">
+    @Html.EditorFor(x => x.Result, "SimpleGrid")
+</div>
+<script type="text/javascript">
+    //入力項目活性化
+    enableInputItem = function (id) {
+        $('#' + id).removeClass('theme-readonly');
+        $('#' + id).removeClass('wap-bind-namebox');
+        $('#' + id).removeAttr('readOnly');
+        $('#' + id).addClass('theme-default');
+    }
+    //入力項目非活性化
+    disableInputItem = function (id) {
+        $('#' + id).removeClass('theme-default');
+        $('#' + id).addClass('theme-readonly');
+        $('#' + id).addClass('wap-bind-namebox');
+        $('#' + id).attr('readOnly', 'readOnly');
+    }
+    //初期化処理
+    wap.bind.initialize(function () {
+        //グリッド初期化
+        wap.bind.grid();
+        $(document).on("click", ".g_BR", function (event) {
+            var event = event || window.event;
+            var target = event.target || event.srcElement;
+            var targetClass;
+            var rowIdx;
+            targetClass = target.className || "";
+            while (targetClass.indexOf("g_BR") === -1 && targetClass !== "g_Body") {
+                targetClass = (target = target.parentNode).className || "";
+            }
+            if (targetClass.indexOf("g_BR") > -1) {
+                rowIdx = parseInt(/g_R(\d+)/.exec(targetClass)[1], 10);
+                key = $('input[name="GridEdit[' + rowIdx + '].ROWKEY"]').val();
+                $("#Query_O_BUDGET_UM").val(key);
+            }
+        });
+        $("#TopMenuButton_Setting").prop("disabled", true);
+        $("#TopMenuButton_Setting").addClass("button-theme-disabled");
+        var headerCount = $("#Query_HEADER_COUNT").val();
+        if (headerCount == 0) {
+            function checkReadystate() {
+                if (document.readyState == "complete") {
+                    wap.ui.indicator(false);
+                } else {
+                    setTimeout(checkReadystate, 300);
+                }
+            }
+            checkReadystate();
+            wap.ui.alertAndClose("警告", "@msgW1103", "@(MsgType.W.ToString())", function (res) {
+                if (res) {
+                    wap.ui.back();
+                }
+            });
+        }
+    });
+</script>

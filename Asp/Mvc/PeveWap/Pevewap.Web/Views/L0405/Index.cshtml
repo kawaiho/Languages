@@ -1,0 +1,48 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Models;
+@model Pevewap.Web.Models.L0405Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+    string msgQ0072 = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0072].GetDisplayMessage(), "固定資産の登録");
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+@* 条件部 *@
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+</div>
+@* 一覧操作部 *@
+@Html.EditorFor(x => x.Query, "Pager")
+@* 一覧部 *@
+<div id="list-container" class="list-container" style="height: 350px;">
+    @Html.EditorFor(x => x.Result, "SimpleGrid")
+</div>
+<script type="text/javascript">
+    //初期化処理
+    wap.bind.initialize(function () {
+        $("#btn_add").click(function () {
+            wap.ui.confirm("確認", "@msgQ0072", "@(MsgType.Q.ToString())", function (res) {
+                if (res) {
+                    wap.ui.call("Add");
+                }
+            });
+        });
+        //条件部のクリア
+        $("#btn_clear").click(function () {
+            wap.ui.call("Clear");
+        });
+        //グリッド初期化
+        wap.bind.grid({ fixedCols: 2 }, null);
+        //ページングボタン初期化
+        wap.bind.pagerbtn();
+        // 固定資産番号リンク
+        wap.bind.gridlink("ASSETS_NO_LINK", function (key) {
+            // 固定資産メンテナンス画面を表示する。
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0406)");
+            $("#Query_ASSETS_NO").val(key.substr(0, 6));
+            $("#Query_REVISION").val(key.substr(6));
+            wap.ui.call('Redirect');
+        });
+    });
+</script>

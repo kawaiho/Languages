@@ -1,0 +1,4 @@
+﻿SELECT
+*
+FROM
+  C_L202D 

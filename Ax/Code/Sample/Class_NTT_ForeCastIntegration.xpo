@@ -1,0 +1,501 @@
+﻿Exportfile for AOT version 1.0 or later
+Formatversion: 1
+
+***Element: CLS
+
+; Microsoft Dynamics AX Class: NTT_ForeCastIntegration がアンロードされました
+; --------------------------------------------------------------------------------
+  CLSVERSION 1
+  
+  CLASS #NTT_ForeCastIntegration
+    PROPERTIES
+      Name                #NTT_ForeCastIntegration
+      Origin              #{A5CF4354-1156-42B5-A81C-969E033A3A9F}
+    ENDPROPERTIES
+    
+    METHODS
+      SOURCE #classDeclaration
+        #class NTT_ForeCastIntegration
+        #{
+        #    NTT_TmpForeCastIntegratinTable      foreCastIntegrationTable, foreCastIntegrationTableValidate;
+        #
+        #    //20170708 v1.1 add start FJ緒方
+        #    //ForecastSales                     castSales;
+        #    FJ_ForecastSalesBackUp              castSales, castSalesBackUpRecVer, castSalesBackUpUpdate;
+        #    SalesPurchLine                      salesPurchline;
+        #    //20170708 v1.1 add end   FJ緒方
+        #}
+      ENDSOURCE
+      SOURCE #run
+        #public void run()
+        #{
+        #    Dialogbutton                        db;
+        #    boolean                             recordTransfer, recordValidate;
+        #    NTT_CustInventOyakTable             oyakTable;
+        #    NTT_CustInventTable                 priceMaster;
+        #    InventDim                           inventDimSales;
+        #    TransDate                           fromDate, todate;
+        #    int                                 counterFirst, counterSecond;
+        #    InventItemSalesSetup                inventItemSalesSetup;
+        #    //20170708 v1.1 del start FJ緒方
+        #    //ForecastSales                     forecastSalesDelete;
+        #    //20170708 v1.1 del end   FJ緒方
+        #    InventDim                           inventDimSalesSetup;
+        #
+        #
+        #    recordTransfer = false;
+        #    recordValidate = false;
+        #    counterSecond = 1;
+        #    while select foreCastIntegrationTableValidate
+        #        where foreCastIntegrationTable.UserId == curUserId()
+        #        && foreCastIntegrationTableValidate.FlagCheck == NoYes::Yes
+        #    {
+        #        recordValidate = true;
+        #    }
+        #
+        #    if(recordValidate)
+        #    {
+        #        db = box::yesNo("@NTT55", dialogButton::Yes, "@NTT749");
+        #        if (db == dialogButton::Yes)
+        #        {
+        #            while select foreCastIntegrationTable
+        #            where foreCastIntegrationTable.UserId == curUserId()
+        #            && foreCastIntegrationTable.FlagCheck == NoYes::No
+        #            {
+        #                fromDate = foreCastIntegrationTable.StartDate;
+        #                todate = foreCastIntegrationTable.EndDate;
+        #                while select validTimeState(fromDate, todate) oyakTable
+        #                where oyakTable.CustItemId == foreCastIntegrationTable.CustItemCode
+        #                    && oyakTable.CustAccount == foreCastIntegrationTable.CustAccountId
+        #                {
+        #                    //20170708 v1.1 del start FJ緒方
+        #                    //delete_from forecastSalesDelete where forecastSalesDelete.ItemId == oyakTable.ItemId
+        #                    //                        && forecastSalesDelete.StartDate == foreCastIntegrationTable.StartDate
+        #                    //                        && forecastSalesDelete.EndDate == foreCastIntegrationTable.EndDate
+        #                    //                        && forecastSalesDelete.ModelId == CustParameters::find().NTT_ModelId
+        #                    //                        && forecastSalesDelete.CustAccountId == oyakTable.CustAccount;
+        #                    //20170708 v1.1 del end   FJ緒方
+        #
+        #                    castSales.ItemId = oyakTable.ItemId;
+        #                    castSales.CustItemId = oyakTable.CustItemId;
+        #                    castSales.Active = NoYes::Yes;
+        #                    castSales.AllocateMethod =  BudgetAllocateMethod::Period;
+        #                    castSales.Freq = 1;
+        #                    castSales.CustAccountId = foreCastIntegrationTable.CustAccountId;
+        #                    castSales.StartDate = foreCastIntegrationTable.StartDate;
+        #                    castSales.EndDate = foreCastIntegrationTable.EndDate;
+        #                    castSales.Cov   = NoYes::No;
+        #                    castSales.SalesQty = foreCastIntegrationTable.SalesQty;
+        #                    castSales.SalesUnitId = foreCastIntegrationTable.SalesUnitId;
+        #                    castSales.Report = NoYes::Yes;
+        #                    castSales.Currency = CustTable::find(foreCastIntegrationTable.CustAccountId).Currency;
+        #                    castSales.Active = NoYes::Yes;
+        #                    castSales.FreqCode = PeriodUnit::Day;
+        #                    castSales.ModelId = CustParameters::find().NTT_ModelId;
+        #                    castSales.PriceUnit = 1;
+        #                    castSales.CostPrice = InventTableModule::find(oyakTable.ItemId, ModuleInventPurchSales::Invent).Price;
+        #                    castSales.Comment = CustTable::find(foreCastIntegrationTable.CustAccountId).name();
+        #
+        #                    select validTimeState(fromDate, todate) priceMaster
+        #                    where priceMaster.CustItemId == foreCastIntegrationTable.CustItemCode
+        #                    && priceMaster.CustAccount == foreCastIntegrationTable.CustAccountId;
+        #                    //&& priceMaster.ItemId == oyakTable.ItemId;
+        #
+        #                    castSales.TaxItemGroupId = InventTableModule::find(oyakTable.ItemId, ModuleInventPurchSales::Sales).TaxItemGroupId;
+        #
+        #                    //20170716 v1.1 del start FJ緒方
+        #                    //castSales.SalesPrice = priceMaster.Price/priceMaster.PriceUnit;
+        #                    if(priceMaster.PriceUnit != 0)
+        #                    {
+        #                        castSales.SalesPrice = priceMaster.Price / priceMaster.PriceUnit;
+        #                    }
+        #                    else
+        #                    {
+        #                        castSales.SalesPrice = priceMaster.Price;
+        #                    }
+        #                    //20170716 v1.1 del end   FJ緒方
+        #
+        #                    castSales.Amount = castSales.SalesPrice * castSales.SalesQty;
+        #
+        #                    select firstOnly reverse inventItemSalesSetup
+        #                    where inventItemSalesSetup.ItemId == oyakTable.ItemId;
+        #                    select firstOnly reverse inventDimSalesSetup
+        #                        where inventDimSalesSetup.inventDimId == inventItemSalesSetup.inventDimId;
+        #
+        #                    inventDimSales.InventSiteId      = inventDimSalesSetup.InventSiteId;
+        #
+        #                    select firstOnly reverse inventDimSalesSetup
+        #                        where inventDimSalesSetup.inventDimId == inventItemSalesSetup.InventDimIdDefault;
+        #
+        #                    inventDimSales.InventLocationId  = inventDimSalesSetup.InventLocationId;
+        #                    if(InventTable::find(oyakTable.ItemId).configActive())
+        #                    {
+        #                        inventDimSales.ConfigId     = InventTable::find(oyakTable.ItemId).StandardConfigId;
+        #                    }
+        #                    if(InventTable::find(oyakTable.ItemId).sizeActive())
+        #                    {
+        #                        inventDimSales.InventSizeId      = InventTable::find(oyakTable.ItemId).StandardInventSizeId;
+        #                    }
+        #                    if(InventTable::find(oyakTable.ItemId).colorActive())
+        #                    {
+        #                        inventDimSales.InventColorId     = InventTable::find(oyakTable.ItemId).StandardInventColorId;
+        #                    }
+        #                    if(InventTable::find(oyakTable.ItemId).styleActive())
+        #                    {
+        #                        inventDimSales.InventStyleId     = InventTable::find(oyakTable.ItemId).StandardInventStyleId;
+        #                    }
+        #                    inventDimSales.initFromInventLocation(inventDimSales.inventLocation());
+        #                    inventDimSales = InventDim::findOrCreate(inventDimSales);
+        #
+        #                    castSales.InventDimId = inventDimSales.InventDimId;
+        #                    castSales.CustGroupId = CustTable::find(foreCastIntegrationTable.CustAccountId).CustGroup;
+        #                    castSales.ItemGroupId = InventTable::find(oyakTable.ItemId).itemGroupId();
+        #                    //castSales.KeyId = "7.Day Mon";
+        #
+        #                    //20170708 v1.1 add start FJ緒方
+        #                    //castSales.InventQty  = castSales.calcQtyOrdered();
+        #                    castSales.InventQty = salesPurchline.calcQtyOrdered(castSales.SalesQty);
+        #                    castSales.CreationDate = systemDateGet();
+        #                    //20170708 v1.1 add end   FJ緒方
+        #
+        #                    castSales.insert();
+        #                    recordTransfer = true;
+        #                }
+        #                //20170711 v1.1 add start FJ緒方
+        #                if(foreCastIntegrationTable.CustAccountId == '')
+        #                {
+        #
+        #                    castSales.ItemId = foreCastIntegrationTable.ItemId;
+        #                    castSales.CustAccountId = "";
+        #                    castSales.CustItemId    = "";
+        #                    castSales.CustGroupId   = "";
+        #                    castSales.Comment       = "";
+        #                    castSales.SalesPrice    = 0;
+        #                    castSales.Amount        = 0;
+        #
+        #                    castSales.Active = NoYes::Yes;
+        #                    castSales.AllocateMethod = BudgetAllocateMethod::Period;
+        #                    castSales.Freq = 1;
+        #                    castSales.StartDate = foreCastIntegrationTable.StartDate;
+        #                    castSales.EndDate = foreCastIntegrationTable.EndDate;
+        #                    castSales.Cov = NoYes::No;
+        #                    castSales.SalesQty = foreCastIntegrationTable.SalesQty;
+        #                    castSales.SalesUnitId = foreCastIntegrationTable.SalesUnitId;
+        #                    castSales.Report = NoYes::Yes;
+        #                    //20170810 v1.1 del start FJ佐々
+        #                    //castSales.Currency = CustTable::find(foreCastIntegrationTable.CustAccountId).Currency;
+        #                    //20170810 v1.1 del end FJ佐々
+        #                    //20170810 v1.1 add start FJ佐々
+        #                    castSales.Currency = "THB";
+        #                    //20170810 v1.1 add end FJ佐々
+        #                    castSales.Active = NoYes::Yes;
+        #                    castSales.FreqCode = PeriodUnit::Day;
+        #                    castSales.ModelId = CustParameters::find().NTT_ModelId;
+        #                    castSales.PriceUnit = 1;
+        #
+        #                    castSales.CostPrice = InventTableModule::find(foreCastIntegrationTable.ItemId, ModuleInventPurchSales::Invent).Price;
+        #                    castSales.TaxItemGroupId = InventTableModule::find(foreCastIntegrationTable.ItemId, ModuleInventPurchSales::Sales).TaxItemGroupId;
+        #
+        #                    select firstOnly reverse inventItemSalesSetup
+        #                        where inventItemSalesSetup.ItemId == foreCastIntegrationTable.ItemId;
+        #                    select firstOnly reverse inventDimSalesSetup
+        #                        where inventDimSalesSetup.inventDimId == inventItemSalesSetup.inventDimId;
+        #
+        #                    inventDimSales.InventSiteId = inventDimSalesSetup.InventSiteId;
+        #
+        #                    select firstOnly reverse inventDimSalesSetup
+        #                        where inventDimSalesSetup.inventDimId == inventItemSalesSetup.InventDimIdDefault;
+        #
+        #                    inventDimSales.InventLocationId = inventDimSalesSetup.InventLocationId;
+        #                    if(InventTable::find(foreCastIntegrationTable.ItemId).configActive())
+        #                    {
+        #                        inventDimSales.ConfigId = InventTable::find(foreCastIntegrationTable.ItemId).StandardConfigId;
+        #                    }
+        #                    if(InventTable::find(foreCastIntegrationTable.ItemId).sizeActive())
+        #                    {
+        #                        inventDimSales.InventSizeId = InventTable::find(foreCastIntegrationTable.ItemId).StandardInventSizeId;
+        #                    }
+        #                    if(InventTable::find(foreCastIntegrationTable.ItemId).colorActive())
+        #                    {
+        #                        inventDimSales.InventColorId = InventTable::find(foreCastIntegrationTable.ItemId).StandardInventColorId;
+        #                    }
+        #                    if(InventTable::find(foreCastIntegrationTable.ItemId).styleActive())
+        #                    {
+        #                        inventDimSales.InventStyleId = InventTable::find(foreCastIntegrationTable.ItemId).StandardInventStyleId;
+        #                    }
+        #                    inventDimSales.initFromInventLocation(inventDimSales.inventLocation());
+        #                    inventDimSales = InventDim::findOrCreate(inventDimSales);
+        #                    castSales.InventDimId = inventDimSales.InventDimId;
+        #                    castSales.ItemGroupId = InventTable::find(foreCastIntegrationTable.ItemId).itemGroupId();
+        #                    castSales.InventQty = salesPurchline.calcQtyOrdered(castSales.SalesQty);
+        #                    castSales.CreationDate = systemDateGet();
+        #
+        #                    castSales.insert();
+        #                    recordTransfer = true;
+        #                }
+        #                //20170711 v1.1 add end   FJ緒方
+        #            }
+        #
+        #            //20170711 v1.1 add end   FJ緒方
+        #            ttsBegin;
+        #            while select forUpdate castSalesBackUpUpdate
+        #                    where castSalesBackUpUpdate.VersionNum == 0
+        #            {
+        #
+        #                select firstonly maxOf(VersionNum) from castSalesBackUpRecVer
+        #                    where castSalesBackUpRecVer.ITEMID == castSalesBackUpUpdate.ITEMID
+        #                    &&    castSalesBackUpRecVer.STARTDATE == castSalesBackUpUpdate.STARTDATE
+        #                    &&    castSalesBackUpRecVer.CUSTACCOUNTID == castSalesBackUpUpdate.CUSTACCOUNTID
+        #                    &&    castSalesBackUpRecVer.CUSTITEMID == castSalesBackUpUpdate.CUSTITEMID;
+        #
+        #                castSalesBackUpUpdate.VersionNum = castSalesBackUpRecVer.VersionNum + 1;
+        #                castSalesBackUpUpdate.update();
+        #            }
+        #            ttsCommit;
+        #            //20170711 v1.1 add end   FJ緒方
+        #
+        #            if(recordTransfer)
+        #            {
+        #                info(strfmt("@NTT54"));
+        #                delete_from foreCastIntegrationTable
+        #                    where foreCastIntegrationTable.UserId == curUserId()
+        #                        && foreCastIntegrationTable.FlagCheck == NoYes::No;
+        #            }
+        #            else
+        #            {
+        #                info(strFmt("Records are not uploaded"));
+        #            }
+        #        }
+        #        else if (db == dialogButton::No)
+        #        {
+        #            info("@NTT56");
+        #        }
+        #    }
+        #    else
+        #    {
+        #        while select foreCastIntegrationTable
+        #        where foreCastIntegrationTable.UserId == curUserId()
+        #        && foreCastIntegrationTable.FlagCheck == NoYes::No
+        #        {
+        #            fromDate = foreCastIntegrationTable.StartDate;
+        #            todate = foreCastIntegrationTable.EndDate;
+        #            while select validTimeState(fromDate, todate) oyakTable
+        #            where oyakTable.CustItemId == foreCastIntegrationTable.CustItemCode
+        #                && oyakTable.CustAccount == foreCastIntegrationTable.CustAccountId
+        #            {
+        #                //20170708 v1.1 del start FJ緒方
+        #                //delete_from forecastSalesDelete where forecastSalesDelete.ItemId == oyakTable.ItemId
+        #                //                            && forecastSalesDelete.StartDate == foreCastIntegrationTable.StartDate
+        #                //                            && forecastSalesDelete.EndDate == foreCastIntegrationTable.EndDate
+        #                //                            && forecastSalesDelete.ModelId == CustParameters::find().NTT_ModelId
+        #                //                            && forecastSalesDelete.CustAccountId == oyakTable.CustAccount;
+        #                //20170708 v1.1 del end   FJ緒方
+        #
+        #                castSales.ItemId = oyakTable.ItemId;
+        #                castSales.CustItemId = oyakTable.CustItemId;
+        #                castSales.Active = NoYes::Yes;
+        #                castSales.AllocateMethod =  BudgetAllocateMethod::Period;
+        #                castSales.Freq = 1;
+        #                castSales.CustAccountId = foreCastIntegrationTable.CustAccountId;
+        #                castSales.StartDate = foreCastIntegrationTable.StartDate;
+        #                castSales.EndDate = foreCastIntegrationTable.EndDate;
+        #                castSales.Cov   = NoYes::No;
+        #                castSales.SalesQty = foreCastIntegrationTable.SalesQty;
+        #                castSales.SalesUnitId = foreCastIntegrationTable.SalesUnitId;
+        #                castSales.Report = NoYes::Yes;
+        #                castSales.Currency = CustTable::find(foreCastIntegrationTable.CustAccountId).Currency;
+        #                castSales.Active = NoYes::Yes;
+        #                castSales.FreqCode = PeriodUnit::Day;
+        #                castSales.ModelId = CustParameters::find().NTT_ModelId;
+        #                castSales.PriceUnit = 1;
+        #                castSales.CostPrice = InventTableModule::find(oyakTable.ItemId, ModuleInventPurchSales::Invent).Price;
+        #                castSales.Comment = CustTable::find(foreCastIntegrationTable.CustAccountId).name();
+        #
+        #                select validTimeState(fromDate, todate) priceMaster
+        #                where priceMaster.CustItemId == foreCastIntegrationTable.CustItemCode
+        #                && priceMaster.CustAccount == foreCastIntegrationTable.CustAccountId;
+        #                //&& priceMaster.ItemId == oyakTable.ItemId;
+        #
+        #                castSales.TaxItemGroupId = InventTableModule::find(oyakTable.ItemId, ModuleInventPurchSales::Sales).TaxItemGroupId;
+        #
+        #                //20170716 v1.1 del start FJ緒方
+        #                //castSales.SalesPrice = priceMaster.Price/priceMaster.PriceUnit;
+        #                if(priceMaster.PriceUnit != 0)
+        #                {
+        #                    castSales.SalesPrice = priceMaster.Price / priceMaster.PriceUnit;
+        #                }
+        #                else
+        #                {
+        #                    castSales.SalesPrice = priceMaster.Price;
+        #                }
+        #                //20170716 v1.1 del end   FJ緒方
+        #
+        #                castSales.Amount = castSales.SalesPrice * castSales.SalesQty;
+        #
+        #                select firstOnly reverse inventItemSalesSetup
+        #                    where inventItemSalesSetup.ItemId == oyakTable.ItemId;
+        #                select firstOnly reverse inventDimSalesSetup
+        #                    where inventDimSalesSetup.inventDimId == inventItemSalesSetup.inventDimId;
+        #
+        #                inventDimSales.InventSiteId = inventDimSalesSetup.InventSiteId;
+        #
+        #                select firstOnly reverse inventDimSalesSetup
+        #                    where inventDimSalesSetup.inventDimId == inventItemSalesSetup.InventDimIdDefault;
+        #
+        #                inventDimSales.InventLocationId  = inventDimSalesSetup.InventLocationId;
+        #                if(InventTable::find(oyakTable.ItemId).configActive())
+        #                {
+        #                    inventDimSales.ConfigId     = InventTable::find(oyakTable.ItemId).StandardConfigId;
+        #                }
+        #                if(InventTable::find(oyakTable.ItemId).sizeActive())
+        #                {
+        #                    inventDimSales.InventSizeId      = InventTable::find(oyakTable.ItemId).StandardInventSizeId;
+        #                }
+        #                if(InventTable::find(oyakTable.ItemId).colorActive())
+        #                {
+        #                    inventDimSales.InventColorId     = InventTable::find(oyakTable.ItemId).StandardInventColorId;
+        #                }
+        #                if(InventTable::find(oyakTable.ItemId).styleActive())
+        #                {
+        #                    inventDimSales.InventStyleId     = InventTable::find(oyakTable.ItemId).StandardInventStyleId;
+        #                }
+        #                inventDimSales.initFromInventLocation(inventDimSales.inventLocation());
+        #                inventDimSales = InventDim::findOrCreate(inventDimSales);
+        #
+        #                castSales.InventDimId = inventDimSales.InventDimId;
+        #                castSales.CustGroupId = CustTable::find(foreCastIntegrationTable.CustAccountId).CustGroup;
+        #                castSales.ItemGroupId = InventTable::find(oyakTable.ItemId).itemGroupId();
+        #                //castSales.KeyId = "7.Day Mon";
+        #
+        #                //20170708 v1.1 add start FJ緒方
+        #                //castSales.InventQty  = castSales.calcQtyOrdered();
+        #                castSales.InventQty = salesPurchline.calcQtyOrdered(castSales.SalesQty);
+        #                castSales.CreationDate = systemDateGet();
+        #                //20170708 v1.1 add end   FJ緒方
+        #
+        #                castSales.insert();
+        #                recordTransfer = true;
+        #            }
+        #            //20170711 v1.1 add start FJ緒方
+        #            if(foreCastIntegrationTable.CustAccountId == '')
+        #            {
+        #
+        #                castSales.ItemId = foreCastIntegrationTable.ItemId;
+        #                castSales.CustAccountId = "";
+        #                castSales.CustItemId    = "";
+        #                castSales.CustGroupId   = "";
+        #                castSales.Comment       = "";
+        #                castSales.SalesPrice    = 0;
+        #                castSales.Amount        = 0;
+        #
+        #                castSales.Active = NoYes::Yes;
+        #                castSales.AllocateMethod = BudgetAllocateMethod::Period;
+        #                castSales.Freq = 1;
+        #                castSales.StartDate = foreCastIntegrationTable.StartDate;
+        #                castSales.EndDate = foreCastIntegrationTable.EndDate;
+        #                castSales.Cov = NoYes::No;
+        #                castSales.SalesQty = foreCastIntegrationTable.SalesQty;
+        #                castSales.SalesUnitId = foreCastIntegrationTable.SalesUnitId;
+        #                castSales.Report = NoYes::Yes;
+        #                //20170810 v1.1 del start FJ佐々
+        #                //castSales.Currency = CustTable::find(foreCastIntegrationTable.CustAccountId).Currency;
+        #                //20170810 v1.1 del end FJ佐々
+        #                //20170810 v1.1 add start FJ佐々
+        #                castSales.Currency = "THB";
+        #                //20170810 v1.1 add end FJ佐々
+        #                castSales.Active = NoYes::Yes;
+        #                castSales.FreqCode = PeriodUnit::Day;
+        #                castSales.ModelId = CustParameters::find().NTT_ModelId;
+        #                castSales.PriceUnit = 1;
+        #
+        #                castSales.CostPrice = InventTableModule::find(foreCastIntegrationTable.ItemId, ModuleInventPurchSales::Invent).Price;
+        #                castSales.TaxItemGroupId = InventTableModule::find(foreCastIntegrationTable.ItemId, ModuleInventPurchSales::Sales).TaxItemGroupId;
+        #
+        #                select firstOnly reverse inventItemSalesSetup
+        #                    where inventItemSalesSetup.ItemId == foreCastIntegrationTable.ItemId;
+        #                select firstOnly reverse inventDimSalesSetup
+        #                    where inventDimSalesSetup.inventDimId == inventItemSalesSetup.inventDimId;
+        #
+        #                inventDimSales.InventSiteId = inventDimSalesSetup.InventSiteId;
+        #
+        #                select firstOnly reverse inventDimSalesSetup
+        #                    where inventDimSalesSetup.inventDimId == inventItemSalesSetup.InventDimIdDefault;
+        #
+        #                inventDimSales.InventLocationId = inventDimSalesSetup.InventLocationId;
+        #                if(InventTable::find(foreCastIntegrationTable.ItemId).configActive())
+        #                {
+        #                    inventDimSales.ConfigId = InventTable::find(foreCastIntegrationTable.ItemId).StandardConfigId;
+        #                }
+        #                if(InventTable::find(foreCastIntegrationTable.ItemId).sizeActive())
+        #                {
+        #                    inventDimSales.InventSizeId = InventTable::find(foreCastIntegrationTable.ItemId).StandardInventSizeId;
+        #                }
+        #                if(InventTable::find(foreCastIntegrationTable.ItemId).colorActive())
+        #                {
+        #                    inventDimSales.InventColorId = InventTable::find(foreCastIntegrationTable.ItemId).StandardInventColorId;
+        #                }
+        #                if(InventTable::find(foreCastIntegrationTable.ItemId).styleActive())
+        #                {
+        #                    inventDimSales.InventStyleId = InventTable::find(foreCastIntegrationTable.ItemId).StandardInventStyleId;
+        #                }
+        #                inventDimSales.initFromInventLocation(inventDimSales.inventLocation());
+        #                inventDimSales = InventDim::findOrCreate(inventDimSales);
+        #                castSales.InventDimId = inventDimSales.InventDimId;
+        #                castSales.ItemGroupId = InventTable::find(foreCastIntegrationTable.ItemId).itemGroupId();
+        #                castSales.InventQty = salesPurchline.calcQtyOrdered(castSales.SalesQty);
+        #                castSales.CreationDate = systemDateGet();
+        #
+        #                castSales.insert();
+        #                recordTransfer = true;
+        #            }
+        #            //20170711 v1.1 add end   FJ緒方
+        #        }
+        #
+        #        //20170711 v1.1 add end   FJ緒方
+        #        ttsBegin;
+        #        while select forUpdate castSalesBackUpUpdate
+        #                where castSalesBackUpUpdate.VersionNum == 0
+        #        {
+        #
+        #            select firstonly maxOf(VersionNum) from castSalesBackUpRecVer
+        #                where castSalesBackUpRecVer.ITEMID == castSalesBackUpUpdate.ITEMID
+        #                &&    castSalesBackUpRecVer.STARTDATE == castSalesBackUpUpdate.STARTDATE
+        #                &&    castSalesBackUpRecVer.CUSTACCOUNTID == castSalesBackUpUpdate.CUSTACCOUNTID
+        #                &&    castSalesBackUpRecVer.CUSTITEMID == castSalesBackUpUpdate.CUSTITEMID;
+        #
+        #            castSalesBackUpUpdate.VersionNum = castSalesBackUpRecVer.VersionNum + 1;
+        #            castSalesBackUpUpdate.update();
+        #        }
+        #        ttsCommit;
+        #        //20170711 v1.1 add end   FJ緒方
+        #
+        #        if(recordTransfer)
+        #        {
+        #            info(strfmt("@NTT54"));
+        #            delete_from foreCastIntegrationTable
+        #                where foreCastIntegrationTable.UserId == curUserId()
+        #                && foreCastIntegrationTable.FlagCheck == NoYes::No;
+        #        }
+        #        else
+        #        {
+        #            info(strfmt("@FJL298"));
+        #        }
+        #    }
+        #}
+        #
+      ENDSOURCE
+      SOURCE #main
+        #public static void main(Args  _args)
+        #{
+        #    NTT_ForeCastIntegration         foreCastIntegration;
+        #
+        #    foreCastIntegration = new NTT_ForeCastIntegration();
+        #
+        #    foreCastIntegration.run();
+        #
+        #}
+      ENDSOURCE
+    ENDMETHODS
+  ENDCLASS
+
+***Element: END

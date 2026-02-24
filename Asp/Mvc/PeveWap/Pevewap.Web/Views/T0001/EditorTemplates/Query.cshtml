@@ -1,0 +1,42 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@using Pevewap.Web.Controllers;
+@model Pevewap.Web.Models.T0001Model.T0001Query
+@{
+    //コードマスタ
+    var masterLargeClassCode = ViewData.GetCodeMaster("largeClass");
+    var masterMiddleClassCode = ViewData.GetCodeMaster("middleClass");
+    string msgW1135_L = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1135].GetDisplayMessage(), "先に用途種類大分類");
+    string msgW1135_M = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1135].GetDisplayMessage(), "先に用途種類中分類");
+    string msgW1135_S = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.W1135].GetDisplayMessage(), "先に用途種類小分類");
+}
+<table class="query-table-nallow">
+    <tr>
+        <td>画面遷移テスト用項目</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.REDIRECT_COL1, 100, 50)
+        </td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.REDIRECT_COL2, 100, 50)
+        </td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.REDIRECT_COL3, 100, 50)
+        </td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.REDIRECT_COL4, 100, 50)
+        </td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.REDIRECT_COL5, 100, 50)
+        </td>
+    </tr>
+    <tr>
+        @Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+        @Html.HiddenFor(x => x.REDIRECT_SRC)
+    </tr>
+</table>
+<script type="text/javascript">
+    $(function () {
+    });
+</script>

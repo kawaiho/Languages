@@ -1,0 +1,39 @@
+#!/bin/bash
+##########################################################################
+#
+# タイプ  ：バッチジョブ
+# 機能    ：リモート接続用共通スクリプト
+# 概要    ：リモート接続でコマンドを実行する。
+# 名前    ：C_X9501QD
+# 履歴    ：
+#   2018-04-25 CR)TATAMI Keita   新規作成
+#
+# 備考    ：（使用方法）
+#
+#   第１引数：  リモートで実行するスクリプト
+#
+##########################################################################
+
+export SHELL_DIR=`dirname $0`
+source $SHELL_DIR/USERENV
+
+SSH_USER="${GLOVIA_AP_USER}"
+SSH_PASS="${GLOVIA_AP_PASS}"
+SSH_HOST="${GLOVIA_AP_HOST}"
+REMOTE_CMD="$1"
+
+if [ -n "${PASSWORD}" ]; then
+  cat <<< "${PASSWORD}"
+  exit 0
+fi
+
+if [ ! -n "${REMOTE_CMD}" ]; then
+  echo "第１引数「実行するスクリプト」が未設定です。"
+  exit 100
+fi
+
+REMOTE_CMD="bash -c 'test -r ~/.bash_profile && source ~/.bash_profile; test -r ~/.profile && source ~/.profile; ${REMOTE_CMD}'"
+export PASSWORD=${SSH_PASS}
+export SSH_ASKPASS=$0
+export DISPLAY=dummy:0
+exec setsid ssh $SSH_USER@$SSH_HOST "${REMOTE_CMD}"

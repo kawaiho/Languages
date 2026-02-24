@@ -1,0 +1,220 @@
+#!/bin/bash
+##########################################################################
+
+##  タイプ    :   バッチジョブ
+##  機能      :   累積ファイル削除処理
+##  概要      :   指定したフォルダの配下(ファイル・サブフォルダ)で
+##                期限を過ぎているファイル(サブフォルダ)を移動 また 削除する
+##  引数      :   第１引数    処理区分(1 = 削除処理 )
+##                            ※後で圧縮処理等を追加できるように処理区分を設けている
+##                第２引数    会社コード
+##                第３引数    対象フォルダ名
+##                第４引数    基準日数
+##  戻り値    :   処理結果コード  (0 = 正常 / 1 = 警告 / 100 = 異常)
+##  備考      :   文字コード:  UTF-8
+##                改行コード:  LF
+##  履歴      :   2018-02-01  FJ)YONEYAMA          新規作成
+##
+##########################################################################
+
+#-------------------#
+# 環境設定          #
+#-------------------#
+
+  export NLS_LANG=Japanese_Japan.AL32UTF8
+  export SHELL_DIR=`dirname $0`
+  source $SHELL_DIR/USERENV
+
+#-------------------#
+# 定数設定          #
+#-------------------#
+  
+  # バッチ名
+  readonly BATCH_NAME="S_S0901QX"
+  
+  # ユーザID
+  readonly USER_ID="BATCH"
+  
+  # ログ出力（1=する / 0=しない）
+  readonly ECHO_LOG=1
+  
+  # エラーコード
+  readonly RESULT_CD_ERR="255"
+  
+  # ログファイル名
+  readonly LOG_FILE_NAME=`date +%Y%m%d`_"$BATCH_NAME".log
+  
+  # ログ内の空白埋め数（関数名）
+  readonly LOG_METHOD_LENGTH=30
+  
+#-------------------#
+# 変数設定          #
+#-------------------#
+  
+  ##----------------------##
+  ## [パラメタ]           ##
+  ##    1.処理区分        ##
+  ##    2.会社コード      ##
+  ##    3.対象フォルダ名  ##
+  ##    4.基準日数        ##
+  ##----------------------##
+  p_exe_kbn=$1
+  p_ccn=$2
+  p_file_dir=$3
+  p_add_date=$4
+  
+  
+  # 終了コード
+  exit_code=0
+  
+  # エラーフラグ
+  err_flg=0
+  
+  # ログファイルパス
+  log_file_path=""
+  
+  # 加算日数(N日前)
+  add_date=0
+  
+#----------------#
+# ファンクション #
+#----------------#
+
+  ## ---------------------------------------- ##
+  ##   現在日時の取得                         ##
+  ##  【引数】                                ##
+  ##     なし                                 ##
+  ##  【戻り値】                              ##
+  ##     「YYYY-MM-DD HH:MM:SS」形式          ##
+  ## ---------------------------------------- ##
+  function Fn_GetDateTime() {
+      echo "`date +'%Y-%m-%d %H:%M:%S'`"
+  }
+  
+  ## ---------------------------------------- ##
+  ##   ログ出力                               ##
+  ##  【引数】                                ##
+  ##     1.メッセージコード 2.出力メッセージ  ##
+  ##  【戻り値】                              ##
+  ##     なし                                 ##
+  ## ---------------------------------------- ##
+  function Fn_Write_Shell_Log() {
+    local _wk1=${#FUNCNAME[1]}
+    local _wk2=$LOG_METHOD_LENGTH
+    
+    local _space_length=$(( $_wk2 - $_wk1))
+    
+    local _msg="$BATCH_NAME ${FUNCNAME[1]} `printf "%-${_space_length}s"` `Fn_GetDateTime` ${1} ${2}"
+    echo "${_msg}" >> $log_file_path 2>&1
+    if [ $ECHO_LOG -eq 1 ]; then
+           echo "${_msg}"
+    fi
+  }
+  
+#-------------------#
+# 処理開始          #
+#-------------------#
+
+  # ■ログ出力先ディレクトリの作成（ログ出力失敗回避のため）
+  log_directory_path="${LOG_DIR}"
+  
+  if [ -n "${p_ccn}" ]; then
+    log_directory_path="${LOG_DIR}"/"${p_ccn}"/
+  fi
+  
+  log_file_path="${log_directory_path}${LOG_FILE_NAME}"
+  
+  # ■開始ログの出力
+  Fn_Write_Shell_Log "${MSG_START_ID}" ""
+  
+  # ■入力パラメタの出力
+  Fn_Write_Shell_Log "${MSG_FREE_ID}" "**************【入力パラメタ】**************"
+  Fn_Write_Shell_Log "${MSG_FREE_ID}" "【処理区分】$p_exe_kbn"
+  Fn_Write_Shell_Log "${MSG_FREE_ID}" "【会社コード】$p_ccn"
+  Fn_Write_Shell_Log "${MSG_FREE_ID}" "【処理対象フォルダ】$p_file_dir"
+  Fn_Write_Shell_Log "${MSG_FREE_ID}" "【基準日数】$p_add_date"
+  Fn_Write_Shell_Log "${MSG_FREE_ID}" "********************************************"
+
+#-------------------#
+# 引数チェック処理  #
+#-------------------#
+  # ■入力パラメタチェック
+  if [ -z "$p_exe_kbn" ] ; then
+      Fn_Write_Shell_Log "${MSG_FREE_ID}" "処理区分不正（引数無し）"
+      err_flg=1
+  fi
+  
+  if [ -z "$p_ccn" ] ; then
+      Fn_Write_Shell_Log "${MSG_FREE_ID}" "会社コード不正（引数無し）"
+      err_flg=1
+  fi
+  
+  if [ -z "$p_file_dir" ] ; then
+      Fn_Write_Shell_Log "${MSG_FREE_ID}" "処理対象フォルダ名不正（引数無し）"
+      err_flg=1
+  fi
+  
+  if [ -z "$p_add_date" ] ; then
+      Fn_Write_Shell_Log "${MSG_FREE_ID}" "基準日数未指定（基準日数：14日で処理）"
+      add_date=14
+  else
+      add_date="$p_add_date"
+  fi
+  
+  # ■パラメタチェック判定
+  if [ "$err_flg" -eq 1 ] ; then
+     exit_code=100
+  fi
+  
+#-----------------------------#
+# フォルダの存在チェック処理  #
+#-----------------------------#
+  if [ "$err_flg" -eq 0 ] ; then
+    if [ ! -d "$p_file_dir" ] ; then
+      exit_code=100
+      Fn_Write_Shell_Log "${MSG_FREE_ID}" "処理対象フォルダ指定誤り(フォルダ未作成)"
+      err_flg=1
+    fi
+  fi
+
+#-------------------#
+#  実行ロジック     #
+#-------------------#
+  if [ "$err_flg" -eq 0 ] ; then
+    
+    # ■基準日数チェック(0未満)
+    if [ "$add_date" -lt 0 ] ; then
+      Fn_Write_Shell_Log "${MSG_FREE_ID}" "基準日数マイナス値指定（基準日数：14日で処理）"
+      add_date=14
+    fi
+
+    #-----------------#
+    # 削除処理        #
+    #-----------------#
+    if [ "$p_exe_kbn" -eq "1" ] ; then
+      # 基準日数 + 1日前までに作成されたファイルとフォルダを一括で削除
+      Fn_Write_Shell_Log "${MSG_FREE_ID}" "作成日より"$add_date"日前に作成されたファイル・フォルダを削除"
+      Fn_Write_Shell_Log "${MSG_FREE_ID}" "    ※直接起動するとフォルダ削除時のみエラーが発生するが正常に処理される"
+      # ■削除処理
+      find "$p_file_dir" -daystart -mtime +"$add_date" -exec rm -rf {} \;
+      Fn_Write_Shell_Log "${MSG_FREE_ID}" "正常終了"
+    fi
+  fi
+
+#---------------#
+# 処理終了      #
+#---------------#
+  
+  # ■終了ログの出力
+  if [ "$exit_code" -eq 0 ] ; then
+    Fn_Write_Shell_Log "${MSG_END_ID}"
+  else
+    if [ "$exit_code" -eq 1 ] ; then
+      Fn_Write_Shell_Log "${MSG_WARNING_ID}"
+    else
+      Fn_Write_Shell_Log "${MSG_ERR_ID}"
+    fi
+  fi
+  
+  # 処理の終了
+  exit $exit_code

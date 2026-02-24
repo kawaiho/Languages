@@ -1,0 +1,54 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN"
+   "http://www.w3.org/TR/html4/strict.dtd">
+
+<html lang="en">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>click</title>
+</head>
+<body>
+
+<button id="clickme">Click me: 0</button>
+
+<script>
+function myHandler(e) {
+    
+    var src, parts;
+
+    // get event and source element
+    e=e || window.event;
+    src=e.target || e.srcElement;
+    
+    // actual work: update label
+    parts=src.innerHTML.split(": ");
+    parts[1]=parseInt(parts[1], 10) + 1;
+    src.innerHTML=parts[0] + ": " + parts[1];
+    
+    // no bubble
+    if (typeof e.stopPropagation=== "function") {
+        e.stopPropagation();
+    }
+    e.cancelBubble=true;
+    
+    // prevent default action
+    if (typeof e.preventDefault=== "function") {
+        e.preventDefault();
+    }
+    e.returnValue=false;
+
+}
+
+var b=document.getElementById('clickme');
+if (document.addEventListener) { // W3C
+    b.addEventListener('click', myHandler, false);
+} else if (document.attachEvent) { // IE
+    b.attachEvent('click', myHandler);
+} else { // last resort
+    b.onclick=myHandler;
+}
+
+
+</script>
+
+</body>
+</html>

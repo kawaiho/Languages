@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
+  <metadata>
+    <id>jQuery.Numeric</id>
+    <version>1.4.1</version>
+    <authors>Sam Collett</authors>
+    <owners>Sam Collett</owners>
+    <licenseUrl>http://opensource.org/licenses/MIT</licenseUrl>
+    <projectUrl>http://www.texotela.co.uk/code/jquery/numeric/</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Allows only valid characters (i.e. numbers) to be typed into a text box. 
+       Can take negative numbers and a decimal point. 
+       You can supply a callback that runs when focus is lost and the value in the text box is not a valid number.</description>
+    <summary>Allows only valid characters (i.e. numbers) to be typed into a text box.
+        Can take negative numbers and a decimal point.
+        You can supply a callback that runs when focus is lost and the value in the text box is not a valid number.</summary>
+    <releaseNotes>- no changes (to fit with official version)</releaseNotes>
+    <copyright>Copyright (c) 2006-2014 Sam Collett (http://www.texotela.co.uk)</copyright>
+    <tags>jquery.Numeric jquery numeric</tags>
+    <dependencies>
+      <dependency id="jquery" version="1.4" />
+    </dependencies>
+  </metadata>
+</package>

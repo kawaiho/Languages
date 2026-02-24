@@ -1,0 +1,6 @@
+NET
+jobnetname,jobnetcomment,msgonly,jobschprintr,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,annuallyweek,holidaycalendar,holidayshift,execattr,messagename,messagemode,job
+"JNSD0001","かんばん発注品部品必要数計算起動","ON","2018,00000000,00000000,00000000,00000000,7FFFFFF9,3FFFFFFF,7FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,7FFFFFFF,0FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,7FFFFFFF,1FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF,3FFFFFFF,7FFFFFFF","1;SUN;MON;TUE;WED;THU;FRI;SAT","2;SUN;MON;TUE;WED;THU;FRI;SAT","3;SUN;MON;TUE;WED;THU;FRI;SAT","4;SUN;MON;TUE;WED;THU;FRI;SAT","5;SUN;MON;TUE;WED;THU;FRI;SAT","6;SUN;MON;TUE;WED;THU;FRI;SAT","7;SUN;MON;TUE;WED;THU;FRI;SAT","8;SUN;MON;TUE;WED;THU;FRI;SAT","9;SUN;MON;TUE;WED;THU;FRI;SAT","10;SUN;MON;TUE;WED;THU;FRI;SAT","11;SUN;MON;TUE;WED;THU;FRI;SAT","12;SUN;MON;TUE;WED;THU;FRI;SAT","SYSTEM_CALENDAR","IGN","JES","S_S0402","OR;UNC;ORTIME","1"
+JOB
+jobname,jobnumber,jobparam,jobname_jes,jobcomment,directory,nooutput,normallimit,execuser,iconposition
+"S_S0402QD","1","PEVE","かんばん発注品部品必要数計算起動","かんばん発注品部品必要数計算起動","/glovia/script","ON","99","peve_opman_sa","1;1"

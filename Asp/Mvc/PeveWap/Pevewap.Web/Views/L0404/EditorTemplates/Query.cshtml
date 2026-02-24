@@ -1,0 +1,321 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0404Model.L0404Query
+@{
+    //コードマスタ
+    var masterQuoter = ViewData.GetCodeMaster(SystemConst.DIV_NO.QUARTER_STRING);
+    const string UP = "U";
+    const string DOWN = "D";
+}
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width: 20px;" />
+        <col style="width: 280px;" />
+        <col style="width: 700px;" />
+    </colgroup>
+    <tr>
+        <td rowspan="3"></td>
+        <td rowspan="3" style="vertical-align: middle;">
+            @Html.RadioButtonFor(x => x.UPDOWN_VALUE, @UP, new { @id = "UPLOAD_RADIO", @checked = "checked" }) @Html.LabelFor(x => x.UPDOWN_VALUE, "アップロード", new { @for = "UPLOAD_RADIO" })
+            @Html.RadioButtonFor(x => x.UPDOWN_VALUE, @DOWN, new { @id = "DOWNLOAD_RADIO" }) @Html.LabelFor(x => x.UPDOWN_VALUE, "ダウンロード", new { @for = "DOWNLOAD_RADIO" })
+        </td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>&nbsp;</td>
+    </tr>
+    <tr>
+        <td>&nbsp;</td>
+    </tr>
+</table>
+<hr style="border-top: 2px dotted #ff9d9d; width: 100%; color:#dff;">
+<div style="font-size: large; font-weight: bolder;">
+    アップロード
+</div>
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:20px" />
+        <col style="width:100px" />
+        <col style="width:500px" />
+        <col style="width:300px" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td></td>
+        <td>ファイルを選択</td>
+        <td>
+            @Html.TextBoxReadOnlyFor(x => x.UPLOAD_FILE, 400)
+            <input name="AttachedFileButton" id="AttachedFileButton" type="button" value="..." class="button-theme-default button-base button-size-openwin" />
+        </td>
+        <td></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+        <td><font color="#ff0000">※ 伝票から振り分けられた金額は洗い替えされます。</font></td>
+        <td></td>
+    </tr>
+</table>
+<hr style="border-top: 2px dotted #ff9d9d; width: 100%; color:#dff;">
+<div style="font-size: large; font-weight: bolder;">
+    ダウンロード
+</div>
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:20px" />
+        <col style="width:100px" />
+        <col style="width:400px" />
+        <col style="width:400px" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td></td>
+        <td>発注予算単位</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.CONTRACT_BUDGET, width: 60, maxlength: 5, style: "text-align: center;")
+            @Html.ButtonOpenWin("OpenModal_CONTRACT_BUDGET", true)
+            @Html.TextBoxReadOnlyFor(x => x.CONTRACT_BUDGET_NAME, 200)
+        </td>
+        <td>
+            振分状況&nbsp;
+            @Html.CheckBoxFor(x => x.DIVIDED_STATUS_UNDIVIDED, new { @Id = "DIVIDED_STATUS_UNDIVIDED_CHECK" }) @Html.LabelFor(x => x.DIVIDED_STATUS_UNDIVIDED, "未振分", new { @for = "DIVIDED_STATUS_UNDIVIDED_CHECK" })
+            @Html.CheckBoxFor(x => x.DIVIDED_STATUS_SOME_DIVIDED, new { @Id = "DIVIDED_STATUS_SOME_DIVIDED_CHECK" }) @Html.LabelFor(x => x.DIVIDED_STATUS_SOME_DIVIDED, " 一部振分済", new { @for = "DIVIDED_STATUS_SOME_DIVIDED_CHECK" })
+            @Html.CheckBoxFor(x => x.DIVIDED_STATUS_DIVIDED, new { @Id = "DIVIDED_STATUS_DIVIDED" }) @Html.LabelFor(x => x.DIVIDED_STATUS_DIVIDED, " 振分完了", new { @for = "DIVIDED_STATUS_DIVIDED" })
+        </td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td></td>
+        <td>稟議決裁番号</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.APPROVAL_NO, width: 60, maxlength: 7, style: "text-align: center;")
+            @Html.TextBoxGeneralFor(x => x.APPROVAL_BNO, width: 30, maxlength: 3, style: "text-align: center;", requireKind: HtmlFormHelper.NumericKind.POSITIVE_INTEGER)
+            @Html.ButtonOpenWin("OpenModal_APPROVAL_NO", true)
+            @Html.TextBoxReadOnlyFor(x => x.SUBJECT_NAME, 200)
+        </td>
+        <td>
+            固定資産&nbsp;
+            @Html.CheckBoxFor(x => x.ASSETS_STATUS_UNDIVIDED, new { @Id = "ASSETS_STATUS_UNDIVIDED_CHECK" }) @Html.LabelFor(x => x.UPDOWN_VALUE, " 未振分（ 固定資産金額が0 ）", new { @for = "ASSETS_STATUS_UNDIVIDED_CHECK" })
+        </td>
+    </tr>
+    <tr>
+        <!--3行目-->
+        <td></td>
+        <td>伝票番号</td>
+        <td>
+            @Html.TextBoxGeneralFor(x => x.ORDER_NUM, width: 150, maxlength: 28, style: "text-align: center;", requireKind: HtmlFormHelper.RequireKind.ANY)
+        </td>
+        <td>
+            <font color="#ff0000">※ 固定資産の未振分指定時は、他の条件は指定できません。</font>
+        </td>
+    </tr>
+    <tr>
+        <!--4行目-->
+        <td></td>
+        <td>
+            @Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+            @Html.HiddenFor(x => x.UPDOWN_VALUE)
+            @Html.HiddenFor(x => x.RESULT_COUNT)
+            @Html.HiddenFor(x => x.IS_EXCEL_ERR)
+            @Html.HiddenFor(x => x.ASSETS_NO)
+            @Html.HiddenFor(x => x.REVISION)
+            @Html.HiddenFor(x => x.TotalCount)
+            @Html.HiddenFor(x => x.CurrentPage)
+            @Html.HiddenFor(x => x.PerPage)
+        </td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <!--5行目-->
+        <td>&nbsp;</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+</table>
+<div>
+    <input name="file" id="HiddenAttachedFile" type="file" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet (.XLSX)" style="visibility:hidden" />
+</div>
+<div class="query-action-continer" style="bottom: auto; top: 8px;">
+    @Html.ButtonQuery("btn_clear", "クリア")
+</div>
+<div class="query-action-continer" style="bottom: auto; top: 85px">
+    @Html.ButtonQuery("btn_show", "表示", true)
+</div>
+<div class="query-action-continer">
+    @Html.ButtonQuery("btn_search", "検索")
+</div>
+<script type="text/javascript">
+    $(function () {
+        // 発注予算単位の検索ボタン
+        $("#OpenModal_CONTRACT_BUDGET").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0902)");
+            wap.ui.call('Redirect');
+        });
+        // 発注予算単位名を取得する。
+        $("#Query_CONTRACT_BUDGET").change(function () {
+            var budget = $(this).val();
+            if (budget != "") {
+                $.ajax({
+                    type: 'POST',
+                    url: wap.ui.getActionUrl("GetBudgetName"),
+                    data: { budget: budget, selKb: "@(SystemConst.BUDGET_SELECT_KB.MAST_CONTRACT)" },
+                    dataType: 'json',
+                    cache: false,
+                    success: function (data) {
+                        //予算単位名を設定
+                        $("#Query_CONTRACT_BUDGET_NAME").val(data.name);
+                    }
+                });
+            } else {
+                $("#Query_CONTRACT_BUDGET_NAME").val("");
+            }
+        });
+        // 稟議決裁検索ボタン
+        $("#OpenModal_APPROVAL_NO").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0904)");
+            wap.ui.call('Redirect');
+        });
+        // 稟議決裁番号テキストボックスの値変更時に案件名称を更新する。
+        $("#Query_APPROVAL_NO").change(function () {
+            var aNo = $("#Query_APPROVAL_NO").val();
+            var aBNo = $("#Query_APPROVAL_BNO").val();
+            if (aNo != "" && aBNo != "") {
+                $.ajax({
+                    type: 'POST',
+                    url: wap.ui.getActionUrl("GetSubjectName"),
+                    data: { approval_no: aNo, approval_bno: aBNo },
+                    dataType: 'json',
+                    cache: false,
+                    success: function (data) {
+                        // 案件名称を設定
+                        $("#Query_SUBJECT_NAME").val(data.name);
+                    }
+                });
+            } else {
+                // 案件名称を設定
+                $("#Query_SUBJECT_NAME").val("");
+            }
+        });
+        // 稟議枝番テキストボックスの値変更時に案件名称を更新する。
+        $("#Query_APPROVAL_BNO").focusout(function () {
+            var aNo = $("#Query_APPROVAL_NO").val();
+            var aBNo = $("#Query_APPROVAL_BNO").val();
+            if (aNo != "" && aBNo != "") {
+                $.ajax({
+                    type: 'POST',
+                    url: wap.ui.getActionUrl("GetSubjectName"),
+                    data: { approval_no: aNo, approval_bno: aBNo },
+                    dataType: 'json',
+                    cache: false,
+                    success: function (data) {
+                        // 案件名称を設定
+                        $("#Query_SUBJECT_NAME").val(data.name);
+                    }
+                });
+            } else {
+                // 案件名称を設定
+                $("#Query_SUBJECT_NAME").val("");
+            }
+        });
+        //検索画面から値設定された場合はchangeイベントを発砲する。
+        if ("@Model.CONTRACT_BUDGET" != "") {
+            $("#Query_CONTRACT_BUDGET").change();
+        }
+        if ("@Model.APPROVAL_NO" != "") {
+            $("#Query_APPROVAL_NO").change();
+        }
+        //
+        $("#UPLOAD_RADIO").change(function () {
+            changeEnable("@UP");
+            // 実行ボタン、エラー出力ボタンを非活性
+            disableButton('TopMenuButton_Execute');
+            disableButton('TopMenuButton_OutputError');
+        });
+        $("#DOWNLOAD_RADIO").change(function () {
+            changeEnable("@DOWN");
+            // 実行ボタン、エラー出力ボタンを非活性
+            disableButton('TopMenuButton_Execute');
+            disableButton('TopMenuButton_OutputError');
+        });
+        $("#Query_ASSETS_STATUS_UNDIVIDED").change(function () {
+            var DISABLED = 'disabled';
+            var val = $("#Query_ASSETS_STATUS_UNDIVIDED").prop('checked');
+            if (val) {
+                // 非活性
+                disableInputItem('Query_CONTRACT_BUDGET');
+                $("#OpenModal_CONTRACT_BUDGET").attr(DISABLED, DISABLED);
+                disableInputItem('Query_APPROVAL_NO');
+                disableInputItem('Query_APPROVAL_BNO');
+                $("#OpenModal_APPROVAL_NO").attr(DISABLED, DISABLED);
+                disableInputItem('Query_ORDER_NUM');
+                $("#Query_DIVIDED_STATUS_UNDIVIDED").attr(DISABLED, DISABLED);
+                $("#Query_DIVIDED_STATUS_SOME_DIVIDED").attr(DISABLED, DISABLED);
+                $("#Query_DIVIDED_STATUS_DIVIDED").attr(DISABLED, DISABLED);
+            } else {
+                // 活性
+                enableInputItem('Query_CONTRACT_BUDGET');
+                $("#OpenModal_CONTRACT_BUDGET").removeAttr(DISABLED);
+                enableInputItem('Query_APPROVAL_NO');
+                enableInputItem('Query_APPROVAL_BNO');
+                $("#OpenModal_APPROVAL_NO").removeAttr(DISABLED);
+                enableInputItem('Query_ORDER_NUM');
+                $("#Query_DIVIDED_STATUS_UNDIVIDED").removeAttr(DISABLED);
+                $("#Query_DIVIDED_STATUS_SOME_DIVIDED").removeAttr(DISABLED);
+                $("#Query_DIVIDED_STATUS_DIVIDED").removeAttr(DISABLED);
+            }
+        });
+    });
+    /**
+    * 画面項目の活性・非活性を設定します。
+    * {string} updown
+    * "U" : アップロード項目
+    * "D" : ダウンロード項目
+    */
+    function changeEnable(updown) {
+        var DISABLED = 'disabled';
+        if (updown == "@UP") {
+            // アップロード項目を活性
+            $("#Query_UPLOAD_FILE").removeClass('theme-readonly');
+            $("#Query_UPLOAD_FILE").removeClass('wap-bind-namebox');
+            $("#Query_UPLOAD_FILE").addClass('theme-default');
+            $("#AttachedFileButton").removeAttr(DISABLED);
+            enableButton("btn_show");
+            // ダウンロード項目を非活性
+            disableInputItem('Query_CONTRACT_BUDGET');
+            disableButton('OpenModal_CONTRACT_BUDGET');
+            disableInputItem('Query_APPROVAL_NO');
+            disableInputItem('Query_APPROVAL_BNO');
+            disableButton('OpenModal_APPROVAL_NO');
+            disableInputItem('Query_ORDER_NUM');
+            $("#Query_DIVIDED_STATUS_UNDIVIDED").attr(DISABLED, DISABLED);
+            $("#Query_DIVIDED_STATUS_SOME_DIVIDED").attr(DISABLED, DISABLED);
+            $("#Query_DIVIDED_STATUS_DIVIDED").attr(DISABLED, DISABLED);
+            $("#Query_ASSETS_STATUS_UNDIVIDED").attr(DISABLED, DISABLED);
+            disableButton("btn_search");
+        } else if (updown == "@DOWN") {
+            // アップロード項目を非活性
+            disableInputItem('Query_UPLOAD_FILE');
+            $("#AttachedFileButton").attr(DISABLED, DISABLED);
+            disableButton("btn_show");
+            // ダウンロード項目を活性
+            enableInputItem('Query_CONTRACT_BUDGET');
+            enableButton('OpenModal_CONTRACT_BUDGET');
+            enableInputItem('Query_APPROVAL_NO');
+            enableInputItem('Query_APPROVAL_BNO');
+            $("#Query_APPROVAL_BNO").numeric({ decimal: false, negative: false });
+            enableButton('OpenModal_APPROVAL_NO');
+            enableInputItem('Query_ORDER_NUM');
+            $("#Query_DIVIDED_STATUS_UNDIVIDED").removeAttr(DISABLED);
+            $("#Query_DIVIDED_STATUS_SOME_DIVIDED").removeAttr(DISABLED);
+            $("#Query_DIVIDED_STATUS_DIVIDED").removeAttr(DISABLED);
+            $("#Query_ASSETS_STATUS_UNDIVIDED").removeAttr(DISABLED);
+            enableButton("btn_search");
+            //固定資産未振分チェックボックスのチェンジイベントを発砲
+            $("#Query_ASSETS_STATUS_UNDIVIDED").change();
+        }
+    }
+</script>

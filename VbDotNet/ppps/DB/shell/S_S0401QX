@@ -1,0 +1,204 @@
+#!/bin/bash
+##########################################################################
+##
+##  タイプ     :  バッチジョブ
+##  機能       :  かんばん発注品CPO削除
+##  概要       :  かんばん発注品のCPOを削除します
+##
+##  引数:
+##      第１引数    会社コード
+##      第２引数    MRPサイクルID
+##      第３引数    MPSタイプ
+##
+##  戻り値:
+##      処理結果コード
+##          0 = 正常 / 1 = 警告 / 100 = 異常
+##
+##  備考:
+##      文字コード:  UTF-8
+##      改行コード:  LF
+##
+##  履歴##  :   2017-11-06  CR)Keita TATAMI      新規作成
+##          :   2018-03-29  FJ)YONEYAMA          更新(bashに変更)
+##
+##########################################################################
+
+#-------------------#
+# 環境設定          #
+#-------------------#
+
+  export NLS_LANG=Japanese_Japan.AL32UTF8
+  export SHELL_DIR=`dirname $0`
+  source $SHELL_DIR/USERENV
+
+#-------------------#
+# 定数設定          #
+#-------------------#
+  
+  # バッチ名等
+  readonly SH_NAME="S_S0401QX"
+  readonly BATCH_NAME="S0401B"
+  readonly PLSQL_NAME="C_S0401Q"
+  
+  # ログ出力（1=する / 0=しない）
+  readonly ECHO_LOG=1
+  
+  # エラーコード
+  readonly RESULT_CD_ERR="255"
+  
+  # ログファイル名
+  readonly LOG_FILE_NAME=`date +%Y%m%d`_"$SH_NAME".log
+  
+  # ログ内の空白埋め数（関数名）
+  readonly LOG_METHOD_LENGTH=30
+  
+#-------------------#
+# 変数設定          #
+#-------------------#
+
+  ##----------------------##
+  ## [パラメタ]           ##
+  ##    1.会社コード      ##
+  ##    2.MRPサイクル     ##
+  ##    3.MRPタイプ       ##
+  ##----------------------##
+  p_ccn="$1"
+  p_mrp_cycle="$2"
+  p_mrp_type="$3"
+  
+  # PID
+  script_pid=`printf "%05d" $$`
+  
+  # 現在日時
+  date_str=`date '+%Y%m%d%H%M%S'`
+  
+  # 終了コード
+  exit_code=0
+  
+  # ＤＢコネクション
+  connect_db="connect ${ORA_USER}/${ORA_PASSWD}@${ORA_CONN};"
+  
+  # DB戻り値
+  dbret=""
+  
+  # ログファイルパス
+  log_file_path=""
+  
+  # 現在日付
+  nowdate=""
+  
+  # バッチ起動年月日
+  batch_date="`date +'%Y%m%d%H%M%S'`"
+  
+  # 処理結果コード
+  result_msg_cd=0
+
+#----------------#
+# ファンクション #
+#----------------#
+
+  ## ---------------------------------------- ##
+  ##   現在日時の取得                         ##
+  ##  【引数】                                ##
+  ##     なし                                 ##
+  ##  【戻り値】                              ##
+  ##     「YYYY-MM-DD HH:MM:SS」形式          ##
+  ## ---------------------------------------- ##
+  function Fn_GetDateTime() {
+      echo "`date +'%Y-%m-%d %H:%M:%S'`"
+  }
+  
+  
+  ## ---------------------------------------- ##
+  ##   ログ出力                               ##
+  ##  【引数】                                ##
+  ##     1.メッセージコード 2.出力メッセージ  ##
+  ##  【戻り値】                              ##
+  ##     なし                                 ##
+  ## ---------------------------------------- ##
+  function Fn_Write_Shell_Log() {
+    local _wk1=${#FUNCNAME[1]}
+    local _wk2=$LOG_METHOD_LENGTH
+    
+    local _space_length=$(( $_wk2 - $_wk1))
+    
+    local _msg="$BATCH_NAME ${FUNCNAME[1]} `printf "%-${_space_length}s"` `Fn_GetDateTime` ${1} ${2}"
+    echo "${_msg}" >> $log_file_path 2>&1
+    if [ $ECHO_LOG -eq 1 ]; then
+           echo "${_msg}"
+    fi
+  }
+
+
+#-------------------#
+# 処理開始          #
+#-------------------#
+
+  # ■ログ出力先ディレクトリの作成（ログ出力失敗回避のため）
+  log_directory_path="${LOG_DIR}"
+  
+  if [ -n "${p_ccn}" ]; then
+    log_directory_path="${PLSQL_LOG_DIR}"/"${p_ccn}"/
+  fi
+  
+  log_file_path="${log_directory_path}$LOG_FILE_NAME"
+  
+  # ■開始ログの出力
+  Fn_Write_Shell_Log "X001I" ""
+  
+  # ■現在日付取得
+  nowdate=`Fn_GetDateTime`
+  Fn_Write_Shell_Log "X000I" "現在日付：$nowdate"
+  
+  # ■入力パラメタの出力
+  Fn_Write_Shell_Log "X000I" "**************【入力パラメタ】**************"
+  Fn_Write_Shell_Log "X000I" "【会社コード】$p_ccn"
+  Fn_Write_Shell_Log "X000I" "【MRPサイクル】$p_mrp_cycle"
+  Fn_Write_Shell_Log "X000I" "【MRPタイプ】$p_mrp_type"
+  Fn_Write_Shell_Log "X000I" "********************************************"
+  
+  
+#-------------------#
+#  実行ロジック     #
+#-------------------#
+  dbret=`${ORACLE_HOME}/bin/sqlplus -s /nolog << _EOF_
+  whenever oserror exit ${RESULT_CD_ERR}
+  whenever sqlerror exit ${RESULT_CD_ERR}
+  SET SERVEROUTPUT ON;
+  $connect_db
+  
+  declare
+  begin
+    
+    C_S0401Q.pr_S0401Q_OnlineMain(   '$script_pid'
+                                   , '$date_str'
+                                   , '${PLSQL_LOG_DIR}'
+                                   , '$p_ccn'
+                                   , '$p_mrp_cycle'
+                                   , '$p_mrp_type'
+                                 );
+    
+   end;
+   /
+   exit;
+_EOF_
+`
+  exit_code=0
+  
+#---------------#
+# 処理終了      #
+#---------------#
+  
+  # ■終了ログの出力
+  if [ "$exit_code" -eq 0 ] ; then
+    Fn_Write_Shell_Log "${MSG_END_ID}"
+  else
+    if [ "$exit_code" -eq 1 ] ; then
+      Fn_Write_Shell_Log "${MSG_WARNING_ID}"
+    else
+      Fn_Write_Shell_Log "${MSG_ERR_ID}"
+    fi
+  fi
+  
+  # 処理の終了
+  exit $exit_code

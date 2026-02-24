@@ -1,0 +1,62 @@
+﻿Exportfile for AOT version 1.0 or later
+Formatversion: 1
+
+***Element: CLS
+
+; Microsoft Dynamics AX Class: FJ_ForecastSummaryOnlineLinkJob がアンロードされました
+; --------------------------------------------------------------------------------
+  CLSVERSION 1
+  
+  CLASS #FJ_ForecastSummaryOnlineLinkJob
+    PROPERTIES
+      Name                #FJ_ForecastSummaryOnlineLinkJob
+      Extends             #RunBaseBatch
+      Origin              #{A66B4108-C2A3-4DA8-AC03-0B77FC9B3051}
+    ENDPROPERTIES
+    
+    METHODS
+      SOURCE #classDeclaration
+        #class FJ_ForecastSummaryOnlineLinkJob extends RunBaseBatch
+        #{
+        #    #DEFINE.CurrentVersion(1)
+        #    #define.Version1(1)
+        #}
+      ENDSOURCE
+      SOURCE #pack
+        #public container pack()
+        #{
+        #    return [#CurrentVersion];
+        #}
+      ENDSOURCE
+      SOURCE #run
+        #public void run()
+        #{
+        #    Args args;
+        #    Batch batch;
+        #    BatchHeader batchHeader;
+        #    args = new Args();
+        #
+        #    FJ_ForecastSummary::main(args);
+        #}
+      ENDSOURCE
+      SOURCE #unpack
+        #public boolean unpack(container packedClass)
+        #{
+        #    Version version = RunBase::getVersion(packedClass);
+        #;
+        #    switch (version)
+        #    {
+        #        case #CurrentVersion:
+        #            [version] = packedClass;
+        #            break;
+        #        default:
+        #            return false;
+        #    }
+        #
+        #    return true;
+        #}
+      ENDSOURCE
+    ENDMETHODS
+  ENDCLASS
+
+***Element: END

@@ -1,0 +1,18 @@
+﻿@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+if ('@ViewData[SystemConst.VIEWDATA_KEY.ONLOAD_MESSAGE]' != '') {
+    switch ('@ViewData[SystemConst.VIEWDATA_KEY.ONLOAD_MESSAGE_TYPE]') {
+        case '@MsgType.I':
+            wap.ui.alert('情報', '@Html.Raw(ViewData[SystemConst.VIEWDATA_KEY.ONLOAD_MESSAGE])', 'I');
+            break;
+        case '@MsgType.W':
+            wap.ui.alert('警告', '@Html.Raw(ViewData[SystemConst.VIEWDATA_KEY.ONLOAD_MESSAGE])', 'W');
+            break;
+        case '@MsgType.E':
+            wap.ui.alert('エラー', '@Html.Raw(ViewData[SystemConst.VIEWDATA_KEY.ONLOAD_MESSAGE])', 'E');
+            break;
+        case '@MsgType.Q':
+            wap.ui.confirm('確認', '@Html.Raw(ViewData[SystemConst.VIEWDATA_KEY.ONLOAD_MESSAGE])', 'Q');
+            break;
+    }
+}

@@ -1,0 +1,34 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Models;
+@model Pevewap.Web.Models.L0406Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+    // メッセージ
+    string msgQ0072 = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0072].GetDisplayMessage(), "固定資産の登録");
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+@* 条件部 *@
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+</div>
+<script type="text/javascript">
+    //初期化処理
+    wap.bind.initialize(function () {
+        //名前変換テキストボックス初期化
+        wap.bind.namebox();
+        //検索
+        $("#btn_search").click(function () {
+            wap.ui.search(1, true);
+        });
+        //登録アクション
+        $("#TopMenuButton_Register").click(function () {
+            wap.ui.confirm("確認", "@msgQ0072", "@(MsgType.Q.ToString())", function (res) {
+                if (res) {
+                    wap.ui.call("Register");
+                }
+            });
+        });
+    });
+</script>

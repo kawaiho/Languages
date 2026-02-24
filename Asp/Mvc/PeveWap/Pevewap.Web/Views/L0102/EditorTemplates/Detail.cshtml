@@ -1,0 +1,82 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0102Model.L0102Detail
+@{
+    var masterPrjCode = ViewData.GetCodeMaster(SystemConst.DIV_NO.PROJECT_CODE);
+}
+
+<table class="query-table">
+    <colgroup>
+        <col style="width:10%" />
+        <col style="width:14%;" />
+        <col style="width:10%" />
+        <col style="width:14%;" />
+        <col style="width:10%" />
+        <col style="width:14%;" />
+        <col style="width:28%" />
+    </colgroup>
+    <tr>
+        <td>企画区分</td>
+        <td>
+            @*@Html.TextBoxDefaultFor(x => x.PLAN_KB, HtmlFormHelper.Width.DEFAULT, "List_PLAN_KB")
+            @Html.DataListFor("List_PLAN_KB", businessPlanNo.ToKeyList(), businessPlanNo.ToNameBoxList())
+            @Html.TextBoxReadOnlyFor(x => x.PLAN_KB_NAME, 200)*@
+        </td>
+    </tr>
+    <tr>
+        <td>事業計画番号</td>
+        <td>@Html.TextBoxRequireFor(x => x.BUSINESS_PLAN_NO, HtmlFormHelper.Width.SHORT)</td>
+        <td>枝番</td>
+        <td>
+            @*@Html.TextBoxRequireFor(x => x.BUSINESS_PLAN_NO, HtmlFormHelper.Width.SHORT)*@
+        </td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>予算単位</td>
+        <td colspan="5">
+            @Html.TextBoxRequireFor(x => x.BUDGET_UM, HtmlFormHelper.Width.SHORT)
+            @Html.ButtonOpenWin("OpenModal_BUDGET_UM")
+            @Html.TextBoxReadOnlyFor(x => x.BUDGET_NAME, 200)
+        </td>
+        <td></td>
+    </tr>
+
+    <tr>
+        <td>プロジェクトコード</td>
+        <td colspan="4">
+            @Html.TextBoxRequireFor(x => x.PROJECT_CODE, 80)
+            @Html.ButtonOpenWin("OpenModal_PROJECT_CODE")
+            @Html.NameBox("Query_PROJECT_CODE", masterPrjCode.ToNameBoxList(), HtmlFormHelper.Width.SHORT)
+        </td>
+
+        <td></td>
+        <td></td>
+
+    </tr>
+
+    <tr>
+        <td>計画名称</td>
+        <td colspan ="4">
+            @Html.TextBoxRequireFor(x => x.PLAN_NAME, 240)
+        </td>
+        <td>期間</td>
+        <td>
+            @Html.TextBoxDefaultFor(x => x.PERIOD_BEG, 80)
+            ～
+            @Html.TextBoxDefaultFor(x => x.PERIOD_END, 80)
+        </td>
+    </tr>
+    <tr>
+        <td>&nbsp;</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+
+</table>

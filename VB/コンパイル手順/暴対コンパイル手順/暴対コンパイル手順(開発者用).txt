@@ -1,0 +1,39 @@
+
+０．bin\に配置しunregist.bat実行。
+
+１．暴対\に配置しmake1.bat実行。
+２．資料\検索\kngSRYsch\kngSRYsch.vbp
+　　kngSRYcrd_kgy.dll、kngSRYcrd_kjn.dll,kngSRYcrd_ssk.dllの参照設定を再設定。
+
+    集約\kngSYUadd\kngSYUadd.vbp
+　　kngSYUysk.dllの参照設定を再設定。
+
+    集約\カード\kngSYUcrd_kjn\kngSYUcrd_kjn.vbp
+　　kngSYUnnd.ocxのコンポーネント追加、kngSYUsch_kjnssk.dll,kngSYUysk.dllの参照設定を再設定。
+
+　　集約\カード\kngSYUcrd_ssk\kngSYUcrd_ssk.vbp
+　　kngSYUnnd.ocxのコンポーネント追加、kngSYUysk.dllの参照設定を再設定。
+
+３．make2.bat実行。
+４．報告書\一覧\kngSTIgnp_sakusei\kngSTIgnp_sakusei.vbp
+    kngSYUnnd.ocxのコンポーネント追加、
+    kngSYUcrd_kjn.dll、kngSYUcrd_ssk.dll,kngSYUysk.dll,kngSYUsch_kjnssk.dll
+    kngSYUslct_kjn.dll,kngSYUslct_kjnszk.dll,kngSTIsch_kjnssk.dll
+    kngSTIslct_kjn.dll,kngSTIgnp_ysk.dllの参照設定を再設定。
+
+    指定\原票\kngSTIgnp_snlst\kngSTIgnp_snlst.vbp
+    kngSTIgnp_ysk.dllの参照設定を再設定。
+
+　　検索\kngSCHsch\kngSCHsch.vbp
+　　kngSRYcrd_kgy.dll,kngSRYcrd_kjn.dll,kngSRYcrd_ssk.dllの参照設定を再設定。
+
+    メニュー\kngMNUmain\kngMNUmain.vbp
+    kngSRYcrd_kjn.dll,kngSRYcrd_ssk.dllの参照設定を再設定。
+
+　　指定\カード\kngSTIcrd_add\kngSTIcrd_add.vbp
+　　kngSTIsch_kjnssk.dllの参照設定を再設定。
+　　
+５．make3.bat実行。
+６．bin\に配置しregist.bat実行。
+
+

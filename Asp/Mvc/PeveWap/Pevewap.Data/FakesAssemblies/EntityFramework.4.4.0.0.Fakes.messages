@@ -1,0 +1,1032 @@
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.ComponentModel.DataAnnotations.Schema.DatabaseGeneratedOption のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Common.DataModelItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmDataModelItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Common.IAnnotatedDataModelItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmMetadataItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Common.INamedDataModelItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmNamedMetadataItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmQualifiedNameMetadataItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmNamespaceItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmDataModelType のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmEnumType のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmStructuralMember のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmEnumTypeMember のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.LocalDbConnectionFactory のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ClonedObjectContext のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ConfigFile.DatabaseInitializerElement のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ConfigFile.ParameterElement のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ConfigFile.ParameterCollection のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ConfigFile.ContextCollection のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ConfigFile.ContextElement のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ConfigFile.DefaultConnectionFactoryElement のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DatabaseCreator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.EdmMetadataContext のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.RepositoryBase のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.EdmMetadataRepository のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.AppConfig のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.MockingProxies.EntityConnectionProxy のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.LegacyDatabaseInitializerConfig のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ModelCompatibilityChecker のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ModelHashCalculator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.MockingProxies.ObjectContextProxy のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DatabaseTableChecker のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.IDbSetExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Edm.EdmXNames のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Edm.ModelCompressor のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Extensions.AssemblyExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Extensions.ByteExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Extensions.DbContextExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Extensions.ExpressionExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Extensions.IEnumerableExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Extensions.StringExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Extensions.XContainerExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Extensions.XDocumentExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.History.HistoryContextBase`1 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.History.HistoryContext のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.History.HistoryRepository のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.History.HistoryRow のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.History.LegacyHistoryContext のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Infrastructure.AutomaticDataLossException のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Infrastructure.AutomaticMigrationsDisabledException のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Infrastructure.ModelDiffer のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Infrastructure.EdmModelDiffer のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Infrastructure.MigrationAssembly のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Utilities.ConfigurationFileUpdater のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Utilities.DatabaseCreator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Utilities.DynamicEqualityComparer`1 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Utilities.DynamicEqualityComparerLinqIntegration のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Utilities.EmptyContext のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Utilities.IndentedTextWriter のスタブを生成できません: この型は、使用できないかバージョン間で変更されているため、サポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Utilities.UtcNowGenerator のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IDbConvention`1 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ColumnOrderingConvention のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ColumnOrderingConventionStrict のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.Sets.V2ConventionSet のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmEnumTypeExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.DbModelBuilderVersionExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.DbProviderServicesExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Resources.Strings のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Resources.Error のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Resources.EntityRes のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Common.DataModelAnnotation のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Common.DataModelEventArgs のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Common.DataModelErrorEventArgs のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Common.DataModelVersions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Common.INamedDataModelItemExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbDataModelItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbMetadataItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbNamedMetadataItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbAliasedMetadataItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbColumnMetadata のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbDatabaseMetadata のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbConstraintMetadata のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbForeignKeyConstraintMetadata のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbItemKind のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbOperationAction のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbParameterMode のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbParameterTypeSemantics のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbPrimitiveTypeFacets のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbSchemaMetadata のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbSchemaMetadataItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbStoreGeneratedPattern のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbTableColumnMetadata のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbTableMetadata のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbTypeMetadata のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbMappingModelItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbMappingMetadataItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbAssociationEndMapping のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbAssociationSetMapping のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbColumnCondition のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbDatabaseMapping のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbEdmPropertyMapping のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbEntityContainerMapping のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbEntitySetMapping のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbEntityTypeMapping のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbEntityTypeMappingFragment のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbMappingItemKind のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmAssociationConstraint のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmAssociationEnd のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmAssociationEndKind のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmEntityContainerItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmAssociationSet のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmStructuralType のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmAssociationType のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmCollectionKind のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmComplexType のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmConcurrencyMode のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmEntityContainer のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmEntitySet のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmEntityType のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmItemKind のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmModel のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmNamespace のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmNavigationProperty のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmOperationAction のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmParameterMode のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmScalarType のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmPrimitiveType のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmPrimitiveTypeFacets のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmPrimitiveTypeKind のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmProperty のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmStructuralTypeMemberCollection のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmTypeReference のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Internal.BackingList`1 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Internal.DataModelItemVisitor のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Internal.DbDatabaseVisitor のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Internal.EdmConstants のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Internal.EdmExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Internal.EdmModelParentMap のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Internal.EdmModelVisitor のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Internal.EdmUtil のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Parsing.Xml.Internal.Csdl.CsdlConstants のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Parsing.Xml.Internal.Msl.MslConstants のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Parsing.Xml.Internal.Ssdl.SsdlConstants のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Parsing.Xml.Internal.XmlErrorCode のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.CsdlSerializer のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.MslSerializer のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.SsdlSerializer のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.Xml.Internal.XmlSchemaWriter のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.Xml.Internal.Csdl.EdmModelCsdlSchemaWriter のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.Xml.Internal.Csdl.EdmModelCsdlSerializationVisitor のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.Xml.Internal.Msl.DbModelMslSchemaWriter のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.Xml.Internal.Ssdl.DbModelEntityContainerSsdlSchemaWriter のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.Xml.Internal.Ssdl.DbModelSsdlHelper のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.Xml.Internal.Ssdl.DbModelSsdlSchemaWriter のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.Xml.Internal.Ssdl.DbModelSsdlSerializationVisitor のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.DataModelValidationContext のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.DataModelValidationHelper のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.DataModelValidationRule のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.DataModelValidationRule`2 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.DataModelValidationRuleSet のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.DataModelValidator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.EdmModel.EdmModelRuleSet のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.EdmModel.EdmModelSemanticValidationRules のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.EdmModel.EdmModelSyntacticValidationRules のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.EdmModel.EdmModelValidationContext のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.EdmModel.EdmModelValidationRule`1 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.EdmModel.EdmModelValidationVisitor のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.EdmModel.EdmModelValidator のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Database のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.DbExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.DbModelBuilderVersion のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.DbModelBuilderVersionAttribute のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.IInternalQueryAdapter のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbQuery のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.IInternalSetAdapter のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.DbSet のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbQuery`1 のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.DbSet`1 のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbChangeTracker のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbMemberEntry のスタブを生成できません: method System.Data.Entity.Internal.InternalMemberEntry System.Data.Entity.Infrastructure.DbMemberEntry.get_InternalMemberEntry() unstubbable: メソッドは抽象であり、スタブできませんでした。メソッドのシグネチャの型は、exported or assembly(EntityFramework.4.4.0.0.Fakes) or subtype(DbMemberEntry in assembly EntityFramework.4.4.0.0.Fakes) からは参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbCollectionEntry のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbMemberEntry`2 のスタブを生成できません: method System.Data.Entity.Internal.InternalMemberEntry System.Data.Entity.Infrastructure.DbMemberEntry`2.get_InternalMemberEntry() unstubbable: メソッドは抽象であり、スタブできませんでした。メソッドのシグネチャの型は、exported or assembly(EntityFramework.4.4.0.0.Fakes) or subtype(DbMemberEntry`2 in assembly EntityFramework.4.4.0.0.Fakes) からは参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbCollectionEntry`2 のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbCompiledModel のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbPropertyEntry のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbComplexPropertyEntry のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbPropertyEntry`2 のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbComplexPropertyEntry`2 のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbConnectionStringOrigin のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbContextConfiguration のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbEntityEntry のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbEntityEntry`1 のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbModel のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbPropertyValues のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbProviderInfo のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbReferenceEntry のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbReferenceEntry`2 のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbSqlQuery のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbSqlQuery`1 のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.EdmMetadata のスタブを生成できません: 型は旧式です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.EdmxWriter のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IConfigurationConvention のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.IncludeMetadataConvention のスタブを生成できません: 型は旧式です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IEdmConvention のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.ModelContainerConvention のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.ModelNamespaceConvention のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.ReplacementDbQueryWrapper`1 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.SqlCeConnectionFactory のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.SqlConnectionFactory のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.SuppressDbSetInitializationAttribute のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ICachedMetadataWorkspace のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.CodeFirstCachedMetadataWorkspace のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DatabaseOperations のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DbContextTypesInitializersPair のスタブを生成できません: この型は、使用できないかバージョン間で変更されているため、サポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DbHelpers のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DbLocalView`1 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DbSetDiscoveryService のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.IInternalConnection のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalConnection のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.EagerInternalConnection のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalContext のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.EagerInternalContext のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalPropertyValues のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ClonedPropertyValues のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.IPropertyValuesItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ClonedPropertyValuesItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DbDataRecordPropertyValues のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DbDataRecordPropertyValuesItem のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.IEntityStateEntry のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalMemberEntry のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalNavigationEntry のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalCollectionEntry のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalEntityEntry のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalPropertyEntry のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalEntityPropertyEntry のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalNestedPropertyEntry のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalReferenceEntry のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.MemberEntryMetadata のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.MemberEntryType のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.NavigationEntryMetadata のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ObjectContextTypeCache のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.PropertyEntryMetadata のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ReadOnlySet`1 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.StateEntryAdapter のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.EntitySetTypePair のスタブを生成できません: この型は、使用できないかバージョン間で変更されているため、サポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InitializerLockPair のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalSqlQuery のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalSqlNonSetQuery のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalSqlQuery`1 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalSqlSetQuery のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.LazyInternalConnection のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.LazyInternalContext のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.DbQueryProvider のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.DbQueryVisitor のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.IInternalQuery のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.IInternalQuery`1 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.IInternalSet のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.IInternalSet`1 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.InternalDbQuery`1 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.InternalDbSet`1 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.InternalQuery`1 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.InternalSet`1 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.NonGenericDbQueryProvider のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.SortableBindingList`1 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ObservableBackedBindingList`1 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.RetryAction`1 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.RetryLazy`2 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.PropertyValidator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.ComplexPropertyValidator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.TypeValidator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.ComplexTypeValidator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.EntityValidationContext のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.EntityValidator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.EntityValidatorBuilder のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.IValidator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.ValidatableObjectValidator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.ValidationAttributeValidator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.ValidationProvider のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.WrappedEntityKey のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.StructuralTypeConfiguration`1 のスタブを生成できません: method System.Data.Entity.ModelConfiguration.Configuration.Types.StructuralTypeConfiguration System.Data.Entity.ModelConfiguration.Configuration.StructuralTypeConfiguration`1.get_Configuration() unstubbable: メソッドは抽象であり、スタブできませんでした。メソッドのシグネチャの型は、exported or assembly(EntityFramework.4.4.0.0.Fakes) or subtype(StructuralTypeConfiguration`1 in assembly EntityFramework.4.4.0.0.Fakes) からは参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.ComplexTypeConfiguration`1 のスタブを生成できません: method System.Data.Entity.ModelConfiguration.Configuration.Types.StructuralTypeConfiguration System.Data.Entity.ModelConfiguration.Configuration.StructuralTypeConfiguration`1.get_Configuration() unstubbable: メソッドは抽象であり、スタブできませんでした。メソッドのシグネチャの型は、exported or assembly(EntityFramework.4.4.0.0.Fakes) or subtype(ComplexTypeConfiguration`1 in assembly EntityFramework.4.4.0.0.Fakes) からは参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ConfigurationBase のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ConfigurationRegistrar のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ConventionsConfiguration のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.EdmPropertyPath のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.EntityMappingConfiguration のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.TablePrimitiveOperations のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.ForeignKeyPrimitiveOperations のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.TableOperations のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.EntityMappingOperations のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.AssociationMappingOperations のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.DatabaseOperations のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.PrimitiveColumnConfiguration のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.LengthColumnConfiguration のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.NotNullConditionConfiguration のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.ColumnMapping のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.EntityMappingService のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.PropertyMappingSpecification のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.SortedEntityTypeIndex のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.TableMapping のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.StringColumnConfiguration のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ValueConditionConfiguration のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ModelConfiguration のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Navigation.ConstraintConfiguration のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Navigation.ForeignKeyConstraintConfiguration のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ManyNavigationPropertyConfiguration`2 のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.OptionalNavigationPropertyConfiguration`2 のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.RequiredNavigationPropertyConfiguration`2 のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Navigation.IndependentConstraintConfiguration のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.PropertyConfiguration のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Navigation.NavigationPropertyConfiguration のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.AssociationMappingConfiguration のスタブを生成できません: method System.Data.Entity.ModelConfiguration.Configuration.AssociationMappingConfiguration System.Data.Entity.ModelConfiguration.Configuration.AssociationMappingConfiguration.Clone() unstubbable: メソッドは抽象であり、スタブできませんでした。メソッドのシグネチャの型は、exported or assembly(EntityFramework.4.4.0.0.Fakes) or subtype(AssociationMappingConfiguration in assembly EntityFramework.4.4.0.0.Fakes) からは参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.CascadableNavigationPropertyConfiguration のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ForeignKeyNavigationPropertyConfiguration のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.DependentNavigationPropertyConfiguration`1 のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ForeignKeyAssociationMappingConfiguration のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ManyToManyAssociationMappingConfiguration のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ManyToManyNavigationPropertyConfiguration のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.PrimitivePropertyConfiguration のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.LengthPropertyConfiguration のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.BinaryPropertyConfiguration のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.DateTimePropertyConfiguration のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.DecimalPropertyConfiguration のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.StringPropertyConfiguration のスタブを生成できません: 型にファミリで表示できるコントラクターがありません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Primitive.PrimitivePropertyConfiguration のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Primitive.LengthPropertyConfiguration のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Primitive.BinaryPropertyConfiguration のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Primitive.DateTimePropertyConfiguration のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Primitive.DecimalPropertyConfiguration のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Primitive.OverridableConfigurationParts のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Primitive.StringPropertyConfiguration のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Types.StructuralTypeConfiguration のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Types.ComplexTypeConfiguration のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Types.EntityTypeConfiguration のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IConfigurationConvention`2 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.AttributeConfigurationConvention`3 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ColumnAttributeConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ConcurrencyCheckAttributeConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.DatabaseGeneratedAttributeConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ForeignKeyPrimitivePropertyAttributeConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.InversePropertyAttributeConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.KeyAttributeConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.MaxLengthAttributeConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.NotMappedPropertyAttributeConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.RequiredNavigationPropertyAttributeConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.RequiredPrimitivePropertyAttributeConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.StringLengthAttributeConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.TimestampAttributeConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ComplexTypeAttributeConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.NotMappedTypeAttributeConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.TableAttributeConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.AssociationInverseDiscoveryConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ComplexTypeDiscoveryConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ColumnTypeCasingConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IDbConvention のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IDbMappingConvention のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ManyToManyCascadeDeleteConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.MappingInheritedPropertiesSupportConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.PluralizingTableNameConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IEdmConvention`1 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.DecimalPropertyConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.DeclaredPropertyOrderingConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ForeignKeyAssociationMultiplicityConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ForeignKeyDiscoveryConvention のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ForeignKeyNavigationPropertyAttributeConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IdKeyDiscoveryConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.KeyDiscoveryConvention のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.NavigationPropertyNameForeignKeyDiscoveryConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.OneToManyCascadeDeleteConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.OneToOneConstraintIntroductionConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.PluralizingEntitySetNameConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.PrimaryKeyNameForeignKeyDiscoveryConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.PropertyMaxLengthConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.SqlCePropertyMaxLengthConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.StoreGeneratedIdentityKeyConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.TypeNameForeignKeyDiscoveryConvention のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.Sets.V1ConventionSet のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Design.PluralizationServices.BidirectionalDictionary`2 のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Design.PluralizationServices.StringBidirectionalDictionary のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Design.PluralizationServices.PluralizationService のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Design.PluralizationServices.ICustomPluralizationMapping のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Design.PluralizationServices.EnglishPluralizationService のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Design.PluralizationServices.PluralizationServiceUtil のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Common.DataModelAnnotationExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Common.DataModelErrorEventArgsExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Common.INamedDataModelItemExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.DbAliasedMetadataItemExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.DbDatabaseMetadataExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.DbForeignKeyConstraintMetadataExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.DbPrimitiveTypeFacetsExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.DbTableColumnMetadataExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.DbTableMetadataExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.Mapping.DbAssociationSetMappingExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.Mapping.DbDatabaseMappingExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.Mapping.DbEdmPropertyMappingExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.Mapping.DbEntityTypeMappingExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.Mapping.DbEntityTypeMappingFragmentExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmAssociationEndExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmAssociationEndKindExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmAssociationTypeExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmComplexTypeExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmEntitySetExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmEntityTypeExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmModelExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmNavigationPropertyExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmPropertyExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmStructuralMemberExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Serialization.EdmxSerializer のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Services.StructuralTypeMappingGenerator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Services.AssociationTypeMappingGenerator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Services.DatabaseMappingGenerator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Services.EntityTypeMappingGenerator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Services.PropertyMappingGenerator のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.EntityTypeConfiguration`1 のスタブを生成できません: method System.Data.Entity.ModelConfiguration.Configuration.Types.StructuralTypeConfiguration System.Data.Entity.ModelConfiguration.Configuration.StructuralTypeConfiguration`1.get_Configuration() unstubbable: メソッドは抽象であり、スタブできませんでした。メソッドのシグネチャの型は、exported or assembly(EntityFramework.4.4.0.0.Fakes) or subtype(EntityTypeConfiguration`1 in assembly EntityFramework.4.4.0.0.Fakes) からは参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Mappers.AttributeMapper のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Mappers.MappingContext のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Mappers.NavigationPropertyMapper のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Mappers.PropertyFilter のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Mappers.PropertyMapper のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Mappers.TypeMapper のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.AttributeProvider のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.DatabaseName のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.DbConnectionExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.DbProviderInfoExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.DbProviderManifestExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.DynamicEqualityComparer`1 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.DynamicEqualityComparerLinqIntegration のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.ExpressionExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.HashSetExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.IEnumerableExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.ObjectExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.PropertyInfoExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.PropertyPath のスタブを生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.RuntimeFailureMethods のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.TypeExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.ValidationContextExtensions のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType0`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType1`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType2`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType3`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType4`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType5`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType6`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType7`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType8`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType9`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousTypea`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousTypeb`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousTypec`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousTyped`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousTypee`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousTypef`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType10`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType11`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType12`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType13`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType14`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType15`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType16`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType17`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType18`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType19`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType1a`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType1b`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType1c`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType1d`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType1e`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType1f`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <PrivateImplementationDetails>{C356416F-75C2-4AB1-9680-B75630479613} のスタブを生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType20`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType21`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType22`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType23`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType24`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType25`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType26`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType27`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType28`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType29`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType2a`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType2b`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType2c`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType2d`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType2e`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType2f`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType30`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType31`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType32`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType33`4 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType34`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType35`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType36`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType37`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType38`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType39`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType3a`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType3b`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType3c`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType3d`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType3e`2 のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Diagnostics.Contracts.__ContractsRuntime のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Diagnostics.Contracts.RuntimeContractsFlags のスタブを生成できません: 型は値型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Diagnostics.Contracts.RuntimeContractsAttribute のスタブを生成できません: 型はシールされています。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.ComponentModel.DataAnnotations.Schema.DatabaseGeneratedOption の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Common.DataModelItem の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmDataModelItem の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Common.IAnnotatedDataModelItem の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmMetadataItem の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Common.INamedDataModelItem の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmNamedMetadataItem の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmQualifiedNameMetadataItem の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmNamespaceItem の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmDataModelType の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmEnumType の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmStructuralMember の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmEnumTypeMember の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.IDbConnectionFactory の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ClonedObjectContext の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ConfigFile.DatabaseInitializerElement の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ConfigFile.ParameterElement の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ConfigFile.ParameterCollection の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ConfigFile.ContextCollection の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ConfigFile.ContextElement の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ConfigFile.DefaultConnectionFactoryElement の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DatabaseCreator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.IObjectContextAdapter の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.EdmMetadataContext の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.RepositoryBase の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.EdmMetadataRepository の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.AppConfig の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.MockingProxies.EntityConnectionProxy の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.LegacyDatabaseInitializerConfig の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ModelCompatibilityChecker の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ModelHashCalculator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.MockingProxies.ObjectContextProxy の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DatabaseTableChecker の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.IDatabaseInitializer`1 の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Builders.TableBuilder`1+<>c__DisplayClass10 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Builders.TableBuilder`1+<>c__DisplayClass4 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Builders.TableBuilder`1+<>c__DisplayClassa の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.DbMigration+<>c__DisplayClass10 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.DbMigration+<>c__DisplayClass16 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.DbMigration+<>c__DisplayClass1`1 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.DbMigration+<>c__DisplayClass1b の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.DbMigration+<>c__DisplayClass7 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.DbMigration+<>c__DisplayClassc の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.DbMigrator+<>c__DisplayClass1 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.DbMigrator+<>c__DisplayClass1a の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.DbMigrator+<>c__DisplayClass27 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.DbMigrator+<>c__DisplayClass2b の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.DbMigrator+<>c__DisplayClass9 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.DbMigrator+<>c__DisplayClassc の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.IDbSetExtensions+<>c__DisplayClass3`1 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.IDbSetExtensions+<>c__DisplayClass6`1 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.IDbSetExtensions+<>c__DisplayClass9`1 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.CSharpMigrationCodeGenerator+<>CSharpMigrationCodeGenerator_<>c__DisplayClass28_0 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.CSharpMigrationCodeGenerator+<>CSharpMigrationCodeGenerator_<>c__DisplayClass2f_0 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.CSharpMigrationCodeGenerator+<>c__DisplayClass14 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.CSharpMigrationCodeGenerator+<>c__DisplayClass25 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.CSharpMigrationCodeGenerator+<>c__DisplayClass28 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.CSharpMigrationCodeGenerator+<>c__DisplayClass2f の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.CSharpMigrationCodeGenerator+<Generate>o__SiteContainer16 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.CSharpMigrationCodeGenerator+<Generate>o__SiteContainer33 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.ToolingFacade+BaseRunner の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.ToolingFacade+GetContextTypeRunner の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.ToolingFacade+GetContextTypesRunner の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.ToolingFacade+GetDatabaseMigrationsRunner の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.ToolingFacade+GetPendingMigrationsRunner の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.ToolingFacade+InitialCreateScaffoldRunner の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.ToolingFacade+ScaffoldRunner の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.ToolingFacade+ScriptUpdateRunner の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.ToolingFacade+ToolLogger の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.ToolingFacade+UpdateRunner の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.VisualBasicMigrationCodeGenerator+<>VisualBasicMigrationCodeGenerator_<>c__DisplayClass25_0 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.VisualBasicMigrationCodeGenerator+<>VisualBasicMigrationCodeGenerator_<>c__DisplayClass2c_0 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.VisualBasicMigrationCodeGenerator+<>c__DisplayClass11 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.VisualBasicMigrationCodeGenerator+<>c__DisplayClass22 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.VisualBasicMigrationCodeGenerator+<>c__DisplayClass25 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.VisualBasicMigrationCodeGenerator+<>c__DisplayClass2c の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.VisualBasicMigrationCodeGenerator+<Generate>o__SiteContainer13 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Design.VisualBasicMigrationCodeGenerator+<Generate>o__SiteContainer30 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Edm.EdmXNames の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Edm.ModelCompressor の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Extensions.AssemblyExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Extensions.ByteExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Extensions.DbContextExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Extensions.ExpressionExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Extensions.IEnumerableExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Extensions.StringExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Extensions.XContainerExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Extensions.XDocumentExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.History.HistoryContextBase`1 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.History.HistoryContext の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.History.HistoryRepository の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.History.LegacyHistoryContext の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Infrastructure.ModelDiffer の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Infrastructure.EdmModelDiffer の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Infrastructure.IMigrationMetadata の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Infrastructure.MigrationAssembly の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Infrastructure.MigratorScriptingDecorator+<>c__DisplayClass3 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Model.MigrationOperation+<>c__DisplayClass2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Model.AddForeignKeyOperation+<>c__DisplayClass2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Model.AddForeignKeyOperation+<>c__DisplayClass6 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Model.AddPrimaryKeyOperation+<>c__DisplayClass2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Model.CreateIndexOperation+<>c__DisplayClass2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Model.DropForeignKeyOperation+<>c__DisplayClass2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Model.DropPrimaryKeyOperation+<>c__DisplayClass2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Sql.SqlServerMigrationSqlGenerator+<>c__DisplayClass4 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Sql.SqlServerMigrationSqlGenerator+<>c__DisplayClass6 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Sql.SqlServerMigrationSqlGenerator+<Generate>o__SiteContainer0 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Sql.SqlServerMigrationSqlGenerator+<Generate>o__SiteContainer8 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Sql.SqlServerMigrationSqlGenerator+<Generate>o__SiteContainerb の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Sql.SqlServerMigrationSqlGenerator+<Generate>o__SiteContainere の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Sql.SqlCeMigrationSqlGenerator+<Generate>o__SiteContainer12 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Utilities.ConfigurationFileUpdater の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Utilities.DatabaseCreator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Utilities.DynamicEqualityComparer`1 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Utilities.DynamicEqualityComparerLinqIntegration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Utilities.EmptyContext の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Migrations.Utilities.UtcNowGenerator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IConvention の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IDbConvention`1 の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ColumnOrderingConvention の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ColumnOrderingConventionStrict の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.Sets.V2ConventionSet の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmEnumTypeExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.DbModelBuilderVersionExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.DbProviderServicesExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Resources.Strings の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Resources.Error の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Resources.EntityRes の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Common.DataModelAnnotation の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Common.DataModelEventArgs の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Common.DataModelErrorEventArgs の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Common.DataModelVersions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Common.INamedDataModelItemExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbDataModelItem の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbMetadataItem の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbNamedMetadataItem の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbAliasedMetadataItem の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbColumnMetadata の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbDatabaseMetadata の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbConstraintMetadata の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbForeignKeyConstraintMetadata の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbItemKind の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbOperationAction の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbParameterMode の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbParameterTypeSemantics の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbPrimitiveTypeFacets の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbSchemaMetadata の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbSchemaMetadataItem の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbStoreGeneratedPattern の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbTableColumnMetadata の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbTableMetadata の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.DbTypeMetadata の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbMappingModelItem の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbMappingMetadataItem の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbAssociationEndMapping の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbAssociationSetMapping の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbColumnCondition の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbDatabaseMapping の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbEdmPropertyMapping の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbEntityContainerMapping の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbEntitySetMapping の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbEntityTypeMapping の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbEntityTypeMappingFragment の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Db.Mapping.DbMappingItemKind の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmAssociationConstraint の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmAssociationEnd の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmAssociationEndKind の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmEntityContainerItem の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmAssociationSet の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmStructuralType の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmAssociationType の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmCollectionKind の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmComplexType の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmConcurrencyMode の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmEntityContainer の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmEntitySet の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmEntityType の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmItemKind の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmModel の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmNamespace の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmNavigationProperty の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmOperationAction の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmParameterMode の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmScalarType の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmPrimitiveType の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmPrimitiveTypeFacets の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmPrimitiveTypeKind の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmProperty の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmStructuralTypeMemberCollection の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.EdmTypeReference の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Internal.BackingList`1 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Internal.DataModelItemVisitor の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Internal.DbDatabaseVisitor の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Internal.EdmConstants の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Internal.EdmExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Internal.EdmModelParentMap の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Internal.EdmModelVisitor の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Internal.EdmUtil の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Parsing.Xml.Internal.Csdl.CsdlConstants の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Parsing.Xml.Internal.Msl.MslConstants の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Parsing.Xml.Internal.Ssdl.SsdlConstants の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Parsing.Xml.Internal.XmlErrorCode の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.CsdlSerializer の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.MslSerializer の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.SsdlSerializer の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.Xml.Internal.XmlSchemaWriter の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.Xml.Internal.Csdl.EdmModelCsdlSchemaWriter の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.Xml.Internal.Csdl.EdmModelCsdlSerializationVisitor の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.Xml.Internal.Msl.DbModelMslSchemaWriter の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.Xml.Internal.Ssdl.DbModelEntityContainerSsdlSchemaWriter の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.Xml.Internal.Ssdl.DbModelSsdlHelper の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.Xml.Internal.Ssdl.DbModelSsdlSchemaWriter の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Serialization.Xml.Internal.Ssdl.DbModelSsdlSerializationVisitor の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.DataModelValidationContext の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.DataModelValidationHelper の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.DataModelValidationRule の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.DataModelValidationRule`2 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.DataModelValidationRuleSet の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.DataModelValidator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.EdmModel.EdmModelRuleSet の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.EdmModel.EdmModelSemanticValidationRules の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.EdmModel.EdmModelSyntacticValidationRules の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.EdmModel.EdmModelValidationContext の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.EdmModel.EdmModelValidationRule`1 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.EdmModel.EdmModelValidationVisitor の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Edm.Validation.Internal.EdmModel.EdmModelValidator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Database+<>Database_<>c__DisplayClass6_0 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Database+<>c__DisplayClass2`1 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Database+<>c__DisplayClass6 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.DbModelBuilder+<>c__DisplayClass7 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.DbModelBuilderVersion の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.IInternalQueryAdapter の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.IInternalSetAdapter の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.IDbSet`1 の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbConnectionStringOrigin の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.DbUpdateException+DbUpdateExceptionState の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.EdmMetadata の shim を生成できません: 型は旧式です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.IDbContextFactory`1 の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IConfigurationConvention の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Infrastructure.IncludeMetadataConvention の shim を生成できません: 型は旧式です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IEdmConvention の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ICachedMetadataWorkspace の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.CodeFirstCachedMetadataWorkspace の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DatabaseOperations の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DbContextTypesInitializersPair の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DbHelpers の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DbLocalView`1 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DbSetDiscoveryService の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.IInternalConnection の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalConnection の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.EagerInternalConnection の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalContext の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.EagerInternalContext の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalPropertyValues の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ClonedPropertyValues の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.IPropertyValuesItem の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ClonedPropertyValuesItem の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DbDataRecordPropertyValues の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.DbDataRecordPropertyValuesItem の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.IEntityStateEntry の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalMemberEntry の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalNavigationEntry の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalCollectionEntry の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalEntityEntry の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalPropertyEntry の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalEntityPropertyEntry の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalNestedPropertyEntry の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalReferenceEntry の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.MemberEntryMetadata の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.MemberEntryType の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.NavigationEntryMetadata の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ObjectContextTypeCache の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.PropertyEntryMetadata の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ReadOnlySet`1 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.StateEntryAdapter の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.EntitySetTypePair の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InitializerLockPair の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalSqlQuery の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalSqlNonSetQuery の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalSqlQuery`1 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.InternalSqlSetQuery の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.LazyInternalConnection の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.LazyInternalContext の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.DbQueryProvider の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.DbQueryVisitor の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.IInternalQuery の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.IInternalQuery`1 の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.IInternalSet の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.IInternalSet`1 の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.InternalDbQuery`1 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.InternalDbSet`1 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.InternalQuery`1 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.InternalSet`1 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Linq.NonGenericDbQueryProvider の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.SortableBindingList`1 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.ObservableBackedBindingList`1 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.RetryAction`1 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.RetryLazy`2 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.PropertyValidator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.ComplexPropertyValidator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.TypeValidator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.ComplexTypeValidator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.EntityValidationContext の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.EntityValidator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.EntityValidatorBuilder の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.IValidator の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.ValidatableObjectValidator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.ValidationAttributeValidator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.Validation.ValidationProvider の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Internal.WrappedEntityKey の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : method System.Data.Entity.ModelConfiguration.Configuration.PrimitivePropertyConfiguration System.Data.Entity.ModelConfiguration.Configuration.StructuralTypeConfiguration`1.Property(System.Linq.Expressions.Expression`1<System.Func`2<!0,!!0>> propertyExpression) をスキップしています。method System.Data.Entity.ModelConfiguration.Configuration.PrimitivePropertyConfiguration System.Data.Entity.ModelConfiguration.Configuration.StructuralTypeConfiguration`1.Property(System.Linq.Expressions.Expression`1<System.Func`2<!0,!!0>> propertyExpression) unstubbable: サポートされていない制約型
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : method System.Data.Entity.ModelConfiguration.Configuration.PrimitivePropertyConfiguration System.Data.Entity.ModelConfiguration.Configuration.StructuralTypeConfiguration`1.Property(System.Linq.Expressions.Expression`1<System.Func`2<!0,!!0>> propertyExpression) をスキップしています。method System.Data.Entity.ModelConfiguration.Configuration.PrimitivePropertyConfiguration System.Data.Entity.ModelConfiguration.Configuration.StructuralTypeConfiguration`1.Property(System.Linq.Expressions.Expression`1<System.Func`2<!0,!!0>> propertyExpression) unstubbable: サポートされていない制約型
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : method System.Data.Entity.ModelConfiguration.Configuration.PrimitivePropertyConfiguration System.Data.Entity.ModelConfiguration.Configuration.StructuralTypeConfiguration`1.Property(System.Linq.Expressions.Expression`1<System.Func`2<!0,System.Nullable`1<!!0>>> propertyExpression) をスキップしています。method System.Data.Entity.ModelConfiguration.Configuration.PrimitivePropertyConfiguration System.Data.Entity.ModelConfiguration.Configuration.StructuralTypeConfiguration`1.Property(System.Linq.Expressions.Expression`1<System.Func`2<!0,System.Nullable`1<!!0>>> propertyExpression) unstubbable: サポートされていない制約型
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : method System.Data.Entity.ModelConfiguration.Configuration.PrimitivePropertyConfiguration System.Data.Entity.ModelConfiguration.Configuration.StructuralTypeConfiguration`1.Property(System.Linq.Expressions.Expression`1<System.Func`2<!0,System.Nullable`1<!!0>>> propertyExpression) をスキップしています。method System.Data.Entity.ModelConfiguration.Configuration.PrimitivePropertyConfiguration System.Data.Entity.ModelConfiguration.Configuration.StructuralTypeConfiguration`1.Property(System.Linq.Expressions.Expression`1<System.Func`2<!0,System.Nullable`1<!!0>>> propertyExpression) unstubbable: サポートされていない制約型
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ConfigurationBase の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ConventionsConfiguration+<>c__DisplayClass6`1 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ConventionsConfiguration+<>c__DisplayClassb の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ConventionsConfiguration+<>c__DisplayClassf の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ConventionsConfiguration+DatabaseConventionDispatcher の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ConventionsConfiguration+EdmConventionDispatcher の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ConventionsConfiguration+PropertyConfigurationConventionDispatcher の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.EdmPropertyPath の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.EntityMappingConfiguration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.TablePrimitiveOperations の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.ForeignKeyPrimitiveOperations の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.TableOperations の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.EntityMappingOperations の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.AssociationMappingOperations の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.DatabaseOperations の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.NotNullConditionConfiguration+<>c__DisplayClass4 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.ColumnMapping の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.EntityMappingService の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.PropertyMappingSpecification の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.SortedEntityTypeIndex の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Mapping.TableMapping の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : method System.Data.Entity.ModelConfiguration.Configuration.PrimitiveColumnConfiguration System.Data.Entity.ModelConfiguration.Configuration.ValueConditionConfiguration.HasValue(!!0 value) をスキップしています。method System.Data.Entity.ModelConfiguration.Configuration.PrimitiveColumnConfiguration System.Data.Entity.ModelConfiguration.Configuration.ValueConditionConfiguration.HasValue(!!0 value) unstubbable: サポートされていない制約型
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : method System.Data.Entity.ModelConfiguration.Configuration.PrimitiveColumnConfiguration System.Data.Entity.ModelConfiguration.Configuration.ValueConditionConfiguration.HasValue(!!0 value) をスキップしています。method System.Data.Entity.ModelConfiguration.Configuration.PrimitiveColumnConfiguration System.Data.Entity.ModelConfiguration.Configuration.ValueConditionConfiguration.HasValue(!!0 value) unstubbable: サポートされていない制約型
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : method System.Data.Entity.ModelConfiguration.Configuration.PrimitiveColumnConfiguration System.Data.Entity.ModelConfiguration.Configuration.ValueConditionConfiguration.HasValue(System.Nullable`1<!!0> value) をスキップしています。method System.Data.Entity.ModelConfiguration.Configuration.PrimitiveColumnConfiguration System.Data.Entity.ModelConfiguration.Configuration.ValueConditionConfiguration.HasValue(System.Nullable`1<!!0> value) unstubbable: サポートされていない制約型
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : method System.Data.Entity.ModelConfiguration.Configuration.PrimitiveColumnConfiguration System.Data.Entity.ModelConfiguration.Configuration.ValueConditionConfiguration.HasValue(System.Nullable`1<!!0> value) をスキップしています。method System.Data.Entity.ModelConfiguration.Configuration.PrimitiveColumnConfiguration System.Data.Entity.ModelConfiguration.Configuration.ValueConditionConfiguration.HasValue(System.Nullable`1<!!0> value) unstubbable: サポートされていない制約型
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ValueConditionConfiguration+<>c__DisplayClass8 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ModelConfiguration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Navigation.ConstraintConfiguration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Navigation.ForeignKeyConstraintConfiguration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Navigation.IndependentConstraintConfiguration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.PropertyConfiguration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Navigation.NavigationPropertyConfiguration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ForeignKeyAssociationMappingConfiguration+<>c__DisplayClass11 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ForeignKeyAssociationMappingConfiguration+<>c__DisplayClasse の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.ManyToManyAssociationMappingConfiguration+<>c__DisplayClass1 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Primitive.PrimitivePropertyConfiguration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Primitive.LengthPropertyConfiguration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Primitive.BinaryPropertyConfiguration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Primitive.DateTimePropertyConfiguration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Primitive.DecimalPropertyConfiguration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Primitive.OverridableConfigurationParts の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Properties.Primitive.StringPropertyConfiguration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Types.StructuralTypeConfiguration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Types.ComplexTypeConfiguration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Configuration.Types.EntityTypeConfiguration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IConfigurationConvention`2 の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.AttributeConfigurationConvention`3 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ColumnAttributeConvention+ColumnAttributeConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ConcurrencyCheckAttributeConvention+ConcurrencyCheckAttributeConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.DatabaseGeneratedAttributeConvention+DatabaseGeneratedAttributeConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ForeignKeyPrimitivePropertyAttributeConvention+ForeignKeyAttributeConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.InversePropertyAttributeConvention+InversePropertyAttributeConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.KeyAttributeConvention+KeyAttributeConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.MaxLengthAttributeConvention+MaxLengthAttributeConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.NotMappedPropertyAttributeConvention+NotMappedPropertyAttributeConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.RequiredNavigationPropertyAttributeConvention+RequiredNavigationPropertyAttributeConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.RequiredPrimitivePropertyAttributeConvention+RequiredPrimitivePropertyAttributeConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.StringLengthAttributeConvention+StringLengthAttributeConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.TimestampAttributeConvention+TimestampAttributeConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ComplexTypeAttributeConvention+ComplexTypeAttributeConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.NotMappedTypeAttributeConvention+NotMappedTypeAttributeConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.TableAttributeConvention+TableAttributeConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.AssociationInverseDiscoveryConvention+<>c__DisplayClass1a の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.AssociationInverseDiscoveryConvention+<>c__DisplayClass1f の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ComplexTypeDiscoveryConvention+<>c__DisplayClass18 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IDbConvention の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IDbMappingConvention の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.MappingInheritedPropertiesSupportConvention+<>c__DisplayClass3 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.MappingInheritedPropertiesSupportConvention+<>c__DisplayClass7 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.MappingInheritedPropertiesSupportConvention+<>c__DisplayClassd の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.PluralizingTableNameConvention+<>c__DisplayClass2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IEdmConvention`1 の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.DeclaredPropertyOrderingConvention+<>c__DisplayClass3 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ForeignKeyAssociationMultiplicityConvention+<>c__DisplayClass7 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ForeignKeyDiscoveryConvention の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ForeignKeyNavigationPropertyAttributeConvention+<>c__DisplayClass8 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ForeignKeyNavigationPropertyAttributeConvention+<>c__DisplayClassa の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ForeignKeyNavigationPropertyAttributeConvention+<>c__DisplayClasse の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.ForeignKeyNavigationPropertyAttributeConvention+<GetDependentProperties>d__10 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.IdKeyDiscoveryConvention+IdKeyDiscoveryConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.KeyDiscoveryConvention の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.NavigationPropertyNameForeignKeyDiscoveryConvention+NavigationPropertyNameForeignKeyDiscoveryConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.PrimaryKeyNameForeignKeyDiscoveryConvention+PrimaryKeyNameForeignKeyDiscoveryConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.StoreGeneratedIdentityKeyConvention+<>c__DisplayClass9 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.StoreGeneratedIdentityKeyConvention+<>c__DisplayClassc の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.TypeNameForeignKeyDiscoveryConvention+TypeNameForeignKeyDiscoveryConventionImpl の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Conventions.Sets.V1ConventionSet の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Design.PluralizationServices.BidirectionalDictionary`2 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Design.PluralizationServices.StringBidirectionalDictionary の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Design.PluralizationServices.PluralizationService の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Design.PluralizationServices.ICustomPluralizationMapping の shim を生成できません: 型はインターフェイスです。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Design.PluralizationServices.EnglishPluralizationService の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Design.PluralizationServices.PluralizationServiceUtil の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Common.DataModelAnnotationExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Common.DataModelErrorEventArgsExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Common.INamedDataModelItemExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.DbAliasedMetadataItemExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.DbDatabaseMetadataExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.DbForeignKeyConstraintMetadataExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.DbPrimitiveTypeFacetsExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.DbTableColumnMetadataExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.DbTableMetadataExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.Mapping.DbAssociationSetMappingExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.Mapping.DbDatabaseMappingExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.Mapping.DbEdmPropertyMappingExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.Mapping.DbEntityTypeMappingExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Db.Mapping.DbEntityTypeMappingFragmentExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmAssociationEndExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmAssociationEndKindExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmAssociationTypeExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmComplexTypeExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmEntitySetExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmEntityTypeExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmModelExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmNavigationPropertyExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmPropertyExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.EdmStructuralMemberExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Serialization.EdmxSerializer の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Services.StructuralTypeMappingGenerator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Services.AssociationTypeMappingGenerator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Services.DatabaseMappingGenerator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Services.EntityTypeMappingGenerator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Edm.Services.PropertyMappingGenerator の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Mappers.AttributeMapper の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Mappers.MappingContext の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Mappers.NavigationPropertyMapper の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Mappers.PropertyFilter の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Mappers.PropertyMapper の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Mappers.TypeMapper の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.AttributeProvider の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.DatabaseName の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.DbConnectionExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.DbProviderInfoExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.DbProviderManifestExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.DynamicEqualityComparer`1 の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.DynamicEqualityComparerLinqIntegration の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.ExpressionExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.HashSetExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.IEnumerableExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.ObjectExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.PropertyInfoExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.PropertyPath の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.RuntimeFailureMethods の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.TypeExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.ModelConfiguration.Utilities.ValidationContextExtensions の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Data.Entity.Validation.DbEntityValidationException+DbEntityValidationExceptionState の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType0`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType1`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType2`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType3`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType4`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType5`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType6`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType7`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType8`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType9`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousTypea`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousTypeb`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousTypec`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousTyped`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousTypee`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousTypef`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType10`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType11`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType12`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType13`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType14`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType15`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType16`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType17`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType18`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType19`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType1a`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType1b`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType1c`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType1d`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType1e`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType1f`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <PrivateImplementationDetails>{C356416F-75C2-4AB1-9680-B75630479613} の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType20`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType21`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType22`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType23`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType24`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType25`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType26`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType27`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType28`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType29`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType2a`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType2b`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType2c`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType2d`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType2e`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType2f`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType30`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType31`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType32`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType33`4 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType34`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType35`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType36`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType37`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType38`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType39`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType3a`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType3b`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType3c`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType3d`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : <>f__AnonymousType3e`2 の shim を生成できません: 型は内部の制限によりサポートされていません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Diagnostics.Contracts.__ContractsRuntime の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Diagnostics.Contracts.RuntimeContractsFlags の shim を生成できません: 型は列挙型です。
+C:\Tisviz\src\Tisviz.Data\Fakes\EntityFramework.fakes : warning : System.Diagnostics.Contracts.RuntimeContractsAttribute の shim を生成できません: 型は exported or assembly(EntityFramework.4.4.0.0.Fakes) から参照できません。

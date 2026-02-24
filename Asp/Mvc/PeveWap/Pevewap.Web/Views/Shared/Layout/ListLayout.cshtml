@@ -1,0 +1,232 @@
+﻿@using Pevewap.Core.Const;
+@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Util;
+@model Pevewap.Core.Models.BaseModel
+<html>
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>@ViewBag.Title</title>
+    @Html.Partial("Header/Header")
+</head>
+<body oncontextmenu="return false;">
+    <div id="indicator" style="display:none;">
+        <img id="indicator-img" class="indicator-img" src="/@ViewUtil.GetAppRootName()/Content/Images/indicator.gif" alt="" />
+        <img id="indicator-msg" class="indicator-msg" src="/@ViewUtil.GetAppRootName()/Content/Images/indicator_msg.gif" alt="" />
+    </div>
+    <div id="dialog" style="display:none;">
+        <table>
+            <tr>
+                <td><span id="dialog_icon" /></td>
+                <td><span id="dialog_message" /></td>
+            </tr>
+        </table>
+    </div>
+    @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "form0" }))
+    {
+        <div id="body-container">
+            <div id="header-container" style="background-color:@(ViewData.GetScreenColor())">
+                <div id="caption-container">
+                    <span class="title">投資予算管理</span>
+                    <span class="username">@(Session.GetOrgName() + " " + Session.GetUserName())</span>
+                </div>
+                <div id="screen-menu-container">
+                    @if (Model.HeaderType == Pevewap.Core.Models.BaseModel.HEADER_TYPE.Default)
+                    {
+                        <a title="@Session.GetMenuTitle(SystemConst.SCREEN_ID.L0000)" class="theme-screen-menu" onclick="wap.ui.submit('@SystemConst.SCREEN_ID.L0000' , 'Load')">
+                            <span>@Session.GetMenuTitle(SystemConst.SCREEN_ID.L0000)</span>
+                        </a>
+                        int index = 0;
+                        foreach (var history in Session.GetHistory().GetHistoryList(Model.ScreenId))
+                        {
+                            <a title="@Session.GetMenuTitle(history.ScreenId)" class="theme-screen-menu history-back" href="#" data-back-index='@index'>
+                                <span>@Session.GetMenuTitle(history.ScreenId)</span>
+                            </a>
+                            index++;
+                        }
+                        <a title="@Session.GetMenuTitle( Model.ScreenId )" class="theme-screen-menu-selected">
+                            <span>@Session.GetMenuTitle(Model.ScreenId)</span>
+                        </a>
+                    }
+                </div>
+                <div id="action-menu-container">
+                    <ul id="keiri-action-container">
+
+                        @foreach (var button in ViewData.GetTopMenu().BumonButtons)
+                        {
+                            if (button.Disabled)
+                            {
+                                <li>
+                                    <button type="button"
+                                            class="button-base button-size-default button-theme-disabled"
+                                            disabled="disabled"
+                                            id="TopMenuButton_@(button.Action)"
+                                            data-action="@(button.Action)">
+                                        @(button.Title)
+                                    </button>
+                                </li>
+                            }
+                            else
+                            {
+                                <li>
+                                    <button type="button"
+                                            class="button-base button-size-default button-theme-@(button.Theme)"
+                                            id="TopMenuButton_@(button.Action)"
+                                            data-action="@(button.Action)">
+                                        @(button.Title)
+                                    </button>
+                                </li>
+                            }
+                        }
+                        @foreach (var button in ViewData.GetTopMenu().KeiriButtons)
+                        {
+                            if (button.Disabled)
+                            {
+                                <li>
+                                    <button type="button"
+                                            class="button-base button-size-default button-theme-disabled"
+                                            disabled="disabled"
+                                            id="TopKeiriButton_@(button.Action)"
+                                            data-action="@(button.Action)">
+                                        @(button.Title)
+                                    </button>
+                                </li>
+                            }
+                            else
+                            {
+                                <li>
+                                    <button type="button"
+                                            class="button-base button-size-default button-theme-@(button.Theme)"
+                                            id="TopKeiriButton_@(button.Action)"
+                                            data-action="@(button.Action)">
+                                        @(button.Title)
+                                    </button>
+                                </li>
+                            }
+                        }
+                    </ul>
+                    <ul id="common-action-container">
+                        @foreach (var button in ViewData.GetTopMenu().Buttons)
+                        {
+                            if (button.Disabled)
+                            {
+                                <li>
+                                    <button type="button"
+                                            class="button-base button-size-default button-theme-disabled"
+                                            disabled="disabled"
+                                            id="TopMenuButton_@(button.Action)"
+                                            data-action="@(button.Action)">
+                                        @(button.Title)
+                                    </button>
+                                </li>
+                            }
+                            else
+                            {
+                                <li>
+                                    <button type="button"
+                                            class="button-base button-size-default button-theme-@(button.Theme)"
+                                            id="TopMenuButton_@(button.Action)"
+                                            data-action="@(button.Action)">
+                                        @(button.Title)
+                                    </button>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </div>
+            </div>
+            <div id="main" class="main">
+                @RenderBody()
+            </div>
+        </div>
+        @Html.Hidden("History_BackIndex")
+        @Html.Hidden("TargetScreenId")
+        <ul class="popupmenu-container" id="PopupMenu_Perpage">
+            <li><span class="label">検索表示件数</span></li>
+            <li><a data-perpage="500"> 500件ずつ</a></li>
+            <li><a data-perpage="1000">1000件ずつ</a></li>
+        </ul>
+        <ul class="popupmenu-container" id="PopupMenu_Sort">
+            <li><a data-sorttype="asc"><span class="icon-sort-base icon-sort-theme-asc"></span>&nbsp;昇順</a></li>
+            <li><a data-sorttype="desc"><span class="icon-sort-base icon-sort-theme-desc"></span>&nbsp;降順</a></li>
+        </ul>
+    }
+</body>
+</html>
+<script type="text/javascript">
+    @Html.Import("screenIdSetup", SystemConst.SCREEN_ID.SETUP);
+    wap.bind.initLayout = function () {
+        //Excel出力
+        $("#TopMenuButton_Download").click(function () {
+            wap.ui.download();
+        });
+        //設定ポップアップ表示
+        $("#TopMenuButton_Setting").click(function () {
+            wap.ui.showPopupMenu(this, "PopupMenu_Perpage");
+        });
+        //表示件数の変更
+        $("#PopupMenu_Perpage").find("a").click(function () {
+            $("#Query_PerPage").val($(this).data("perpage"));
+            wap.ui.search(1);
+        });
+        //項目設定画面に遷移
+        $("#TopMenuButton_Setup").click(function () {
+            $("#TargetScreenId").val(wap.header.screenId);
+            wap.ui.submit(screenIdSetup);
+        });
+        //戻る
+        $("#TopMenuButton_Back").click(function () {
+            wap.ui.back();
+        });
+        //画面指定で戻る
+        $(".history-back").click(function () {
+            var index = $(this).data("back-index");
+            wap.ui.back(index);
+        });
+        //ソートボタン（ポップアップ表示にdata:sortkeyが設定されていること）
+        $("#PopupMenu_Sort").find("a").click(function (e) {
+            e.preventDefault();
+            var sorttype = $(this).data("sorttype");
+            var sortkey = $(this).data("sortkey"); //（ポップアップ表示時に設定される）
+            $("#Query_SortKey").val(sortkey);
+            $("#Query_SortType").val(sorttype);
+            wap.ui.search(1);
+        });
+        ///
+        /// テキストボックスの数値入力制限
+        /// 下記のクラスを設定することで入力制限をおこなう。
+        ///
+        // 数値
+        $(".numeric").numeric();
+        // 整数
+        $(".integer").numeric({ decimal: false });
+        // 正の数値
+        $(".positive").numeric({ negative: false });
+        // 正の整数
+        $(".positive-integer").numeric({ decimal: false, negative: false });
+        // *「右クリック貼り付け」対応
+        $(".antirc").on("change", function () {
+            $(this).keyup();
+        });
+        // 金額項目のカンマをフォーカス取得時に削除する。
+        $(document).on("focus", ".currency", function () {
+            //カンマを消す。
+            this.value = this.value.replace(/,/g, "");
+        });
+        // 金額項目のカンマをフォーカス消失時に付与する。
+        $(document).on("blur", ".currency", function () {
+            //入力したカンマは削除する。
+            this.value = this.value.replace(/,/g, "");
+            //数値のみに編集する。
+            var num = "" + parseInt(this.value);
+            //正規表現でカンマを付与する。
+            while (num != (num = num.replace(/^(-?\d+)(\d{3})/, "$1,$2")));
+            //数値以外となった場合は空欄にする。
+            if (isNaN(parseInt(num))) {
+                num = "";
+            }
+            //変換結果をテキストに反映する。
+            this.value = num;
+        });
+        @Html.Partial("ScriptUtil/_ShowMessage_script");
+    }
+</script>

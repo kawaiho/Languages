@@ -1,0 +1,7 @@
+１．Sample.jsをダブルクリック
+
+２．コマンドプロンプトから以下を実行
+
+WScript C:\Work\Dropbox\Language\JavaScript\guiから実行\Sample.js
+cscript C:\Work\Dropbox\Language\JavaScript\guiから実行\Sample.js
+

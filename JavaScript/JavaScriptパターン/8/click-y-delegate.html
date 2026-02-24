@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN"
+   "http://www.w3.org/TR/html4/strict.dtd">
+
+<html lang="en">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>click</title>
+</head>
+<body>
+
+<div id="click-wrap">
+  <button>Click me: 0</button>
+  <button>Click me too: 0</button>
+  <button>Click me three: 0</button>
+</div>
+
+<script src="http://yui.yahooapis.com/3.0.0/build/yui/yui-min.js"></script>
+<script>
+function myHandler(e) {
+    
+    var src=e.target,
+        parts;
+    
+    parts=src.get('innerHTML').split(": ");
+    parts[1]=parseInt(parts[1], 10) + 1;
+    src.set('innerHTML', parts[0] + ": " + parts[1]);
+    
+    e.halt(); 
+}
+
+YUI().use("event-delegate", function (Y) {
+
+    Y.delegate('click', myHandler, "#click-wrap", "button");
+	    
+});
+</script>
+
+</body>
+</html>

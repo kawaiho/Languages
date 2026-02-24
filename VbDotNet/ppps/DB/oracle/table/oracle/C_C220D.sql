@@ -1,0 +1,237 @@
+------------------------------------------------------------------
+--  ***** テーブル作成用SQLスクリプト(DLL) *****
+-- 【テーブル名】
+-- 　　日本語名　　：振替依頼情報IF
+-- 　　英名（実名）：C_C220D
+--                                   2015/07/07(Tue) 12:00
+------------------------------------------------------------------
+
+--以下は「DROP TABLE～」文です。すでに既存のテーブルがあれば使用。新規のときは無視。
+--DROP TABLE C_C220D CASCADE CONSTRAINTS
+--/
+
+--以下は「CREATE TABLE～」文です。
+CREATE TABLE C_C220D ( 
+    CCN                         VARCHAR2(6)     DEFAULT ' '                     NOT NULL,
+    TRANSFER_ID                 VARCHAR2(20)    DEFAULT ' '                     NOT NULL,
+    TRANSFER_SEQ                VARCHAR2(4)     DEFAULT ' '                     NOT NULL,
+    PROC_TYPE                   VARCHAR2(30)    DEFAULT ' ',
+    ITEM                        VARCHAR2(30)    DEFAULT ' ',
+    REVISION                    VARCHAR2(6)     DEFAULT ' ',
+    MAS_LOC                     VARCHAR2(3)     DEFAULT ' ',
+    LOCATION                    VARCHAR2(8)     DEFAULT ' ',
+    BIN                         VARCHAR2(8)     DEFAULT ' ',
+    BUDGET_GROUP                VARCHAR2(8)     DEFAULT ' ',
+    POSTING_DATE                DATE,
+    REASON                      VARCHAR2(4)     DEFAULT ' ',
+    OPERATOR                    VARCHAR2(20)    DEFAULT ' ',
+    PEVE_ORDER_NUM              VARCHAR2(5)     DEFAULT ' ',
+    NOTE                        VARCHAR2(100)   DEFAULT ' ',
+    XFER_CCN                    VARCHAR2(6)     DEFAULT ' ',
+    XFER_MAS_LOC                VARCHAR2(3)     DEFAULT ' ',
+    XFER_BUDGET_GROUP           VARCHAR2(8)     DEFAULT ' ',
+    XFER_LOCATION               VARCHAR2(8)     DEFAULT ' ',
+    XFER_BIN                    VARCHAR2(8)     DEFAULT ' ',
+    BUY_UM                      VARCHAR2(2)     DEFAULT ' ',
+    BUY_QTY                     NUMBER(15,4)    DEFAULT 0,
+    REC_ISS_NO                  VARCHAR2(19)    DEFAULT ' ',
+    RES_CODE                    VARCHAR2(5)     DEFAULT ' ',
+    PROC_ID                     VARCHAR2(20)    DEFAULT ' ',
+    PROC_DATE                   DATE,
+    PROJECT_CD                  VARCHAR2(12)    DEFAULT ' ',
+    XFER_PROJECT_CD             VARCHAR2(12)    DEFAULT ' ',
+    XFER_APPROVAL_NO            VARCHAR2(10)    DEFAULT ' ',
+    ACCOUNT_TITLE               VARCHAR2(20)    DEFAULT ' ',
+    TRANSFER_LINK_DATE          DATE,
+    ACC_RECOGNIZE_DATE          DATE,
+    ACCOUNT_LINK_DATE           DATE,
+    FIX_LINK_DATE               DATE,
+    USER_ALPHA1                 VARCHAR2(10)    DEFAULT ' ',
+    USER_ALPHA2                 VARCHAR2(20)    DEFAULT ' ',
+    USER_ALPHA3                 VARCHAR2(30)    DEFAULT ' ',
+    USER_NUM1                   NUMBER(11,4)    DEFAULT 0,
+    USER_NUM2                   NUMBER(13,4)    DEFAULT 0,
+    USER_NUM3                   NUMBER(15,4)    DEFAULT 0,
+    USER_DATE                   DATE,
+    USER_TIME                   VARCHAR2(6)     DEFAULT ' ',
+    LOCK_DATE                   DATE,
+    LOCK_TIME                   VARCHAR2(6)     DEFAULT ' ',
+    INSERT_DTM                  VARCHAR2(19)    DEFAULT ' ',
+    INSERT_PROGRAM              VARCHAR2(30)    DEFAULT ' ',
+    INSERT_ID                   VARCHAR2(20)    DEFAULT ' ',
+    UPDATE_DTM                  VARCHAR2(19)    DEFAULT ' ',
+    UPDATE_PROGRAM              VARCHAR2(30)    DEFAULT ' ',
+    UPDATE_ID                   VARCHAR2(20)    DEFAULT ' ' 
+
+
+
+
+) 
+TABLESPACE DATA01 LOGGING PCTFREE 10 
+    STORAGE(INITIAL 64K NEXT 0M MINEXTENTS 1 MAXEXTENTS UNLIMITED ) MONITORING 
+/
+
+CREATE INDEX IDX_C_C220D001
+    ON C_C220D (REC_ISS_NO) 
+    TABLESPACE DATA01 LOGGING PCTFREE 10 
+        STORAGE(INITIAL 64K NEXT 0M MINEXTENTS 1 MAXEXTENTS UNLIMITED ) 
+/
+
+CREATE UNIQUE INDEX PK_C_C220D
+    ON C_C220D (CCN, TRANSFER_ID, TRANSFER_SEQ) 
+    TABLESPACE DATA01 LOGGING PCTFREE 10 
+        STORAGE(INITIAL 2M NEXT 0M MINEXTENTS 1 MAXEXTENTS UNLIMITED ) 
+/
+
+COMMENT ON TABLE C_C220D IS '振替依頼情報IF'
+/
+
+COMMENT ON COLUMN C_C220D.CCN IS '会社コード'
+/
+
+COMMENT ON COLUMN C_C220D.TRANSFER_ID IS '振替ID'
+/
+
+COMMENT ON COLUMN C_C220D.TRANSFER_SEQ IS '振替連番'
+/
+
+COMMENT ON COLUMN C_C220D.PROC_TYPE IS '処理種別'
+/
+
+COMMENT ON COLUMN C_C220D.ITEM IS '品目'
+/
+
+COMMENT ON COLUMN C_C220D.REVISION IS '版数'
+/
+
+COMMENT ON COLUMN C_C220D.MAS_LOC IS 'マスタLOC'
+/
+
+COMMENT ON COLUMN C_C220D.LOCATION IS 'ロケーション'
+/
+
+COMMENT ON COLUMN C_C220D.BIN IS '棚'
+/
+
+COMMENT ON COLUMN C_C220D.BUDGET_GROUP IS '予算単位'
+/
+
+COMMENT ON COLUMN C_C220D.POSTING_DATE IS '処理日'
+/
+
+COMMENT ON COLUMN C_C220D.REASON IS '理由'
+/
+
+COMMENT ON COLUMN C_C220D.OPERATOR IS '処理担当'
+/
+
+COMMENT ON COLUMN C_C220D.PEVE_ORDER_NUM IS '伝票番号'
+/
+
+COMMENT ON COLUMN C_C220D.NOTE IS '備考'
+/
+
+COMMENT ON COLUMN C_C220D.XFER_CCN IS '移動先会社コード'
+/
+
+COMMENT ON COLUMN C_C220D.XFER_MAS_LOC IS '移動先マスタLOC'
+/
+
+COMMENT ON COLUMN C_C220D.XFER_BUDGET_GROUP IS '移動先予算単位'
+/
+
+COMMENT ON COLUMN C_C220D.XFER_LOCATION IS '移動先ロケーション'
+/
+
+COMMENT ON COLUMN C_C220D.XFER_BIN IS '移動先棚'
+/
+
+COMMENT ON COLUMN C_C220D.BUY_UM IS '購買単位'
+/
+
+COMMENT ON COLUMN C_C220D.BUY_QTY IS '購買数'
+/
+
+COMMENT ON COLUMN C_C220D.REC_ISS_NO IS '入出庫No'
+/
+
+COMMENT ON COLUMN C_C220D.RES_CODE IS '処理結果コード'
+/
+
+COMMENT ON COLUMN C_C220D.PROC_ID IS '処理ID'
+/
+
+COMMENT ON COLUMN C_C220D.PROC_DATE IS '処理日時'
+/
+
+COMMENT ON COLUMN C_C220D.PROJECT_CD IS 'プロジェクトコード'
+/
+
+COMMENT ON COLUMN C_C220D.XFER_PROJECT_CD IS '相手先プロジェクトコード'
+/
+
+COMMENT ON COLUMN C_C220D.XFER_APPROVAL_NO IS '相手先決裁番号'
+/
+
+COMMENT ON COLUMN C_C220D.ACCOUNT_TITLE IS '勘定科目コード'
+/
+
+COMMENT ON COLUMN C_C220D.TRANSFER_LINK_DATE IS '振替連携日付'
+/
+
+COMMENT ON COLUMN C_C220D.ACC_RECOGNIZE_DATE IS '経理承認日時'
+/
+
+COMMENT ON COLUMN C_C220D.ACCOUNT_LINK_DATE IS '会計連携日時'
+/
+
+COMMENT ON COLUMN C_C220D.FIX_LINK_DATE IS '固定資産連携日時'
+/
+
+COMMENT ON COLUMN C_C220D.USER_ALPHA1 IS 'ユーザ英字１'
+/
+
+COMMENT ON COLUMN C_C220D.USER_ALPHA2 IS 'ユーザ英字２'
+/
+
+COMMENT ON COLUMN C_C220D.USER_ALPHA3 IS 'ユーザ英字３'
+/
+
+COMMENT ON COLUMN C_C220D.USER_NUM1 IS 'ユーザ数字１'
+/
+
+COMMENT ON COLUMN C_C220D.USER_NUM2 IS 'ユーザ数字２'
+/
+
+COMMENT ON COLUMN C_C220D.USER_NUM3 IS 'ユーザ数字３'
+/
+
+COMMENT ON COLUMN C_C220D.USER_DATE IS 'ユーザ日付'
+/
+
+COMMENT ON COLUMN C_C220D.USER_TIME IS 'ユーザ時刻'
+/
+
+COMMENT ON COLUMN C_C220D.LOCK_DATE IS 'タイムスタンプ日付'
+/
+
+COMMENT ON COLUMN C_C220D.LOCK_TIME IS 'タイムスタンプ時刻'
+/
+
+COMMENT ON COLUMN C_C220D.INSERT_DTM IS 'データ登録日時'
+/
+
+COMMENT ON COLUMN C_C220D.INSERT_PROGRAM IS 'データ登録元プログラム'
+/
+
+COMMENT ON COLUMN C_C220D.INSERT_ID IS 'データ登録元リソース'
+/
+
+COMMENT ON COLUMN C_C220D.UPDATE_DTM IS 'データ更新日時'
+/
+
+COMMENT ON COLUMN C_C220D.UPDATE_PROGRAM IS 'データ更新元プログラム'
+/
+
+COMMENT ON COLUMN C_C220D.UPDATE_ID IS 'データ更新元リソース'
+/

@@ -1,0 +1,7 @@
+-- ディレクトリ構造のみコピー
+xcopy /t /e C:\Peve\Edi0901\workspace\vbot\PeveMaCS C:\Work\EDI\Doc\SrcDir\PeveMaCS
+
+-- ディレクトリのツリー構造を出力（ファイルも）
+tree /f > c:\work\test.txt
+
+

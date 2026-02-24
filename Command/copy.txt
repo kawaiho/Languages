@@ -1,0 +1,2 @@
+rem /Y ⇒ 同名のファイルが存在する場合、上書きの確認を行わない
+copy C:\Users\Kawai\AppData\Roaming\Microsoft\Excel\XLSTART C:\Croud\OneDrive\Excel\XLSTART /Y

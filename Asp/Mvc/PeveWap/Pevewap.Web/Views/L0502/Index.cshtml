@@ -1,0 +1,91 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Models;
+@model Pevewap.Web.Models.L0502Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+    // 確認メッセージの定義
+    MessageModel ConfirmMsgmdl = Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0072];
+    string RegistConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "予算単位組替(事業計画)の登録");
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+@* 条件部 *@
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+    @Html.HiddenFor(x => x.Query.TimeStamp)
+</div>
+@* 一覧操作部 *@
+@Html.EditorFor(x => x.Query, "Pager")
+@* 一覧部 *@
+<div id="list-container" class="list-container" style="height: 280px;">
+    @Html.EditorFor(x => x.Result, "CheckedGrid")
+</div>
+@* 編集部 *@
+<div class="form-container">
+    変更後の予算単位
+    @Html.TextBoxGeneralFor(x => x.Query.BUDGET_UM_CHANGED, 80, 8, HtmlFormHelper.RequireKind.REQUIRE, "text-align: center;", null, null, null)
+    @Html.ButtonOpenWin("OpenModal_BUDGET_UM_CHANGED")
+    @Html.TextBoxReadOnlyFor(x => x.Query.BUDGET_NAME_CHANGED, 245)
+    ※稟議決裁の起案予算単位も更新されます。
+</div>
+<p></p>
+<script type="text/javascript">
+    //初期化処理
+    wap.bind.initialize(function () {
+        //検索
+        $("#btn_search").click(function () {
+            wap.ui.search(1, true);
+            $("#Query_BUSINESS_PLAN_NO").change();
+        });
+        //条件部のクリア
+        $("#btn_clear").click(function () {
+            wap.ui.call("Clear");
+        });
+        //グリッド初期化
+        wap.bind.grid({ fixedCols: 2 }, null);
+        //ページングボタン初期化
+        wap.bind.pagerbtn();
+        //名前変換テキストボックス初期化
+        wap.bind.namebox();
+        //
+        // ヘッダーボタンのイベントハンドラ
+        //
+        //登録アクション
+        $("#TopMenuButton_Register").click(function () {
+            var action = $(this).data("action");
+            var message = "@RegistConfirmMsg";
+            wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                if (res) {
+                    wap.ui.call(action);
+                }
+            });
+        });
+        //変更後の予算単位の検索ボタン
+        $("#OpenModal_BUDGET_UM_CHANGED").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0902)");
+            $("#Query_BUDGET_CHANGED_FLG").val(true);
+            wap.ui.call('RedirecChgBudget');
+        });
+        //予算単位テキストボックスの値変更時に
+        //予算単位名を更新する。
+        $("#Query_BUDGET_UM_CHANGED").change(function () {
+            var budget = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetBudgetName"),
+                data: { budget: budget },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    //起案予算単位名を設定
+                    $("#Query_BUDGET_NAME_CHANGED").val(data.name);
+                }
+            });
+        });
+        //検索画面から値設定された場合はchangeイベントを発砲する。
+        if ("@Model.Query.BUDGET_UM_CHANGED" != "") {
+            $("#Query_BUDGET_UM_CHANGED").change();
+        }
+    });
+</script>

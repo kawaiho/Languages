@@ -1,0 +1,131 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0103Model.L0103Query
+@{
+    //コードマスタ
+    var masterCCN = ViewData.GetCodeMaster(SystemConst.DIV_NO.CCN);
+    var masterStatus = ViewData.GetCodeMaster(SystemConst.DIV_NO.STATUS);
+    var masterProjectType = ViewData.GetCodeMaster(SystemConst.DIV_NO.BUSINESS_PLAN_TYPE);
+    var masterCompFlg = ViewData.GetCodeMaster(SystemConst.DIV_NO.COMP_FLAG);
+    var masterDisplayAmt = ViewData.GetCodeMaster(SystemConst.DIV_NO.DISPLAY_AMT);
+}
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:15%" />
+        <col style="width:40%;" />
+        <col style="width:10%" />
+        <col style="width:35%;" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td>予算単位</td>
+        <td colspan="3">
+            @Html.TextBoxFor(x => x.BUDGET_UM, new { @class = "theme-default", @style = "text-align:center;width:80px;", @autocomplete = "off", @maxlength = "5" })
+            @Html.ButtonOpenWin("OpenModal_BUDGET_UM")
+            @Html.TextBoxReadOnlyFor(x => x.BUDGET_NAME, 200)
+            @Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+        </td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td>プロジェクトコード</td>
+        <td colspan="1">
+            @Html.TextBoxFor(x => x.PROJECT_CODE, new { @class = "theme-default", @style = "text-align:center;width:80px;", @autocomplete = "off", @maxlength = "10" })
+            @Html.ButtonOpenWin("OpenModal_PROJECT_CODE")
+            @Html.TextBoxReadOnlyFor(x => x.PROJECT_NAME, 200)
+        </td>
+        <td>事業計画種別</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.PROJECT_KB, 2, 2, HtmlFormHelper.RequireKind.ANY, string.Format("text-align: center; width:{0}px", HtmlFormHelper.Width.SHORT.ToString()), null, "List_PROJECT_KB")
+            @Html.DataListFor("List_PROJECT_KB", masterProjectType.ToKeyList(), masterProjectType.ToNameBoxList())
+            @Html.NameBox("Query_PROJECT_KB", masterProjectType.ToNameList("すべて"), HtmlFormHelper.Width.SHORT)
+        </td>
+    </tr>
+    <tr>
+        <!--3行目-->
+        <td>ステータス</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.STATUS, 2, 2, HtmlFormHelper.RequireKind.ANY, string.Format("text-align: center; width:{0}px", HtmlFormHelper.Width.SHORT.ToString()), null, "List_STATUS", "positive-integer")
+            @Html.DataListFor("List_STATUS", masterStatus.ToKeyList(), masterStatus.ToNameBoxList())
+            @Html.NameBox("Query_STATUS", masterStatus.ToNameList("すべて"), HtmlFormHelper.Width.DEFAULT)
+        </td>
+        <td>完了フラグ</td>
+        <td colspan="1">
+            @Html.TextBoxGeneralFor(x => x.COMP_FLAG, 1, 1, HtmlFormHelper.RequireKind.ANY, string.Format("text-align: center; width:{0}px", HtmlFormHelper.Width.SHORT.ToString()), null, "List_COMP_FLAG")
+            @Html.DataListFor("List_COMP_FLAG", masterCompFlg.ToKeyList(), masterCompFlg.ToNameBoxList())
+            @Html.NameBox("Query_COMP_FLAG", masterCompFlg.ToNameList("すべて"), HtmlFormHelper.Width.SHORT)
+        </td>
+    </tr>
+    <tr>
+        <!--4行目-->
+        <td>表示金額（月別）</td>
+        <td colspan="3">
+            @Html.TextBoxGeneralFor(x => x.DISPLAY_AMT, HtmlFormHelper.Width.SHORT, 2, style: "text-align: center;", listid: "List_DISPLAY_AMT")
+            @Html.DataListFor("List_DISPLAY_AMT", masterDisplayAmt.ToKeyList(), masterDisplayAmt.ToNameBoxList())
+            @Html.NameBox("Query_DISPLAY_AMT", masterDisplayAmt.ToNameList(), 100)
+        </td>
+    </tr>
+    <tr>
+        <td>
+            &nbsp;
+            @Html.HiddenFor(x => x.TotalCount)
+            @Html.HiddenFor(x => x.CurrentPage)
+            @Html.HiddenFor(x => x.PerPage)
+        </td>
+        <td colspan="4"></td>
+    </tr>
+</table>
+<div class="query-action-continer" style="bottom: 7px; ">
+    @Html.ButtonQuery("btn_search", "検索")
+    @Html.ButtonQuery("btn_clear", "クリア")
+</div>
+<script type="text/javascript">
+    $(function () {
+        //予算単位の検索ボタン
+        $("#OpenModal_BUDGET_UM").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0902)");
+            wap.ui.call('Redirect');
+        });
+        //プロジェクトコードの検索ボタン
+        $("#OpenModal_PROJECT_CODE").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0903)");
+            wap.ui.call('Redirect');
+        });
+        //予算単位名を取得する。
+        $("#Query_BUDGET_UM").change(function () {
+            var budget = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetBudgetName"),
+                data: { budget: budget },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    //予算単位名を設定
+                    $("#Query_BUDGET_NAME").val(data.name);
+                }
+            });
+        });
+        //プロジェクト名称を取得する。
+        $("#Query_PROJECT_CODE").change(function () {
+            var planNo = $(this).val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetProjectName"),
+                data: { planNo: planNo },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    $("#Query_PROJECT_NAME").val(data.name);
+                }
+            });
+        });
+        //検索画面から値設定された場合はchangeイベントを発砲する。
+        if ("@Model.TARGET" != "") {
+            $("#Query_BUDGET_UM").change();
+            $("#Query_PROJECT_CODE").change();
+        }
+    });
+</script>

@@ -1,0 +1,19 @@
+CREATE TABLE C_X202D
+(
+    LOG_DATE                       DATE,
+    LOG_TIME                       VARCHAR2(18),
+    USER_ID                        VARCHAR2(10),
+    CLIENT_IP                      VARCHAR2(15),
+    SUBSYSTEM                      VARCHAR2(50),
+    SCREEN                         VARCHAR2(50),
+    MESSAGE                        VARCHAR2(4000)
+)
+PCTFREE 10
+MAXTRANS 255
+TABLESPACE USERS
+STORAGE(INITIAL 64K MINEXTENTS 1 MAXEXTENTS 2147483645 BUFFER_POOL DEFAULT)
+NOCACHE
+LOGGING
+/
+COMMENT ON TABLE C_X202D IS 'C_AUDIT_LOG'
+/

@@ -1,0 +1,77 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@using System.Data;
+@model Pevewap.Web.Models.L0601Model.L0601Query
+@{
+    string sSetStr = "";
+}
+<table class="query-table" border="1" style="margin-bottom:40px;">
+    <tr>
+        <!--1行目-->
+        <td>
+            <div id="query-batch-result">
+                <b>現在の状況</b><br /><br />
+                <table class="batch-list" border="1" style="width:400px;">
+                    <thead class="query-label">
+                        <tr>
+                            <th>年度</th>
+                            <th>今期</th>
+                            <th>次期</th>
+                            <th>周期</th>
+                            <th>実行</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align:center;">@Model.C_LIST_YEAR</td>
+                            <td style="text-align:center;">@Model.C_LIST_P_TERM</td>
+                            <td style="text-align:center;">@Model.C_LIST_N_TERM</td>
+                            <td style="text-align:center;">@Model.C_LIST_CYCLE</td>
+                            <td style="text-align:center; color: red;">@Model.C_LIST_EXECTABLY</td>
+                        </tr>
+                    </tbody>
+                </table>
+                @if (@Model.TotalCount > 0)
+                {
+                    <b>前回処理結果</b><br /><br />
+                    <table class="batch-list" border="1" style="width:100%;">
+                        <thead class="query-label">
+                            <tr>
+                                <th>処理内容</th>
+                                <th>実施日時</th>
+                                <th>ステータス</th>
+                                <th>メッセージ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="text-align:center;">@Model.L_LIST_PERIOD</td>
+                                <td style="text-align:center;">@Model.L_LIST_TIME</td>
+                                <td style="text-align:center;">@Model.L_LIST_STATUS</td>
+                                <td>@Model.L_LIST_MESSAGE</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                }
+            </div>
+            <div style="width:400px;margin:0 0 20 auto;">
+                ※	次期が4月を含む場合は、年度繰越も実行されます。<br />
+                ※	周期は年度繰越前に設定してください。<br />
+                &nbsp;&nbsp;&nbsp;年度繰越後は次回の年度繰越まで周期の変更はできません。<br />
+            </div>
+            <hr />
+            @Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+            @Html.HiddenFor(x => x.REDIRECT_SRC)
+            @Html.HiddenFor(x => x.YEAR_OVER)
+        </td>
+    </tr>
+</table>
+<div class="query-action-continer">
+    @Html.ButtonQuery("btn_execute", "実行", Model.EXECUTE_INVALID)
+</div>
+<script type="text/javascript">
+    $(function () {
+    });
+</script>

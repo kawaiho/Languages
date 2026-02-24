@@ -1,0 +1,8 @@
+﻿SELECT    L201D.BUSINESS_PLAN_NO
+        , L201D.BUDGET
+        , L201D.STATUS
+FROM      C_L201D L201D
+WHERE     L201D.CCN       = :ccn
+      AND L201D.STATUS    = :STATUS
+      AND L201D.COMP_FLAG = 'O'
+      #WHERE#

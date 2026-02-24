@@ -1,0 +1,79 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0401Model.L0401Query
+<table class="query-table">
+    <colgroup>
+        <col style="width:10%;" />
+        <col style="width:90%;" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td>起算予算単位</td>
+        <td>
+            @Html.TextBoxReadOnlyFor(x => x.DRAFT_BUDGET, HtmlFormHelper.Width.SHORT, style: "text-align: center;")
+            @Html.TextBoxReadOnlyFor(x => x.DRAFT_BUDGET_NAME, HtmlFormHelper.Width.DEFAULT)
+            &nbsp;
+            発注予算単位
+            @Html.TextBoxReadOnlyFor(x => x.CONTRACT_BUDGET, HtmlFormHelper.Width.SHORT, style: "text-align: center;")
+            @Html.TextBoxReadOnlyFor(x => x.CONTRACT_BUDGET_NAME, HtmlFormHelper.Width.DEFAULT)
+        </td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td>稟議決裁</td>
+        <td>
+            @Html.TextBoxReadOnlyFor(x => x.APPROVAL_NO, HtmlFormHelper.Width.SHORT, style: "text-align: center;")
+            @Html.TextBoxReadOnlyFor(x => x.APPROVAL_BNO, 20, style: "text-align: center;")
+            @Html.TextBoxReadOnlyFor(x => x.SUBJECT_NAME, 450)
+        </td>
+    </tr>
+    <tr>
+        <!--3行目-->
+        <td>伝票番号</td>
+        <td>
+            @Html.TextBoxReadOnlyFor(x => x.ORDER_NUM, HtmlFormHelper.Width.DEFAULT, style: "text-align: center;")
+            &nbsp;
+            品名
+            @Html.TextBoxReadOnlyFor(x => x.ITEM_DESCRIPTION, HtmlFormHelper.Width.DEFAULT)
+            &nbsp;
+            数量
+            @Html.TextBoxReadOnlyFor(x => x.QTY_ORD, HtmlFormHelper.Width.SHORT, style: "text-align:right", format: "{0:#,0}")
+        </td>
+    </tr>
+    <tr>
+        <!--4行目-->
+        <td>伝票金額</td>
+        <td>
+            @Html.TextBoxReadOnlyFor(x => x.ORD_AMT, style: "text-align:right", format: "{0:#,0}")
+            &nbsp;
+            検収済金額
+            @Html.TextBoxReadOnlyFor(x => x.CHECKED_AMT, style: "text-align:right", format: "{0:#,0}")
+            &nbsp;
+            振分済金額
+            @Html.TextBoxReadOnlyFor(x => x.DIVIDED_AMT, style: "text-align:right", format: "{0:#,0}")
+        </td>
+    </tr>
+    <tr>
+        <!--5行目-->
+        <td>固定資産番号（W/F連携）</td>
+        <td>
+            @Html.TextBoxReadOnlyFor(x => x.ASSETS_NO_LIST, 800)
+        </td>
+    </tr>
+    <tr>
+        <!--6行目-->
+        <td>&nbsp;</td>
+        <td>
+            @Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+            @Html.HiddenFor(x => x.REDIRECT_PARAM)
+            @Html.HiddenFor(x => x.TARGET)
+            @Html.HiddenFor(x => x.TotalCount)
+        </td>
+    </tr>
+</table>
+<script type="text/javascript">
+    $(function () {
+    });
+</script>

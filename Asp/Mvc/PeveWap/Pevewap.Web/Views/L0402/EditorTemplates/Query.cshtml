@@ -1,0 +1,324 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0402Model.L0402Query
+@{
+    // 固定資産ステータス
+    var masterAssetsStatus = ViewData.GetCodeMaster(SystemConst.DIV_NO.ASSETS_STATUS);
+    // 固定資産管理台帳の作成元
+    var masterAssetsSrc = ViewData.GetCodeMaster(SystemConst.DIV_NO.ASSETS_SRC);
+}
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:12%;" />
+        <col style="width:33%;" />
+        <col style="width:0%;" />
+        <col style="width:0%;" />
+        <col style="width:10%;" />
+        <col style="width:45%;" />
+        <col style="width:0%;" />
+        <col style="width:0%;" />
+    </colgroup>
+    <tr>
+        <!--1行目-->
+        <td>固定資産番号</td>
+        <td colspan="3">
+            @Html.TextBoxGeneralFor(x => x.ASSETS_NO, HtmlFormHelper.Width.SHORT, 6, HtmlFormHelper.RequireKind.ANY, "text-align: center;")
+            @Html.RadioButtonFor(x => x.ASSETS_NO_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "ASSETS_NO_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.ASSETS_NO_SRCH_METHOD, "前方一致", new { @for = "ASSETS_NO_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.ASSETS_NO_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "ASSETS_NO_PARTIAL_MATCH" }) @Html.LabelFor(x => x.ASSETS_NO_SRCH_METHOD, "部分一致", new { @for = "ASSETS_NO_PARTIAL_MATCH" })
+            &nbsp;　版数
+            @Html.TextBoxGeneralFor(x => x.REVISION, 40, 2, style: "text-align: center;")
+        </td>
+        <td>経費</td>
+        <td colspan="3">
+            @Html.CheckBoxFor(x => x.EXPENSES_FLAG)
+        </td>
+    </tr>
+    <tr>
+        <!--2行目-->
+        <td>ステータス</td>
+        <td colspan="3">
+            @Html.TextBoxGeneralFor(x => x.STATUS, 40, 2, HtmlFormHelper.RequireKind.ANY, "text-align: center;", null, "List_STATUS")
+            @Html.DataListFor("List_STATUS", masterAssetsStatus.ToKeyList(), masterAssetsStatus.ToNameBoxList())
+            @Html.NameBox("Query_STATUS", masterAssetsStatus.ToNameList("すべて"), HtmlFormHelper.Width.DEFAULT)
+        </td>
+        <td>作成元</td>
+        <td colspan="3">
+            @Html.TextBoxGeneralFor(x => x.ASSETS_SRC, 40, 1, HtmlFormHelper.RequireKind.ANY, "text-align: center;", null, "List_ASSETS_SRC")
+            @Html.DataListFor("List_ASSETS_SRC", masterAssetsSrc.ToKeyList(), masterAssetsSrc.ToNameBoxList())
+            @Html.NameBox("Query_ASSETS_SRC", masterAssetsSrc.ToNameList(), HtmlFormHelper.Width.DEFAULT)
+        </td>
+    </tr>
+    <tr>
+        <!--3行目-->
+        <td>固定資産名</td>
+        <td colspan="3">
+            @Html.TextBoxGeneralFor(x => x.ASSETS_NAME, HtmlFormHelper.Width.DEFAULT, 48)
+            @Html.RadioButtonFor(x => x.ASSETS_NAME_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "ASSETS_NAME_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.ASSETS_NAME_SRCH_METHOD, "前方一致", new { @for = "ASSETS_NAME_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.ASSETS_NAME_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "ASSETS_NAME_PARTIAL_MATCH" }) @Html.LabelFor(x => x.ASSETS_NAME_SRCH_METHOD, "部分一致", new { @for = "ASSETS_NAME_PARTIAL_MATCH" })
+        </td>
+        <td>備考</td>
+        <td colspan="3">
+            @Html.TextBoxGeneralFor(x => x.REMARKS, HtmlFormHelper.Width.DEFAULT, 50)
+            @Html.RadioButtonFor(x => x.REMARKS_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "REMARKS_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.REMARKS_SRCH_METHOD, "前方一致", new { @for = "REMARKS_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.REMARKS_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "REMARKS_PARTIAL_MATCH" }) @Html.LabelFor(x => x.REMARKS_SRCH_METHOD, "部分一致", new { @for = "REMARKS_PARTIAL_MATCH" })
+        </td>
+    </tr>
+    <tr>
+        <!--5行目-->
+        <td>償却予定日</td>
+        <td colspan="3">
+            @Html.TextBoxFor(x => x.REPAY_EXPECTED_FROM, new { @class = "theme-default wap-bind-namebox", @style = "text-align:center;", size = 10, maxlength = 10 })
+            ～
+            @Html.TextBoxFor(x => x.REPAY_EXPECTED_TO, new { @class = "theme-default wap-bind-namebox", @style = "text-align:center;", size = 10, maxlength = 10 })
+        </td>
+        <td>償却開始日</td>
+        <td colspan="3">
+            @Html.TextBoxFor(x => x.REPAY_FROM, new { @class = "theme-default wap-bind-namebox", @style = "text-align:center;", size = 10, maxlength = 10 })
+            ～
+            @Html.TextBoxFor(x => x.REPAY_TO, new { @class = "theme-default wap-bind-namebox", @style = "text-align:center;", size = 10, maxlength = 10 })
+        </td>
+    </tr>
+    <tr>
+        <!--6行目-->
+        <td>計画部門</td>
+        <td colspan="3">
+            @Html.TextBoxGeneralFor(x => x.PLAN_BUMON_CODE, HtmlFormHelper.Width.SHORT, 5, HtmlFormHelper.RequireKind.ANY, "text-align: center;")
+            @Html.ButtonOpenWin("OpenModal_PLAN_BUMON_CODE")
+            @Html.TextBoxReadOnlyFor(x => x.PLAN_BUMON_NAME, 200)
+        </td>
+        <td>管理部門</td>
+        <td colspan="3">
+            @Html.TextBoxGeneralFor(x => x.BUMON_CODE, HtmlFormHelper.Width.SHORT, 5, HtmlFormHelper.RequireKind.ANY, "text-align: center;")
+            @Html.ButtonOpenWin("OpenModal_BUMON_CODE")
+            @Html.TextBoxReadOnlyFor(x => x.BUMON_NAME, 200)
+        </td>
+    </tr>
+    <tr>
+        <!--8行目-->
+        <td>機番</td>
+        <td colspan="3">
+            @Html.TextBoxGeneralFor(x => x.MODEL_NUMBER, HtmlFormHelper.Width.DEFAULT, 24)
+            @Html.RadioButtonFor(x => x.MODEL_NUMBER_SRCH_METHOD, @SystemConst.SEARCH_METHOD.FORWARD, new { @id = "MODEL_NUMBER_FORWARD_MATCH", @checked = "checked" }) @Html.LabelFor(x => x.MODEL_NUMBER_SRCH_METHOD, "前方一致", new { @for = "MODEL_NUMBER_FORWARD_MATCH" })
+            @Html.RadioButtonFor(x => x.MODEL_NUMBER_SRCH_METHOD, @SystemConst.SEARCH_METHOD.PARTIAL, new { @id = "MODEL_NUMBER_PARTIAL_MATCH" }) @Html.LabelFor(x => x.MODEL_NUMBER_SRCH_METHOD, "部分一致", new { @for = "MODEL_NUMBER_PARTIAL_MATCH" })
+        </td>
+        <td>伝票番号</td>
+        <td colspan="3">
+            @Html.TextBoxGeneralFor(x => x.PO_NUM, HtmlFormHelper.Width.DEFAULT, 20, HtmlFormHelper.RequireKind.ANY, "text-align: center;")
+        </td>
+    </tr>
+    <tr>
+        <!--9行目-->
+        <td>稟議決裁番号</td>
+        <td colspan="7">
+            @Html.TextBoxGeneralFor(x => x.APPROVAL_NO, 60, 7, HtmlFormHelper.RequireKind.ANY, "text-align: center;")
+            @Html.TextBoxGeneralFor(x => x.APPROVAL_BNO, 30, 3, style: "text-align: center;", numericKind: HtmlFormHelper.NumericKind.POSITIVE_INTEGER)
+            @Html.ButtonOpenWin("OpenModal_APPROVAL_NO")
+            @Html.TextBoxReadOnlyFor(x => x.APPROVAL_NAME, 200)&nbsp;&nbsp;※固定資産管理台帳に登録された番号
+        </td>
+    </tr>
+    <tr>
+        <!--10行目-->
+        <td colspan="8">
+            @Html.HiddenFor(x => x.PerPage)
+            @Html.HiddenFor(x => x.CurrentPage)
+            @Html.HiddenFor(x => x.TotalCount)
+            @Html.HiddenFor(x => x.REDIRECT_SCREEN_ID)
+            @Html.HiddenFor(x => x.REDIRECT_SRC)
+            @Html.HiddenFor(x => x.SetAssetsKey)
+            @Html.HiddenFor(x => x.TotalCount)
+            @Html.HiddenFor(x => x.CurrentPage)
+            @Html.HiddenFor(x => x.PerPage)
+        </td>
+    </tr>
+</table>
+<hr style="border-top: 2px dotted #ff9d9d; width: 100%; color:#dff;">
+<table class="query-table-nallow">
+    <colgroup>
+        <col style="width:20%" />
+        <col style="width:75%;" />
+    </colgroup>
+    <tr>
+        <td>稟議決裁番号（改造登録用）</td>
+        <td colspan="4">
+            @Html.TextBoxGeneralFor(x => x.RE_APPROVAL_NO, 60, 7, HtmlFormHelper.RequireKind.REQUIRE, "text-align: center;")
+            @Html.TextBoxGeneralFor(x => x.RE_APPROVAL_BNO, 30, 3, HtmlFormHelper.RequireKind.REQUIRE, "text-align: center;", null, null, HtmlFormHelper.NumericKind.POSITIVE_INTEGER)
+            @Html.ButtonOpenWin("OpenModal_RE_APPROVAL_NO")
+            @Html.TextBoxReadOnlyFor(x => x.RE_APPROVAL_NAME, 200)&nbsp;&nbsp;
+        </td>
+        <td colspan="3"></td>
+    </tr>
+</table>
+<div class="query-action-continer" style="bottom: 45px; ">
+    @Html.ButtonQuery("btn_search", "検索")
+    @Html.ButtonQuery("btn_clear", "クリア")
+</div>
+<script type="text/javascript">
+    $(function () {
+        //DatePicker
+        $("#Query_REPAY_FROM").datepicker({
+            dateFormat: "yy/mm/dd",
+            changeYear: true,
+            changeMonth: true,
+            buttonImage: wap.ui.getImageUrl("calendar-icon.png"),
+            buttonText: "",
+            buttonImageOnly: true,
+            showOn: "button"
+        });
+        $("#Query_REPAY_TO").datepicker({
+            dateFormat: "yy/mm/dd",
+            changeYear: true,
+            changeMonth: true,
+            buttonImage: wap.ui.getImageUrl("calendar-icon.png"),
+            buttonText: "",
+            buttonImageOnly: true,
+            showOn: "button"
+        });
+        $("#Query_REPAY_EXPECTED_FROM").datepicker({
+            dateFormat: "yy/mm/dd",
+            changeYear: true,
+            changeMonth: true,
+            buttonImage: wap.ui.getImageUrl("calendar-icon.png"),
+            buttonText: "",
+            buttonImageOnly: true,
+            showOn: "button"
+        });
+        $("#Query_REPAY_EXPECTED_TO").datepicker({
+            dateFormat: "yy/mm/dd",
+            changeYear: true,
+            changeMonth: true,
+            buttonImage: wap.ui.getImageUrl("calendar-icon.png"),
+            buttonText: "",
+            buttonImageOnly: true,
+            showOn: "button"
+        });
+        // 計画部門の検索ボタン
+        $("#OpenModal_PLAN_BUMON_CODE").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0902)");
+            $("#Query_REDIRECT_SRC").val("PLAN_BUMON_CODE");
+            wap.ui.call('Redirect');
+        });
+        // 管理部門の検索ボタン
+        $("#OpenModal_BUMON_CODE").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0902)");
+            $("#Query_REDIRECT_SRC").val("BUMON_CODE");
+            wap.ui.call('Redirect');
+        });
+        //稟議決裁番号の検索ボタン
+        $("#OpenModal_APPROVAL_NO").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0904)");
+            $("#Query_REDIRECT_SRC").val("APPROVAL_NO");
+            wap.ui.call('Redirect');
+        });
+        //稟議決裁番号の検索ボタン（改造登録用）
+        $("#OpenModal_RE_APPROVAL_NO").click(function () {
+            $("#Query_REDIRECT_SCREEN_ID").val("@(SystemConst.SCREEN_ID.L0904)");
+            $("#Query_REDIRECT_SRC").val("RE_APPROVAL_NO");
+            wap.ui.call('Redirect');
+        });
+        // 計画部門名を取得する。
+        $("#Query_PLAN_BUMON_CODE").change(function () {
+            var budget = $(this).val();
+            if (budget != "") {
+                $.ajax({
+                    type: 'POST',
+                    url: wap.ui.getActionUrl("GetBudgetName"),
+                    data: { budget: budget, selKb: "@(SystemConst.BUDGET_SELECT_KB.NO_LIMIT)" },
+                    dataType: 'json',
+                    cache: false,
+                    success: function (data) {
+                        //予算単位名を設定
+                        if (data.name != "") {
+                            $("#Query_PLAN_BUMON_NAME").val(data.name);
+                        } else {
+                            if (budget == $("#Query_LOAD_PLAN_BUMON_CODE").val()) {
+                                $("#Query_PLAN_BUMON_NAME").val($("#Query_LOAD_PLAN_BUMON_NAME").val());
+                            } else {
+                                $("#Query_PLAN_BUMON_NAME").val("");
+                            }
+                        }
+                    }
+                });
+            } else {
+                $("#Query_PLAN_BUMON_NAME").val("");
+            }
+        });
+        // 管理部門名を取得する。
+        $("#Query_BUMON_CODE").change(function () {
+            var budget = $(this).val();
+            if (budget != "") {
+                $.ajax({
+                    type: 'POST',
+                    url: wap.ui.getActionUrl("GetBudgetName"),
+                    data: { budget: budget, selKb: "@(SystemConst.BUDGET_SELECT_KB.MAST_CONTRACT)" },
+                    dataType: 'json',
+                    cache: false,
+                    success: function (data) {
+                        //予算単位名を設定
+                        if (data.name != "") {
+                            $("#Query_BUMON_NAME").val(data.name);
+                        } else {
+                            if (budget == $("#Query_LOAD_BUMON_CODE").val()) {
+                                $("#Query_BUMON_NAME").val($("#Query_LOAD_BUMON_NAME").val());
+                            } else {
+                                $("#Query_BUMON_NAME").val("");
+                            }
+                        }
+                    }
+                });
+            } else {
+                $("#Query_BUMON_NAME").val("");
+            }
+        });
+        //稟議決裁を取得する。（番号・枝番共通）
+        $("#Query_APPROVAL_NO").change(function () { GetApprovalName_Ajax(); });
+        $("#Query_APPROVAL_BNO").focusout(function () { GetApprovalName_Ajax(); });
+        function GetApprovalName_Ajax() {
+            var aprNo = $("#Query_APPROVAL_NO").val();
+            var aprBNo = $("#Query_APPROVAL_BNO").val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetSubjectName"),
+                data: { approvalNo: aprNo, approvalBNo: aprBNo },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    // 案件名称を設定
+                    $("#Query_APPROVAL_NAME").val(data.name);
+                }
+            });
+        }
+        //稟議決裁を取得する。（番号・枝番共通）
+        $("#Query_RE_APPROVAL_NO").change(function () { GetApprovalName_Re_Ajax(); });
+        $("#Query_RE_APPROVAL_BNO").focusout(function () { GetApprovalName_Re_Ajax(); });
+        function GetApprovalName_Re_Ajax() {
+            var aprNo = $("#Query_RE_APPROVAL_NO").val();
+            var aprBNo = $("#Query_RE_APPROVAL_BNO").val();
+            $.ajax({
+                type: 'POST',
+                url: wap.ui.getActionUrl("GetSubjectName"),
+                data: { approvalNo: aprNo, approvalBNo: aprBNo },
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    // 案件名称を設定
+                    $("#Query_RE_APPROVAL_NAME").val(data.name);
+                }
+            });
+        }
+        //検索画面から値設定された場合はchangeイベントを発砲する。
+        if ("@Model.PLAN_BUMON_CODE" != "") {
+            $("#Query_PLAN_BUMON_CODE").change();
+        }
+        if ("@Model.BUMON_CODE" != "") {
+            $("#Query_BUMON_CODE").change();
+        }
+        if (("@Model.APPROVAL_NO" != "") || ("@Model.APPROVAL_BNO" != "")) {
+            GetApprovalName_Ajax();
+        }
+        if (("@Model.RE_APPROVAL_NO" != "") || ("@Model.RE_APPROVAL_BNO" != "")) {
+            GetApprovalName_Re_Ajax();
+        }
+    });
+</script>

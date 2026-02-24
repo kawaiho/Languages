@@ -1,0 +1,44 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Core.Models.GridModel
+@{
+    var columns = Model.GetColumnList();
+    System.Data.DataTable table = Model.Table;
+}
+<table class="list-table">
+    <thead>
+        <tr>
+            <th>選択</th>
+            @foreach (var column in columns)
+            {
+                if (column.Visible)
+                {
+                    <th>
+                        @Html.Column(column)
+                    </th>
+                }
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (System.Data.DataRow row in table.Rows)
+        {
+            <tr>
+                <td>
+                    @Html.RowCheckBox("SelectedKeys", row)
+                    @Html.RowKey("ROWKEY", row)
+                </td>
+                @foreach (var column in columns)
+                {
+                    if (column.Visible)
+                    {
+                        <td>
+                            @Html.RowCell(column, row)
+                        </td>
+                    }
+                }
+            </tr>
+        }
+    </tbody>
+</table>

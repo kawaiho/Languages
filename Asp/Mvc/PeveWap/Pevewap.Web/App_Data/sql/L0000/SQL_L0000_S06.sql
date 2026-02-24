@@ -1,0 +1,10 @@
+﻿SELECT      C_X107D.CHARACTERS_SHORT1 AS  CYCLE
+          , C_A120D.DIV_DTL_NO_NAME   AS  CYCLE_NAME
+FROM        C_X107D
+INNER JOIN  C_A120D
+  ON        C_X107D.CCN               = C_A120D.CCN
+        AND C_X107D.CHARACTERS_SHORT1 = C_A120D.DIV_DTL_NO
+        AND C_A120D.DIV_NO            = 'L00009'
+WHERE       C_X107D.CCN               = :ccn
+        AND C_X107D.MAS_LOC           = 'ALL'
+        AND C_X107D.CODE_KEY1         = 'IBM_CURRENT_CYCLE'

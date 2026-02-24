@@ -1,0 +1,11 @@
+﻿SELECT
+  '' TITLE 
+, '' TOTAL_GAKU 
+, '' PREV_MORE_GAKU 
+, '' PREV_GAKU 
+, '' CURR_GAKU 
+, '' NEXT_GAKU 
+, '' AF2Y_GAKU 
+, '' NEXT_MORE_GAKU 
+FROM
+  C_L201D 

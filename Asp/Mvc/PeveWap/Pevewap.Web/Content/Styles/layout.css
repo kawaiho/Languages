@@ -1,0 +1,530 @@
+﻿
+/*div{
+    border:1px #888888 dotted;
+}*/
+
+
+#body-container{
+
+
+}
+
+
+#body-container {
+	position: relative; margin: 0 auto; padding-top:1px;width:1000px;font-size: 12px; z-index:1;
+    box-sizing:border-box;background-color:#fff;min-height:500px;
+}
+
+#header-container{
+    box-sizing:border-box;
+    padding:0 10px;
+    min-height:110px;
+}
+
+/*
+    ヘッダ　キャプションエリア
+    ---------------------------------------------------------------------------*/
+#caption-container{
+    float:left;
+    box-sizing:border-box;
+    width:100%;
+    height:35px;
+    padding:10px 10px 0 10px;
+
+}
+
+#caption-container span.title {
+    font-size:20px;display:inline-block;float:left;color:#ffffff; 
+}
+
+#caption-container span.username {
+    font-size:15px;margin-top:3px;display:inline-block;float:right;color:#ffffff;font-weight:bold; 
+}
+
+#caption-container span.authString {
+    font-size:15px;margin-top:3px;display:inline-block;float:right;color:#ff0000;font-weight:bold; 
+}
+
+
+/*
+    ヘッダ　画面遷移メニュー　エリア
+    ---------------------------------------------------------------------------*/
+
+#screen-menu-container{
+    float:left;width:100%;height:35px;
+    box-sizing:border-box;
+    background:linear-gradient(to bottom, #1a4c98 5%, #0c2c7c 100%);
+}
+
+
+#screen-menu-container> a {
+    line-height:35px;height:35px;
+    padding: 0 25px;
+    display:block;float:left; 
+}
+
+/*
+    ヘッダ　アクションメニュー　エリア
+    ---------------------------------------------------------------------------*/
+
+#action-menu-container{
+    box-sizing:border-box;
+    float:left;width:100%;height:40px;
+    background-color:#001e55;
+    padding:7px 15px 0 15px;
+    position:relative;
+}
+
+
+#keiri-action-container{
+    box-sizing:border-box;float:left;margin:0;padding:0;
+}
+
+#keiri-action-container>li {
+    float:left;padding:0 2px;text-align:left;
+}
+
+
+#common-action-container{
+    box-sizing:border-box;float:right;margin:0;padding:0;
+}
+
+#common-action-container>li {
+    float:right;padding:0 2px;text-align:left;
+}
+
+
+ul.popupmenu-container {
+   position:absolute;left:0;top:0;background-color:#ffffff;border:1px #cccccc  solid;
+   z-index:10;padding:1px;margin:0;
+   box-shadow:rgba(0, 0, 0, .1) 1px 1px 2px;
+   display:none;
+}
+
+ul.popupmenu-container>li span.label{
+    text-align:left;padding:6px 10px 6px 6px;font-weight:bold;display:inline-block;
+}
+
+
+ul.popupmenu-container>li a{
+    text-align:left;width:100%;padding:6px 10px;display:inline-block;cursor:pointer;box-sizing:border-box;
+}
+
+ul.popupmenu-container>li a:hover{
+   background-color:#eeeeff;
+}
+
+
+
+/*
+    メイン　エリア
+    ---------------------------------------------------------------------------*/
+#main {
+    padding: 2px 16px 0px 16px;
+    background-color: #fff;
+    overflow:hidden;
+}
+
+.page-title {
+    line-height: 22px; margin:8px 0;font-size: 18px; font-weight: bold; text-align:left; padding:3px 0px 3px 10px;
+    border-left:6px #004e85 solid;    
+}
+
+
+
+
+
+/**
+*
+* 　メニュー画面
+*
+*  ---------------------------------------------------------------------------------------
+*/
+
+#screenmenu-top-container {
+    margin:auto auto 80px auto; border: none; width: 750px;
+}
+
+#screenmenu-top-container .title{
+    font-size:20px;width:320px;display:inline-block;font-weight:bold;
+}
+
+#screenmenu-top-container li {
+}
+
+
+#screenmenu-top-container li {
+    float:left;list-style:none;padding:20px 0;
+}
+
+
+#screenmenu-table {
+    margin:auto; border: none; width: 950px;
+    border:0;table-layout: fixed;
+}
+
+
+#screenmenu-table td{
+    text-align:center;border:0;padding:4px;
+}
+
+
+#screenmenu-table td > a {
+    width:300px;padding:10px;font-size:16px; 
+}
+
+
+
+/**
+*
+* 　条件部　スタイル
+*
+*  ---------------------------------------------------------------------------------------
+*/
+
+#query-container {
+    position: relative; clear: both; margin:auto;
+    padding:4px;box-sizing:border-box;width:100%;
+}
+
+#query-container .query-table{
+    width:100%; margin-top:6px;box-sizing:content-box;border:0;font-size:12px;
+}
+#query-container .query-table td {
+    padding:3px 0px 3px 1px; line-height:120%; border-width:0px;
+}
+
+#query-container .query-table-nallow{
+    width:100%; padding:0px; margin-top:2px;box-sizing:content-box;border:0;font-size:12px;
+}
+#query-container .query-table-nallow td {
+    padding:0px; line-height:100%; border-width:0px;
+}
+
+#query-container .query-action-continer {
+    position:absolute;right:10px;bottom:10px;
+}
+
+#query-container .query-label {
+    background-color:#c2c2c2; padding:3px 3px 3px 4px; margin-right:2px;
+}
+
+/**
+*
+* 　入力項目　スタイル
+*
+*  ---------------------------------------------------------------------------------------
+*/
+
+
+
+.button-default
+{
+    padding: 5px 10px;
+    text-align:center;
+    vertical-align:middle;
+    cursor:pointer;
+
+}
+
+.button-query
+{
+    padding: 7px 12px;
+    text-align:center;
+    vertical-align:middle;
+    width:80px;
+    cursor:pointer;
+
+}
+
+
+.form-container {}
+
+
+.form-container select {
+    height:20px;
+} 
+.form-container span.spacer{
+    padding:5px;
+}
+
+.form-container input[type=text] {
+    height:14px;
+    padding:4px;
+    vertical-align:middle;
+    border-radius:3px;
+        box-sizing:content-box;
+}
+
+.form-container input[type=radio] {
+    vertical-align:middle;
+}
+
+.form-container select{
+    padding:3px;
+    vertical-align:middle;
+    border-radius:3px;
+    box-sizing:content-box;
+}
+
+
+/**
+*
+* 　ページング
+*
+*  ---------------------------------------------------------------------------------------
+*/
+.paging-container {
+	width:100%;margin-top:5px;
+}
+.paging-container table {
+	width:98.7%; border-width:0px; border-collapse:collapse;
+}
+.paging-container .displaying {
+	padding-top:7px; width:48%; color:#000000; font-size:10pt; text-align:left; border-width:0px; padding-left:1px;
+}
+.paging-container .pagitable{
+	width:98%; background-color:#FFFFFF; text-align:right; border-width:0px;
+}
+.paging-container .paging .link {
+	background-color:#FFFFFF; padding:5px 0px 0px 1px;
+}
+.paging-container table th,
+.paging-container table td {
+	border-right: 1px solid #cccccc; text-align: center; padding: 3px 5px; line-height: 1.2;
+}
+.paging-container table th {
+	border-right: 1px solid #cccccc; text-align: center;color: #003399; background: #dfeef9;
+}
+.paging-container table td {
+	color: #666666;
+}
+.paging {
+	float: right;
+}
+.paging a {
+	text-decoration: none;
+}
+.paging span {
+	border-left: 1px solid #CCC; padding: 0 3px;
+}
+.paging span.arrff {
+	border: none; padding-right: 3px; background: url(../Images/arrow_first.png); background-repeat: no-repeat; background-position:6% 50%; padding-left:15px;
+}
+.paging span.arrprv {
+	padding-right: 3px; background: url(../Images/arrow_prev.png); background-repeat: no-repeat; background-position: 10% 50%; padding-left:10px;
+}
+.paging span.arrnxt {
+	padding-right: 0px; background: url(../Images/arrow_next.png); background-repeat: no-repeat; background-position: 90% 50%; padding-right:10px;
+}
+.paging span.arrnn {
+	padding-right: 0px; background: url(../Images/arrow_last.png); background-repeat: no-repeat; background-position: 90% 50%; padding-right:15px;
+}
+.paging span.current {
+    font-size:120%; color:#000000; font-weight:bold;
+}
+
+
+
+/**
+*
+* 　検索結果
+*
+*  ---------------------------------------------------------------------------------------
+*/
+
+
+.list-container {
+    margin-bottom:10px; border: none; width:100%; height: 250px; visibility:hidden;
+}
+.list-container th,
+.list-container td {
+    font-size:12px;
+    white-space:normal;
+    border:1px solid #000;
+}
+.list-container button {
+    white-space:nowrap;
+}
+
+
+.list-table
+{
+    border:1px solid #000000;
+    width:99%;
+    word-break:break-all;
+    word-wrap:break-word;
+}
+
+.list-column{
+    display:table-cell;
+    vertical-align:middle;
+    padding-right:30px;
+    text-align:left;
+}
+
+button.sort-button {
+ 
+    display:block;
+    width:12px;height:100%;
+    background-position:center;
+    background-repeat:no-repeat;    
+    position:absolute;
+    right:0;
+    top:0;
+    border:0;
+    border-top:1px #bb3a3a solid;
+    border-bottom:1px #bb3a3a solid;
+    padding:0;
+    text-align:center;
+    /*background-color:rgba(0,0,0,0.1);*/
+    background-image:url('../Images/sort-button.png');
+}
+
+
+a.list-cell-link {
+    color:#599bb3;
+    text-decoration:underline;
+}
+
+/*
+    一覧　エリア
+    ---------------------------------------------------------------------------*/
+.list-Sub {
+    border-collapse: collapse;
+    font-size:12px;
+    white-space:normal;
+    line-height: 1.5;
+    border: 1px solid #eeeeee;
+}
+.list-Sub thead  {
+    padding: 5px;
+    background: #cc5555;
+    font-size:12px;
+    white-space:normal;
+    border:1px solid #eeeeee;
+}
+
+.list-Sub thead th {
+    text-align:left;
+    padding: 5px;
+    font-weight: bold;
+    color: #fff;
+    font-size:12px;
+    white-space:normal;
+    border:1px solid #eeeeee;
+}
+
+.list-Sub tbody th {
+    padding: 5px;
+    border: 1px solid #ccc;
+    background: #eeeeee;
+}
+
+.list-Sub td {
+    display:table-cell;
+    vertical-align:middle;
+    padding: 2px;
+    border:1px solid #eeeeee;
+}
+
+.list-Sub td.default {text-align:left;}
+
+/**
+*
+* 　ダイアログ
+*
+*  ---------------------------------------------------------------------------------------
+*/
+
+span#dialog_icon {
+    width:48px;height:48px;
+    display:inline-block;
+    background-position:center;
+    margin-right:20px;
+}
+
+
+
+/**
+*
+* 　項目設定
+*
+*  ---------------------------------------------------------------------------------------
+*/
+
+
+ul.setup-container {
+
+    width:100%;
+    padding:0;
+    margin:0;
+
+
+}
+
+ul.setup-container>li {
+
+    width:300px;
+    height:30px;
+    overflow:hidden;
+    margin:5px;
+    float:left;
+
+    box-sizing:border-box;
+    background-color:#cccccc;
+    
+}
+ul.setup-container>li>label {
+    display:block;
+    padding:6px 8px;
+    line-height:18px;
+}
+ul.setup-container>li input[type=checkbox] {
+    display:inline-block;
+    float:right;
+}
+
+div.button-check-on {
+    display: inline-block;padding-top:4px;font-size:10pt;cursor:pointer;text-align:center;color:#FFFFFF;padding-right:10px;background:url('../Images/button-check_on.png') no-repeat;width:30px;height:30px;
+    
+}
+
+div.button-check-off {
+    display: inline-block;padding-top:4px;font-size:10pt;cursor:pointer;text-align:center;color:#FFFFFF;padding-right:10px;background:url('../Images/button-check_off.png') no-repeat;width:30px;height:30px;
+}
+
+div.button-check-on:active {
+   top:1px;position:relative;
+}
+
+div.button-check-off:active {
+   top:1px;position:relative;
+}
+
+/**
+*
+* 　検証エラー
+*
+*  ---------------------------------------------------------------------------------------
+*/
+.field-validation-error {
+    color: #ff0000;
+}
+
+.field-validation-valid {
+    display: none;
+}
+
+.input-validation-error {
+    background-color: #ffd800 !important;
+}
+
+.validation-summary-errors {
+    font-weight: bold;
+    color: #ff0000;
+}
+
+.validation-summary-valid {
+    display: none;
+}

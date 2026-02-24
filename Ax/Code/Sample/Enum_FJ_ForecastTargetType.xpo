@@ -1,0 +1,36 @@
+﻿Exportfile for AOT version 1.0 or later
+Formatversion: 1
+
+***Element: DBE
+
+; Microsoft Dynamics AX Enumtype : FJ_ForecastTargetType unloaded
+; --------------------------------------------------------------------------------
+  ENUMTYPEVERSION 1
+  
+  ENUMTYPE #FJ_ForecastTargetType
+    PROPERTIES
+      Name                #FJ_ForecastTargetType
+      UseEnumValue        #Yes
+      Origin              #{2B97650F-3AC0-4C72-A5A3-E04C66B27589}
+    ENDPROPERTIES
+    
+    TYPEELEMENTS
+      #New
+      PROPERTIES
+        Name                #New
+        Label               #@FJL256
+        EnumValue           #0
+      ENDPROPERTIES
+      
+      #ALL
+      PROPERTIES
+        Name                #ALL
+        Label               #@FJL257
+        EnumValue           #1
+      ENDPROPERTIES
+      
+    ENDTYPEELEMENTS
+  ENDENUMTYPE
+  
+
+***Element: END

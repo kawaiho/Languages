@@ -1,0 +1,5 @@
+﻿SELECT    DIV_DTL_NO_NAME
+FROM      C_A120D
+WHERE     CCN     = :ccn 
+      AND DIV_NO  = 'L00018'
+ORDER BY  DIV_DTL_NO

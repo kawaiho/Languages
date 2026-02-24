@@ -1,0 +1,206 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@model Pevewap.Web.Models.L0102Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+    // メッセージ
+    string msgQ0072 = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0072].GetDisplayMessage(), "事業計画の登録");
+    string msgQ0072D = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0072].GetDisplayMessage(), "事業計画の削除");
+    string msgQ0072C = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0072].GetDisplayMessage(), "事業計画のクローズ");
+    string msgQ0077 = string.Format(Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0077].GetDisplayMessage());
+}
+<div style="float: left;" class="page-title title-project">@Session.GetMenuTitle(Model.ScreenId)</div>
+<div style="color: red; float:right; font-size: 20px;font-weight:bold; padding:3px 10px 3px 10px; margin:10px 0px 10px 0px;">
+    @if (Model.Query.IS_CREATE_MODE)
+    {
+        WriteLiteral("新規");
+    }
+    else
+    {
+        WriteLiteral("編集");
+    }
+</div>
+@* 条件部 *@
+<div id="query-container" class="form-container container-theme-query">
+    @Html.EditorFor(x => x.Query, "Query")
+    @Html.HiddenFor(x => x.Query.TimeStamp)
+    @Html.HiddenFor(x => x.Query.SYSTEM_DATE)
+    @Html.HiddenFor(x => x.Query.FIRST_KEIRI_APPR_DATE)
+</div>
+<div id="list-container-total" class="g_base" style="height: 160px; width: 950px;">
+    @Html.EditorFor(x => x, "QueryList")
+</div>
+<div style="color: black; text-align: left; font-size: 20px;font-weight:bold">月別比較</div>
+<div id="list-container-monthly" class="list-container" style="height: 165px; width: 950px;">
+    @Html.EditorFor(x => x, "QueryMonthlyList")
+</div>
+<script type="text/javascript">
+    //初期化処理
+    wap.bind.initialize(function () {
+        //グリッドを初期化
+        wap.bind.grid({ fixedCols: 2 }, "list-container-monthly");
+        //名前変換テキストボックス初期化
+        wap.bind.namebox();
+        //キャンセルアクション
+        $("#Cancel").click(function () {
+            wap.ui.call("Cancel");
+        });
+        //登録アクション
+        $("#TopMenuButton_Register").click(function () {
+            wap.ui.confirm("確認", "@msgQ0072", "@(MsgType.Q.ToString())", function (res) {
+                if (res) {
+                    // 登録ボタンの属性を追加
+                    document.forms[0].setAttribute("enctype", "multipart/form-data");
+                    wap.ui.call("Register");
+                }
+            });
+        });
+        //クローズアクション
+        $("#TopMenuButton_Close").click(function () {
+            wap.ui.confirm("確認", "@msgQ0072C", "@(MsgType.Q.ToString())", function (res) {
+                if (res) {
+                    wap.ui.call("Close");
+                }
+            });
+        });
+        //削除アクション
+        $("#TopMenuButton_Delete").click(function () {
+            wap.ui.confirm("確認", "@msgQ0072D", "@(MsgType.Q.ToString())", function (res) {
+                if (res) {
+                    wap.ui.call("Delete");
+                }
+            });
+        });
+        //クリアアクション
+        $("#TopMenuButton_Clear").click(function () {
+            wap.ui.call("Create");
+        });
+        // ファイル選択
+        $("#AttachedFileButton").click(function () {
+            $("#AttachedFile").click();
+            var file = document.getElementById("AttachedFile");
+            if (file.value != "") {
+                $("#Query_FILE_NAME").val(file.value);
+            }
+        });
+        // 期間ボタン
+        $("#ApplyButton").click(function () {
+            wap.ui.confirm("確認", "@msgQ0077", "@(MsgType.Q.ToString())", function (res) {
+                if (res) {
+                    wap.ui.call("Reload");
+                }
+            });
+        });
+        // 入力値の他のセルへの連携
+        $("input[id^='GridEdit[2]_']").bind("change", function () {
+            var currentId = $(this).attr("id");
+            var currentVal = $(this).val();
+            var actIdname = currentId.replace(/\[2\]/g, "[3]");
+            var diffIdname = currentId.replace(/\[2\]/g, "[4]");
+            var actVal = $("input[id='" + actIdname + "']").val();
+            if (!currentVal) { currentVal = 0 }
+            if (!actVal) { actVal = 0 }
+            var result = currentVal - actVal;
+            $("input[id='" + diffIdname + "']").val(result.toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+            // 内経費を集計一覧に転記する。
+            if (currentId == "GridEdit[2]_INTERNAL_EXPENSES") {
+                $("input[id='TOTAL_LIST_[2]_INTERNAL_EXPENSES']").val(result.toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                return;
+            }
+            // 前年度計画を集計一覧に転記する。
+            if (currentId.match(/_PREV_PLAN_/)) {
+                var sumVal = 0;
+                for (var i = 4 ; i <= 15 ; i++) {
+                    var idname = "GridEdit[2]_PREV_PLAN_" + ("0" + i).slice(-2) + "M";
+                    var val = $("input[id='" + idname + "']").val();
+                    sumVal += Number(val.replace(/,/g, ""));
+                }
+                $("input[id='TOTAL_LIST_[2]_PREV_PLAN_SUM']").val(sumVal.toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                var actVal = $("input[id='TOTAL_LIST_[3]_PREV_PLAN_SUM']").val();
+                var diffVal = parseInt(sumVal) - parseInt(actVal);
+                $("input[id='TOTAL_LIST_[4]_CURR_PLAN_SUM']").val(diffVal.toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                var pastPlanSum = $("input[id='TOTAL_LIST_[2]_PAST_PLAN_SUM']").val().replace(/,/g, "");
+                var prevPlanSum = $("input[id='TOTAL_LIST_[2]_PREV_PLAN_SUM']").val().replace(/,/g, "");
+                var currPlanSum = $("input[id='TOTAL_LIST_[2]_CURR_PLAN_SUM']").val().replace(/,/g, "");
+                var nextPlanSum = $("input[id='TOTAL_LIST_[2]_NEXT_PLAN_SUM']").val().replace(/,/g, "");
+                var nex2PlanSum = $("input[id='TOTAL_LIST_[2]_NEX2_PLAN_SUM']").val().replace(/,/g, "");
+                var calc = Number(pastPlanSum) + Number(prevPlanSum) + Number(currPlanSum) + Number(nextPlanSum) + Number(nex2PlanSum);
+                $("input[id='TOTAL_LIST_[2]_BUSINESS_PLAN_SUM']").val(calc.toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                var actVal = $("input[id='TOTAL_LIST_[3]_BUSINESS_PLAN_SUM']").val().replace(/,/g, "");
+                $("input[id='TOTAL_LIST_[4]_BUSINESS_PLAN_SUM']").val((calc - actVal).toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                return;
+            }
+            // 当年度計画を集計一覧に転記する。
+            if (currentId.match(/_CURR_PLAN_/)) {
+                var sumVal = 0;
+                for (var i = 4 ; i <= 15 ; i++) {
+                    var idname = "GridEdit[2]_CURR_PLAN_" + ("0" + i).slice(-2) + "M";
+                    var val = $("input[id='" + idname + "']").val();
+                    sumVal += Number(val.replace(/,/g, ""));
+                }
+                $("input[id='TOTAL_LIST_[2]_CURR_PLAN_SUM']").val(sumVal.toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                var actVal = $("input[id='TOTAL_LIST_[3]_CURR_PLAN_SUM']").val();
+                var diffVal = parseInt(sumVal) - parseInt(actVal);
+                $("input[id='TOTAL_LIST_[4]_CURR_PLAN_SUM']").val(diffVal.toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                var pastPlanSum = $("input[id='TOTAL_LIST_[2]_PAST_PLAN_SUM']").val().replace(/,/g, "");
+                var prevPlanSum = $("input[id='TOTAL_LIST_[2]_PREV_PLAN_SUM']").val().replace(/,/g, "");
+                var currPlanSum = $("input[id='TOTAL_LIST_[2]_CURR_PLAN_SUM']").val().replace(/,/g, "");
+                var nextPlanSum = $("input[id='TOTAL_LIST_[2]_NEXT_PLAN_SUM']").val().replace(/,/g, "");
+                var nex2PlanSum = $("input[id='TOTAL_LIST_[2]_NEX2_PLAN_SUM']").val().replace(/,/g, "");
+                var calc = Number(pastPlanSum) + Number(prevPlanSum) + Number(currPlanSum) + Number(nextPlanSum) + Number(nex2PlanSum);
+                $("input[id='TOTAL_LIST_[2]_BUSINESS_PLAN_SUM']").val(calc.toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                var actVal = $("input[id='TOTAL_LIST_[3]_BUSINESS_PLAN_SUM']").val().replace(/,/g, "");
+                $("input[id='TOTAL_LIST_[4]_BUSINESS_PLAN_SUM']").val((calc - actVal).toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                return;
+            }
+            // 翌年度計画を集計一覧に転記する。
+            if (currentId.match(/_NEXT_PLAN_/)) {
+                var sumVal = 0;
+                for (var i = 4 ; i <= 15 ; i++) {
+                    var idname = "GridEdit[2]_NEXT_PLAN_" + ("0" + i).slice(-2) + "M";
+                    var val = $("input[id='" + idname + "']").val();
+                    sumVal += Number(val.replace(/,/g, ""));
+                }
+                $("input[id='TOTAL_LIST_[2]_NEXT_PLAN_SUM']").val(sumVal.toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                var actVal = $("input[id='TOTAL_LIST_[3]_NEXT_PLAN_SUM']").val();
+                var diffVal = parseInt(sumVal) - parseInt(actVal);
+                $("input[id='TOTAL_LIST_[4]_NEXT_PLAN_SUM']").val(diffVal.toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                var pastPlanSum = $("input[id='TOTAL_LIST_[2]_PAST_PLAN_SUM']").val().replace(/,/g, "");
+                var prevPlanSum = $("input[id='TOTAL_LIST_[2]_PREV_PLAN_SUM']").val().replace(/,/g, "");
+                var currPlanSum = $("input[id='TOTAL_LIST_[2]_CURR_PLAN_SUM']").val().replace(/,/g, "");
+                var nextPlanSum = $("input[id='TOTAL_LIST_[2]_NEXT_PLAN_SUM']").val().replace(/,/g, "");
+                var nex2PlanSum = $("input[id='TOTAL_LIST_[2]_NEX2_PLAN_SUM']").val().replace(/,/g, "");
+                var calc = Number(pastPlanSum) + Number(prevPlanSum) + Number(currPlanSum) + Number(nextPlanSum) + Number(nex2PlanSum);
+                $("input[id='TOTAL_LIST_[2]_BUSINESS_PLAN_SUM']").val(calc.toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                var actVal = $("input[id='TOTAL_LIST_[3]_BUSINESS_PLAN_SUM']").val().replace(/,/g, "");
+                $("input[id='TOTAL_LIST_[4]_BUSINESS_PLAN_SUM']").val((calc - actVal).toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                return;
+            }
+            // 翌々年度計画を集計一覧に転記する。
+            if (currentId.match(/_NEX2_PLAN_/)) {
+                var sumVal = 0;
+                for (var i = 4 ; i <= 15 ; i++) {
+                    var idname = "GridEdit[2]_NEX2_PLAN_" + ("0" + i).slice(-2) + "M";
+                    var val = $("input[id='" + idname + "']").val();
+                    sumVal += Number(val.replace(/,/g, ""));
+                }
+                $("input[id='TOTAL_LIST_[2]_NEX2_PLAN_SUM']").val(sumVal.toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                var actVal = $("input[id='TOTAL_LIST_[3]_NEX2_PLAN_SUM']").val();
+                var diffVal = parseInt(sumVal) - parseInt(actVal);
+                $("input[id='TOTAL_LIST_[4]_NEX2_PLAN_SUM']").val(diffVal.toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                var pastPlanSum = $("input[id='TOTAL_LIST_[2]_PAST_PLAN_SUM']").val().replace(/,/g, "");
+                var prevPlanSum = $("input[id='TOTAL_LIST_[2]_PREV_PLAN_SUM']").val().replace(/,/g, "");
+                var currPlanSum = $("input[id='TOTAL_LIST_[2]_CURR_PLAN_SUM']").val().replace(/,/g, "");
+                var nextPlanSum = $("input[id='TOTAL_LIST_[2]_NEXT_PLAN_SUM']").val().replace(/,/g, "");
+                var nex2PlanSum = $("input[id='TOTAL_LIST_[2]_NEX2_PLAN_SUM']").val().replace(/,/g, "");
+                var calc = Number(pastPlanSum) + Number(prevPlanSum) + Number(currPlanSum) + Number(nextPlanSum) + Number(nex2PlanSum);
+                $("input[id='TOTAL_LIST_[2]_BUSINESS_PLAN_SUM']").val(calc.toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                var actVal = $("input[id='TOTAL_LIST_[3]_BUSINESS_PLAN_SUM']").val().replace(/,/g, "");
+                $("input[id='TOTAL_LIST_[4]_BUSINESS_PLAN_SUM']").val((calc - actVal).toString().replace(/(\d)(?=(\d{3})+$)/g, '$1,'));
+                return;
+            }
+        });
+        $("input[id^='GridEdit[2]_']").attr("maxLength", "12");
+    });
+</script>

@@ -1,0 +1,101 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Web.Models;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Const;
+@model Pevewap.Web.Models.L0402Model
+@{
+    var columns = Model.Result.GetColumnList();
+    System.Data.DataTable mappingStatusTable = Model.Result.Table;
+    string sSetStr = "";
+}
+<table id="list-table-status" class="list-table" border="1">
+    <thead>
+        <tr>
+            <th>KEYCARAM</th>@*キー（固定資産番号＋版数）*@
+            <th>STATUS</th>@*ステータスコード*@
+            <th>ZERO_AMOUNT</th>@*金額（１円以上:1,０円:0）*@
+            <th>ACCOUNTING</th>@*会計等登録テーブル会社コード（会計登録未の場合は空白）*@
+            <th>IS_FILE_OUT</th>@*連携ファイル出力（済:1,未:0）*@
+            <th>REVISION</th>@*版数*@
+            <th>IS_MAX_REVISION</th>@*版数最新判定（最新:1,旧:0）*@
+        </tr>
+    </thead>
+    <tbody>
+        @*ボタン処理時データチェック用の各パラメータをhiddenに出力（name=ROWKEY id=rowIndex指定）
+            チェック時にはグリッドのSelectedKeysからnameセレクタによってアクセスし値を取得する*@
+        @foreach (System.Data.DataRow row in mappingStatusTable.Rows)
+        {
+            <tr>
+                <td>
+                    @ViewUtil.RowToString(row, "ROWKEY")
+                </td>
+                <td>
+                    @{ sSetStr = ViewUtil.RowToString(row, "L201_STATUS"); }
+                    @sSetStr
+                    @Html.TextBox(string.Format("msTable[{0}].{1}", row["ROWKEY"].ToString(), "L201_STATUS"),
+                        sSetStr,
+                        new
+                        {
+                            id = string.Format("msTable[{0}]_{1}", mappingStatusTable.Rows.IndexOf(row), "L201_STATUS"),
+                            type = "hidden"
+                        })
+                </td>
+                <td>
+                    @{ sSetStr = ((row["L210_AMOUNT"].ToString() == "0" || row["L210_AMOUNT"].ToString().Trim() == "") ? "0" : "1"); }
+                    @sSetStr
+                    @Html.TextBox(string.Format("msTable[{0}].{1}", row["ROWKEY"].ToString(), "Z_AMOUNT"),
+                        sSetStr,
+                        new
+                        {
+                            id = string.Format("msTable[{0}]_{1}", mappingStatusTable.Rows.IndexOf(row), "L210_AMOUNT"),
+                            type = "hidden"
+                        })
+                </td>
+                <td>
+                    @{ sSetStr = ViewUtil.RowToString(row, "L214_CCN"); }
+                    @sSetStr
+                    @Html.TextBox(string.Format("msTable[{0}].{1}", row["ROWKEY"].ToString(), "L214_CCN"),
+                        sSetStr,
+                        new
+                        {
+                            id = string.Format("msTable[{0}]_{1}", mappingStatusTable.Rows.IndexOf(row), "L214_CCN"),
+                            type = "hidden"
+                        })
+                </td>
+                <td>
+                    @{ sSetStr = (row["L201_FILE_OUT_DATE"].ToString().Trim() == "" ? "0" : "1"); }
+                    @sSetStr
+                    @Html.TextBox(string.Format("msTable[{0}].{1}", row["ROWKEY"].ToString(), "FILE_OUT"),
+                        sSetStr,
+                        new
+                        {
+                            id = string.Format("msTable[{0}]_{1}", mappingStatusTable.Rows.IndexOf(row), "FILE_OUT"),
+                            type = "hidden"
+                        })
+                </td>
+                <td>
+                    @{ sSetStr = ViewUtil.RowToString(row, "L210_REVISION"); }
+                    @sSetStr
+                    @Html.TextBox(string.Format("msTable[{0}].{1}", row["ROWKEY"].ToString(), "L210_REVISION"),
+                        sSetStr,
+                        new
+                        {
+                            id = string.Format("msTable[{0}]_{1}", mappingStatusTable.Rows.IndexOf(row), "L210_REVISION"),
+                            type = "hidden"
+                        })
+                </td>
+                <td>
+                    @{ sSetStr = (row["M_REVISION"].ToString() == row["L210_REVISION"].ToString() ? "1" : "0"); }
+                    @sSetStr
+                    @Html.TextBox(string.Format("msTable[{0}].{1}", row["ROWKEY"].ToString(), "M_REVISION"),
+                        sSetStr,
+                        new
+                        {
+                            id = string.Format("msTable[{0}]_{1}", mappingStatusTable.Rows.IndexOf(row), "M_REVISION"),
+                            type = "hidden"
+                        })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

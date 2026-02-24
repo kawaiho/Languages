@@ -1,0 +1,17 @@
+CREATE INDEX IDX_ITRN_HIS002 ON itrn_his (
+    ccn,
+    mas_loc,
+    item,
+    revision,
+    posting_date,
+    ref,
+    ref_line
+)
+PCTFREE 10
+INITRANS 2
+MAXTRANS 255
+TABLESPACE USERS
+STORAGE(INITIAL 64K MINEXTENTS 1 MAXEXTENTS 2147483645 BUFFER_POOL DEFAULT)
+LOGGING
+/
+

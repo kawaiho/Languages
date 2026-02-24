@@ -1,0 +1,23 @@
+CREATE OR REPLACE VIEW C_X126V
+    (CCN,REASON,REASON_DESC)
+AS
+SELECT
+  reason.CCN                       AS CCN
+ ,reason.REASON                    AS REASON
+ ,reason.DESC_                     AS REASON_DESC
+
+FROM
+  REASON reason
+WHERE
+   reason.REASON LIKE ('B%')
+OR reason.REASON LIKE ('S%')
+
+/
+COMMENT ON TABLE C_X126V IS '理由ビュー'
+/
+COMMENT ON COLUMN C_X126V.CCN IS '会社コード'
+/
+COMMENT ON COLUMN C_X126V.REASON IS '理由コード'
+/
+COMMENT ON COLUMN C_X126V.REASON_DESC IS '理由'
+/

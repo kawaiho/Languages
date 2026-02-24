@@ -1,0 +1,24 @@
+﻿@model Pevewap.Web.Models.Error.ErrorModel
+
+<div class="bg-error-sub">
+    <div style="padding-top:50px;"></div>
+    <div style="padding-left:104px;font-size:16px; font-weight:bold; color:Red;">
+        @Html.Label(Model.ErrorMessage)
+    </div>
+    <div style="width:91%;border-top:1px solid #CCC; margin:30px 0px 0px 28px"></div>
+    <div style="padding:16px 0px 0px 32px;font-size:12px;font-weight:bold;color:Red;width:91%">
+        @Html.Label(Model.ErrorDetail)
+    </div>
+    <div style="padding:6px 0px 0px 30px;">
+        @Html.TextArea("StackTrace", Model.StackTrace, new { @style = "width:609px;height:200px;font-size:10px;", @readonly = true })
+    </div>
+    <div style="margin:14px 0px 0px 280px">
+        <div id="close" class="inline close-button" onclick="(window.open('','_self').opener=window).close();"></div>
+    </div>
+</div>
+<script type="text/javascript">
+    if (window.opener && !window.opener.closed) {
+        var syserr = window.opener.document.getElementById('sub-sys-err');
+        if (syserr != null) syserr.value = '1';
+    }
+</script>

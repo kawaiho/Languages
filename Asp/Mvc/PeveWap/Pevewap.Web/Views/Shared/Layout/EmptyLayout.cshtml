@@ -1,0 +1,65 @@
+﻿@using Pevewap.Core.Const;
+@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Util;
+@model Pevewap.Core.Models.BaseModel
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>@ViewBag.Title</title>
+    @Html.Partial("Header/Header")
+</head>
+<body oncontextmenu="return false;">
+    <div id="indicator" style="display:none;">
+        <img id="indicator-img" class="indicator-img" src="/@ViewUtil.GetAppRootName()/Content/Images/indicator.gif" alt="" />
+        <img id="indicator-msg" class="indicator-msg" src="/@ViewUtil.GetAppRootName()/Content/Images/indicator_msg.gif" alt="" />
+    </div>
+    @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "form0" }))
+    {
+        <div id="body-container">
+            @RenderBody()
+        </div>
+    }
+</body>
+</html>
+<script type="text/javascript">
+    wap.bind.initLayout = function () {
+        ///
+        /// テキストボックスの数値入力制限
+        /// 下記のクラスを設定することで入力制限をおこなう。
+        ///
+        // 数値
+        $(".numeric").numeric();
+        // 整数
+        $(".integer").numeric({ decimal: false });
+        // 正の数値
+        $(".positive").numeric({ negative: false });
+        // 正の整数
+        $(".positive-integer").numeric({ decimal: false, negative: false });
+        // *「右クリック貼り付け」対応
+        $(".antirc").change(function () {
+            $(this).keyup();
+        });
+        // 金額項目のカンマをフォーカス取得時に削除する。
+        $(document).on("focus", ".currency", function () {
+            //カンマを消す。
+            this.value = this.value.replace(/,/g, "");
+        });
+        // 金額項目のカンマをフォーカス消失時に付与する。
+        $(document).on("blur", ".currency", function () {
+            //入力したカンマは削除する。
+            this.value = this.value.replace(/,/g, "");
+            //数値のみに編集する。
+            var num = "" + parseInt(this.value);
+            //正規表現でカンマを付与する。
+            while (num != (num = num.replace(/^(-?\d+)(\d{3})/, "$1,$2")));
+            //数値以外となった場合は空欄にする。
+            if (isNaN(parseInt(num))) {
+                num = "";
+            }
+            //変換結果をテキストに反映する。
+            this.value = num;
+        });
+        @Html.Partial("ScriptUtil/_ShowMessage_script");
+    }
+</script>

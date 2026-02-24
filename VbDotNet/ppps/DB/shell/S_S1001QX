@@ -1,0 +1,489 @@
+#!/bin/bash
+##########################################################################
+##
+##  タイプ    :   バッチジョブ
+##  機能      :   TOPICS後工程発注実績受信処理
+##  概要      :   TOPICS受信ファイルフォルダ配下のTOPICS後工程納品書発行データファイルと
+##                TOPICS後工程かんばん発行データファイルのファイル名一覧を取得し、
+##                ファイル名毎にTOPICS後工程発注実績受信バッチを実行する。
+##  引数      :   第１引数    会社コード
+##  戻り値    :   処理結果コード  (0 = 正常 / 1 = 警告 / 100 = 異常)
+##  備考      :   文字コード:  UTF-8
+##                改行コード:  LF
+##  履歴      :   2018-02-15  FJ)HATTORI          新規作成
+##
+##########################################################################
+
+#-------------------#
+# 環境設定          #
+#-------------------#
+
+  export NLS_LANG=Japanese_Japan.AL32UTF8
+  export SHELL_DIR=`dirname $0`
+  source $SHELL_DIR/USERENV
+
+#-------------------#
+# 定数設定          #
+#-------------------#
+  
+  # バッチ名
+  readonly BATCH_NAME="S_S1001QX"
+  readonly PLSQL_NAME="C_S1001Q"
+  
+  # ユーザID
+  readonly USER_ID="BATCH"
+  
+  # ログ出力（1=する / 0=しない）
+  readonly ECHO_LOG=1
+  
+  # エラーコード
+  readonly RESULT_CD_ERR="255"
+  
+  # ログファイル名
+  readonly LOG_FILE_NAME=`date +%Y%m%d`_"$BATCH_NAME".log
+  
+  # ログ内の空白埋め数（関数名）
+  readonly LOG_METHOD_LENGTH=30
+  
+  # 受信ファイル名固定部
+  readonly PRE_NAME_NOU="NOUDAT"                           # 納品書
+  readonly PRE_NAME_KAN="KANDAT"                           # かんばん
+  
+  # ファイル種別
+  readonly FILE_DIV_NOU="1"                                # 納品書
+  readonly FILE_DIV_KAN="2"                                # かんばん
+  
+  # メッセージ
+  readonly MSG_ID_E0339="必須パラメタが設定されていません。"
+  readonly MSG_ID_E0421="TOPICS受信ファイルフォルダが存在しません。"
+  readonly MSG_ID_E0422="TOPICS受信ファイルバックアップフォルダが存在しません。"
+  readonly MSG_ID_E0423="TOPICS受信ファイルエラーフォルダが存在しません。"
+  readonly MSG_ID_E0414="TOPICS後工程納品書発行データファイルのバックアップに失敗しました。"
+  readonly MSG_ID_E0415="TOPICS後工程かんばん発行データファイルのバックアップに失敗しました。"
+  readonly MSG_ID_E0416="TOPICS後工程納品書発行データファイルのエラーフォルダへの移動に失敗しました。"
+  readonly MSG_ID_E0417="TOPICS後工程かんばん発行データファイルのエラーフォルダへの移動に失敗しました。"
+  
+  readonly PARAM_ERR_CCN="会社コード不正（引数無し）"
+
+#-------------------#
+# 変数設定          #
+#-------------------#
+  
+  ##----------------------##
+  ## [パラメタ]           ##
+  ##    1.会社コード      ##
+  ##----------------------##
+  p_ccn=$1
+  
+  # 終了コード
+  exit_code=0
+  
+  # エラーフラグ
+  err_flg=0
+  
+  # ＤＢコネクション
+  connect_db="connect ${ORA_USER}/${ORA_PASSWD}@${ORA_CONN};"
+  
+  # DB戻り値
+  dbret=""
+  
+  # Funciton戻り値
+  fnc_ret=""
+  
+  # ログファイルパス
+  log_file_path=""
+  
+  # 現在日付
+  nowdate=""
+
+  # ファイル数カウンタ
+  file_count=0
+  run_file_count=0
+  ok_file_count=0
+  error_file_count=0
+  
+  # メッセージコード、処理結果コード
+  result_msg_cd=""
+  result_cd=""
+  
+  
+#----------------#
+# ファンクション #
+#----------------#
+
+  ## ---------------------------------------- ##
+  ##   現在日時の取得                         ##
+  ##  【引数】                                ##
+  ##     なし                                 ##
+  ##  【戻り値】                              ##
+  ##     「YYYY-MM-DD HH:MM:SS」形式          ##
+  ## ---------------------------------------- ##
+  function Fn_GetDateTime() {
+      echo "`date +'%Y-%m-%d %H:%M:%S'`"
+  }
+
+
+  ## ---------------------------------------- ##
+  ##   現在日時の取得                         ##
+  ##  【引数】                                ##
+  ##     なし                                 ##
+  ##  【戻り値】                              ##
+  ##     「YYYY-MM-DD HH:MM:SS」形式          ##
+  ## ---------------------------------------- ##
+  function Fn_GetDateTime2() {
+      echo "`date +'%Y-%m-%d %H:%M:%S'`"
+  }
+
+
+  ## ---------------------------------------- ##
+  ##   ログ出力                               ##
+  ##  【引数】                                ##
+  ##     1.メッセージコード 2.出力メッセージ  ##
+  ##  【戻り値】                              ##
+  ##     なし                                 ##
+  ## ---------------------------------------- ##
+  function Fn_Write_Shell_Log() {
+    local _wk1=${#FUNCNAME[1]}
+    local _wk2=$LOG_METHOD_LENGTH
+    
+    local _space_length=$(( $_wk2 - $_wk1))
+    
+    local _msg="$BATCH_NAME ${FUNCNAME[1]} `printf "%-${_space_length}s"` `Fn_GetDateTime` ${1} ${2}"
+    echo "${_msg}" >> $log_file_path 2>&1
+    if [ $ECHO_LOG -eq 1 ]; then
+           echo "${_msg}"
+    fi
+  }
+
+
+  ## --------------------------------------------- ##
+  ##   TOPICS後工程発注実績受信バッチの実行        ##
+  ##  【引数】                                     ##
+  ##     1.環境識別番号                            ##
+  ##     2.ファイル種別"1"(納品書) / "2"(かんばん) ##
+  ##     3.ファイル名                              ##
+  ##  【戻り値】                                   ##
+  ##     なし                                      ##
+  ## --------------------------------------------- ##
+  function Fn_Exe_S1001Q() {
+      
+      local _batch_date="`date +'%Y%m%d%H%M%S'`"
+      ##Debug
+      #Fn_Write_Shell_Log "X000I" "$PLSQL_NAME"
+      #Fn_Write_Shell_Log "X000I" "$_batch_date"
+      #Fn_Write_Shell_Log "X000I" "${PLSQL_LOG_DIR}"
+      #Fn_Write_Shell_Log "X000I" "$USER_ID"
+      #Fn_Write_Shell_Log "X000I" "$p_ccn"
+      Fn_Write_Shell_Log "X000I" "    環境識別番号:$1"
+      Fn_Write_Shell_Log "X000I" "    ファイル種別:$2"
+      Fn_Write_Shell_Log "X000I" "    フォルダ名  :$3"
+      Fn_Write_Shell_Log "X000I" "    ファイル名  :$4"
+      
+      dbret=`${ORACLE_HOME}/bin/sqlplus -s /nolog << _EOF_
+      whenever oserror exit ${RESULT_CD_ERR}
+      whenever sqlerror exit ${RESULT_CD_ERR}
+      SET SERVEROUTPUT ON;
+      $connect_db
+
+      declare
+          message_code    VARCHAR2(5);
+          result          VARCHAR2(3);
+      begin
+          C_S1001Q.pr_s1001q_main(
+                      '$PLSQL_NAME'
+                  ,   '$_batch_date'
+                  ,   '${PLSQL_LOG_DIR}'
+                  ,   '$USER_ID'
+                  ,   '$p_ccn'
+                  ,   '$1'
+                  ,   '$2'
+                  ,   '$3'
+                  ,   '$4'
+                  ,   message_code
+                  ,   result
+              );
+          dbms_output.put_line('result: '             || result);
+          dbms_output.put_line('message_code: '       || message_code);
+      end;
+      /
+      exit;
+_EOF_
+`
+    #echo "$dbret"
+    result_cd=`echo "$dbret" | sed -n "s/^result: //p"`
+    result_msg_cd=`echo "$dbret" | sed -n "s/^message_code: //p"`
+    
+    Fn_Write_Shell_Log "X000I" "    TOPICS後工程発注実績受信バッチ処理結果: $result_cd / メッセージCD: $result_msg_cd"
+  }
+
+  ## ---------------------------------------- ##
+  ##   ファイルの移動                         ##
+  ##  【引数】                                ##
+  ##     ファイル名                           ##
+  ##     フォルダ名Source                     ##
+  ##     ファイル名To                         ##
+  ##  【戻り値】                              ##
+  ##               ##
+  ## ---------------------------------------- ##
+  function Fn_MoveFile() {
+
+      Fn_Write_Shell_Log "X000I" "    ファイル移動:$3"
+
+      # バックアップフォルダの作成
+      if [ ! -d $3 ]; then
+          #日付フォルダがない場合は作成する
+          `mkdir $3`
+          if [ $? -gt 0 ]; then
+              #フォルダ作成エラー
+              fnc_ret=-1
+              return
+          fi
+      fi
+
+      #ファイルを移動する
+      `mv "$2/$1" "$3/$1"`
+      
+      if [ $? -gt 0 ]; then
+          #ファイル移動エラー
+          fnc_ret=-1
+          return
+      fi
+      
+      fnc_ret=0
+  }
+
+#-------------------#
+# 処理開始          #
+#-------------------#
+
+  # ■ログ出力先ディレクトリの作成（ログ出力失敗回避のため）
+  log_directory_path="${LOG_DIR}"
+  
+  if [ -n "${p_ccn}" ]; then
+    log_directory_path="${PLSQL_LOG_DIR}"/"${p_ccn}"/
+  fi
+  
+  log_file_path="${log_directory_path}${LOG_FILE_NAME}"
+  
+  # ■開始ログの出力
+  Fn_Write_Shell_Log "X001I" ""
+
+  # ■現在日付取得
+  nowdate=`Fn_GetDateTime`
+  Fn_Write_Shell_Log "X000I" "現在日付：$nowdate"
+  
+  
+  # ■入力パラメタの出力
+  Fn_Write_Shell_Log "X000I" "**************【入力パラメタ】**************"
+  Fn_Write_Shell_Log "X000I" "【会社コード】$p_ccn"
+  Fn_Write_Shell_Log "X000I" "********************************************"
+
+#-------------------#
+# 引数チェック処理  #
+#-------------------#
+  # ■入力パラメタチェック
+  if [ -z "$p_ccn" ] ; then
+      Fn_Write_Shell_Log "X000I" "$PARAM_ERR_CCN"
+      
+      Fn_Write_Shell_Log "E0339" "$MSG_ID_E0339"
+      err_flg=1
+  fi
+  
+  # ■パラメタチェック判定
+  if [ "$err_flg" -eq 1 ] ; then
+     exit_code=100
+     exit $exit_code
+  fi
+  
+#-------------------#
+# メイン処理        #
+#-------------------#
+
+  ##----------------------##
+  ## フォルダの存在確認   ##
+  ##----------------------##
+  
+  Fn_Write_Shell_Log "X000I" "■フォルダの存在チェック"
+  i=0
+  for e in ${FACTORY_CDS[@]}; do
+      
+      Fn_Write_Shell_Log "X000I" "  【工場】$e"
+      
+      # フォルダの取得
+      InputFolderPath=${TOPICS_RECV_DIR}$e
+      BackupFolderPath=${TOPICS_RECV_BACK_DIR}$e
+      ErrorFolderPath=${TOPICS_RECV_ERR_DIR}$e
+      
+      # 受信フォルダの存在確認
+      if [ ! -d $InputFolderPath ]; then
+          Fn_Write_Shell_Log "E0421" "$MSG_ID_E0421"
+          exit_code=100
+          exit $exit_code
+      fi
+      
+      # バックアップフォルダの存在確認
+      if [ ! -d $BackupFolderPath ]; then
+          Fn_Write_Shell_Log "E0422" "$MSG_ID_E0422"
+          exit_code=100
+          exit $exit_code
+      fi
+      
+      # エラーフォルダの存在確認
+      if [ ! -d $ErrorFolderPath ]; then
+          Fn_Write_Shell_Log "E0423" "$MSG_ID_E0423"
+          exit_code=100
+          exit $exit_code
+      fi
+      
+      let i++
+  done
+  
+  Fn_Write_Shell_Log "X000I" "■フォルダの存在チェックＯＫ"
+  
+  Fn_Write_Shell_Log "X000I" "■ファイルの確認"
+  ##---------------------------##
+  ## ファイル件数の確認        ##
+  ##---------------------------##
+  file_name=""
+  mv_dir=""
+  i=0
+  for e in ${FACTORY_CDS[@]}; do
+     
+     Fn_Write_Shell_Log "X000I" " 【工場】$e"
+     
+     ##---------------------------##
+     ## 納品書ファイル件数の確認  ##
+     ##---------------------------##
+     Fn_Write_Shell_Log "X000I" "  ■納品書"
+     
+     file_name=""
+     
+     file_count=`ls -F ${TOPICS_RECV_DIR}$e | grep -v / | grep "^$PRE_NAME_NOU" | wc -l`
+     
+     if [ $file_count -eq 0 ]; then
+         # 工場毎の受信フォルダに受信ファイルがない場合
+         Fn_Write_Shell_Log "X000I" "  ファイル0件"
+     else
+         # 工場毎の受信フォルダに受信ファイルがある場合
+         Fn_Write_Shell_Log "X000I" "  ファイル$file_count件"
+         ##
+         ## 納品書ファイルごとにチェック
+         ##
+         for file_name in `ls -F ${TOPICS_RECV_DIR}$e | grep -v / | grep "^$PRE_NAME_NOU" | sed -e 's/*//g'`; do
+             run_file_count=$((run_file_count+1))
+             
+             # ファイル毎に後工程発注実績受信バッチを実行
+             Fn_Exe_S1001Q ${TOPICS_KEYS[i]} $FILE_DIV_NOU ${TOPICS_RECV_DIR}$e $file_name
+             
+             if [ "$result_cd"  -eq "${RT_NORMAL}" ]; then
+                 # バッチの実行結果OK
+                 ok_file_count=$((ok_file_count+1))
+                 
+                 # バックアップフォルダへ移動
+                 Fn_MoveFile $file_name "${TOPICS_RECV_DIR}$e" "${TOPICS_RECV_BACK_DIR}$e/`date +%Y%m%d`"
+                 if [ $fnc_ret -eq -1 ]; then
+                     Fn_Write_Shell_Log "E0414" "$MSG_ID_E0414"
+                     exit_code="${RT_ERROR}"
+                     exit $exit_code
+                 fi
+               
+             else
+                 # バッチの実行結果NG
+                 error_file_count=$((error_file_count+1))
+
+                 # エラーフォルダへ移動
+                 Fn_MoveFile $file_name "${TOPICS_RECV_DIR}$e" "${TOPICS_RECV_ERR_DIR}$e/`date +%Y%m%d`"
+                 if [ $fnc_ret -eq -1 ]; then
+                     Fn_Write_Shell_Log "E0416" "$MSG_ID_E0416"
+                     exit_code="${RT_ERROR}"
+                     exit $exit_code
+                 fi
+             fi
+         done
+     fi
+
+     Fn_Write_Shell_Log "X000I" "  ■納品書_確認処理ＯＫ"
+     
+     ##-----------------------------##
+     ## かんばんファイル件数の確認  ##
+     ##-----------------------------##
+     Fn_Write_Shell_Log "X000I" "  ■かんばんファイル"
+     file_name=""
+     
+     file_count=`ls -F ${TOPICS_RECV_DIR}$e | grep -v / | grep "^$PRE_NAME_KAN" | wc -l`
+     
+     if [ $file_count -eq 0 ]; then
+         # 工場毎の受信フォルダに受信ファイルがない場合
+         Fn_Write_Shell_Log "X000I" "  ファイル0件"
+     else
+         # 工場毎の受信フォルダに受信ファイルがある場合
+         ##
+         ## かんばんファイルごとにチェック
+         ##
+         for file_name in `ls -F ${TOPICS_RECV_DIR}$e | grep -v / | grep "^$PRE_NAME_KAN" | sed -e 's/*//g'`; do
+             run_file_count=$((run_file_count+1))
+             
+             # ファイル毎に後工程発注実績受信バッチを実行
+             Fn_Exe_S1001Q ${TOPICS_KEYS[i]} $FILE_DIV_KAN ${TOPICS_RECV_DIR}$e $file_name
+             
+             if [ "$result_cd"  -eq "${RT_NORMAL}" ]; then
+                 # バッチの実行結果OK
+                 ok_file_count=$((ok_file_count+1))
+
+                 # バックアップフォルダへ移動
+                 Fn_MoveFile $file_name "${TOPICS_RECV_DIR}$e" "${TOPICS_RECV_BACK_DIR}$e/`date +%Y%m%d`"
+                 if [ $fnc_ret -eq -1 ]; then
+                     Fn_Write_Shell_Log "E0415" "$MSG_ID_E0415"
+                     exit_code="${RT_ERROR}"
+                     exit $exit_code
+                 fi
+             else
+                 # バッチの実行結果NG
+                 error_file_count=$((error_file_count+1))
+
+                 # エラーフォルダへ移動
+                 Fn_MoveFile $file_name "${TOPICS_RECV_DIR}$e" "${TOPICS_RECV_ERR_DIR}$e/`date +%Y%m%d`"
+                 if [ $fnc_ret -eq -1 ]; then
+                     Fn_Write_Shell_Log "E0417" "$MSG_ID_E0417"
+                     exit_code="${RT_ERROR}"
+                     exit $exit_code
+                 fi
+             fi
+         done
+     fi
+     
+     Fn_Write_Shell_Log "X000I" "  ■かんばんファイル_確認処理ＯＫ"
+    let i++
+    
+  done
+  
+  # 終了コードの設定
+  if [ $error_file_count -eq 0 ]; then
+      #ファイル受信バッチが正常の場合
+      exit_code="${RT_NORMAL}"
+  else
+      #ファイル受信バッチでエラーがある場合
+      exit_code="${RT_WARNING}"
+  fi
+  
+#---------------#
+# 処理終了      #
+#---------------#
+
+  #ファイル処理件数のログ出力
+  Fn_Write_Shell_Log "X000I" "処理ファイル数：${run_file_count} 正常数：${ok_file_count} 異常数：${error_file_count}"
+  Fn_Write_Shell_Log "X000I" "終了コード：$exit_code"
+  
+  # ■終了ログの出力
+  if [ "$exit_code" -eq 0 ] ; then
+      Fn_Write_Shell_Log "X002I"
+  else
+      if [ "$exit_code" -eq 1 ] ; then
+          Fn_Write_Shell_Log "X008W"
+      else
+          Fn_Write_Shell_Log "X009E"
+      fi
+  fi
+  
+  # 処理の終了
+  exit $exit_code

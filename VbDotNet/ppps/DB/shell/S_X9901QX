@@ -1,0 +1,227 @@
+#!/bin/bash
+#####################################################################
+##
+##  タイプ    : バッチジョブ
+##
+##  機能      : 監視用エラーログ出力
+##
+##  概要      : 引数の内容を監視用エラーログに出力します。
+##
+##  引数      : 第01引数 ログ種類 ( 未指定 = エラー )
+##              第02引数 システム区分
+##              第03引数 サーバ名
+##              第04引数 ジョブネット名
+##              第05引数 業務機能名
+##              第06引数 プログラム名
+##              第07引数 ユーザ名
+##              第08引数 セッションID
+##              第09引数 エラーコード
+##              第10引数 エラー詳細コード
+##              第11引数 メッセージ
+##              第12引数 対処方法
+##
+## 戻り値     : 処理結果コード ( 0 = 正常 / 100 = 異常 )
+##
+## 備考       : 文字コード    UTF-8
+##              改行コード    LF
+##              生成ファイル  (エラー種別).log
+##
+## 履歴       : 2018-02-28    CR)Keita TATAMI     新規作成
+##              2018-03-12    FJ)Yoneyama         更新
+##                               ・ログ出力先変更対応
+#####################################################################
+
+#-------------------#
+# 環境設定          #
+#-------------------#
+
+  export NLS_LANG=Japanese_Japan.AL32UTF8
+  export SHELL_DIR=`dirname $0`
+  source $SHELL_DIR/USERENV
+
+#-------------------#
+# 定数設定          #
+#-------------------#
+  
+  # バッチ名
+  readonly BATCH_NAME="S_X9901QX"
+  
+  # ログファイルパス
+  readonly LOGFILE_DIR="${SYSLOG_DIR}"
+  
+  # タブスペース
+  readonly TAB_SPACE="$(echo -e "\t")"
+  
+  
+#-------------------#
+# 変数設定          #
+#-------------------#
+  
+  # ログ画面表示フラグ ( 1 = 表示 / 0 = 非表示 )
+  echo_log=1
+  
+  # 終了コード
+  exit_code=0
+  
+  # ログファイルパス
+  log_path=""
+  
+  # ファイル名
+  log_name=""
+  
+  # ログ出力内容
+  log_msg=""
+  
+  # ログ出力内容(個別)
+  content_log_type=""                          # ログ内容 ( ログ種別         )
+  content_system_type=""                       #          ( システム区分     )
+  content_server_name=""                       #          ( サーバ名         )
+  content_jobnet_name=""                       #          ( ジョブネット名   )
+  content_logic_name=""                        #          ( 業務機能名       )
+  content_program_name=""                      #          ( プログラム名     )
+  content_user_name=""                         #          ( ユーザ名         )
+  content_session_id=""                        #          ( セッションID     )
+  content_error_code=""                        #          ( エラーコード     )
+  content_error_detail_code=""                 #          ( エラー詳細コード )
+  content_message=""                           #          ( メッセージ       )
+  content_info_message=""                      #          ( 対処方法         )
+  
+#----------------#
+# ファンクション #
+#----------------#
+  
+  ## ---------------------------------------- ##
+  ##   現在日時の取得                         ##
+  ##  【引数】                                ##
+  ##     なし                                 ##
+  ##  【戻り値】                              ##
+  ##     「YYYY-MM-DD HH:MM:SS」形式          ##
+  ## ---------------------------------------- ##
+  function Fn_GetDateTime() {
+      #echo "`date +'%Y-%m-%d %H:%M:%S'`"
+      echo "`date +%F` `date +%T`"
+  }
+   
+  ## ---------------------------------------- ##
+  ##   ログ出力                               ##
+  ##  【引数】                                ##
+  ##     1.出力メッセージ                     ##
+  ##  【戻り値】                              ##
+  ##     なし                                 ##
+  ## ---------------------------------------- ##
+  function Fn_WriteLog() {
+    local msg=`Fn_GetDateTime``echo -e "\t ${1}"`
+    echo "${1}"
+  }
+  
+  ## ---------------------------------------- ##
+  ##   エラーハンドリング                     ##
+  ##  【引数】                                ##
+  ##     なし                                 ##
+  ##  【戻り値】                              ##
+  ##     なし                                 ##
+  ## ---------------------------------------- ##
+  function Fn_OnError() {
+    local _status=$?
+    local _script=$0
+    local _line=$1
+    
+    shift
+    args=""
+    for i in "$@"; do
+      args+="\"$i\" "
+    done
+    
+    echo ""
+    echo "------------------------------------------------------------"
+    echo "Error occured on $script [Line $line]: Status $_status"
+    echo ""
+    echo "PID: $$"
+    echo "User: $USER"
+    echo "Current directory: $PWD"
+    echo "Command line: $_script $_args"
+    echo "------------------------------------------------------------"
+    echo ""
+  }
+  
+  ## ---------------------------------------- ##
+  ##   エラートラップ                         ##
+  ##  【引数】                                ##
+  ##     なし                                 ##
+  ##  【戻り値】                              ##
+  ##     なし                                 ##
+  ## ---------------------------------------- ##
+  function Fn_BeginTrap() {
+    # エラーの時点で処理を中断させる ( デバックなどをする場合は、-exに変更する )
+    set -e
+    # SIGIOERR が ignore に設定されているため、普段はトラップされない
+    trap 'OnError $LINENO "$@"; exit ${RT_Error}' ERR
+  }
+  
+  ## ---------------------------------------- ##
+  ##   ログ種別取得                           ##
+  ##  【引数】                                ##
+  ##     1.ログ種別                           ##
+  ##  【戻り値】                              ##
+  ##     ログ種別                             ##
+  ## ---------------------------------------- ##
+  function Fn_GetLogType() {
+    if [ ! -n "${1}" -o -z "${1}" ]; then
+      echo "${LOGTYPE_ERROR}"
+    elif [ "${1^^}" = "${LOGTYPE_WARNING}" ]; then
+      echo "${LOGTYPE_WARNING}"
+    elif [ "${1^^}" = "${LOGTYPE_ERROR}" ]; then
+      echo "${LOGTYPE_ERROR}"
+    else
+      echo "${LOGTYPE_ERROR}"
+    fi
+  }
+  
+  
+#-------------------#
+# 処理開始          #
+#-------------------#
+  
+  # エラートラップ
+  Fn_BeginTrap $@
+  
+  # ログ出力する内容を初期化
+  content_log_type=`Fn_GetLogType "${1}"`          # ログ内容 ( ログ種別         )
+  content_systemt_ype="${2}"                       #          ( システム区分     )
+  content_server_name="${3}"                       #          ( サーバ名         )
+  content_jobnet_name="${4}"                       #          ( ジョブネット名   )
+  content_logic_name="${5}"                        #          ( 業務機能名       )
+  content_program_name="${6}"                      #          ( プログラム名     )
+  content_user_name="${7}"                         #          ( ユーザ名         )
+  content_session_id="${8}"                        #          ( セッションID     )
+  content_error_code="${9}"                        #          ( エラーコード     )
+  content_error_detail_code="${10}"                #          ( エラー詳細コード )
+  content_message="${11}"                          #          ( メッセージ       )
+  content_info_message="${12}"                     #          ( 対処方法         )
+ 
+  # ログファイル名を取得
+  if [ "${content_log_type}" = "${LOGTYPE_WARNING}" ]; then
+    log_name="${WARNING_FILE_NAME}"
+  elif [ "${content_log_type}" = "${LOGTYPE_ERROR}" ]; then
+    log_name="${ERROR_FILE_NAME}"
+  else
+    log_name="${ERROR_FILE_NAME}"
+  fi
+  
+  # ログ設定を初期化
+  log_path="$LOGFILE_DIR"/"`date +%Y%m%d`"/"$log_name"
+  echo "LogFilePath = [${log_path}]"
+  
+  # ログを出力
+  log_msg="${content_log_type}${TAB_SPACE}`Fn_GetDateTime`${TAB_SPACE}${content_system_type}${TAB_SPACE}${content_server_name}"
+  log_msg="$log_msg${TAB_SPACE}${content_jobnet_name}${TAB_SPACE}${content_logic_name}${TAB_SPACE}${content_program_name}"
+  log_msg="$log_msg${TAB_SPACE}${content_user_name}${TAB_SPACE}${content_session_id}${TAB_SPACE} ${content_error_code}"
+  log_msg="$log_msg${TAB_SPACE}${content_error_detail_code}${TAB_SPACE}${content_message}${TAB_SPACE}${content_info_message}"
+  
+  echo "${log_msg}" >> $log_path 2>&1
+  
+  if [ $echo_log -eq 1 ]; then
+    echo "${log_msg}"
+  fi
+  
+  exit ${RT_NORMAL}

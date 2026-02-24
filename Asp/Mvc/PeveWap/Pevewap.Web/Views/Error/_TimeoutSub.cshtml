@@ -1,0 +1,19 @@
+﻿@model Pevewap.Web.Models.Error.ErrorModel
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+
+<div class="bg-error-small">
+    <div style="padding-top:50px;"></div>
+    <div style="padding-left:104px;font-size:18px; font-weight:bold; color:Red;">
+        @Html.Label(Model.ErrorMessage)
+    </div>
+    <div style="width:91%;border-top:1px solid #CCC; margin:30px 0px 0px 28px"></div>
+    <div style="margin:28px 0px 0px 330px">
+        <div id="logout" class="inline close-button" onclick="(window.open('','_self').opener=window).close();"></div>
+    </div>
+</div>
+<script type="text/javascript">
+    if (window.opener && !window.opener.closed) {
+        window.opener.location.href = '/@ViewUtil.GetAppRootName()/@SystemConst.SCREEN_ID_L0001/Timeout/@Model.Lang/';
+    }
+</script>

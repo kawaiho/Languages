@@ -1,0 +1,42 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@using Pevewap.Core.Models;
+@model Pevewap.Web.Models.L0601Model
+@{
+    Layout = "~/Views/Shared/Layout/ListLayout.cshtml";
+    // 確認メッセージの定義
+    MessageModel ConfirmMsgmdl = Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0072];
+    string ExecuteConfirmMsg = string.Format(ConfirmMsgmdl.GetDisplayMessage(), "投資予算繰越バッチ");
+    //データチェック該当メッセージの定義
+    MessageModel MsgmdlQ0073 = Session.GetMessageMap()[SystemConst.MESSAGE_ID.Q0076];
+    string ExecuteDataErrMsg = MsgmdlQ0073.GetDisplayMessage();
+}
+@Html.PageTitle(Session.GetMenuTitle(Model.ScreenId), "title-project")
+@* 条件部 *@
+<div id="query-container" class="form-container">
+    @Html.EditorFor(x => x.Query, "Query")
+    @Html.HiddenFor(x => x.Query.TimeStamp)
+</div>
+<script type="text/javascript">
+    //初期化処理
+    wap.bind.initialize(function () {
+        //
+        // アクションコンテナボタンのイベントハンドラ
+        //
+        //実行
+        $("#btn_execute").click(function () {
+            var action = "Execute";
+            var message = "@ExecuteConfirmMsg";
+            //年度繰越の場合
+            if ($("#Query_YEAR_OVER").val() == "1") {
+                message = "@ExecuteDataErrMsg";
+            }
+            wap.ui.confirm("確認", message, "@(MsgType.Q.ToString())", function (res) {
+                if (res) {
+                    wap.ui.call(action);
+                }
+            });
+        });
+    });
+</script>

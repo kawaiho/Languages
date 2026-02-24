@@ -1,0 +1,37 @@
+-------------------------------------------------------------------------------
+以下成功したコマンド（vs2019）
+-------------------------------------------------------------------------------
+copy "$(TargetPath)" C:\Temp
+copy "$(ProjectPath)" "C:\Temp"
+copy "E:\Temp\log4net.config" "C:\Temp"
+copy $(SolutionDir)..\..\Config\log4net.config "C:\Temp"
+copy $(SolutionDir)..\..\Config\* "C:\Temp"
+copy $(SolutionDir)..\..\Config\* $(TargetPath)
+move $(SolutionDir)..\Log\*.dll $(TargetPath)
+
+
+-------------------------------------------------------------------------------
+sendaiicのコマンド
+-------------------------------------------------------------------------------
+--ビルド後イベント：設定ファイルとライブラリをコピーを実行フォルダへコピー
+copy $(SolutionDir)..\Config\* $(TargetPath) /Y
+copy $(SolutionDir)..\Lib\* $(TargetPath) /Y
+
+--ビルド後イベント：dllが存在したら実行フォルダへ移動
+if exist $(SolutionDir)..\Log\*.dll move $(SolutionDir)..\Log\*.dll $(TargetDir)
+
+--ビルド前イベント：実行ファイルを削除
+del /q /s $(TargetPath)*
+rd /q /s $(TargetPath)\ja
+
+-------------------------------------------------------------------------------
+リリースビルド時だけバッチファイルをコールして特定のファイルを削除
+-------------------------------------------------------------------------------
+if $(ConfigurationName) == Release (
+  call "$(ProjectDir)My Project\DeleteInRelease.bat"
+)
+
+DeleteInRelease.bat
+↓
+del /q ja\GrapeCity.Win.Editors.dll
+↑

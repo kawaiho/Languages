@@ -1,0 +1,99 @@
+﻿@using Pevewap.Web.Helpers;
+@using Pevewap.Core.Const;
+@using Pevewap.Core.Util;
+@model Pevewap.Web.Models.L0000Model
+@{
+    Layout = "~/Views/Shared/Layout/SimpleLayout.cshtml";
+    var organizationMap = new List<SelectListItem>();
+    foreach (System.Data.DataRow row in Model.OrganizationMaster.Rows)
+    {
+        var item = new SelectListItem();
+        item.Value = row["DEP_CODE"].ToString();
+        item.Text = row["DEP_CODE"].ToString() + " : " + row["DEP_NAME"].ToString();
+        organizationMap.Add(item);
+    }
+}
+<ul id="screenmenu-top-container">
+    <li>
+        <span class="title">
+            投資予算管理メニュー
+        </span>
+    </li>
+    <li class="form-container">
+        ※&nbsp;部署を兼任しているユーザで部署を変更したい場合は、<br />
+        ワークフローで部署を再設定してから、再度当システムを起動してください。
+    </li>
+</ul>
+<table id="screenmenu-table">
+    <tr>
+        <td>
+            @Html.ButtonMenu(Session.GetMenu().GetItem(SystemConst.SCREEN_ID.L0101))
+        </td>
+        <td>
+            @Html.ButtonMenu(Session.GetMenu().GetItem(SystemConst.SCREEN_ID.L0301))
+        </td>
+        <td>
+            @Html.ButtonMenu(Session.GetMenu().GetItem(SystemConst.SCREEN_ID.L0501))
+        </td>
+    </tr>
+    <tr>
+        <td>
+            @Html.ButtonMenu(Session.GetMenu().GetItem(SystemConst.SCREEN_ID.L0103))
+        </td>
+        <td>
+            @Html.ButtonMenu(Session.GetMenu().GetItem(SystemConst.SCREEN_ID.L0405))
+        </td>
+        <td>
+            @Html.ButtonMenu(Session.GetMenu().GetItem(SystemConst.SCREEN_ID.L0502))
+        </td>
+    </tr>
+    <tr>
+        <td>
+            @Html.ButtonMenu(Session.GetMenu().GetItem(SystemConst.SCREEN_ID.L0202))
+        </td>
+        <td>
+            @Html.ButtonMenu(Session.GetMenu().GetItem(SystemConst.SCREEN_ID.L0402))
+        </td>
+        <td>
+            @Html.ButtonMenu(Session.GetMenu().GetItem(SystemConst.SCREEN_ID.L0503))
+        </td>
+    </tr>
+    <tr>
+        <td>
+            @Html.ButtonMenu(Session.GetMenu().GetItem(SystemConst.SCREEN_ID.L0204))
+        </td>
+        <td>
+            @Html.ButtonMenu(Session.GetMenu().GetItem(SystemConst.SCREEN_ID.L0404))
+        </td>
+        <td>
+            @Html.ButtonMenu(Session.GetMenu().GetItem(SystemConst.SCREEN_ID.L0601))
+        </td>
+    </tr>
+    <tr>
+        <td>
+            @*@Html.ButtonMenu(Session.GetMenu().GetItem(SystemConst.SCREEN_ID.T0001))*@
+        </td>
+        <td></td>
+        <td>
+            @Html.ButtonMenu(Session.GetMenu().GetItem(SystemConst.SCREEN_ID.RETURN), false)
+        </td>
+    </tr>
+</table>
+<script type="text/javascript">
+    //初期化処理
+    wap.bind.initialize(function () {
+        @Html.Import("curr_org_id", Session.GetUser().OrganizationCode)
+        $("#screenmenu-table").find("button.button-size-menu").click(function () {
+            var screenId = $(this).data("screenid");
+            if (screenId == 'Return') {
+                //戻るボタンの場合はブラウザを閉じる。
+                window.open('about:blank', '_self').close();
+            } else if ((screenId == 'L0405') || (screenId == 'L0404') || (screenId == 'L0501') || (screenId == 'L0502') || (screenId == 'L0503')) {
+                wap.ui.submit(screenId);
+            } else {
+                wap.ui.submit(screenId);
+            }
+        });
+        wap.bind.namebox();
+    });
+</script>
